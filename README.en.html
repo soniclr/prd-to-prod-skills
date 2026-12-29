@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRD to PROD Skills</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16344a;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;border-top:5px solid #0c7965}
+main{max-width:1000px;width:92%;margin:auto;padding:36px 0 72px}
+h1,h2{line-height:1.32;color:#132e41}h1{font-size:clamp(26px,4.5vw,44px);margin:.55em 0 .35em}
+h2{font-size:24px;margin:2em 0 .7em;scroll-margin-top:20px}
+a{color:#006856;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:#8f4816}
+nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap;font-size:14px;font-weight:600}
+nav>a{margin-right:auto;text-decoration:none;color:#19344a}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:0;list-style:none}
+nav>ul{display:contents}nav>ul>li{display:contents}nav>ul>li>a{display:none}
+header{border-bottom:1px solid #c9dce0;padding-bottom:18px}
+table{width:100%;border-collapse:collapse;line-height:1.65}
+td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe8eb}
+th{background:#e9f4f2;color:#114f46}
+td:first-child{width:22%;font-weight:600}
+td,th{overflow-wrap:anywhere}
+table:first-of-type td:last-child{width:24%}
+table:nth-of-type(2) td:nth-child(2){width:10%}
+code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
+pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}
+ul,ol{padding-left:1.5em}
+@media(max-width:680px){main{padding-top:18px}body{font-size:15px}
+header{padding-bottom:10px}h2{font-size:21px}
+table:first-of-type thead{display:none}table:first-of-type tr{display:block;margin:.9em 0;background:#f1f7f6;padding:10px 12px}
+table:first-of-type td{display:block;border:none;padding:4px 0;width:100%!important}
+td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
+#picker{padding:20px 22px;background:#edf7f4;border:1px solid #cce2da;border-radius:14px}
+#picker p{margin:0 0 13px;font-size:15px}
+.fields{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:14px}
+.fields label{min-width:0;font-size:14px;font-weight:600;color:#215649}
+.fields input,.fields select,#copy{display:block;font:inherit;width:100%;box-sizing:border-box;min-width:0;border:1px solid #a8c7bd;border-radius:7px;padding:9px 10px;color:#16344a;background:white;height:44px}
+.fields input,.fields select{margin-top:3px;font-weight:400;font-size:15px}
+#custom-source{grid-column:1/-1}
+#request{font-size:17px;margin:18px 0 12px;padding:14px;background:white;border-radius:8px;overflow-wrap:anywhere}
+#copy{width:auto;background:#006856;color:white;font-weight:bold;padding:4px 18px;cursor:pointer;border-color:#006856}
+#copy:disabled{opacity:.5;cursor:default}
+#copy:hover:enabled{background:#064e42}
+.actions{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap}
+#feedback{font-size:14px;color:#155346}
+#picker+*{margin-top:14px}
+@media(max-width:720px){.fields{grid-template-columns:100%;gap:9px}#picker{padding:14px}#request{font-size:16px}.fields input,.fields select{font-size:16px}}
+</style>
+</head>
+<body id="top">
+<main>
+<header><nav aria-label="Contents"><a href="https://github.com/soniclr/prd-to-prod-skills">GitHub ↗</a><ul>
+<li><a href="#prd-to-prod-skills" id="toc-prd-to-prod-skills">PRD to PROD Skills</a>
+<ul>
+<li><a href="#install-with-one-prompt" id="toc-install-with-one-prompt">Install with one prompt</a></li>
+<li><a href="#start-with-one-decision" id="toc-start-with-one-decision">Start with one decision</a></li>
+<li><a href="#two-hands-on-projects" id="toc-two-hands-on-projects">Two hands-on projects</a></li>
+<li><a href="#all-39-skills" id="toc-all-39-skills">All 39 skills</a></li>
+<li><a href="#local-maintenance" id="toc-local-maintenance">Local maintenance</a></li>
+</ul></li>
+</ul></nav></header>
+<h1 id="prd-to-prod-skills">PRD to PROD Skills</h1>
+<p><a href="README.html">简体中文</a> · <strong>English</strong> · <a href="INSTALL.en.html">Installation guide</a> · <a href="#all-39-skills">Skill catalog</a> · <a href="docs/开发技能公开版/离线使用包.zip">Offline toolkit</a></p>
+<p><img src="assets/brand.svg" alt="PRD to PROD, from product requirements to production" /></p>
+<p><strong>One letter separates PRD from PROD. These 39 agent skills cover the work in between.</strong></p>
+<p>Use Claude Code or Codex to turn a request into a product requirements document (PRD), implement the behavior, test it, and decide whether the evidence supports a release. Pick any skill independently across <strong>seven categories</strong>. Both software and AI projects can follow everyday development or spec-driven development (SDD).</p>
+<p>This overview and the installation guide are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.</p>
+<h2 id="install-with-one-prompt">Install with one prompt</h2>
+<p>Send this to a Claude Code or Codex session that can access the repository and work with local files.</p>
+<pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
+<p>By default, installation targets the client you ask, across projects for your user account. Replace “all skills” with “the testing skills” or <code>proj-doc-system-prd</code> to narrow the scope. To share the skills, ask for both Claude Code and Codex. The installer reuses identical files and stops on conflicts to preserve local changes.</p>
+<p><a href="INSTALL.en.html">Installation steps</a> · <a href="docs/开发技能公开版/完整项目39项.zip">Download all 39 skills</a> · <a href="https://antigravity.google/docs/skills/">Manual setup for Antigravity</a></p>
+<h2 id="start-with-one-decision">Start with one decision</h2>
+<p><strong>One store ships five items. The other gets four. Can it sell those four today?</strong></p>
+<p>Try <a href="skills/proj-doc-intake/SKILL.md">Intake</a>. Type <code>/proj-doc-intake</code> in Claude Code or <code>$proj-doc-intake</code> in Codex, then give it this request.</p>
+<blockquote>
+<p>The sending store says it shipped five units. The receiving store got four. The clerk wants to book those four now. The manager is worried nobody will follow up on the missing unit. Keep each account intact, flag disagreements, and identify who can resolve each open question.</p>
+</blockquote>
+<p>Who can write off the missing item? Once the business owner confirms the rule, choose how to carry the decision into the software.</p>
+<ul>
+<li><strong>Everyday development</strong> works well when the rule is clear. Implement confirmation for a partial receipt. Submit it again and check that sellable stock increased by exactly four and one unit still awaits resolution.</li>
+<li><strong>Spec-driven development (SDD)</strong> helps several teams change the same rule. Give the confirmation requirement an ID and connect it to a task, a counterexample, and a test result. When the rule changes, you can see which tests to rerun.</li>
+</ul>
+<h2 id="two-hands-on-projects">Two hands-on projects</h2>
+<p>Both handbooks cover 15 stages from the first interview to a post-launch review. Each step gives you inputs, a prompt, a sample deliverable, and criteria for handing off the work.</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What you can verify</th>
+<th>Practice materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs/传统软件项目实战手册.html">Inventory transfers</a></td>
+<td>Switch roles to receive the missing unit or write it off. Test competing requests and migrate existing transfers.</td>
+<td><a href="docs/传统软件项目实战手册.assets/阶段交接表.csv">Handoff sheet</a> · <a href="docs/传统软件项目实战手册与练习.zip">Lab ZIP</a></td>
+</tr>
+<tr>
+<td><a href="docs/AI项目实战手册.html">AI support assistant</a></td>
+<td>Can the assistant distinguish “request submitted” from “appointment changed”? Compare responses and actual writes across versions.</td>
+<td><a href="docs/AI项目实战手册.assets/阶段交接表.csv">Handoff sheet</a> · <a href="docs/AI项目实战手册与练习.zip">Lab ZIP</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read offline.</strong> Extract the <a href="docs/开发技能公开版/离线使用包.zip">offline toolkit</a> and open <code>项目技能总览.html</code> in a browser. Inside each handbook you can switch development modes, search for a skill, and copy prompts. Exercises use fictional data. Production rollouts and incident responses are simulations.</p>
+<h2 id="all-39-skills">All 39 skills</h2>
+<p>Choose the outcome you need today. Each link opens the corresponding <code>SKILL.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Count</th>
+<th>Skills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project docs</td>
+<td>9</td>
+<td><a href="skills/proj-doc-intake/SKILL.md">Intake</a> · <a href="skills/proj-doc-analysis/SKILL.md">Analysis</a> · <a href="skills/proj-doc-feature-prd/SKILL.md">Feature PRD</a> · <a href="skills/proj-doc-system-prd/SKILL.md">System PRD</a> · <a href="skills/proj-doc-tech-design/SKILL.md">Technical design</a> · <a href="skills/proj-doc-system-design/SKILL.md">Architecture</a> · <a href="skills/proj-doc-test-plan/SKILL.md">Test plan</a> · <a href="skills/proj-doc-management/SKILL.md">Project planning</a> · <a href="skills/proj-doc-handover/SKILL.md">Handover</a></td>
+</tr>
+<tr>
+<td>Development</td>
+<td>6</td>
+<td><a href="skills/proj-dev-system/SKILL.md">Systems</a> · <a href="skills/proj-dev-module/SKILL.md">Modules</a> · <a href="skills/proj-dev-feature/SKILL.md">Features</a> · <a href="skills/proj-dev-fix/SKILL.md">Debugging</a> · <a href="skills/proj-dev-refactor/SKILL.md">Refactoring</a> · <a href="skills/proj-dev-review/SKILL.md">Code review</a></td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>7</td>
+<td><a href="skills/proj-test-unit/SKILL.md">Unit</a> · <a href="skills/proj-test-feature/SKILL.md">Feature</a> · <a href="skills/proj-test-integration/SKILL.md">Integration</a> · <a href="skills/proj-test-system/SKILL.md">System</a> · <a href="skills/proj-test-regression/SKILL.md">Regression</a> · <a href="skills/proj-test-performance/SKILL.md">Performance</a> · <a href="skills/proj-test-release/SKILL.md">Release acceptance</a></td>
+</tr>
+<tr>
+<td>SDD</td>
+<td>5</td>
+<td><a href="skills/proj-sdd-specify/SKILL.md">Specification</a> · <a href="skills/proj-sdd-plan/SKILL.md">Planning</a> · <a href="skills/proj-sdd-implement/SKILL.md">Implementation</a> · <a href="skills/proj-sdd-verify/SKILL.md">Verification</a> · <a href="skills/proj-sdd-change/SKILL.md">Change tracking</a></td>
+</tr>
+<tr>
+<td>AI evaluation</td>
+<td>4</td>
+<td><a href="skills/proj-ai-dataset/SKILL.md">Datasets</a> · <a href="skills/proj-ai-eval/SKILL.md">Response quality</a> · <a href="skills/proj-ai-rag/SKILL.md">Retrieval and citations</a> · <a href="skills/proj-ai-agent/SKILL.md">Agent actions</a></td>
+</tr>
+<tr>
+<td>Release</td>
+<td>3</td>
+<td><a href="skills/proj-release-readiness/SKILL.md">Readiness</a> · <a href="skills/proj-release-rollout/SKILL.md">Rollout</a> · <a href="skills/proj-release-rollback/SKILL.md">Rollback</a></td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>5</td>
+<td><a href="skills/proj-ops-monitor/SKILL.md">Monitoring</a> · <a href="skills/proj-ops-incident/SKILL.md">Incident response</a> · <a href="skills/proj-ops-recovery/SKILL.md">Recovery drills</a> · <a href="skills/proj-ops-postmortem/SKILL.md">Postmortems</a> · <a href="skills/proj-ops-review/SKILL.md">Service reviews</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="docs/公开发布/图文技能选用指南.html">Document examples</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">Development and testing</a> · <a href="docs/评测发布与运营指南.html">Evaluation, releases, and operations</a></p>
+<h2 id="local-maintenance">Local maintenance</h2>
+<p><a href="skills/">skills/</a> contains the standalone skill sources. <a href="docs/">docs/</a> holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Rebuild both languages of the overview and installation guide with Pandoc 3 after editing them.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
+<p>After editing a skill, update its individual, category, and full archives, then refresh the offline toolkit. Use sanitized examples. To report a problem, include the request, expected behavior, and observed result in an <a href="https://github.com/soniclr/prd-to-prod-skills/issues">issue</a>.</p>
+<footer><a href="#top">Back to top ↑</a><a href="README.en.md">Markdown source</a></footer>
+</main>
+<section id="picker" hidden aria-label="Installation prompt">
+<div class="fields">
+<label>Source<select id="origin">
+<option value="https://github.com/soniclr/prd-to-prod-skills">GitHub · soniclr</option>
+<option value="">Current folder</option>
+<option value="custom">Other Git URL</option>
+</select></label>
+<label>Install for<select id="target">
+<option value="">Current client</option>
+<option>Claude Code</option><option>Codex</option>
+<option>Claude Code and Codex</option>
+</select></label>
+<label>Skills<select id="subset">
+<option value="all">All 39 skills</option>
+<optgroup label="By category">
+<option value="doc">Project docs</option>
+<option value="dev">Development</option>
+<option value="test">Testing</option>
+<option value="sdd">SDD</option>
+<option value="ai">AI evaluation</option>
+<option value="release">Release</option>
+<option value="ops">Operations</option>
+</optgroup>
+<optgroup label="Individual skills"><option value="proj-doc-intake">Intake · proj-doc-intake</option>
+<option value="proj-doc-analysis">Analysis · proj-doc-analysis</option>
+<option value="proj-doc-feature-prd">Feature PRD · proj-doc-feature-prd</option>
+<option value="proj-doc-system-prd">System PRD · proj-doc-system-prd</option>
+<option value="proj-doc-tech-design">Technical design · proj-doc-tech-design</option>
+<option value="proj-doc-system-design">Architecture · proj-doc-system-design</option>
+<option value="proj-doc-test-plan">Test plan · proj-doc-test-plan</option>
+<option value="proj-doc-management">Project planning · proj-doc-management</option>
+<option value="proj-doc-handover">Handover · proj-doc-handover</option>
+<option value="proj-dev-system">Systems · proj-dev-system</option>
+<option value="proj-dev-module">Modules · proj-dev-module</option>
+<option value="proj-dev-feature">Features · proj-dev-feature</option>
+<option value="proj-dev-fix">Debugging · proj-dev-fix</option>
+<option value="proj-dev-refactor">Refactoring · proj-dev-refactor</option>
+<option value="proj-dev-review">Code review · proj-dev-review</option>
+<option value="proj-test-unit">Unit · proj-test-unit</option>
+<option value="proj-test-feature">Feature · proj-test-feature</option>
+<option value="proj-test-integration">Integration · proj-test-integration</option>
+<option value="proj-test-system">System · proj-test-system</option>
+<option value="proj-test-regression">Regression · proj-test-regression</option>
+<option value="proj-test-performance">Performance · proj-test-performance</option>
+<option value="proj-test-release">Release acceptance · proj-test-release</option>
+<option value="proj-sdd-specify">Specification · proj-sdd-specify</option>
+<option value="proj-sdd-plan">Planning · proj-sdd-plan</option>
+<option value="proj-sdd-implement">Implementation · proj-sdd-implement</option>
+<option value="proj-sdd-verify">Verification · proj-sdd-verify</option>
+<option value="proj-sdd-change">Change tracking · proj-sdd-change</option>
+<option value="proj-ai-dataset">Datasets · proj-ai-dataset</option>
+<option value="proj-ai-eval">Response quality · proj-ai-eval</option>
+<option value="proj-ai-rag">Retrieval and citations · proj-ai-rag</option>
+<option value="proj-ai-agent">Agent actions · proj-ai-agent</option>
+<option value="proj-release-readiness">Readiness · proj-release-readiness</option>
+<option value="proj-release-rollout">Rollout · proj-release-rollout</option>
+<option value="proj-release-rollback">Rollback · proj-release-rollback</option>
+<option value="proj-ops-monitor">Monitoring · proj-ops-monitor</option>
+<option value="proj-ops-incident">Incident response · proj-ops-incident</option>
+<option value="proj-ops-recovery">Recovery drills · proj-ops-recovery</option>
+<option value="proj-ops-postmortem">Postmortems · proj-ops-postmortem</option>
+<option value="proj-ops-review">Service reviews · proj-ops-review</option></optgroup>
+</select></label>
+<label id="custom-source" hidden>Git URL without credentials<input id="other-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository"></label>
+</div>
+<div id="request" aria-live="polite"></div>
+<div class="actions"><button id="copy" type="button">Copy prompt</button><span id="feedback" role="status"></span></div>
+</section>
+<script src="scripts/prompt.js"></script>
+</body>
+</html>

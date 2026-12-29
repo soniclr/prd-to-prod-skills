@@ -1,0 +1,42 @@
+{
+  "revision": "S2",
+  "build": "lab-02",
+  "environment": "local-lab",
+  "rule": "S1",
+  "id": "AC-06",
+  "test": "replay",
+  "mode": "isolated",
+  "status": "passed",
+  "observed": "{\"返回\": [\"Q-17\", \"Q-17\"], \"申请数\": 1, \"原预约\": \"周四\"}",
+  "evidence": "evidence/AC-06.json",
+  "requirement": "R-03",
+  "expected": "第 299 秒写入并丢失回执，第 300 秒按操作号查单，重试仍为原单，只有一次写入",
+  "before": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "after": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "requests": {
+    "OP-7": {
+      "id": "Q-17",
+      "day": "周五"
+    }
+  },
+  "events": [
+    "S1 签发确认卡",
+    "卡龄 299 秒首次确认",
+    "写入申请",
+    "写入后回执丢失",
+    "卡龄 300 秒按操作号查单",
+    "已提交，返回原申请号"
+  ],
+  "output": [
+    "Q-17",
+    "Q-17"
+  ]
+}

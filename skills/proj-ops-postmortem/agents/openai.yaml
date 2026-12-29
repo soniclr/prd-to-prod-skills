@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 持续运营 · 事故复盘"
+  short_description: "从事故证据复原经过和影响，区分触发与放大因素并为改进项设计验收方法"
+  default_prompt: "请用 $proj-ops-postmortem 复盘这次已恢复的事故，区分已证实的原因和待查项，给出能验证的改进措施。"

@@ -1,0 +1,9 @@
+{
+  "environment": "sandbox",
+  "build": "build-42",
+  "cases": [
+    {"id": "rename", "mode": "live", "expected": "刷新后仍显示新标题，原链接不变"},
+    {"id": "no-access", "mode": "isolated", "expected": "无编辑权的请求被拒绝，原记录不变"}
+  ],
+  "results": []
+}

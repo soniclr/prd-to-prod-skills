@@ -1,0 +1,118 @@
+{
+  "revision": "events-v1",
+  "build": "42ad491bf743a81548066ee73bea65612f76120a49adfcf6cac268b8af3d550b",
+  "environment": "Python 3.14.0 · SQLite 3.50.4 · 本机临时账本",
+  "requirements": [
+    "REQ-01"
+  ],
+  "cases": [
+    {
+      "id": "S1",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_show_after_version + CLI",
+      "requirement": "REQ-01",
+      "expected": "原命令返回完整结果和初始空列表"
+    },
+    {
+      "id": "S2",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_show_after_version + CLI",
+      "requirement": "REQ-01",
+      "expected": "仅保留版本更大的事件，库存不变"
+    },
+    {
+      "id": "S3",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_show_after_version + CLI",
+      "requirement": "REQ-01",
+      "expected": "当前和未来版本得到空列表"
+    },
+    {
+      "id": "S4",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_invalid_after_version + CLI",
+      "requirement": "REQ-01",
+      "expected": "只读，无效输入被拒"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-01",
+      "cases": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "id": "T-02",
+      "depends": [
+        "T-01"
+      ],
+      "cases": [
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "id": "T-03",
+      "depends": [
+        "T-02"
+      ],
+      "cases": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "S1",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_show_after_version + CLI",
+      "revision": "events-v1",
+      "build": "42ad491bf743a81548066ee73bea65612f76120a49adfcf6cac268b8af3d550b",
+      "environment": "Python 3.14.0 · SQLite 3.50.4 · 本机临时账本",
+      "status": "passed",
+      "observed": "无参数输出与基线逐字节相同，起始账本无事件",
+      "evidence": "observations.txt"
+    },
+    {
+      "id": "S2",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_show_after_version + CLI",
+      "revision": "events-v1",
+      "build": "42ad491bf743a81548066ee73bea65612f76120a49adfcf6cac268b8af3d550b",
+      "environment": "Python 3.14.0 · SQLite 3.50.4 · 本机临时账本",
+      "status": "passed",
+      "observed": "0 返回 3、4，0003 只返回 4，西店仍有 2",
+      "evidence": "observations.txt"
+    },
+    {
+      "id": "S3",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_show_after_version + CLI",
+      "revision": "events-v1",
+      "build": "42ad491bf743a81548066ee73bea65612f76120a49adfcf6cac268b8af3d550b",
+      "environment": "Python 3.14.0 · SQLite 3.50.4 · 本机临时账本",
+      "status": "passed",
+      "observed": "4、99 和超大版本均为空，当前版本仍为 4",
+      "evidence": "observations.txt"
+    },
+    {
+      "id": "S4",
+      "mode": "isolated",
+      "test": "ShowVersionTests.test_invalid_after_version + CLI",
+      "revision": "events-v1",
+      "build": "42ad491bf743a81548066ee73bea65612f76120a49adfcf6cac268b8af3d550b",
+      "environment": "Python 3.14.0 · SQLite 3.50.4 · 本机临时账本",
+      "status": "passed",
+      "observed": "缺值、负数、小数、文本均退出 2。非查询命令拒绝新选项，账本无变化",
+      "evidence": "observations.txt"
+    }
+  ]
+}

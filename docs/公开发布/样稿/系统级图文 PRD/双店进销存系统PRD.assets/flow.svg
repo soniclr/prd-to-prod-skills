@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="504" viewBox="0 0 1000 504" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">白瓷杯 C01 从东店调至西店</title>
+  <desc id="desc">调拨单 TR-017，东店原有 12，西店为 0。东店发出 5，西店签收 5 即完成。若只收到 4，剩余 1 转为待核差异，西店店员补收 1 或运营主管填原因并确认损耗 1 后完成。</desc>
+  <style>
+    text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;font-variant-numeric:tabular-nums;fill:#112e43}
+    .branch{stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:#006958;fill:none}
+    .title{font-size:22px;fill:white;font-weight:600}
+    .route{font-size:20px;fill:#a2e7d4}
+    .choice{font-size:15px;fill:#006958;text-anchor:middle}
+    .status{font-weight:600;font-size:18px;text-anchor:middle}
+    .qty{font-size:20px;fill:#284659;text-anchor:middle}
+    .good{fill:#006958;font-weight:600}
+    .warn{fill:#97500b;font-weight:600}
+    .heading{font-weight:600;font-size:18px;fill:#284659;text-anchor:middle}
+  </style>
+    <rect x="0.5" y="0.5" width="999" height="503" rx="13" fill="#ffffff" stroke="#d9e3e8"/>
+  <g>
+    <path d="M0 64V13Q0 0 13 0H987Q1000 0 1000 13V64Z" fill="#112e43"/>
+    <path d="M26 26h24m-6-6 6 6-6 6 M50 38H26m6-6-6 6 6 6" class="branch" style="stroke:#a2e7d4"/>
+    <path d="M243 19v26" stroke="#617c8e"/>
+    <text x="70" y="40" class="title">调拨单 TR-017</text>
+    <text x="269" y="40" class="title">白瓷杯 C01</text>
+    <text x="826" y="39" class="route">东店</text>
+    <text x="931" y="39" class="route">西店</text>
+    <path d="M880 32h36m-7-7 7 7-7 7" class="branch" style="stroke:#a2e7d4"/>
+  </g>
+  <g>
+    <rect x="1" y="64" width="998" height="48" rx="0" fill="#edf3f6"/>
+    <text x="44" y="95" class="heading">操作</text>
+    <text x="420" y="95" class="heading">单据状态</text>
+    <text x="560" y="95" class="heading">东店可售</text>
+    <text x="670" y="95" class="heading">西店可售</text>
+    <text x="770" y="95" class="heading">在途</text>
+    <text x="858" y="95" class="heading">待核</text>
+    <text x="946" y="95" class="heading">损耗</text>
+  </g>
+  <path d="M54 176H980 M98 240H980 M142 304H980 M142 368H980 M142 432H980" stroke="#e4ecef"/>
+  <g>
+    <path class="branch" d="M34 150v42m-5-5 5 5 5-5 M34 214v114q0 8 8 8h21m-5-5 5 5-5 5 M34 272h29m-5-5 5 5-5 5 M76 342v114q0 8 8 8h21m-5-5 5 5-5 5 M76 400h29m-5-5 5 5-5 5"/>
+    <circle cx="34" cy="304" r="13" fill="#f5f8fa"/>
+    <text x="34" y="309" class="choice">或</text>
+    <circle cx="76" cy="432" r="13" fill="#f5f8fa"/>
+    <text x="76" y="437" class="choice">或</text>
+  </g>
+  <g>
+    <circle cx="34" cy="144" r="5.5" fill="#006958"/>
+    <text x="53" y="151">开出调拨单</text>
+    <path d="M376 126h88q6 0 6 6v24q0 6-6 6h-88q-6 0-6-6v-24q0-6 6-6Z" fill="#edf3f6"/>
+    <text x="420" y="151" class="status">待发货</text>
+    <text x="560" y="151" class="qty">12</text>
+    <text x="670" y="151" class="qty">0</text>
+    <text x="770" y="151" class="qty">0</text>
+    <text x="858" y="151" class="qty">0</text>
+    <text x="946" y="151" class="qty">0</text>
+  </g>
+  <g>
+    <circle cx="34" cy="208" r="5.5" fill="#006958"/>
+    <text x="53" y="215">东店店员发出 5</text>
+    <path d="M376 190h88q6 0 6 6v24q0 6-6 6h-88q-6 0-6-6v-24q0-6 6-6Z" fill="#edf3f6"/>
+    <text x="420" y="215" class="status">待收货</text>
+    <text x="560" y="215" class="qty">7</text>
+    <text x="670" y="215" class="qty">0</text>
+    <text x="770" y="215" class="qty good">5</text>
+    <text x="858" y="215" class="qty">0</text>
+    <text x="946" y="215" class="qty">0</text>
+  </g>
+  <g>
+    <circle cx="76" cy="272" r="5.5" fill="#006958"/>
+    <text x="95" y="279">西店店员签收 5</text>
+    <path d="M376 254h88q6 0 6 6v24q0 6-6 6h-88q-6 0-6-6v-24q0-6 6-6Z" fill="#e2f4ee"/>
+    <text x="420" y="279" class="status good">已完成</text>
+    <text x="560" y="279" class="qty">7</text>
+    <text x="670" y="279" class="qty good">5</text>
+    <text x="770" y="279" class="qty">0</text>
+    <text x="858" y="279" class="qty">0</text>
+    <text x="946" y="279" class="qty">0</text>
+  </g>
+  <g>
+    <circle cx="76" cy="336" r="5.5" fill="#b26516"/>
+    <text x="95" y="343">西店店员实收 4</text>
+    <path d="M376 318h88q6 0 6 6v24q0 6-6 6h-88q-6 0-6-6v-24q0-6 6-6Z" fill="#fff0da"/>
+    <text x="420" y="343" class="status warn">差异待核</text>
+    <text x="560" y="343" class="qty">7</text>
+    <text x="670" y="343" class="qty">4</text>
+    <text x="770" y="343" class="qty">0</text>
+    <text x="858" y="343" class="qty warn">1</text>
+    <text x="946" y="343" class="qty">0</text>
+  </g>
+  <g>
+    <circle cx="118" cy="400" r="5.5" fill="#006958"/>
+    <text x="137" y="407">西店店员补收 1</text>
+    <path d="M376 382h88q6 0 6 6v24q0 6-6 6h-88q-6 0-6-6v-24q0-6 6-6Z" fill="#e2f4ee"/>
+    <text x="420" y="407" class="status good">已完成</text>
+    <text x="560" y="407" class="qty">7</text>
+    <text x="670" y="407" class="qty good">5</text>
+    <text x="770" y="407" class="qty">0</text>
+    <text x="858" y="407" class="qty">0</text>
+    <text x="946" y="407" class="qty">0</text>
+  </g>
+  <g>
+    <circle cx="118" cy="464" r="5.5" fill="#006958"/>
+    <text x="137" y="471">运营主管填原因，核损 1</text>
+    <path d="M376 446h88q6 0 6 6v24q0 6-6 6h-88q-6 0-6-6v-24q0-6 6-6Z" fill="#e2f4ee"/>
+    <text x="420" y="471" class="status good">已完成</text>
+    <text x="560" y="471" class="qty">7</text>
+    <text x="670" y="471" class="qty">4</text>
+    <text x="770" y="471" class="qty">0</text>
+    <text x="858" y="471" class="qty">0</text>
+    <text x="946" y="471" class="qty warn">1</text>
+  </g>
+</svg>

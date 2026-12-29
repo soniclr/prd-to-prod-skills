@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · SDD · 规格定义"
+  short_description: "把目标、现状和约束整理为可举例验证、有边界的行为规格与验收场景"
+  default_prompt: "请用 $proj-sdd-specify 把这份需求整理成可验证的行为规格，沿用现有编号，保留反例和未决问题，先不写业务代码。"

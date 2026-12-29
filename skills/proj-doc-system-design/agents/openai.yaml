@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 系统级技术方案"
+  short_description: "设计整套系统的边界、组件协作和部署，验证关键决策与模块交接"
+  default_prompt: "请用 $proj-doc-system-design 根据现有材料编写整套系统的图文技术方案，说明架构取舍、关键链路、各模块设计和实施条件。"

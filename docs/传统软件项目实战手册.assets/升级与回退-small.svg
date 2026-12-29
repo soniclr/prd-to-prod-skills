@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="668" viewBox="0 0 370 668" role="img" aria-labelledby="upgrade-s-title upgrade-s-desc" xml:lang="zh-CN" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#132d40">
+<title id="upgrade-s-title">从 S1 升级到 S2</title><desc id="upgrade-s-desc">S1 只支持足额签收。S2 可确认短收，差额转入待核。先备份并演练恢复，扩展兼容结构，升级读端再升级写端，保持短收开关关闭。按完整门店对启用短收写入。原在途单可按新规签收，已结清单不能重开。产生待核记录后 S1 无法识别新状态。故障时关闭短收入口，保留兼容读取与结清能力，对账并向前修复，禁止直接切回 S1。</desc>
+<rect x="1" y="1" width="368" height="666" rx="18" fill="#f3f7f8" stroke="#c6d8df" stroke-width="1"/>
+<text x="18" y="36" font-size="19" font-weight="650" fill="#132d40" text-anchor="start">S1</text>
+<text x="60" y="35" font-size="17" font-weight="500" fill="#132d40" text-anchor="start">仅支持足额签收</text>
+<path d="M30 45v10m-4-4 4 4 4-4" stroke="#405c6e" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="18" y="78" font-size="19" font-weight="650" fill="#076955" text-anchor="start">S2</text>
+<text x="60" y="77" font-size="17" font-weight="600" fill="#076955" text-anchor="start">可确认短收，差额转入待核</text>
+<rect x="13" y="96" width="344" height="266" rx="11" fill="#ffffff" stroke="#c6d8df" stroke-width="1"/>
+<circle cx="44" cy="134" r="16" fill="#ffffff" stroke="#9ebbc6" stroke-width="1.45"/>
+<g transform="translate(34 124) scale(0.8333)">
+<path d="M3 4h14l4 4v13H3zM8 4v6h7V4M7 21v-7h10v7" stroke="#496880" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="78" y="131" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">备份数据</text>
+<text x="78" y="154" font-size="16" font-weight="500" fill="#405c6e" text-anchor="start">演练恢复流程</text>
+<path d="M44 155v21m-4-4 4 4 4-4" stroke="#8aa7b4" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="44" cy="197" r="16" fill="#ffffff" stroke="#9ebbc6" stroke-width="1.45"/>
+<g transform="translate(34 187) scale(0.8333)">
+<path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" stroke="#496880" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="78" y="194" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">扩展数据结构</text>
+<text x="78" y="217" font-size="16" font-weight="500" fill="#405c6e" text-anchor="start">保持新旧版兼容</text>
+<path d="M44 218v21m-4-4 4 4 4-4" stroke="#8aa7b4" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(44 260) scale(0.85)">
+<rect x="-19" y="-10" width="38" height="20" rx="10" fill="#ffffff" stroke="#496880" stroke-width="2"/>
+<circle cx="-9" cy="0" r="6.5" fill="#496880" stroke="none" stroke-width="1.8"/>
+</g>
+<text x="78" y="257" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">先升级读端，再升级写端</text>
+<text x="78" y="280" font-size="16" font-weight="500" fill="#405c6e" text-anchor="start">短收开关保持关闭</text>
+<path d="M44 281v21m-4-4 4 4 4-4" stroke="#8aa7b4" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(44 323) scale(0.85)">
+<rect x="-19" y="-10" width="38" height="20" rx="10" fill="#076955" stroke="#076955" stroke-width="2"/>
+<circle cx="9" cy="0" r="6.5" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+</g>
+<text x="78" y="320" font-size="17" font-weight="600" fill="#076955" text-anchor="start">按完整门店对</text>
+<text x="78" y="343" font-size="16" font-weight="500" fill="#076955" text-anchor="start">启用短收写入</text>
+<g transform="translate(20 384) scale(0.875)">
+<path d="M3 4v5h5M3 9a9.4 9.4 0 1 1 .45 7.2M12 7v5l3.9 2.6" stroke="#405c6e" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="51" y="401" font-size="16" font-weight="500" fill="#405c6e" text-anchor="start">原在途单可按新规签收，</text>
+<text x="51" y="425" font-size="16" font-weight="500" fill="#405c6e" text-anchor="start">已结清的单据不能重开。</text>
+<rect x="13" y="447" width="344" height="204" rx="11" fill="#ffefdf" stroke="#eacdb2" stroke-width="1"/>
+<g transform="translate(25 462) scale(0.875)">
+<path d="M11 3Q12 1.5 13 3l9 16q.65 1.7-1 1.7H3Q1.4 20.7 2 19zM12 9v4.5M12 17h.04" stroke="#914716" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="53" y="479" font-size="17" font-weight="600" fill="#914716" text-anchor="start">首笔待核记录写入后，</text>
+<text x="53" y="504" font-size="16" font-weight="600" fill="#914716" text-anchor="start">S1 无法识别新状态，禁止直接切回。</text>
+<path d="M27 521H343" stroke="#eacdb2" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(44 546) scale(0.86)">
+<rect x="-19" y="-10" width="38" height="20" rx="10" fill="#ffffff" stroke="#496880" stroke-width="2"/>
+<circle cx="-9" cy="0" r="6.5" fill="#496880" stroke="none" stroke-width="1.8"/>
+</g>
+<text x="78" y="552" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">故障时关闭短收入口</text>
+<path d="M44 564v54m-4-4 4 4 4-4" stroke="#b58865" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="44" cy="584" r="4" fill="#ffefdf" stroke="#914716" stroke-width="1.6"/>
+<text x="78" y="590" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">保留兼容读取和结清能力</text>
+<text x="78" y="629" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">对账</text>
+<path d="M127 622H153m-6 -6 6 6-6 6" stroke="#914716" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="169" y="629" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">向前修复</text>
+</svg>

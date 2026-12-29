@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · SDD · 规格核验"
+  short_description: "对照规格、实现和测试证据，找出遗漏、冲突、过期结果与行为偏差"
+  default_prompt: "请用 $proj-sdd-verify 核对这批实现和证据是否满足规格，逐条列出能确认的场景和缺口。"

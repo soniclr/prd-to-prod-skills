@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="418" viewBox="0 0 1000 418" role="img" aria-labelledby="ledger-title ledger-desc" xml:lang="zh-CN" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#132d40">
+<title id="ledger-title">调拨单 TR-017 的 15 件货</title><desc id="ledger-desc">起初东店 12 件，西店 3 件。东店发出 5 件后，东店 7 件、西店 3 件、在途 5 件。西店确认实收 4 件后，两店各 7 件，在途清零，另有 1 件待核。待核的这件货只能结清一次。西店补收后有 8 件，或主管填写原因核损后西店仍为 7 件，累计损耗 1 件。两店库存、在途、待核和累计损耗始终合计 15 件。</desc>
+<rect x="1" y="1" width="998" height="416" rx="18" fill="#f3f7f8" stroke="#c6d8df" stroke-width="1"/>
+<g transform="translate(28 22) scale(1.0833)">
+<path d="M2.5 6.8 12 2l9.5 4.8v10.4L12 22l-9.5-4.8zM2.5 6.8 12 12l9.5-5.2M12 12v10M7.25 4.4l9.5 5.1v4.25" stroke="#132d40" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="65" y="44" font-size="24" font-weight="600" fill="#132d40" text-anchor="start">调拨单 TR-017</text>
+<text x="970" y="43" font-size="20" font-weight="500" fill="#405c6e" text-anchor="end">两店库存 + 在途 + 待核 + 累计损耗 = 15 件</text>
+<rect x="20" y="67" width="960" height="195" rx="12" fill="#ffffff" stroke="#c6d8df" stroke-width="1"/>
+<rect x="20" y="307" width="960" height="94" rx="12" fill="#ffffff" stroke="#c6d8df" stroke-width="1"/>
+<text x="37" y="98" font-size="18" font-weight="600" fill="#405c6e" text-anchor="start">操作</text>
+<text x="264" y="98" font-size="18" font-weight="600" fill="#405c6e" text-anchor="start">每格代表 1 件</text>
+<g transform="translate(604 91) scale(0.7777777777777778)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<text x="618" y="98" font-size="18" font-weight="600" fill="#405c6e" text-anchor="start">东店</text>
+<g transform="translate(673 91) scale(0.7777777777777778)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<text x="687" y="98" font-size="18" font-weight="600" fill="#405c6e" text-anchor="start">西店</text>
+<g transform="translate(742 91) scale(0.7777777777777778)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#bfdce8" stroke="#496880" stroke-width="1.1"/>
+<path d="M-5 3.5 0-4M0 3.5 5-4" stroke="#496880" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="756" y="98" font-size="18" font-weight="600" fill="#405c6e" text-anchor="start">在途</text>
+<g transform="translate(811 91) scale(0.7777777777777778)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#f7c58b" stroke="#914716" stroke-width="1.1"/>
+<path d="M0-5v5.5" stroke="#914716" stroke-width="2.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="4.3" r="1.25" fill="#914716" stroke="none" stroke-width="1.8"/>
+</g>
+<text x="825" y="98" font-size="18" font-weight="600" fill="#405c6e" text-anchor="start">待核</text>
+<g transform="translate(878 91) scale(0.7777777777777778)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#914716" stroke="#914716" stroke-width="1.1"/>
+<path d="M-4-4 4 4M-4 4 4-4" stroke="#ffffff" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="892" y="98" font-size="18" font-weight="600" fill="#405c6e" text-anchor="start">累计损耗</text>
+<path d="M32 112H968M32 162H968M32 212H968M32 354H968" stroke="#c6d8df" stroke-width="1.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="37" y="144" font-size="20" font-weight="600" fill="#132d40" text-anchor="start">发货前</text>
+<g transform="translate(273 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(294.5 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(316 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(337.5 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(359 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(380.5 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(402 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(423.5 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(445 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(466.5 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(488 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(509.5 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(531 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(552.5 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(574 137) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<text x="626" y="145" font-size="22" font-weight="600" fill="#132d40" text-anchor="middle">12</text>
+<text x="695" y="145" font-size="22" font-weight="600" fill="#076955" text-anchor="middle">3</text>
+<text x="764" y="145" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="833" y="145" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="918" y="145" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="37" y="194" font-size="20" font-weight="600" fill="#132d40" text-anchor="start">东店发出 5 件</text>
+<g transform="translate(273 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(294.5 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(316 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(337.5 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(359 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(380.5 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(402 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(423.5 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#bfdce8" stroke="#496880" stroke-width="1.1"/>
+<path d="M-5 3.5 0-4M0 3.5 5-4" stroke="#496880" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(445 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#bfdce8" stroke="#496880" stroke-width="1.1"/>
+<path d="M-5 3.5 0-4M0 3.5 5-4" stroke="#496880" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(466.5 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#bfdce8" stroke="#496880" stroke-width="1.1"/>
+<path d="M-5 3.5 0-4M0 3.5 5-4" stroke="#496880" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(488 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#bfdce8" stroke="#496880" stroke-width="1.1"/>
+<path d="M-5 3.5 0-4M0 3.5 5-4" stroke="#496880" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(509.5 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#bfdce8" stroke="#496880" stroke-width="1.1"/>
+<path d="M-5 3.5 0-4M0 3.5 5-4" stroke="#496880" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(531 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(552.5 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(574 187) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<text x="626" y="195" font-size="22" font-weight="600" fill="#132d40" text-anchor="middle">7</text>
+<text x="695" y="195" font-size="22" font-weight="600" fill="#076955" text-anchor="middle">3</text>
+<text x="764" y="195" font-size="22" font-weight="600" fill="#132d40" text-anchor="middle">5</text>
+<text x="833" y="195" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="918" y="195" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="37" y="244" font-size="20" font-weight="600" fill="#132d40" text-anchor="start">西店确认实收 4 件</text>
+<g transform="translate(273 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(294.5 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(316 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(337.5 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(359 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(380.5 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(402 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(423.5 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#f7c58b" stroke="#914716" stroke-width="1.1"/>
+<path d="M0-5v5.5" stroke="#914716" stroke-width="2.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="4.3" r="1.25" fill="#914716" stroke="none" stroke-width="1.8"/>
+</g>
+<g transform="translate(445 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(466.5 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(488 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(509.5 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(531 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(552.5 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(574 237) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<text x="626" y="245" font-size="22" font-weight="600" fill="#132d40" text-anchor="middle">7</text>
+<text x="695" y="245" font-size="22" font-weight="600" fill="#076955" text-anchor="middle">7</text>
+<text x="764" y="245" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="833" y="245" font-size="22" font-weight="600" fill="#914716" text-anchor="middle">1</text>
+<text x="918" y="245" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="60" y="337" font-size="20" font-weight="600" fill="#076955" text-anchor="start">西店补收 1 件</text>
+<g transform="translate(273 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(294.5 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(316 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(337.5 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(359 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(380.5 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(402 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(423.5 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(445 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(466.5 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(488 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(509.5 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(531 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(552.5 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(574 330) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<text x="626" y="338" font-size="22" font-weight="600" fill="#132d40" text-anchor="middle">7</text>
+<text x="695" y="338" font-size="22" font-weight="600" fill="#076955" text-anchor="middle">8</text>
+<text x="764" y="338" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="833" y="338" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="918" y="338" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="60" y="384" font-size="19" font-weight="600" fill="#914716" text-anchor="start">主管填原因，核损 1 件</text>
+<g transform="translate(273 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(294.5 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(316 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(337.5 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(359 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(380.5 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(402 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#496880" stroke="#496880" stroke-width="1.1"/>
+</g>
+<g transform="translate(423.5 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#914716" stroke="#914716" stroke-width="1.1"/>
+<path d="M-4-4 4 4M-4 4 4-4" stroke="#ffffff" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(445 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(466.5 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(488 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(509.5 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(531 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(552.5 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<g transform="translate(574 377) scale(0.9722222222222222)">
+<rect x="-9" y="-9" width="18" height="18" rx="3.5" fill="#076955" stroke="#076955" stroke-width="1.1"/>
+</g>
+<text x="626" y="385" font-size="22" font-weight="600" fill="#132d40" text-anchor="middle">7</text>
+<text x="695" y="385" font-size="22" font-weight="600" fill="#076955" text-anchor="middle">7</text>
+<text x="764" y="385" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="833" y="385" font-size="22" font-weight="400" fill="#637a87" text-anchor="middle">0</text>
+<text x="918" y="385" font-size="22" font-weight="600" fill="#914716" text-anchor="middle">1</text>
+<g transform="translate(33 271) scale(0.9583)">
+<path d="M5 4v11q0 4 4 4h11M5 13q0-7 7-7h8M17 3l3 3-3 3M17 16l3 3-3 3" stroke="#914716" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="67" y="291" font-size="19" font-weight="600" fill="#914716" text-anchor="start">待核的 1 件只能结清一次，以下两条路径二选一</text>
+<path d="M35 315v54q0 8 8 8h5M35 330h13" stroke="#7e9aa4" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="48" cy="330" r="3.25" fill="#076955" stroke="none" stroke-width="1.8"/>
+<circle cx="48" cy="377" r="3.25" fill="#914716" stroke="none" stroke-width="1.8"/>
+</svg>

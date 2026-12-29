@@ -1,0 +1,17 @@
+{
+  "revision": "draft-2",
+  "requirements": ["R-01"],
+  "cases": [
+    {"id":"AC-1","requirement":"R-01","expected":"本人改名后重开可见新标题","mode":"isolated","test":"rename_and_reopen"},
+    {"id":"AC-2","requirement":"R-01","expected":"无编辑权的操作被拒，标题保持不变","mode":"live","test":"deny_other_editor"}
+  ],
+  "tasks": [
+    {"id":"T-1","cases":["AC-1"]},
+    {"id":"T-2","cases":["AC-2"],"depends":["T-1"]}
+  ],
+  "build": "demo-4",
+  "environment": "demo",
+  "results": [
+    {"id":"AC-1","revision":"draft-2","build":"demo-4","environment":"demo","mode":"isolated","test":"rename_and_reopen","status":"passed","observed":"重开后标题一致","evidence":"sample.txt"}
+  ]
+}

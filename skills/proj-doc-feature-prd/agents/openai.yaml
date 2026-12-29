@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 功能级 PRD"
+  short_description: "生成精简的产品需求文档，写清目标、用户旅程、业务规则和可观察的验收标准"
+  default_prompt: "请用 $proj-doc-feature-prd 根据这些材料生成图文 PRD，明确本期范围、关键体验和验收标准，必要时附简短交付建议。"

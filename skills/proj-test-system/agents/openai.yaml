@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 测试 · 系统测试"
+  short_description: "从真实入口走完整套应用的关键流程，核对跨环节状态和最终交付物"
+  default_prompt: "请用 $proj-test-system 跑一遍这条端到端流程，从实际入口跟到最终结果，标出失败或未测的环节。"

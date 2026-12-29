@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="284" viewBox="0 0 332 284">
+<title>T07 从借用到查验</title>
+<rect width="332" height="284" fill="#f2f5f8" rx="14"/>
+<g fill="none" stroke="#4d6479" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M166 54V77m-5 -5 5 5 5 -5M166 118V141m-5 -5 5 5 5 -5M166 182V204H84V224m-5 -5 5 5 5 -5M166 204H248V224m-5 -5 5 5 5 -5"/>
+</g>
+<g fill="#fff" stroke="#cad4de">
+<rect x="45" y="14" width="242" height="40" rx="8"/>
+<rect x="45" y="78" width="242" height="40" rx="8"/>
+<rect x="45" y="142" width="242" height="40" rx="8"/>
+<rect x="12" y="225" width="144" height="44" rx="8" fill="#d3efe7" stroke="#a1dccb"/>
+<rect x="176" y="225" width="144" height="44" rx="8" fill="#ffedd8" stroke="#f0cd9b"/>
+</g>
+<g font-family="PingFang SC,sans-serif" text-anchor="middle" fill="#112e43" font-size="16" font-weight="600">
+<text x="166" y="40">居民借用 · 借出</text><text x="166" y="104">居民交回 · 待查验</text><text x="166" y="168">管理员查验 · 核对实物</text>
+<text x="84" y="253" fill="#075d53">通过 · 可借</text><text x="248" y="253" fill="#814509">未通过 · 停借</text>
+</g>
+</svg>

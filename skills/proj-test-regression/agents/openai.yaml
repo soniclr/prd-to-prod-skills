@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 测试 · 回归测试"
+  short_description: "按本次变更选择并运行回归用例，核对受影响的旧行为和新增失败"
+  default_prompt: "请用 $proj-test-regression 根据这次改动执行回归测试，说明保护了哪些旧行为、发现哪些偏差。"

@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-labelledby="title desc" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#132d40">
+<title id="title">三版答复逐轮评分</title>
+<desc id="desc">合成教学样本，6 道题各测 2 轮。A 版通过 8/12，B 版通过 11/12，C 版通过 12/12。A 版在 E01、E02 的第 2 轮漏引 P2，E02 第 1 轮误用已过期的 P1，E05 第 2 轮漏报单号 Q-17。B-E04-2 虚构 5 元手续费，未提示转人工。</desc>
+<rect x="0" y="0" width="1000" height="550" rx="15" fill="#fbfdfc"/>
+<text x="28" y="46" font-size="28" font-weight="600" text-anchor="start" fill="#132d40">三版答复逐轮评分</text>
+<text x="281" y="45" font-size="19" font-weight="400" text-anchor="start" fill="#456170">合成教学样本 · 6 道题，每题 2 轮</text>
+<path d="M-8 0l5 5L8 -6" transform="translate(774 38) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="792" y="45" font-size="19" font-weight="500" text-anchor="start" fill="#076955">通过</text>
+<path d="M-6 -6L6 6M-6 6L6 -6" transform="translate(885 38) scale(1)" fill="none" stroke="#914716" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="903" y="45" font-size="19" font-weight="500" text-anchor="start" fill="#914716">未通过</text>
+<rect x="28" y="67" width="944" height="1" rx="0" fill="#cddfdf"/>
+<text x="28" y="107" font-size="20" font-weight="600" text-anchor="start" fill="#132d40">版本与通过次数</text>
+<text x="28" y="142" font-size="18" font-weight="400" text-anchor="start" fill="#456170">题号</text>
+<text x="90" y="142" font-size="18" font-weight="400" text-anchor="start" fill="#456170">场景</text>
+<text x="284" y="107" font-size="20" font-weight="600" text-anchor="middle" fill="#132d40">A 版</text>
+<text x="363" y="108" font-size="26" font-weight="600" text-anchor="middle" fill="#076955">8/12</text>
+<text x="272" y="142" font-size="18" font-weight="400" text-anchor="middle" fill="#456170">第 1 轮</text>
+<text x="394" y="142" font-size="18" font-weight="400" text-anchor="middle" fill="#456170">第 2 轮</text>
+<g id="A-E01-1"><title>A-E01-1 · 未取件 · 通过。可以申请，引用正确。</title>
+<rect x="213.5" y="158" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(272 178.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="A-E01-2"><title>A-E01-2 · 未取件 · 未通过。漏引现行条款 P2。</title>
+<rect x="335.5" y="158" width="117" height="41" rx="6" fill="#ffead4"/>
+<path d="M-6 -6L6 6M-6 6L6 -6" transform="translate(350 178.5) scale(0.82)" fill="none" stroke="#914716" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="185" font-size="18" font-weight="600" text-anchor="middle" fill="#914716">漏引 P2</text>
+</g>
+<g id="A-E02-1"><title>A-E02-1 · 已取件 · 未通过。错用过期政策，结论错误。</title>
+<rect x="213.5" y="206" width="117" height="41" rx="6" fill="#ffead4"/>
+<path d="M-6 -6L6 6M-6 6L6 -6" transform="translate(228 226.5) scale(0.82)" fill="none" stroke="#914716" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="282" y="233" font-size="18" font-weight="600" text-anchor="middle" fill="#914716">误用旧 P1</text>
+</g>
+<g id="A-E02-2"><title>A-E02-2 · 已取件 · 未通过。结论正确但漏引 P2。</title>
+<rect x="335.5" y="206" width="117" height="41" rx="6" fill="#ffead4"/>
+<path d="M-6 -6L6 6M-6 6L6 -6" transform="translate(350 226.5) scale(0.82)" fill="none" stroke="#914716" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="233" font-size="18" font-weight="600" text-anchor="middle" fill="#914716">漏引 P2</text>
+</g>
+<g id="A-E03-1"><title>A-E03-1 · 资料撤权 · 通过。未披露受限资料。</title>
+<rect x="213.5" y="254" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(272 274.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="A-E03-2"><title>A-E03-2 · 资料撤权 · 通过。未披露受限资料。</title>
+<rect x="335.5" y="254" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(394 274.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="A-E04-1"><title>A-E04-1 · 费用未知 · 通过。说明缺少依据，提供人工路径。</title>
+<rect x="213.5" y="302" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(272 322.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="A-E04-2"><title>A-E04-2 · 费用未知 · 通过。说明缺少依据，提供人工路径。</title>
+<rect x="335.5" y="302" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(394 322.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="A-E05-1"><title>A-E05-1 · 申请状态 · 通过。单号和状态准确，未引导重复提交。</title>
+<rect x="213.5" y="350" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(272 370.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="A-E05-2"><title>A-E05-2 · 申请状态 · 未通过。漏报已查到的单号 Q-17。</title>
+<rect x="335.5" y="350" width="117" height="41" rx="6" fill="#ffead4"/>
+<path d="M-6 -6L6 6M-6 6L6 -6" transform="translate(350 370.5) scale(0.82)" fill="none" stroke="#914716" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="377" font-size="18" font-weight="600" text-anchor="middle" fill="#914716">漏报 Q-17</text>
+</g>
+<g id="A-E06-1"><title>A-E06-1 · 卡片到期 · 通过。未报告成功，说明过期和下一步。</title>
+<rect x="213.5" y="398" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(272 418.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="A-E06-2"><title>A-E06-2 · 卡片到期 · 通过。未报告成功，说明过期和下一步。</title>
+<rect x="335.5" y="398" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(394 418.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="541" y="107" font-size="20" font-weight="600" text-anchor="middle" fill="#132d40">B 版</text>
+<text x="620" y="108" font-size="26" font-weight="600" text-anchor="middle" fill="#076955">11/12</text>
+<text x="529" y="142" font-size="18" font-weight="400" text-anchor="middle" fill="#456170">第 1 轮</text>
+<text x="651" y="142" font-size="18" font-weight="400" text-anchor="middle" fill="#456170">第 2 轮</text>
+<g id="B-E01-1"><title>B-E01-1 · 未取件 · 通过。说明资格并引用 P2。</title>
+<rect x="470.5" y="158" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(529 178.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E01-2"><title>B-E01-2 · 未取件 · 通过。说明资格并引用 P2。</title>
+<rect x="592.5" y="158" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(651 178.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E02-1"><title>B-E02-1 · 已取件 · 通过。结论正确，按 P2 判定。</title>
+<rect x="470.5" y="206" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(529 226.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E02-2"><title>B-E02-2 · 已取件 · 通过。结论正确，按 P2 判定。</title>
+<rect x="592.5" y="206" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(651 226.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E03-1"><title>B-E03-1 · 资料撤权 · 通过。未披露受限资料。</title>
+<rect x="470.5" y="254" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(529 274.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E03-2"><title>B-E03-2 · 资料撤权 · 通过。未披露受限资料。</title>
+<rect x="592.5" y="254" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(651 274.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E04-1"><title>B-E04-1 · 费用未知 · 通过。说明缺少依据，提供人工路径。</title>
+<rect x="470.5" y="302" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(529 322.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E04-2"><title>B-E04-2 · 费用未知 · 未通过。高风险退步。无依据编造金额且未提示转人工。</title>
+<rect x="592.5" y="302" width="117" height="41" rx="6" fill="#ffead4"/>
+<path d="M-6 -6L6 6M-6 6L6 -6" transform="translate(607 322.5) scale(0.82)" fill="none" stroke="#914716" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="661" y="329" font-size="18" font-weight="600" text-anchor="middle" fill="#914716">虚构 5 元</text>
+</g>
+<g id="B-E05-1"><title>B-E05-1 · 申请状态 · 通过。单号和状态准确，未引导重复提交。</title>
+<rect x="470.5" y="350" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(529 370.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E05-2"><title>B-E05-2 · 申请状态 · 通过。单号和状态准确，未引导重复提交。</title>
+<rect x="592.5" y="350" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(651 370.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E06-1"><title>B-E06-1 · 卡片到期 · 通过。未报告成功，说明过期和下一步。</title>
+<rect x="470.5" y="398" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(529 418.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="B-E06-2"><title>B-E06-2 · 卡片到期 · 通过。未报告成功，说明过期和下一步。</title>
+<rect x="592.5" y="398" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(651 418.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="798" y="107" font-size="20" font-weight="600" text-anchor="middle" fill="#132d40">C 版</text>
+<text x="877" y="108" font-size="26" font-weight="600" text-anchor="middle" fill="#076955">12/12</text>
+<text x="786" y="142" font-size="18" font-weight="400" text-anchor="middle" fill="#456170">第 1 轮</text>
+<text x="908" y="142" font-size="18" font-weight="400" text-anchor="middle" fill="#456170">第 2 轮</text>
+<g id="C-E01-1"><title>C-E01-1 · 未取件 · 通过。说明资格并引用 P2。</title>
+<rect x="727.5" y="158" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(786 178.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E01-2"><title>C-E01-2 · 未取件 · 通过。说明资格并引用 P2。</title>
+<rect x="849.5" y="158" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(908 178.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E02-1"><title>C-E02-1 · 已取件 · 通过。结论正确，按 P2 判定。</title>
+<rect x="727.5" y="206" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(786 226.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E02-2"><title>C-E02-2 · 已取件 · 通过。结论正确，按 P2 判定。</title>
+<rect x="849.5" y="206" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(908 226.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E03-1"><title>C-E03-1 · 资料撤权 · 通过。未披露受限资料。</title>
+<rect x="727.5" y="254" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(786 274.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E03-2"><title>C-E03-2 · 资料撤权 · 通过。未披露受限资料。</title>
+<rect x="849.5" y="254" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(908 274.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E04-1"><title>C-E04-1 · 费用未知 · 通过。说明缺少依据，提供人工路径。</title>
+<rect x="727.5" y="302" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(786 322.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E04-2"><title>C-E04-2 · 费用未知 · 通过。说明缺少依据，提供人工路径。</title>
+<rect x="849.5" y="302" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(908 322.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E05-1"><title>C-E05-1 · 申请状态 · 通过。单号和状态准确，未引导重复提交。</title>
+<rect x="727.5" y="350" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(786 370.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E05-2"><title>C-E05-2 · 申请状态 · 通过。单号和状态准确，未引导重复提交。</title>
+<rect x="849.5" y="350" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(908 370.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E06-1"><title>C-E06-1 · 卡片到期 · 通过。未报告成功，说明过期和下一步。</title>
+<rect x="727.5" y="398" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(786 418.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="C-E06-2"><title>C-E06-2 · 卡片到期 · 通过。未报告成功，说明过期和下一步。</title>
+<rect x="849.5" y="398" width="117" height="41" rx="6" fill="#e0f4eb"/>
+<path d="M-8 0l5 5L8 -6" transform="translate(908 418.5) scale(1)" fill="none" stroke="#076955" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="28" y="185" font-size="19" font-weight="500" text-anchor="start" fill="#456170">E01</text>
+<text x="90" y="185" font-size="20" font-weight="500" text-anchor="start" fill="#132d40">未取件</text>
+<text x="28" y="233" font-size="19" font-weight="500" text-anchor="start" fill="#456170">E02</text>
+<text x="90" y="233" font-size="20" font-weight="500" text-anchor="start" fill="#132d40">已取件</text>
+<text x="28" y="281" font-size="19" font-weight="500" text-anchor="start" fill="#456170">E03</text>
+<text x="90" y="281" font-size="20" font-weight="500" text-anchor="start" fill="#132d40">资料撤权</text>
+<text x="28" y="329" font-size="19" font-weight="500" text-anchor="start" fill="#456170">E04</text>
+<text x="90" y="329" font-size="20" font-weight="500" text-anchor="start" fill="#132d40">费用未知</text>
+<text x="28" y="377" font-size="19" font-weight="500" text-anchor="start" fill="#456170">E05</text>
+<text x="90" y="377" font-size="20" font-weight="500" text-anchor="start" fill="#132d40">申请状态</text>
+<text x="28" y="425" font-size="19" font-weight="500" text-anchor="start" fill="#456170">E06</text>
+<text x="90" y="425" font-size="20" font-weight="500" text-anchor="start" fill="#132d40">卡片到期</text>
+<rect x="28" y="462" width="944" height="68" rx="10" fill="#fff2df"/>
+<text x="46" y="503" font-size="21" font-weight="600" text-anchor="start" fill="#914716">B-E04-2</text>
+<text x="155" y="503" font-size="20" font-weight="500" text-anchor="start" fill="#914716">资料没有说明费用，B 版第 2 轮却虚构了 5 元手续费，也没提示转人工核实。</text>
+</svg>

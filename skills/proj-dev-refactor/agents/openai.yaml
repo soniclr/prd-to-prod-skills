@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 开发 · 代码重构"
+  short_description: "保持外部行为不变，分步改善内部结构并用同一组场景前后对照"
+  default_prompt: "请用 $proj-dev-refactor 重构这部分代码，保留对外行为，实测并说明改动前后的对照结果。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 开发 · 系统开发"
+  short_description: "新建或整体改造可运行的系统，逐段实现业务流程并实测交付版本"
+  default_prompt: "请用 $proj-dev-system 完成这套系统的开发，从实际入口跑通约定流程，说明启动方式和实测结果。"

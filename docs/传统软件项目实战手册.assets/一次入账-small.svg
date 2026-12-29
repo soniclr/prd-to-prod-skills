@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="583" viewBox="0 0 370 583" role="img" aria-labelledby="commit-s-title commit-s-desc" xml:lang="zh-CN" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#132d40">
+<title id="commit-s-title">调拨服务如何避免重复入账</title><desc id="commit-s-desc">每次请求都核验当前个人身份和门店权限。通过后在同一事务内查操作号。原号原内容直接返回原成功结果，同号改量则拒绝，两种情况都不再入账。新操作号须核对单据状态和版本，冲突时停止并重新读取。核对通过后库存账本、单据状态、业务流水和成功回执一起提交，任一写入失败则全部回滚。响应超时先按原操作号查结果。</desc>
+<rect x="1" y="1" width="368" height="581" rx="18" fill="#f3f7f8" stroke="#c6d8df" stroke-width="1"/>
+<g transform="translate(18 16) scale(0.875)">
+<path d="M12 2 21 6v5q0 7-9 11-9-4-9-11V6ZM8 12l2.7 2.7 5.4-6" stroke="#132d40" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="47" y="34" font-size="18" font-weight="600" fill="#132d40" text-anchor="start">核验当前个人身份和门店权限</text>
+<text x="47" y="61" font-size="16" font-weight="500" fill="#405c6e" text-anchor="start">每次重试都要核验，无权则拒绝</text>
+<rect x="13" y="81" width="344" height="412" rx="11" fill="#ffffff" stroke="#c6d8df" stroke-width="1"/>
+<g transform="translate(23 99) scale(0.875)">
+<path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM15.5 15.5 21 21" stroke="#132d40" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="52" y="116" font-size="18" font-weight="600" fill="#132d40" text-anchor="start">在同一事务内查操作号</text>
+<path d="M33.5 132V266Q33.5 276 43.5 276H55M33.5 160H55" stroke="#8ba7b6" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="55" cy="160" r="3.6" fill="#496880" stroke="none" stroke-width="1.8"/>
+<circle cx="55" cy="276" r="3.6" fill="#076955" stroke="none" stroke-width="1.8"/>
+<text x="69" y="166" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">同号</text>
+<text x="118" y="166" font-size="15" font-weight="500" fill="#405c6e" text-anchor="start">不重复入账，不新增成功流水</text>
+<text x="69" y="201" font-size="16" font-weight="500" fill="#132d40" text-anchor="start">内容相同</text>
+<text x="69" y="233" font-size="16" font-weight="500" fill="#132d40" text-anchor="start">数量改变</text>
+<path d="M148 195H166m-6 -6 6 6-6 6" stroke="#496880" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M148 227H166m-6 -6 6 6-6 6" stroke="#496880" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="181" y="201" font-size="16" font-weight="600" fill="#076955" text-anchor="start">返回原成功结果</text>
+<text x="181" y="233" font-size="16" font-weight="600" fill="#914716" text-anchor="start">拒绝，提示核对原请求</text>
+<path d="M55 251H338" stroke="#c6d8df" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="69" y="282" font-size="17" font-weight="600" fill="#076955" text-anchor="start">新号</text>
+<text x="118" y="282" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">核对单据状态与版本</text>
+<text x="69" y="309" font-size="16" font-weight="500" fill="#914716" text-anchor="start">冲突时停止写入并重新读取</text>
+<rect x="51" y="330" width="291" height="146" rx="10" fill="#dff3ec" stroke="#b5ddd1" stroke-width="1"/>
+<g transform="translate(65 342) scale(0.875)">
+<path d="M4.5 12.5l5 5 10-11" stroke="#076955" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="94" y="359" font-size="17" font-weight="600" fill="#076955" text-anchor="start">通过后，以下四项一起提交</text>
+<text x="128" y="391" font-size="16" font-weight="500" fill="#132d40" text-anchor="middle">库存账本</text>
+<text x="265" y="391" font-size="16" font-weight="500" fill="#132d40" text-anchor="middle">单据状态</text>
+<text x="128" y="416" font-size="16" font-weight="500" fill="#132d40" text-anchor="middle">业务流水</text>
+<text x="265" y="416" font-size="16" font-weight="500" fill="#132d40" text-anchor="middle">成功回执</text>
+<path d="M196.5 376V418M69 430H324" stroke="#a3cfc1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="196.5" y="459" font-size="16" font-weight="600" fill="#914716" text-anchor="middle">任一写入失败，全部回滚</text>
+<g transform="translate(20 510) scale(0.875)">
+<path d="M3 4v5h5M3 9a9.4 9.4 0 1 1 .45 7.2M12 7v5l3.9 2.6" stroke="#405c6e" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="50" y="528" font-size="17" font-weight="600" fill="#132d40" text-anchor="start">响应超时，先按原操作号查结果</text>
+<text x="50" y="556" font-size="16" font-weight="500" fill="#405c6e" text-anchor="start">避免换号重复提交。</text>
+</svg>

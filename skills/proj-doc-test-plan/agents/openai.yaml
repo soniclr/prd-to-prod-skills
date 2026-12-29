@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 测试方案"
+  short_description: "按风险设计测试范围、环境和执行用例，核对覆盖缺口与可复现的结果证据"
+  default_prompt: "请用 $proj-doc-test-plan 基于这些变更设计测试方案，列出优先风险、执行条件、用例和证据缺口。"

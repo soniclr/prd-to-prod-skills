@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="expiry-title expiry-desc" xml:lang="zh-CN" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#132d40">
+<title id="expiry-title">按签发时刻判断确认卡能否提交</title>
+<desc id="expiry-desc">服务端从签发时刻计时。S1 不足 600 秒有效，S2 不足 300 秒有效。未提交的旧卡同样执行新规。AC-07 满 299 秒可提交，AC-08 满 300 秒拒绝新写入。已提交的申请按原操作号查回。</desc>
+<rect x="1" y="1" width="998" height="408" rx="18" fill="#f3f7f8" stroke="#c6d8df"/>
+<g fill="none" stroke="#132d40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(31 23) scale(1.0833333333333333)">
+<circle cx="12" cy="12" r="9.3"/><path d="M12 6.5V12l4 2.5"/>
+</g>
+<text x="67" y="44" font-size="23" font-weight="600" fill="#132d40" text-anchor="start">未提交的确认卡</text>
+<text x="969" y="44" font-size="19" font-weight="400" fill="#405c6e" text-anchor="end">服务端从签发时刻计时。切换到 S2 后，未提交的旧卡也按新规判断。</text>
+<text x="158" y="87" font-size="19" font-weight="600" fill="#405c6e" text-anchor="middle">0 秒</text>
+<path d="M158 95V209" fill="none" stroke="#94aeba" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text x="541" y="87" font-size="19" font-weight="600" fill="#914716" text-anchor="middle">300 秒</text>
+<path d="M541 95V209" fill="none" stroke="#c18d68" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text x="924" y="87" font-size="19" font-weight="600" fill="#405c6e" text-anchor="middle">600 秒</text>
+<path d="M924 95V209" fill="none" stroke="#94aeba" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text x="31" y="130" font-size="21" font-weight="600" fill="#132d40" text-anchor="start">S1  旧规</text>
+<text x="31" y="190" font-size="21" font-weight="600" fill="#076955" text-anchor="start">S2  新规</text>
+<rect x="158" y="102" width="766" height="42" rx="5" fill="#dae8ef" stroke="none"/>
+<rect x="158" y="162" width="383" height="42" rx="5" fill="#c9eddf" stroke="none"/>
+<rect x="541" y="162" width="383" height="42" rx="5" fill="#fce7d5" stroke="none"/>
+<text x="541" y="130" font-size="20" font-weight="600" fill="#132d40" text-anchor="middle">不足 600 秒有效</text>
+<text x="349.5" y="190" font-size="20" font-weight="600" fill="#076955" text-anchor="middle">不足 300 秒有效</text>
+<text x="732.5" y="190" font-size="20" font-weight="600" fill="#914716" text-anchor="middle">满 300 秒过期</text>
+<circle cx="158" cy="123" r="6" fill="#405c6e" stroke="none" stroke-width="1"/>
+<circle cx="924" cy="123" r="6" fill="#ffffff" stroke="#405c6e" stroke-width="2.2"/>
+<circle cx="158" cy="183" r="6" fill="#076955" stroke="none" stroke-width="1"/>
+<circle cx="541" cy="183" r="6" fill="#ffffff" stroke="#076955" stroke-width="2.2"/>
+<rect x="31" y="226" width="454" height="54" rx="10" fill="#dff3ec" stroke="#b9ded0"/>
+<g fill="none" stroke="#076955" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(49 241) scale(1)">
+<circle cx="12" cy="12" r="9"/><path d="M7.8 12l3 3 5.5-6"/>
+</g>
+<text x="85" y="260" font-size="20" font-weight="600" fill="#076955" text-anchor="start">AC-07</text>
+<text x="177" y="260" font-size="20" font-weight="500" fill="#076955" text-anchor="start">满 299 秒，可提交</text>
+<rect x="515" y="226" width="454" height="54" rx="10" fill="#fff1e3" stroke="#ebcaa9"/>
+<g fill="none" stroke="#914716" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(533 241) scale(1)">
+<circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/>
+</g>
+<text x="569" y="260" font-size="20" font-weight="600" fill="#914716" text-anchor="start">AC-08</text>
+<text x="661" y="260" font-size="20" font-weight="500" fill="#914716" text-anchor="start">满 300 秒，拒绝新写入</text>
+<g fill="none" stroke="#405c6e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(33 300) scale(0.9583333333333334)">
+<path d="M3 9h6M3 9V3M3.4 9a9 9 0 1 1 .9 8M12 7v5l3 2"/>
+</g>
+<text x="68" y="319" font-size="19" font-weight="500" fill="#132d40" text-anchor="start">已提交的申请仍按原操作号查回。</text>
+<path d="M31 341H969" fill="none" stroke="#c6d8df" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="31" y="382" font-size="19" font-weight="500" fill="#405c6e" text-anchor="start">变更追溯</text>
+<text x="173" y="382" font-size="20" font-weight="600" fill="#132d40" text-anchor="start">条款 R-04</text>
+<text x="365" y="382" font-size="20" font-weight="600" fill="#132d40" text-anchor="start">任务 T-03</text>
+<text x="557" y="382" font-size="20" font-weight="600" fill="#132d40" text-anchor="start">用例 AC-07/08</text>
+<text x="802" y="382" font-size="20" font-weight="600" fill="#132d40" text-anchor="start">记录 lab-02</text>
+<path d="M299 375h34m-6-5 6 5-6 5" fill="none" stroke="#405c6e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M491 375h34m-6-5 6 5-6 5" fill="none" stroke="#405c6e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M736 375h34m-6-5 6 5-6 5" fill="none" stroke="#405c6e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

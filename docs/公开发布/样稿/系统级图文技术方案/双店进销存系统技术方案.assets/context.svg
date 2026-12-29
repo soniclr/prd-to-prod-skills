@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="418" viewBox="0 0 1000 418" role="img" aria-labelledby="title desc" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <title id="title">双店进销存系统的使用者与外部依赖</title>
+  <desc id="desc">资料员、采购员、店员和运营主管通过浏览器访问同一套系统。系统向外部账号目录核验身份、当前岗位和授权门店。付款退款、物流跟踪和实物质检沿用原流程，系统不自动调用。</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10L2.5 5Z" fill="#006958"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="418" rx="14" fill="#f2f7f8"/>
+  <g id="people">
+  <rect x="24" y="24" width="274" height="270" rx="13" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <g transform="translate(48 45) scale(1)">
+  <path d="M3 3H25Q27 3 27 5V19Q27 21 25 21H3Q1 21 1 19V5Q1 3 3 3ZM2 9H26M5 6H6M9 6H10M14 21V25M8 25H20" fill="none" stroke="#006958" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="89" y="67" font-size="21" font-weight="650" fill="#112e43" text-anchor="start">手机或桌面浏览器</text>
+  <path d="M48 89H274" fill="none" stroke="#cbdbdf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="128" font-size="20" font-weight="600" fill="#112e43" text-anchor="start">资料员</text>
+  <text x="162" y="128" font-size="19" font-weight="500" fill="#39566a" text-anchor="start">维护资料</text>
+  <text x="48" y="172" font-size="20" font-weight="600" fill="#112e43" text-anchor="start">采购员</text>
+  <text x="162" y="172" font-size="19" font-weight="500" fill="#39566a" text-anchor="start">下采购单</text>
+  <text x="48" y="216" font-size="20" font-weight="600" fill="#112e43" text-anchor="start">店员</text>
+  <text x="162" y="216" font-size="19" font-weight="500" fill="#39566a" text-anchor="start">收发与销售</text>
+  <text x="48" y="260" font-size="20" font-weight="600" fill="#112e43" text-anchor="start">运营主管</text>
+  <text x="162" y="260" font-size="19" font-weight="500" fill="#39566a" text-anchor="start">核损与对账</text>
+  </g>
+  <g id="inventory">
+  <path d="M298 159H417" fill="none" stroke="#006958" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="358" y="146" font-size="18" font-weight="600" fill="#006958" text-anchor="middle">提交操作</text>
+  <path d="M420 202H301" fill="none" stroke="#006958" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="358" y="232" font-size="18" font-weight="600" fill="#006958" text-anchor="middle">返回结果</text>
+  <rect x="420" y="55" width="242" height="208" rx="16" fill="#112e43"/>
+  <g transform="translate(517 85) scale(1.7)">
+  <path d="M2 8L14 2L26 8V20L14 26L2 20ZM2 8L14 14L26 8M14 14V26M8 5L20 11V15" fill="none" stroke="#93e2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="541" y="175" font-size="25" font-weight="650" fill="#fff" text-anchor="middle">双店进销存系统</text>
+  <text x="541" y="216" font-size="19" font-weight="500" fill="#d4eae9" text-anchor="middle">记录单据与库存变动</text>
+  </g>
+  <g id="directory">
+  <path d="M662 159H784" fill="none" stroke="#006958" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="724" y="146" font-size="18" font-weight="600" fill="#006958" text-anchor="middle">核验身份</text>
+  <rect x="787" y="55" width="189" height="208" rx="16" fill="#e2f4ee" stroke="#9ecfbf" stroke-width="1.4"/>
+  <g transform="translate(861 80) scale(1.45)">
+  <path d="M5 3H23Q25 3 25 5V23Q25 25 23 25H5V3ZM2 8H8M2 14H8M2 20H8M19 11A3.2 3.2 0 1 1 12.6 11A3.2 3.2 0 1 1 19 11M10 20C10 14 22 14 22 20" fill="none" stroke="#006958" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="881" y="156" font-size="22" font-weight="650" fill="#006958" text-anchor="middle">外部账号目录</text>
+  <text x="881" y="199" font-size="19" font-weight="500" fill="#39566a" text-anchor="middle">提供当前岗位</text>
+  <text x="881" y="228" font-size="19" font-weight="500" fill="#39566a" text-anchor="middle">和授权门店</text>
+  </g>
+  <g id="outside">
+  <rect x="24" y="318" width="952" height="76" rx="13" fill="#fff5e6" stroke="#ead6b4" stroke-width="1.4"/>
+  <g transform="translate(48 341) scale(1)">
+  <path d="M12.2 4Q14 1 15.8 4L26 22Q27.8 25 24 25H4Q.2 25 2 22ZM14 10V16M14 20V20.5" fill="none" stroke="#97500b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="90" y="363" font-size="20" font-weight="650" fill="#97500b" text-anchor="start">沿用原流程</text>
+  <path d="M225 336V376" fill="none" stroke="#e4cba5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260" y="363" font-size="20" font-weight="550" fill="#112e43" text-anchor="start">付款与退款</text>
+  <text x="431" y="363" font-size="20" font-weight="550" fill="#112e43" text-anchor="start">物流跟踪</text>
+  <text x="584" y="363" font-size="20" font-weight="550" fill="#112e43" text-anchor="start">实物质检</text>
+  <text x="759" y="363" font-size="20" font-weight="600" fill="#97500b" text-anchor="start">系统不自动调用</text>
+  </g>
+</svg>

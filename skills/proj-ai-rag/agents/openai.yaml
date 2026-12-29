@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · AI 评测 · 检索与引用评测"
+  short_description: "按身份核查知识检索、上下文、逐条引用与无依据回答，定位首次偏差"
+  default_prompt: "请用 $proj-ai-rag 检查知识问答里引用错页的问题，分别验证能否检索到、是否送入模型、原文是否支持结论。"

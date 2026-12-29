@@ -1,0 +1,24 @@
+Python 3.14.0 · SQLite 3.50.4 · 本机临时账本
+python3 -B -m unittest discover -v
+构建标识取 transfer.py 与 test_transfer.py 顺序拼接的 SHA-256
+aec413aa24741274fee7e1c4a58f73c58a5240aa192b7a11362add50a8e5e0fa
+
+test_confirm_short_then_complete (test_transfer.FeatureTests.test_confirm_short_then_complete) ... ok
+test_loss_requires_reason (test_transfer.FeatureTests.test_loss_requires_reason) ... ok
+test_wrong_role_or_store_cannot_write (test_transfer.FeatureTests.test_wrong_role_or_store_cannot_write) ... ok
+test_cli_show_after_version (test_transfer.IntegrationTests.test_cli_show_after_version) ... ok
+test_complete_and_loss_race (test_transfer.IntegrationTests.test_complete_and_loss_race) ... ok
+test_event_failure_rolls_back (test_transfer.IntegrationTests.test_event_failure_rolls_back) ... ok
+test_same_request_race (test_transfer.IntegrationTests.test_same_request_race) ... ok
+test_changed_request_or_stale_version (test_transfer.RegressionTests.test_changed_request_or_stale_version) ... ok
+test_full_receipt_still_finishes (test_transfer.RegressionTests.test_full_receipt_still_finishes) ... ok
+test_same_key_different_people (test_transfer.RegressionTests.test_same_key_different_people) ... ok
+test_cli_reopen_and_replay (test_transfer.SystemTests.test_cli_reopen_and_replay) ... ok
+test_different_item_and_shipment (test_transfer.UnitTests.test_different_item_and_shipment) ... ok
+test_receive_boundaries (test_transfer.UnitTests.test_receive_boundaries) ... ok
+test_unbalanced_stock_is_rejected (test_transfer.UnitTests.test_unbalanced_stock_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.089s
+
+OK

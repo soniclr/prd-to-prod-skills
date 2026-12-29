@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · AI 评测 · 回答质量评测"
+  short_description: "实测或复核模型回答，对齐样本和评分标准，找出版本改进、退化与证据缺口"
+  default_prompt: "请用 $proj-ai-eval 对比两版提示词的回答，按同一批题逐项评分，找出新增错误和不稳定的场景。"

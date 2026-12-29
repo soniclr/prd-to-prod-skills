@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次查询，两种开发方式</title>
+<meta name="description" content="一次查询，两种开发方式 · V1.0 · 双店调拨 · Python 3.10 及以上 · 标准库与 SQLite">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
+html{color-scheme:light;scroll-padding-top:80px}
+body{margin:0;font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--text);background:var(--paper)}
+
+:root{--frame:1380px;--rail:204px;--gap:46px;--pad:36px}
+body{overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1288c6;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar-inner,.shell{max-width:var(--frame);margin:auto;padding-inline:var(--pad)}
+.bar-inner,.brand,.toplinks,.filter,.meta,footer{display:flex;align-items:center;gap:12px}
+.bar-inner{height:62px;justify-content:space-between}
+.brand{font-weight:720;letter-spacing:.4px;color:var(--ink);text-decoration:none;gap:10px}
+.brand svg{width:32px;height:32px}
+.toplinks{gap:24px;font-size:15px}
+.toplinks a,footer a,#menuButton{text-decoration:none;font-weight:540}
+.toplinks a:hover,footer a:hover{text-decoration:underline}
+.toplinks a:last-child{padding:4px 13px;border:1px solid #c2d6d2;border-radius:7px}
+#menuButton{display:none}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}
+aside{position:sticky;top:63px;align-self:start;padding:29px 13px 36px 0;max-height:calc(100vh - 63px);overflow:auto;scrollbar-width:thin}
+nav a{color:#375367;display:flex;gap:13px;align-items:center;text-decoration:none;font-size:15px;padding:8px 10px;line-height:1.46;border-radius:7px}
+nav a span{font:500 13px/1.3 ui-monospace,Menlo,monospace;color:#6b7e8c}
+nav a[aria-current],nav a:hover{background:#e5f4ef;color:var(--teal)}
+nav a[aria-current]{font-weight:680}
+nav a[aria-current] span{color:var(--teal)}
+nav .group{color:#607987;font-size:13px;font-weight:640;margin:18px 10px 5px;letter-spacing:1px}
+nav .group:first-child{margin-top:0}
+#expand{display:none;font-size:14px;color:var(--teal);text-align:left;padding:12px 10px;border-top:1px solid var(--line);margin-top:14px;width:100%}
+.js #expand:not([hidden]){display:block}
+main{min-width:0}
+header{padding:36px 0 2px}
+.meta{font-size:14px;font-weight:550;color:var(--dim);justify-content:space-between;flex-wrap:wrap;gap:4px}
+.meta a{white-space:normal;max-width:100%}
+h1,h2,h3{margin:0;color:var(--ink);line-height:1.34;text-wrap:balance}
+h1{font-size:clamp(30px,3.45vw,45px);font-weight:750;letter-spacing:-.8px;margin:10px 0 16px}
+header p{font-size:clamp(17px,1.42vw,20px);line-height:1.75;margin:0}
+strong{font-weight:665;color:var(--ink)}
+header strong{color:var(--teal)}blockquote{margin:20px 0 0;background:#fff7e9;padding:12px 18px;border-left:3px solid #cb8026;border-radius:0 8px 8px 0;color:#744916;font-size:15px}
+blockquote p{margin:0}blockquote strong{color:#874508}
+.level2{padding:36px 0 37px;border-bottom:1px solid var(--line)}
+main > .level2:first-of-type{padding-top:29px}
+h2{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.24px;margin-bottom:18px;display:flex;align-items:baseline;gap:14px}
+h2 .num{font:600 .7em/1.15 ui-monospace,Menlo,monospace;color:var(--teal);padding-right:14px;border-right:2px solid #a5cec2;flex-shrink:0}
+.level3{margin-top:25px}
+h3{font-size:21px;margin:0 0 14px}
+p{margin:14px 0 0}
+ul,ol{margin:14px 0 0;padding-left:1.43em}
+li+li{margin-top:8px}li::marker{color:var(--teal);font-weight:600}
+details{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:white}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 17px;background:#f5f8fa;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:block;width:8px;height:8px;border-bottom:2px solid var(--teal);border-right:2px solid var(--teal);transform:translate(-4px,-2px) rotate(45deg);flex-shrink:0}
+summary h3{font-size:17px;font-weight:610;margin:0}
+summary:hover,details[open] summary{background:#eaf5f1}
+details[open] summary{border-radius:10px 10px 0 0}
+details[open] summary:after{transform:translate(-4px,3px) rotate(225deg)}
+.inside{padding:2px 18px 20px;font-size:16px}
+figure{margin:19px 0}
+figure img{display:block;width:100%;height:auto;max-width:100%;border-radius:13px;margin:auto}
+figure a{display:block;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--dim);margin-top:9px;text-align:center;line-height:1.5}
+table{width:100%;border-spacing:0;table-layout:fixed;font-size:15.5px;line-height:1.67;margin:18px 0 14px}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{font-weight:590;color:var(--ink)}
+th{font-weight:650;color:var(--ink);background:#ebf2f6}
+th:first-child{border-radius:8px 0 0 0;width:21%}th:last-child{border-radius:0 8px 0 0}
+.cols3 th:nth-child(2){width:33%}
+.cols4 th:nth-child(2){width:21%}
+tr:hover td{background:#f4faf8}
+td p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#17577c;font-size:.89em;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f8;border-radius:4px;padding:2px 4px}
+pre{margin:18px 0;padding:20px 22px;background:var(--ink);color:#e6f4f2;border-radius:10px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+pre code{font-size:.95em;padding:0;background:none;color:inherit}
+.filter{font-size:15px;margin-top:24px;justify-content:space-between}
+.filter input{width:min(72%,380px);min-width:0;background:#fff;border:1px solid #b6c9d2;border-radius:7px;padding:8px 12px}
+.filter span{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{justify-content:space-between;margin:22px 0 50px;font-size:15px}
+@media(max-width:1200px){
+ :root{--rail:182px;--gap:22px;--pad:26px}
+ td,th{padding:11px}
+}
+@media(max-width:1020px){
+ .shell{display:block}
+ .js aside{display:none;position:fixed;inset:63px auto auto 0;background:white;z-index:4;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px;box-shadow:0 16px 30px #112e4321;min-width:min(285px,95vw)}
+ .js aside.show{display:block}
+ aside{position:static;max-height:calc(100dvh - 63px)}
+ .js #menuButton{display:flex;align-items:center;padding:4px 0;font-size:15px;gap:7px;color:var(--teal);margin-right:auto}
+ #menuButton svg{width:18px}
+}
+@media(max-width:785px){
+ :root{--pad:22px}
+ .brand span{display:none}
+ .toplinks{font-size:14px;gap:14px}
+ header{padding-top:24px}.level2{padding:29px 0}
+ .inside{padding:0 12px 14px}
+}
+@media screen and (max-width:720px){
+ html{scroll-padding-top:65px}
+ :root{--pad:16px}
+ body{font-size:16px;line-height:1.72}
+ .bar-inner{height:52px;gap:10px}
+ .brand svg{width:26px;height:26px}
+ .toplinks{gap:12px;font-size:13px}.toplinks a:last-child{padding:3px 8px}
+ .js #menuButton{font-size:14px;gap:4px}.js aside{top:53px}
+ .meta{font-size:12px}
+ h1{font-size:29px;letter-spacing:-.5px}h2{font-size:22px;gap:10px}h2 .num{padding-right:9px}
+ h3{font-size:19px}header p{font-size:17px}blockquote{font-size:14px;padding:10px 12px}
+ .level2,main > .level2:first-of-type{padding:25px 0}
+ summary{padding:12px 13px}summary h3{font-size:16px}
+ .inside{font-size:15px}
+ figure img{max-width:430px}figcaption{font-size:13px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ table{font-size:15px}
+ tr:not([hidden])+tr{margin-top:15px}
+ td{padding:9px 10px;background:white}
+ td:first-child,tr:hover td:first-child{font-size:15.5px;border-radius:6px 6px 0 0;background:#eaf2f5}
+ td+td:before{content:attr(data-label);display:block;color:#326c67;font-weight:630;font-size:13px;margin-bottom:4px}
+ pre{font-size:14px;padding:14px}
+ .filter{font-size:13px;gap:6px}.filter input{padding:7px 8px;width:62%;font-size:15px}
+ footer{font-size:14px;flex-wrap:wrap}
+}
+@media(max-width:460px){
+ .js .brand{display:none}
+
+}
+@media(max-width:370px){
+ h1{font-size:26px}h2{font-size:20px}
+ .toplinks{gap:8px;font-size:12px}.toplinks a:last-child{padding:3px 5px}
+}
+@media print{
+ .shell{padding:0}.level2{padding:16px 0}figure,tr,pre{break-inside:avoid}h2,h3,summary{break-after:avoid}
+ body,table,.inside{font-size:13px}h1{font-size:26px}h2{font-size:20px}figure img{max-width:100%}
+ a{color:inherit}*{print-color-adjust:exact}
+}
+.meta .quick{display:flex;flex-wrap:wrap;gap:6px 17px}
+.meta .quick a{white-space:normal}
+img{max-width:100%}
+blockquote p:first-child{margin-top:0}
+blockquote p+p{margin-top:8px}
+header~p{margin-top:15px}
+h4{margin:20px 0 6px;color:var(--ink)}
+aside{max-width:100%}
+nav a[aria-current]{background:#e3f3ed}
+nav a span{flex-shrink:0}
+main .level2:first-of-type{padding-top:26px}
+.cols5 th:nth-child(2){width:16%}
+.cols5 th:nth-child(3){width:17%}
+.cols5 th:nth-child(4){width:18%}
+.case-widget{margin-top:18px;padding:18px;background:#f1f6f8;border:1px solid #dfe9ed;border-radius:14px}
+.switches{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:#e1eaee;border-radius:10px}
+.switches button{border-radius:7px;font-size:15px;flex:1 1 auto;color:#324e61;padding:9px;font-weight:580}
+.switches button[aria-pressed=true]{background:var(--ink);color:white}
+.switches button:hover:not([aria-pressed=true]){background:#fff}
+.case-widget table{margin:15px 0 0;background:white;border-radius:8px;overflow:hidden}
+.case-widget th{background:#e4f3ee;color:var(--teal)}
+.case-widget tbody td{padding-block:16px}
+.case-widget td:first-child{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media screen and (max-width:720px){
+ .meta{align-items:flex-start;flex-direction:column;gap:7px}.meta .quick{font-size:13px}
+ .case-widget{padding:10px}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .switches button{padding:8px 4px;font-size:14px}
+ .case-widget table{margin-top:10px}.case-widget tbody td{padding:10px 12px}
+ .case-widget td:first-child{background:#e4f3ee}
+}
+@media print{
+ .bar,aside,.meta .quick,footer,.filter,.switches{display:none}
+ .shell{display:block}.case-widget{padding:0;border:none}
+}
+
+
+tr[id],section[id],details[id]{scroll-margin-top:12px}
+:target > h3,:target > h4,details:target summary{color:var(--teal);background:var(--mint)}
+table[data-trace] tr:target td{background:#dcf5ec}
+table[data-trace] th:first-child{width:17%}
+table[data-trace] th:nth-child(2){width:40%}
+table[data-trace] a{white-space:normal}
+table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
+.level4{margin-block:24px}
+.level4 h4{font-size:18px;line-height:1.55}
+.level4 p{margin-top:8px}
+.meta .quick a{max-width:100%;overflow-wrap:anywhere}
+@media screen and (min-width:721px){.meta{gap:10px 18px}.meta .quick{gap:9px 16px}}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.choices button{font-size:15px;padding:5px 16px;border:1px solid var(--line);border-radius:100px;background:#fff;font-weight:550}
+.choices button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.choices+.filter{margin-top:14px}
+#library .copy{display:block;font-size:13px;font-weight:600;color:var(--teal);background:var(--mint);padding:3px 10px;border-radius:5px;margin-top:7px}
+#library textarea{width:100%;font:inherit}
+#library>table th:first-child{width:15%}#library>table th:nth-child(2){width:39%}
+#library>table th:nth-child(3){width:25%}#library>table th:last-child{width:21%}
+#library td:last-child code{color:var(--teal)}
+@media(max-width:785px){figure img{max-width:400px}.choices button{font-size:14px;padding:5px 12px} #library .copy{grid-column:2} }
+@media print{.choices,.copy{display:none!important}}
+
+#library>table th:first-child{width:16%}#library>table th:nth-child(2){width:36%}#library>table th:nth-child(3){width:23%}#library>table th:last-child{width:25%}
+
+</style>
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#top" aria-label="研发工作指南，回到顶部">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#112e43"/>
+        <path d="M8 9h16M8 16h10M8 23h6" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M21 18v6m-3-3h6" stroke="#80dec8" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>研发工作指南</span>
+    </a>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="left">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2"/></svg>目录
+    </button>
+    <div class="toplinks"><a href="%E7%BB%83%E4%B9%A0%E6%89%8B%E5%86%8C.md">Markdown 源文</a></div>
+  </div>
+</div>
+<div class="shell">
+  <aside id="left">
+    <nav aria-label="章节目录"><div class="group">上手</div>
+<a href="#first"><span>01</span>查看实测</a>
+<a href="#request"><span>02</span>对照任务</a>
+<div class="group">验证方法</div>
+<a href="#levels"><span>03</span>五类检查</a>
+<a href="#failure"><span>04</span>故障复核</a>
+<a href="#trace"><span>05</span>规格追溯</a></nav>
+    <button type="button" id="expand">展开全部细节</button>
+  </aside>
+  <main>
+    <header>
+      <div class="meta"><span>V1.0 · 双店调拨 · Python 3.10 及以上 · 标准库与 SQLite</span><div class="quick"><a href="#cli">动手运行 ↓</a><a href="#failure">故障复核 ↓</a><a href="#trace">规格追溯 ↓</a></div></div>
+      <h1 id="一次查询两种开发方式">一次查询，两种开发方式</h1>
+
+      <p><strong>同一份起始代码，同一个任务，在两个独立副本里完成。</strong> 日常模式直接交付代码和测试，SDD 还记录了具体规则、任务、关联的用例与证据。两份结果都保留了原来的库存快照。</p>
+
+    </header>
+    <section id="first" class="level2" data-group="上手" data-nav="查看实测">
+<h2 data-group="上手" data-nav="查看实测"><span class="num">01</span>先看一次完整结果</h2>
+<p>在练习包解压出的「双店练习」目录中执行。命令使用单独的临时目录，不连接外部服务，不修改三个示例目录。脚本针对随附原版，建议在自行改动前运行。</p>
+<pre class="bash"><code>python3 -B recheck.py</code></pre>
+<p><a href="recheck.py">查看复测程序</a> · <a href="replay.txt">实际输出</a> · <a href="start/transfer.py">原程序</a> · <a href="start/test_transfer.py">原测试</a></p>
+<table class="cols4">
+<thead>
+<tr>
+<th>目录</th>
+<th>增加了什么</th>
+<th>本机实测</th>
+<th>可复核材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="目录">start</td>
+<td data-label="增加了什么">发货后的签收、补收或核损。初始查询只支持查看全部事件</td>
+<td data-label="本机实测">13 项通过</td>
+<td data-label="可复核材料"><a href="start/tests.txt">初始记录</a></td>
+</tr>
+<tr>
+<td data-label="目录">daily</td>
+<td data-label="增加了什么">查询增加可选参数及命令行回归</td>
+<td data-label="本机实测">14 项通过</td>
+<td data-label="可复核材料"><a href="daily/transfer.py">代码</a> · <a href="daily/test_transfer.py">测试</a> · <a href="daily/tests.txt">记录</a> · <a href="daily/observations.txt">实测值</a></td>
+</tr>
+<tr>
+<td data-label="目录">sdd</td>
+<td data-label="增加了什么">同一项查询，补上规格、任务和可追溯证据</td>
+<td data-label="本机实测">16 项通过</td>
+<td data-label="可复核材料"><a href="sdd/show-after-version.html">规格</a> · <a href="sdd/transfer.py">代码</a> · <a href="sdd/test_transfer.py">测试</a> · <a href="sdd/tests.txt">记录</a></td>
+</tr>
+</tbody>
+</table>
+<p>三次均无跳过。测试数量受拆分方式影响，不能用于排名。复测程序另在临时副本制造故障，预期观察到两条失败并确认恢复后通过。只有所有预期均满足，脚本才正常退出。</p>
+</section>
+<section id="request" class="level2" data-nav="对照任务">
+<h2 data-nav="对照任务"><span class="num">02</span>先把同一件事说清楚</h2>
+<blockquote>
+<p>给现有调拨命令的 show 加可选参数 --after-version N，返回比 N 更新的事件。传入非负整数，包括 0 和未来的版本。非法输入要拒绝。当前库存快照和不带参数的输出保持原样。做好并验证。</p>
+</blockquote>
+<p>日常任务可直接使用这段话。要留下可交接的约定，在开头加「按 SDD 从需求做到交付」。在两个空白工作目录分别复制 start 中的两个文件，指出各自工作目录即可独立试用。</p>
+<section id="cases" class="level3 cases">
+<h3 class="cases">切换输入查看预期</h3>
+<table class="cols4" data-cases="true">
+<thead>
+<tr>
+<th>输入</th>
+<th>返回事件</th>
+<th>西店库存</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="输入">不传参数</td>
+<td data-label="返回事件">版本 3 和 4</td>
+<td data-label="西店库存">2</td>
+<td data-label="判断依据">与原版输出逐字节相同</td>
+</tr>
+<tr>
+<td data-label="输入">输入 0</td>
+<td data-label="返回事件">版本 3 和 4</td>
+<td data-label="西店库存">2</td>
+<td data-label="判断依据">初始发货已完成，练习从版本 2 开始</td>
+</tr>
+<tr>
+<td data-label="输入">输入 3</td>
+<td data-label="返回事件">只有版本 4</td>
+<td data-label="西店库存">2</td>
+<td data-label="判断依据">过滤只看严格大于 3 的事件</td>
+</tr>
+<tr>
+<td data-label="输入">输入 4 或 99</td>
+<td data-label="返回事件">空数组</td>
+<td data-label="西店库存">2</td>
+<td data-label="判断依据">没有更新也要返回当前快照</td>
+</tr>
+<tr>
+<td data-label="输入">输入负数或小数</td>
+<td data-label="返回事件">拒绝，退出码 2</td>
+<td data-label="西店库存">保持原值</td>
+<td data-label="判断依据">错误输出不改变账本</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cli" class="level3 quick" data-nav="动手运行">
+<h3 class="quick" data-nav="动手运行">亲手重做</h3>
+<p>在 daily 或 sdd 目录使用新的账本文件名运行下列命令。这里换成发 5 收 2，主管核损 3，便于检查逻辑是否依赖某个固定输入。最后一条仍应显示第 4 版的库存。</p>
+<pre class="bash"><code>python3 -B transfer.py --db practice.db init
+python3 -B transfer.py --db practice.db receive --as west --version 2 --key r1 --qty 2 --confirm-short
+python3 -B transfer.py --db practice.db loss --as manager --version 3 --key r3 --reason "破损"
+python3 -B transfer.py --db practice.db show
+python3 -B transfer.py --db practice.db show --after-version 3</code></pre>
+<p>手工练习会保留 practice.db。不要覆盖已有文件。改练补收时另起一个新账本，将核损那步替换成 <code>complete --as west --version 3 --key r2</code>。两条分支分别重做，不能在同一笔差额上依次成功。</p>
+</section>
+</section>
+<section id="levels" class="level2" data-group="验证方法" data-nav="五类检查">
+<h2 data-group="验证方法" data-nav="五类检查"><span class="num">03</span>把检查放到合适的位置</h2>
+<p>进入 start 目录，运行 <code>python3 -B -m unittest discover -v</code>。也可以执行 <code>python3 -B -m unittest -v test_transfer.IntegrationTests</code>，只看真实数据库连接之间的交接。</p>
+<table class="cols3">
+<thead>
+<tr>
+<th>测试组</th>
+<th>数量</th>
+<th>实际验证的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="测试组">UnitTests</td>
+<td data-label="数量">3</td>
+<td data-label="实际验证的事">数量上下界、守恒及换商品换数量</td>
+</tr>
+<tr>
+<td data-label="测试组">FeatureTests</td>
+<td data-label="数量">3</td>
+<td data-label="实际验证的事">少收确认、核损原因、拒绝无权岗位</td>
+</tr>
+<tr>
+<td data-label="测试组">IntegrationTests</td>
+<td data-label="数量">3</td>
+<td data-label="实际验证的事">同键并发、两种结清争用、事件写入失败后的回滚</td>
+</tr>
+<tr>
+<td data-label="测试组">SystemTests</td>
+<td data-label="数量">1</td>
+<td data-label="实际验证的事">独立进程启动、收货、核损、重放早先请求、重开后回读</td>
+</tr>
+<tr>
+<td data-label="测试组">RegressionTests</td>
+<td data-label="数量">3</td>
+<td data-label="实际验证的事">改内容复用旧键、过期版本、足额签收、不同人用同一键</td>
+</tr>
+</tbody>
+</table>
+<p>只在单机临时账本验证。一个文件保存一张虚构调拨单。查询开放，写入采用模拟岗位。未核验真实企业身份、网络、多机部署、负载容量或完整进销存系统。</p>
+</section>
+<section id="failure" class="level2 quick" data-nav="故障复核">
+<h2 class="quick" data-nav="故障复核"><span class="num">04</span>多一行提交为什么会丢事件</h2>
+<p>复测脚本只在临时副本里把提交提前至写入事件之前，随后运行同一批<a href="extra/test_transfer_integration.py">独立集成测试</a>。提前提交时 5 项通过、2 项失败，恢复原始实现后 7 项全部通过。</p>
+<table class="cols3">
+<thead>
+<tr>
+<th>同一项检查</th>
+<th>提前提交的副本</th>
+<th>原始版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="同一项检查">让事件写入失败，通过新连接查询</td>
+<td data-label="提前提交的副本">接口报错，但账本与成功回执已经改变</td>
+<td data-label="原始版本">三者一并回滚</td>
+</tr>
+<tr>
+<td data-label="同一项检查">恢复写入，复用同一请求键</td>
+<td data-label="提前提交的副本">命中成功回执，事件仍缺失</td>
+<td data-label="原始版本">正常完成并且只产生一条事件</td>
+</tr>
+</tbody>
+</table>
+<p>只看一次成功响应就会漏掉这个问题。排查时要核对同一笔操作的账本、回执和事件。练习结束后临时故障副本自动清理。</p>
+</section>
+<section id="trace" class="level2 quick" data-nav="规格追溯">
+<h2 class="quick" data-nav="规格追溯"><span class="num">05</span>SDD 留下了哪些可以接手的材料</h2>
+<p><a href="sdd/show-after-version.md">正文源稿</a> · <a href="sdd/show-after-version.html">阅读稿</a> · <a href="sdd/trace.json">四个场景的追溯索引</a> · <a href="sdd/observations.txt">实际查询输出</a> · <a href="sdd/independent.txt">独立复核记录</a></p>
+<p>S1 保护默认输出，S2 检查严格大于，S3 覆盖当前和未来版本，S4 覆盖非法输入及账本不变。索引中的 T-01 至 T-03 对应正文实施顺序。构建标识取程序与测试文件依次拼接后的 SHA-256，便于复核快照。原版在 start 中，新增测试放回旧版会按预期失败。</p>
+<p>若之后决定“允许从指定版本本身开始”，先保留原判断。S2 的输入 3 将返回两条事件，S3 在输入 4 时将返回一条事件，99 仍为空。原版默认输出和非法输入仍需回归。这个假设没有合入随附代码。</p>
+<p><strong>练习的完成标准</strong>　人能看懂为什么要变、哪条测试会抓到错误、用哪个版本可以重做。只看索引四行通过不足以证明业务行为。</p>
+</section>
+
+    <footer><a href="%E7%BB%83%E4%B9%A0%E6%89%8B%E5%86%8C.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</div>
+<script>
+(() => {
+  const id = name => document.getElementById(name);
+  const menu = id('menuButton'), aside = id('left'), expand = id('expand');
+  const links = [...aside.querySelectorAll('nav a')];
+  const folds = [...document.querySelectorAll('main details')];
+  const targets = links.map(a => id(decodeURIComponent(a.hash.slice(1))));
+  function menuState(open) {
+    aside.classList.toggle('show', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  function jump() {
+    let node;
+    try { node = id(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    if (!node) return;
+    if (node.matches('tr[hidden]')) {
+      const search = node.closest('table')?.previousElementSibling?.querySelector('input[type=search]');
+      if (search) {
+        search.value = '';
+        search.dispatchEvent(new Event('input'));
+      }
+    }
+    for (let el = node; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    requestAnimationFrame(() => node.scrollIntoView());
+  }
+  function track() {
+    let current = 0;
+    targets.forEach((node, i) => { if (node.getBoundingClientRect().top <= 140) current = i; });
+    if (window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+      current = links.length - 1;
+    }
+    links.forEach((a,i) => i === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+  }
+  function updateLabel() {
+    expand.textContent = folds.every(d => d.open) ? '收起全部细节' : '展开全部细节';
+  }
+  menu.addEventListener('click', () => menuState(!aside.classList.contains('show')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && aside.classList.contains('show')) { menuState(false); menu.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (menu.contains(e.target)) return;
+    const link = e.target.closest('a');
+    if (link || !aside.contains(e.target)) menuState(false);
+    if (link && link.hash && link.hash === location.hash) jump();
+  });
+  expand.hidden = !folds.length;
+  expand.addEventListener('click', () => {
+    const open = !folds.every(d => d.open);
+    const section = targets[links.findIndex(a => a.hasAttribute('aria-current'))] || targets[0];
+    const top = section.getBoundingClientRect().top;
+    folds.forEach(d => d.open = open);
+    scrollBy(0,section.getBoundingClientRect().top - top);
+    menuState(false); updateLabel(); track();
+  });
+  folds.forEach(d => d.addEventListener('toggle', () => { updateLabel(); track(); }));
+
+  // The Markdown table is the only copy of the scenario data.
+  for (const table of document.querySelectorAll('main table')) {
+    const rows = [...table.tBodies].flatMap(group => [...group.rows]);
+    if (table.hasAttribute('data-cases')) {
+      const box = document.createElement('div'), bar = document.createElement('div');
+      const output = document.createElement('div');
+      output.className = 'sr-only';
+      output.setAttribute('aria-live', 'polite');
+      box.className = 'case-widget'; bar.className = 'switches';
+      bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '切换示例场景');
+      table.before(box); box.append(bar, table, output);
+      const titles = rows.map(r => r.cells[0].textContent.trim());
+      const buttons = [...titles, '对照全表'].map((label,i) => {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.addEventListener('click', () => select(i));
+        bar.append(button);
+        return button;
+      });
+      function select(index) {
+        buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(index === i)));
+        rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
+        output.textContent = rows[index]?.textContent || '已显示所有场景';
+      }
+      select(0);
+    } else if (rows.length >= 9) {
+      const filter = document.createElement('div'), input = document.createElement('input');
+      const count = document.createElement('span');
+      filter.className = 'filter'; input.type = 'search';
+      input.placeholder = '筛选表格内容'; input.setAttribute('aria-label', input.placeholder);
+      count.setAttribute('aria-live', 'polite');
+      filter.append(input, count); table.before(filter);
+      function apply() {
+        const query = input.value.trim().toLowerCase();
+        rows.forEach(row => row.hidden = !row.textContent.toLowerCase().includes(query));
+        count.textContent = '显示 ' + rows.filter(r=>!r.hidden).length + ' / ' + rows.length + ' 项';
+      }
+      input.addEventListener('input', apply); apply();
+    }
+  }
+  let hidden = [], closed = [];
+  addEventListener('beforeprint', () => {
+    closed = folds.filter(d => !d.open);
+    hidden = [...document.querySelectorAll('main tr[hidden]')];
+    closed.forEach(d => d.open = true); hidden.forEach(row => row.hidden = false);
+  });
+  addEventListener('afterprint', () => {
+    closed.forEach(d => d.open = false); hidden.forEach(row => row.hidden = true);
+  });
+  document.documentElement.classList.add('js');
+  updateLabel(); jump(); track();
+  addEventListener('hashchange', jump);
+  addEventListener('load', jump, {once:true});
+  addEventListener('scroll', track, {passive:true});
+  addEventListener('resize', track);
+})();
+(() => {
+ const tab = document.querySelector('#library table');
+ if(!tab) return;
+ const rows = Array.from(tab.tBodies[0].rows);
+ const bar = tab.previousElementSibling;
+ const input = bar.querySelector('input'), count=bar.querySelector('span');
+ const groups = document.createElement('div');
+ groups.className = 'choices';
+ groups.setAttribute('role','group');
+ groups.setAttribute('aria-label','按任务选择技能');
+ bar.before(groups);
+ let active = '全部';
+ const display = () => {
+   const term = input.value.toLowerCase().trim().replace(/^[$/]/, '');
+   if (term && rows.some(r=>Array.from(r.querySelectorAll('td code')).some(c=>c.textContent===term))) active = '全部';
+   for(const r of rows) r.hidden = !((active === '全部' || active===r.dataset.type) && r.dataset.search.includes(term));
+   const n = rows.filter(r=>!r.hidden).length;
+   count.textContent = n ? '显示 '+n+' / '+rows.length+' 项' : '没有匹配项';
+   for(const b of groups.children) b.setAttribute('aria-pressed',String(active===b.textContent));
+ };
+ for(const label of ['全部',...(rows.some(r=>r.textContent.includes('proj-doc-'))?['文档']:[]),'开发','测试','SDD']){
+   const b = document.createElement('button');
+   b.type='button';b.textContent=label;
+   groups.append(b);
+   b.addEventListener('click',()=>{active=label;input.value='';display()});
+ }
+ for(const r of rows) {
+   const key = r.querySelector('td:last-child code').textContent;
+   r.dataset.type = ({doc:'文档',dev:'开发',test:'测试',sdd:'SDD'})[key.split('-')[1]];
+   r.dataset.search = r.textContent.toLowerCase();
+   const cell = r.cells[1], example = cell.textContent.trim();
+   const b = document.createElement('button');
+   b.type='button';b.className='copy';b.textContent='复制请求';
+   b.setAttribute('aria-label','复制'+r.cells[0].textContent+'请求');
+   b.addEventListener('click',async()=>{
+     const prompt='请用 $'+key+' '+example;
+     let ok=false;
+     try{await navigator.clipboard.writeText(prompt);ok=true;}catch(e){}
+     if(!ok){
+       let box = cell.querySelector('textarea');
+       if(!box){
+         box = document.createElement('textarea');
+         box.setAttribute('aria-label','可手动复制的任务');box.readOnly=true;box.rows=4;cell.append(box);
+       }
+       box.value=prompt;box.focus();box.select();
+       try{ok=document.execCommand('copy')}catch(e){}
+       if(ok) box.remove();
+     }
+     b.textContent = ok ? '已复制' : '请复制选中文字';
+     setTimeout(()=>b.textContent='复制请求',2400);
+   });
+   cell.append(b);
+ }
+ input.placeholder=rows.length===27?'搜索任务、原名或新调用名':'搜索任务、技能名或场景';
+ input.addEventListener('input',display);
+ display();
+})();
+
+</script>
+</body>
+</html>
+<!-- project-skills-guide 768221c0fe55b072b9b9f2c86674f202ce9ac06d06772ac7c4a66d562d7ef35b -->

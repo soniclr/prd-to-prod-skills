@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="$if(english)$en$else$zh-CN$endif$">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$pagetitle$</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16344a;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;border-top:5px solid #0c7965}
+main{max-width:1000px;width:92%;margin:auto;padding:36px 0 72px}
+h1,h2{line-height:1.32;color:#132e41}h1{font-size:clamp(26px,4.5vw,44px);margin:.55em 0 .35em}
+h2{font-size:24px;margin:2em 0 .7em;scroll-margin-top:20px}
+a{color:#006856;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:#8f4816}
+nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap;font-size:14px;font-weight:600}
+nav>a{margin-right:auto;text-decoration:none;color:#19344a}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:0;list-style:none}
+nav>ul{display:contents}nav>ul>li{display:contents}nav>ul>li>a{display:none}
+header{border-bottom:1px solid #c9dce0;padding-bottom:18px}
+table{width:100%;border-collapse:collapse;line-height:1.65}
+td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe8eb}
+th{background:#e9f4f2;color:#114f46}
+td:first-child{width:22%;font-weight:600}
+td,th{overflow-wrap:anywhere}
+$if(home)$
+table:first-of-type td:last-child{width:24%}
+table:nth-of-type(2) td:nth-child(2){width:10%}
+$endif$
+code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
+pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}
+ul,ol{padding-left:1.5em}
+@media(max-width:680px){main{padding-top:18px}body{font-size:15px}
+header{padding-bottom:10px}h2{font-size:21px}
+table:first-of-type thead{display:none}table:first-of-type tr{display:block;margin:.9em 0;background:#f1f7f6;padding:10px 12px}
+table:first-of-type td{display:block;border:none;padding:4px 0;width:100%!important}
+td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
+$if(home)$
+#picker{padding:20px 22px;background:#edf7f4;border:1px solid #cce2da;border-radius:14px}
+#picker p{margin:0 0 13px;font-size:15px}
+.fields{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:14px}
+.fields label{min-width:0;font-size:14px;font-weight:600;color:#215649}
+.fields input,.fields select,#copy{display:block;font:inherit;width:100%;box-sizing:border-box;min-width:0;border:1px solid #a8c7bd;border-radius:7px;padding:9px 10px;color:#16344a;background:white;height:44px}
+.fields input,.fields select{margin-top:3px;font-weight:400;font-size:15px}
+#custom-source{grid-column:1/-1}
+#request{font-size:17px;margin:18px 0 12px;padding:14px;background:white;border-radius:8px;overflow-wrap:anywhere}
+#copy{width:auto;background:#006856;color:white;font-weight:bold;padding:4px 18px;cursor:pointer;border-color:#006856}
+#copy:disabled{opacity:.5;cursor:default}
+#copy:hover:enabled{background:#064e42}
+.actions{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap}
+#feedback{font-size:14px;color:#155346}
+#picker+*{margin-top:14px}
+@media(max-width:720px){.fields{grid-template-columns:100%;gap:9px}#picker{padding:14px}#request{font-size:16px}.fields input,.fields select{font-size:16px}}
+$endif$
+</style>
+</head>
+<body id="top">
+<main>
+<header><nav aria-label="$if(english)$Contents$else$章节$endif$"><a href="$repo$">GitHub ↗</a>$table-of-contents$</nav></header>
+$body$
+<footer><a href="#top">$if(english)$Back to top$else$回到开头$endif$ ↑</a><a href="$source$">$if(english)$Markdown source$else$Markdown 源稿$endif$</a></footer>
+</main>
+$if(home)$
+<section id="picker" hidden aria-label="$if(english)$Installation prompt$else$生成安装指令$endif$">
+<div class="fields">
+<label>$if(english)$Source$else$安装来源$endif$<select id="origin">
+<option value="$repo$">GitHub · soniclr</option>
+<option value="">$if(english)$Current folder$else$当前仓库$endif$</option>
+<option value="custom">$if(english)$Other Git URL$else$其他 Git 地址$endif$</option>
+</select></label>
+<label>$if(english)$Install for$else$安装到$endif$<select id="target">
+<option value="">$if(english)$Current client$else$当前客户端$endif$</option>
+<option>Claude Code</option><option>Codex</option>
+<option>$if(english)$Claude Code and Codex$else$Claude Code 和 Codex$endif$</option>
+</select></label>
+<label>$if(english)$Skills$else$安装范围$endif$<select id="subset">
+<option value="all">$if(english)$All 39 skills$else$全部 39 项$endif$</option>
+<optgroup label="$if(english)$By category$else$按分类$endif$">
+<option value="doc">$if(english)$Project docs$else$文档$endif$</option>
+<option value="dev">$if(english)$Development$else$开发$endif$</option>
+<option value="test">$if(english)$Testing$else$测试$endif$</option>
+<option value="sdd">SDD</option>
+<option value="ai">$if(english)$AI evaluation$else$AI 评测$endif$</option>
+<option value="release">$if(english)$Release$else$生产发布$endif$</option>
+<option value="ops">$if(english)$Operations$else$持续运营$endif$</option>
+</optgroup>
+<optgroup label="$if(english)$Individual skills$else$单项技能$endif$">$options$</optgroup>
+</select></label>
+<label id="custom-source" hidden>$if(english)$Git URL without credentials$else$Git 地址（不含凭据）$endif$<input id="other-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository"></label>
+</div>
+<div id="request" aria-live="polite"></div>
+<div class="actions"><button id="copy" type="button">$if(english)$Copy prompt$else$复制安装指令$endif$</button><span id="feedback" role="status"></span></div>
+</section>
+<script src="scripts/prompt.js"></script>
+$endif$
+</body>
+</html>

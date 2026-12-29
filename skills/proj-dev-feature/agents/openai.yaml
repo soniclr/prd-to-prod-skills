@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 开发 · 功能开发"
+  short_description: "从真实入口实现需求，覆盖受影响的调用、用户行为和相邻回归"
+  default_prompt: "请用 $proj-dev-feature 在现有项目中实现这个功能，按实际影响运行检查并说明验证范围。"

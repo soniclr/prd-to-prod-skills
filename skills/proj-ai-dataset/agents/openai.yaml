@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · AI 评测 · 评测集设计与维护"
+  short_description: "从真实任务、用户反馈或合成问题构建去重、分组且可追溯的评测集"
+  default_prompt: "请用 $proj-ai-dataset 用这批脱敏反馈建一版评测集，分开日常问题和高风险反例，标明哪些预期需人工复核。"

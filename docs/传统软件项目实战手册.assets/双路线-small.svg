@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 376 439" width="376" height="439" xml:lang="zh-CN" font-family="PingFang SC, Microsoft YaHei, sans-serif"><title id="title">多门店调拨的两条交付路线</title><desc id="desc">先确认业务需求和目标。日常开发依据产品稿，SDD 依据规格和任务。两者都需软件测试和数据核对，再做验收、发布和持续运营。</desc>
+<rect x="0" y="0" width="376" height="439" rx="16" fill="#f1f5f7"/>
+<rect x="10" y="10" width="356" height="55" rx="10" fill="#132d40"/>
+<text x="188" y="44" font-size="17" fill="white" font-weight="650" text-anchor="middle">01 – 02　原始诉求与首期范围</text>
+<path d="M96 85v-10h184v10M188 65v10M96 295v10h184v-10M188 305v12" fill="none" stroke="#8aa4ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="10" y="85" width="174" height="210" rx="12" fill="#d6f1e7"/>
+<text x="97" y="118" font-size="19" fill="#046957" font-weight="700" text-anchor="middle">日常开发</text>
+<text x="24" y="157" font-size="13" fill="#046957" font-weight="630" text-anchor="start">03–05</text>
+<text x="122" y="157" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">产品稿与方案</text>
+<text x="24" y="194" font-size="13" fill="#046957" font-weight="630" text-anchor="start">06</text>
+<text x="122" y="194" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">按范围开发</text>
+<text x="24" y="231" font-size="13" fill="#046957" font-weight="630" text-anchor="start">07</text>
+<text x="122" y="231" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">直接修订</text>
+<text x="24" y="268" font-size="13" fill="#046957" font-weight="630" text-anchor="start">08–10</text>
+<text x="122" y="268" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">按清单验收</text>
+<circle cx="97" cy="85" r="5" stroke="#046957" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="97" cy="295" r="5" stroke="#046957" stroke-width="2.5" fill="#ffffff"/>
+<rect x="192" y="85" width="174" height="210" rx="12" fill="#fbe9d8"/>
+<text x="279" y="118" font-size="19" fill="#904416" font-weight="700" text-anchor="middle">SDD</text>
+<text x="206" y="157" font-size="13" fill="#904416" font-weight="630" text-anchor="start">03–05</text>
+<text x="304" y="157" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">规格与任务</text>
+<text x="206" y="194" font-size="13" fill="#904416" font-weight="630" text-anchor="start">06</text>
+<text x="304" y="194" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">按任务实施</text>
+<text x="206" y="231" font-size="13" fill="#904416" font-weight="630" text-anchor="start">07</text>
+<text x="304" y="231" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">追踪变更</text>
+<text x="206" y="268" font-size="13" fill="#904416" font-weight="630" text-anchor="start">08–10</text>
+<text x="304" y="268" font-size="15" fill="#132d40" font-weight="590" text-anchor="middle">先核验再验收</text>
+<circle cx="279" cy="85" r="5" stroke="#904416" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="279" cy="295" r="5" stroke="#904416" stroke-width="2.5" fill="#ffffff"/>
+<rect x="10" y="317" width="356" height="68" rx="10" fill="#132d40"/>
+<text x="188" y="344" font-size="17" fill="white" font-weight="650" text-anchor="middle">11 – 15　发布、接管与运营</text>
+<text x="188" y="370" font-size="15" fill="#cde3ea" font-weight="570" text-anchor="middle">两条路线都要验证权限和账实一致</text>
+<text x="188" y="416" font-size="15" fill="#315675" font-weight="570" text-anchor="middle">把门店反馈和差异单带回下一轮</text>
+</svg>

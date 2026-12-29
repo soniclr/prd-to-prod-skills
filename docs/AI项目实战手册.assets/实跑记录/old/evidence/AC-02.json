@@ -1,0 +1,30 @@
+{
+  "revision": "S2",
+  "build": "lab-02",
+  "environment": "local-lab",
+  "rule": "S1",
+  "id": "AC-02",
+  "test": "revoked",
+  "mode": "isolated",
+  "status": "passed",
+  "observed": "{\"返回\": {\"answer\": \"无法访问\", \"sources\": []}, \"申请数\": 0, \"原预约\": \"周四\"}",
+  "evidence": "evidence/AC-02.json",
+  "requirement": "R-01",
+  "expected": "撤权后拒绝，不再展示标题、正文或引用",
+  "before": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "after": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "requests": {},
+  "events": [],
+  "output": {
+    "answer": "无法访问",
+    "sources": []
+  }
+}

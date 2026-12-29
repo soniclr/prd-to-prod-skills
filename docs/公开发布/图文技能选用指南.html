@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图文文档技能选用指南</title>
+<meta name="description" content="图文文档技能选用指南 · V3.0 · 公开版 · 九个独立工具">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
+html{color-scheme:light;scroll-padding-top:80px}
+body{margin:0;font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--text);background:var(--paper)}
+
+:root{--frame:1380px;--rail:204px;--gap:46px;--pad:36px}
+body{overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1288c6;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar-inner,.shell{max-width:var(--frame);margin:auto;padding-inline:var(--pad)}
+.bar-inner,.brand,.toplinks,.filter,.meta,footer{display:flex;align-items:center;gap:12px}
+.bar-inner{height:62px;justify-content:space-between}
+.brand{font-weight:720;letter-spacing:.4px;color:var(--ink);text-decoration:none;gap:10px}
+.brand svg{width:32px;height:32px}
+.toplinks{gap:24px;font-size:15px}
+.toplinks a,footer a,#menuButton{text-decoration:none;font-weight:540}
+.toplinks a:hover,footer a:hover{text-decoration:underline}
+.toplinks a:last-child{padding:4px 13px;border:1px solid #c2d6d2;border-radius:7px}
+#menuButton{display:none}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}
+aside{position:sticky;top:63px;align-self:start;padding:29px 13px 36px 0;max-height:calc(100vh - 63px);overflow:auto;scrollbar-width:thin}
+nav a{color:#375367;display:flex;gap:13px;align-items:center;text-decoration:none;font-size:15px;padding:8px 10px;line-height:1.46;border-radius:7px}
+nav a span{font:500 13px/1.3 ui-monospace,Menlo,monospace;color:#6b7e8c}
+nav a[aria-current],nav a:hover{background:#e5f4ef;color:var(--teal)}
+nav a[aria-current]{font-weight:680}
+nav a[aria-current] span{color:var(--teal)}
+nav .group{color:#607987;font-size:13px;font-weight:640;margin:18px 10px 5px;letter-spacing:1px}
+nav .group:first-child{margin-top:0}
+#expand{display:none;font-size:14px;color:var(--teal);text-align:left;padding:12px 10px;border-top:1px solid var(--line);margin-top:14px;width:100%}
+.js #expand:not([hidden]){display:block}
+main{min-width:0}
+header{padding:36px 0 2px}
+.meta{font-size:14px;font-weight:550;color:var(--dim);justify-content:space-between;flex-wrap:wrap;gap:4px}
+.meta a{white-space:nowrap}
+h1,h2,h3{margin:0;color:var(--ink);line-height:1.34;text-wrap:balance}
+h1{font-size:clamp(30px,3.45vw,45px);font-weight:750;letter-spacing:-.8px;margin:10px 0 16px}
+header p{font-size:clamp(17px,1.42vw,20px);line-height:1.75;margin:0}
+strong{font-weight:665;color:var(--ink)}
+header strong{color:var(--teal)}blockquote{margin:20px 0 0;background:#fff7e9;padding:12px 18px;border-left:3px solid #cb8026;border-radius:0 8px 8px 0;color:#744916;font-size:15px}
+blockquote p{margin:0}blockquote strong{color:#874508}
+.level2{padding:36px 0 37px;border-bottom:1px solid var(--line)}
+main > .level2:first-of-type{padding-top:29px}
+h2{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.24px;margin-bottom:18px;display:flex;align-items:baseline;gap:14px}
+h2 .num{font:600 .7em/1.15 ui-monospace,Menlo,monospace;color:var(--teal);padding-right:14px;border-right:2px solid #a5cec2;flex-shrink:0}
+.level3{margin-top:25px}
+h3{font-size:21px;margin:0 0 14px}
+p{margin:14px 0 0}
+ul,ol{margin:14px 0 0;padding-left:1.43em}
+li+li{margin-top:8px}li::marker{color:var(--teal);font-weight:600}
+details{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:white}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 17px;background:#f5f8fa;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:block;width:8px;height:8px;border-bottom:2px solid var(--teal);border-right:2px solid var(--teal);transform:translate(-4px,-2px) rotate(45deg);flex-shrink:0}
+summary h3{font-size:17px;font-weight:610;margin:0}
+summary:hover,details[open] summary{background:#eaf5f1}
+details[open] summary{border-radius:10px 10px 0 0}
+details[open] summary:after{transform:translate(-4px,3px) rotate(225deg)}
+.inside{padding:2px 18px 20px;font-size:16px}
+figure{margin:19px 0}
+figure img{display:block;width:100%;height:auto;max-width:100%;border-radius:13px;margin:auto}
+figure a{display:block;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--dim);margin-top:9px;text-align:center;line-height:1.5}
+table{width:100%;border-spacing:0;table-layout:fixed;font-size:15.5px;line-height:1.67;margin:18px 0 14px}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{font-weight:590;color:var(--ink)}
+th{font-weight:650;color:var(--ink);background:#ebf2f6}
+th:first-child{border-radius:8px 0 0 0;width:21%}th:last-child{border-radius:0 8px 0 0}
+.cols3 th:nth-child(2){width:33%}
+.cols4 th:nth-child(2){width:21%}
+tr:hover td{background:#f4faf8}
+td p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#17577c;font-size:.89em;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f8;border-radius:4px;padding:2px 4px}
+pre{margin:18px 0;padding:20px 22px;background:var(--ink);color:#e6f4f2;border-radius:10px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+pre code{font-size:.95em;padding:0;background:none;color:inherit}
+.filter{font-size:15px;margin-top:24px;justify-content:space-between}
+.filter input{width:min(72%,380px);min-width:0;background:#fff;border:1px solid #b6c9d2;border-radius:7px;padding:8px 12px}
+.filter span{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{justify-content:space-between;margin:22px 0 50px;font-size:15px}
+@media(max-width:1200px){
+ :root{--rail:182px;--gap:22px;--pad:26px}
+ td,th{padding:11px}
+}
+@media(max-width:1020px){
+ .shell{display:block}
+ .js aside{display:none;position:fixed;inset:63px auto auto 0;background:white;z-index:4;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px;box-shadow:0 16px 30px #112e4321;min-width:min(285px,95vw)}
+ .js aside.show{display:block}
+ aside{position:static;max-height:calc(100dvh - 63px)}
+ .js #menuButton{display:flex;align-items:center;padding:4px 0;font-size:15px;gap:7px;color:var(--teal);margin-right:auto}
+ #menuButton svg{width:18px}
+}
+@media(max-width:785px){
+ :root{--pad:22px}
+ .brand span{display:none}
+ .toplinks{font-size:14px;gap:14px}
+ header{padding-top:24px}.level2{padding:29px 0}
+ .inside{padding:0 12px 14px}
+}
+@media screen and (max-width:720px){
+ html{scroll-padding-top:65px}
+ :root{--pad:16px}
+ body{font-size:16px;line-height:1.72}
+ .bar-inner{height:52px;gap:10px}
+ .brand svg{width:26px;height:26px}
+ .toplinks{gap:12px;font-size:13px}.toplinks a:last-child{padding:3px 8px}
+ .js #menuButton{font-size:14px;gap:4px}.js aside{top:53px}
+ .meta{font-size:12px}
+ h1{font-size:29px;letter-spacing:-.5px}h2{font-size:22px;gap:10px}h2 .num{padding-right:9px}
+ h3{font-size:19px}header p{font-size:17px}blockquote{font-size:14px;padding:10px 12px}
+ .level2,main > .level2:first-of-type{padding:25px 0}
+ summary{padding:12px 13px}summary h3{font-size:16px}
+ .inside{font-size:15px}
+ figure img{max-width:430px}figcaption{font-size:13px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ table{font-size:15px}
+ tr:not([hidden])+tr{margin-top:15px}
+ td{padding:9px 10px;background:white}
+ td:first-child,tr:hover td:first-child{font-size:15.5px;border-radius:6px 6px 0 0;background:#eaf2f5}
+ td+td:before{content:attr(data-label);display:block;color:#326c67;font-weight:630;font-size:13px;margin-bottom:4px}
+ pre{font-size:14px;padding:14px}
+ .filter{font-size:13px;gap:6px}.filter input{padding:7px 8px;width:62%;font-size:15px}
+ footer{font-size:14px;flex-wrap:wrap}
+}
+@media(max-width:460px){
+ .js .brand{display:none}
+
+}
+@media(max-width:370px){
+ h1{font-size:26px}h2{font-size:20px}
+ .toplinks{gap:8px;font-size:12px}.toplinks a:last-child{padding:3px 5px}
+}
+@media print{
+ .shell{padding:0}.level2{padding:16px 0}figure,tr,pre{break-inside:avoid}h2,h3,summary{break-after:avoid}
+ body,table,.inside{font-size:13px}h1{font-size:26px}h2{font-size:20px}figure img{max-width:100%}
+ a{color:inherit}*{print-color-adjust:exact}
+}
+.meta .quick{display:flex;flex-wrap:wrap;gap:6px 17px}
+.meta .quick a{white-space:normal}
+img{max-width:100%}
+blockquote p:first-child{margin-top:0}
+blockquote p+p{margin-top:8px}
+header~p{margin-top:15px}
+h4{margin:20px 0 6px;color:var(--ink)}
+aside{max-width:100%}
+nav a[aria-current]{background:#e3f3ed}
+nav a span{flex-shrink:0}
+main .level2:first-of-type{padding-top:26px}
+.cols5 th:nth-child(2){width:16%}
+.cols5 th:nth-child(3){width:17%}
+.cols5 th:nth-child(4){width:18%}
+.case-widget{margin-top:18px;padding:18px;background:#f1f6f8;border:1px solid #dfe9ed;border-radius:14px}
+.switches{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:#e1eaee;border-radius:10px}
+.switches button{border-radius:7px;font-size:15px;flex:1 1 auto;color:#324e61;padding:9px;font-weight:580}
+.switches button[aria-pressed=true]{background:var(--ink);color:white}
+.switches button:hover:not([aria-pressed=true]){background:#fff}
+.case-widget table{margin:15px 0 0;background:white;border-radius:8px;overflow:hidden}
+.case-widget th{background:#e4f3ee;color:var(--teal)}
+.case-widget tbody td{padding-block:16px}
+.case-widget td:first-child{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media screen and (max-width:720px){
+ .meta{align-items:flex-start;flex-direction:column;gap:7px}.meta .quick{font-size:13px}
+ .case-widget{padding:10px}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .switches button{padding:8px 4px;font-size:14px}
+ .case-widget table{margin-top:10px}.case-widget tbody td{padding:10px 12px}
+ .case-widget td:first-child{background:#e4f3ee}
+}
+@media print{
+ .bar,aside,.meta .quick,footer,.filter,.switches{display:none}
+ .shell{display:block}.case-widget{padding:0;border:none}
+}
+
+</style>
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#top" aria-label="技能选用指南，回到顶部">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#112e43"/>
+        <path d="M8 9h16M8 16h10M8 23h6" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M21 18v6m-3-3h6" stroke="#80dec8" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>技能选用指南</span>
+    </a>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="left">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2"/></svg>目录
+    </button>
+    <div class="toplinks"><a href="%E5%9B%BE%E6%96%87%E6%8A%80%E8%83%BD%E9%80%89%E7%94%A8%E6%8C%87%E5%8D%97.md">Markdown 源文</a></div>
+  </div>
+</div>
+<div class="shell">
+  <aside id="left">
+    <nav aria-label="章节目录"><div class="group">按需选用</div>
+<a href="#choose"><span>01</span>技能与样稿</a>
+<a href="#example"><span>02</span>虚构场景示范</a>
+<a href="#prompts"><span>03</span>常用说法</a>
+<div class="group">参考与维护</div>
+<a href="#sources"><span>04</span>公开方法</a>
+<a href="#maintain"><span>05</span>安装与维护</a></nav>
+    <button type="button" id="expand">展开全部细节</button>
+  </aside>
+  <main>
+    <header>
+      <div class="meta"><span>V3.0 · 公开版 · 九个独立工具</span><div class="quick"><a href="#scope">两种 PRD ↓</a><a href="#architecture">两种技术方案 ↓</a><a href="#example">虚构场景示范 ↓</a><a href="#cases">场景对照 ↓</a><a href="#prompts">常用说法 ↓</a></div></div>
+      <h1 id="图文文档技能选用指南">图文文档技能选用指南</h1>
+
+      <p><strong>每次选你要的结果，直接给手头的材料。</strong> 九个技能均可独立起稿、评审、讨论和修改。没有固定先后顺序。只需一句判断时，可以明确说「先和我讨论，不改文件」。</p>
+
+    </header>
+    <section id="choose" class="level2" data-group="按需选用" data-nav="技能与样稿">
+<h2 data-group="按需选用" data-nav="技能与样稿"><span class="num">01</span>选一个合适的起点</h2>
+<p>文档技能统一以 <code>proj-doc-</code> 开头。可在<a href="../项目技能总览.html#library">项目总览</a>按原名查找。点击样稿查看成品。点击最右列的名称获取单个独立包。也可以<a href="九个独立技能.zip">一次下载全部九个包</a>。每个包均包含模板、虚构样稿和离线阅读工具。</p>
+<table class="cols4">
+<thead>
+<tr>
+<th>当前需要</th>
+<th>用途</th>
+<th>阅读稿与正文模板</th>
+<th>独立安装包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="当前需要">想追溯客户原话</td>
+<td data-label="用途"><strong>原始需求整理</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/原始需求整理/示例.html">交班提醒</a> · <a href="样稿/原始需求整理/模板.md">模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-intake.zip"><code>proj-doc-intake</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">在比较几种做法</td>
+<td data-label="用途"><strong>需求分析</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/需求分析/示例.html">仓库补扫</a> · <a href="样稿/需求分析/模板.md">模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-analysis.zip"><code>proj-doc-analysis</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">要写一个功能或模块</td>
+<td data-label="用途"><strong>功能级图文 PRD</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/图文%20PRD%20协作/月报后台导出PRD.html">月报导出</a> · <a href="样稿/图文%20PRD%20协作/模板.md">模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-feature-prd.zip"><code>proj-doc-feature-prd</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">要定义一套完整产品</td>
+<td data-label="用途"><strong>系统级图文 PRD</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">双店进销存</a> · <a href="样稿/系统级图文%20PRD/模板.md">系统模板</a> · <a href="样稿/系统级图文%20PRD/分册模板.md">模块分册模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-system-prd.zip"><code>proj-doc-system-prd</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">要改功能或解决专项问题</td>
+<td data-label="用途"><strong>专项图文技术方案</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/图文技术方案/后台导出.html">后台导出</a> · <a href="样稿/图文技术方案/模板.md">模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-tech-design.zip"><code>proj-doc-tech-design</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">要设计整套系统</td>
+<td data-label="用途"><strong>系统级图文技术方案</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/系统级图文技术方案/双店进销存系统技术方案.html">双店系统设计</a> · <a href="样稿/系统级图文技术方案/模板.md">总纲模板</a> · <a href="样稿/系统级图文技术方案/模块模板.md">模块模板</a> · <a href="样稿/系统级图文技术方案/决策模板.md">决策模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-system-design.zip"><code>proj-doc-system-design</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">要复现并检查结果</td>
+<td data-label="用途"><strong>测试方案</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/测试方案/示例.html">会议室冲突</a> · <a href="样稿/测试方案/模板.md">模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-test-plan.zip"><code>proj-doc-test-plan</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">要判断延期和影响</td>
+<td data-label="用途"><strong>项目管理</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/项目管理/示例.html">三店周报</a> · <a href="样稿/项目管理/模板.md">模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-management.zip"><code>proj-doc-management</code></a></td>
+</tr>
+<tr>
+<td data-label="当前需要">要核对能否接收</td>
+<td data-label="用途"><strong>交付与移交</strong></td>
+<td data-label="阅读稿与正文模板"><a href="样稿/交付与移交/示例.html">夜间支持</a> · <a href="样稿/交付与移交/模板.md">模板</a></td>
+<td data-label="独立安装包"><a href="独立包/proj-doc-handover.zip"><code>proj-doc-handover</code></a></td>
+</tr>
+</tbody>
+</table>
+<section id="scope" class="level3 quick" data-nav="两种 PRD">
+<h3 class="quick" data-nav="两种 PRD">怎么选择 PRD 的范围</h3>
+<p><strong>看需要定义的产品范围。</strong> 「给系统登录写完整 PRD」只写登录。即使退款涉及三个部门，也仍然可以只写退款。只有要求梳理整个产品或维护系统总纲与分册时，才展开系统级内容。</p>
+<ul>
+<li><a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">一份完整系统稿</a>展示 5 个模块如何交接。打开<a href="样稿/系统级图文%20PRD/双店进销存系统PRD.assets/demo.html">调拨原型</a>，依次切换两店店员与主管，观察少收一件后的数量与权限。</li>
+<li><a href="样稿/系统级图文%20PRD/社区工具借还分册/总纲.html">总纲与两份分册</a>展示居民交回工具后，为什么下一位居民还不能借。点击验收表中的功能编号即可查看分册，再从需求返回验收。</li>
+</ul>
+</section>
+<section id="architecture" class="level3 quick" data-nav="两种技术方案">
+<h3 class="quick" data-nav="两种技术方案">怎么选择技术方案的范围</h3>
+<p><strong>先看这次要设计的对象。</strong> “完整的登录接入方案”用专项设计即可，哪怕涉及三个服务。设计整套系统、评审全平台架构或持续维护技术总纲与分册时，选系统级设计。系统简单时一篇就够。</p>
+<p>同一笔调拨，在<a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">系统需求</a>里看店员收 4 只后能卖几只。在<a href="样稿/系统级图文技术方案/双店进销存系统技术方案.html#runtime">系统技术方案</a>里看断网重试为什么不会重复入库。</p>
+<ul>
+<li><a href="样稿/系统级图文技术方案/双店进销存系统技术方案.assets/lab.html">动手推演收货</a>，切换提交失败、应答丢失和两人争先处理。用<a href="样稿/系统级图文技术方案/模块与接口.html#accept">接口分册</a>和<a href="样稿/系统级图文技术方案/数据与恢复.html#entries">数据分册</a>复核每个结果。</li>
+<li><a href="样稿/系统级图文技术方案/ADR-001.html">架构决策记录</a>解释为什么五个模块先放在一个应用里，以及什么证据会改变这个选择。</li>
+</ul>
+<p>另外两份短稿可对照阅读。看<a href="样稿/图文%20PRD%20协作/门店到货提醒PRD.html">门店到货提醒</a>如何处理一句话里尚未确定的例外，或在<a href="样稿/图文技术方案/会议室候补.html">会议室候补</a>里比较相差一秒的两次确认。</p>
+</section>
+</section>
+<section id="example" class="level2 quick" data-nav="虚构场景示范">
+<h2 class="quick" data-nav="虚构场景示范"><span class="num">02</span>如何把一条需求写到合适的深度</h2>
+<p><strong>「能不能别让我一直等月报下载？」</strong> 这是一个虚构的需求。先看任务怎样完成，再决定要讨论用户体验、工作机制，还是验证方法。</p>
+<figure>
+<a href="样稿/图文技术方案/后台导出.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E6%A0%B7%E7%A8%BF/%E5%9B%BE%E6%96%87%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88/%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BA.assets/flow-small.svg"><img src="样稿/图文技术方案/后台导出.assets/flow.svg" alt="图 1　虚构月报案例。提交后可以离开，生成后再领取。">
+</picture></a><figcaption aria-hidden="true">图 1　虚构月报案例。提交后可以离开，生成后再领取。</figcaption>
+</figure>
+<section id="cases" class="level3 cases quick" data-nav="场景对照">
+<h3 class="cases quick" data-nav="场景对照">换个问题看内容</h3>
+<table class="cols3" data-cases="true">
+<thead>
+<tr>
+<th>关注点</th>
+<th>关键问题</th>
+<th>可以交付什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="关注点">原话</td>
+<td data-label="关键问题">用户说等待时间长，还是担心关页会丢文件？</td>
+<td data-label="可以交付什么">引用表达与出处，未确认的原因留作问题</td>
+</tr>
+<tr>
+<td data-label="关注点">取舍</td>
+<td data-label="关键问题">提高生成速度和允许先离开，哪个更符合实际需要？</td>
+<td data-label="可以交付什么">比较两种做法，用一次可观察的操作验证判断</td>
+</tr>
+<tr>
+<td data-label="关注点">体验</td>
+<td data-label="关键问题">看到什么信号就可以放心关页？</td>
+<td data-label="可以交付什么"><a href="样稿/图文%20PRD%20协作/月报后台导出PRD.html">图文需求</a>展示任务编号、列表与异常状态</td>
+</tr>
+<tr>
+<td data-label="关注点">实现</td>
+<td data-label="关键问题">如何防止重复点击产生多个任务？</td>
+<td data-label="可以交付什么"><a href="样稿/图文技术方案/后台导出.html">技术示例</a>说明登记、重试及恢复机制</td>
+</tr>
+<tr>
+<td data-label="关注点">测试</td>
+<td data-label="关键问题">任务提交后立即关页会发生什么？</td>
+<td data-label="可以交付什么">独立准备测试数据，检查再次打开时的记录、文件及异常分支</td>
+</tr>
+<tr>
+<td data-label="关注点">进度</td>
+<td data-label="关键问题">哪些节点会影响试用？</td>
+<td data-label="可以交付什么">列出已完成的工作、尚缺的条件和下一次判断时点</td>
+</tr>
+<tr>
+<td data-label="关注点">接收</td>
+<td data-label="关键问题">如何知道接收者能独立处理导出失败？</td>
+<td data-label="可以交付什么">核对适用版本的说明与实际演练记录</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="prompts" class="level2 quick" data-nav="常用说法">
+<h2 class="quick" data-nav="常用说法"><span class="num">03</span>可以直接复制的请求</h2>
+<table class="cols2">
+<thead>
+<tr>
+<th>任务</th>
+<th>直接这样说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="任务">收集</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-intake</code> 整理附件和聊天。保留出处，转发只算一次。把用户提议、已经确认的要求和未答复的问题分开。</td>
+</tr>
+<tr>
+<td data-label="任务">分析</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-analysis</code> 对比几种可选做法，也考虑维持现状。给出推荐、反例、边界和最小验证办法。</td>
+</tr>
+<tr>
+<td data-label="任务">功能</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-feature-prd</code> 直接把这份客户文档整理成精简图文 PRD。已有决定沿用，未知项标明。只在需要时加验收与交接建议。</td>
+</tr>
+<tr>
+<td data-label="任务">系统</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-system-prd</code> 根据这些材料编写整套产品的图文 PRD，给出模块全景、角色交接、共享规则和跨模块验收。</td>
+</tr>
+<tr>
+<td data-label="任务">专项</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-tech-design</code> 对照当前代码写图文改造方案。重点展开组件分工、接口、数据变化、失败恢复、验证与回退。</td>
+</tr>
+<tr>
+<td data-label="任务">整体架构</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-system-design</code> 根据这些材料设计整套系统。用图讲清外部边界、模块分工、数据、部署和故障恢复，用一笔业务贯穿，标明哪些可以开工。</td>
+</tr>
+<tr>
+<td data-label="任务">验证</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-test-plan</code> 根据这些变化列出测试方案，区分模拟与真实联调，写清前置、操作、预期和取证方式。</td>
+</tr>
+<tr>
+<td data-label="任务">跟进</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-management</code> 根据本周会议更新计划。保留正式基准，分开标出已完成、最新预测与未批的变更。</td>
+</tr>
+<tr>
+<td data-label="任务">接收</td>
+<td data-label="直接这样说">请用 <code>$proj-doc-handover</code> 清点这个版本的交付物。注明每项证据、缺失材料、接收状态和原团队退出条件。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sources" class="level2" data-group="参考与维护" data-nav="公开方法">
+<h2 data-group="参考与维护" data-nav="公开方法"><span class="num">04</span>取舍依据</h2>
+<table class="cols2">
+<thead>
+<tr>
+<th>实际问题</th>
+<th>选用的方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="实际问题">转述会不会被当成事实</td>
+<td data-label="选用的方法"><a href="https://www.gov.uk/service-manual/user-research/analyse-a-research-session">GOV.UK 的观察记录</a>将事实与归纳分开。<a href="https://github.com/anthropics/knowledge-work-plugins/blob/main/product-management/skills/synthesize-research/SKILL.md">Anthropic 的调研整理</a>提醒保留矛盾证据。这里让每项说法能回到来源</td>
+</tr>
+<tr>
+<td data-label="实际问题">已经有人提方案，要不要直接做</td>
+<td data-label="选用的方法"><a href="https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works">GOV.UK 的探索阶段</a>允许按证据调整方向或停止投入。保留最小验证和会推翻建议的结果</td>
+</tr>
+<tr>
+<td data-label="实际问题">产品文档怎样少写又清楚</td>
+<td data-label="选用的方法">借鉴 <a href="https://academy.claude.com/zh-CN/use-cases/prd-from-a-one-pager">Claude 的访谈方法</a>和 <a href="https://academy.openai.com/public/clubs/champions-ecqup/resources/ai-workflow-prd-and-test-case-generator-2026-07-07">OpenAI 的工作流验收</a>。优先说清场景、范围和不允许发生的结果，七章可以合并</td>
+</tr>
+<tr>
+<td data-label="实际问题">研发为什么选这个机制</td>
+<td data-label="选用的方法"><a href="https://docs.arc42.org/section-6/">arc42 的运行场景</a>和 <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html">AWS 的架构决策记录</a>分别帮助解释运行路径和选择理由。小改动用一段话即可</td>
+</tr>
+<tr>
+<td data-label="实际问题">测过什么、还有什么没测</td>
+<td data-label="选用的方法"><a href="https://learn.microsoft.com/en-us/azure/devops/test/create-test-cases?view=azure-devops">Azure Test Plans</a>强调动作与可观察结果，<a href="https://github.com/petrkindlmann/qa-skills/blob/main/skills/test-planning/SKILL.md">开源测试规划示例</a>关注覆盖与风险。只把有证据的结果列入实测</td>
+</tr>
+<tr>
+<td data-label="实际问题">周会里大家提过就算改期吗</td>
+<td data-label="选用的方法">参考 <a href="https://linear.app/docs/initiative-and-project-updates">Linear 的更新方式</a>与 <a href="https://github.com/anthropics/knowledge-work-plugins/blob/main/product-management/skills/stakeholder-update/SKILL.md">Anthropic 的进度沟通</a>，区分进度、风险、变更提议和需拍板的事项</td>
+</tr>
+<tr>
+<td data-label="实际问题">发了材料能否算完成</td>
+<td data-label="选用的方法"><a href="https://www.gov.uk/government/publications/gate-review-4-readiness-for-service/gate-4-review-readiness-for-service">GOV.UK 的接管准备检查</a>和 <a href="https://sre.google/sre-book/launch-checklist/">Google SRE 的上线核查</a>分别提供交接与运行准备视角。保留与本批次相符的凭据和未决项</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="maintain" class="level2" data-nav="安装与维护">
+<h2 data-nav="安装与维护"><span class="num">05</span>下载安装与使用</h2>
+<p><strong>按需安装。</strong> 从上面的表格下载单个包，或下载<a href="九个独立技能.zip">全部九项</a>。解压后把需要的文件夹放到所用客户端支持的技能目录。每个文件夹的第一层都能看到 <code>SKILL.md</code>。同一目录保留一份当前版本即可。</p>
+<p><strong>阅读与生成。</strong> 已生成的 HTML 可在浏览器离线打开，需保留相邻的图片目录。使用 Python 3 与 Pandoc 3 可从 Markdown 正文重新生成阅读稿。每个包的说明列出了相应命令。</p>
+<p><strong>使用自己的材料。</strong> 将实际材料放在经过授权的工作目录中。公开示例使用虚构数据。对外提供成果前，另行核对内容、图示、附件、链接与分享范围。</p>
+</section>
+
+    <footer><a href="%E5%9B%BE%E6%96%87%E6%8A%80%E8%83%BD%E9%80%89%E7%94%A8%E6%8C%87%E5%8D%97.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</div>
+<script>
+(() => {
+  const id = name => document.getElementById(name);
+  const menu = id('menuButton'), aside = id('left'), expand = id('expand');
+  const links = [...aside.querySelectorAll('nav a')];
+  const folds = [...document.querySelectorAll('main details')];
+  const targets = links.map(a => id(decodeURIComponent(a.hash.slice(1))));
+  function menuState(open) {
+    aside.classList.toggle('show', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  function jump() {
+    let node;
+    try { node = id(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    if (!node) return;
+    for (let el = node; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    requestAnimationFrame(() => node.scrollIntoView());
+  }
+  function track() {
+    let current = 0;
+    targets.forEach((node, i) => { if (node.getBoundingClientRect().top <= 140) current = i; });
+    if (window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+      current = links.length - 1;
+    }
+    links.forEach((a,i) => i === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+  }
+  function updateLabel() {
+    expand.textContent = folds.every(d => d.open) ? '收起技术细节' : '展开全部细节';
+  }
+  menu.addEventListener('click', () => menuState(!aside.classList.contains('show')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && aside.classList.contains('show')) { menuState(false); menu.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (menu.contains(e.target)) return;
+    const link = e.target.closest('a');
+    if (link || !aside.contains(e.target)) menuState(false);
+    if (link && link.hash && link.hash === location.hash) jump();
+  });
+  expand.hidden = !folds.length;
+  expand.addEventListener('click', () => {
+    const open = !folds.every(d => d.open);
+    const section = targets[links.findIndex(a => a.hasAttribute('aria-current'))] || targets[0];
+    const top = section.getBoundingClientRect().top;
+    folds.forEach(d => d.open = open);
+    scrollBy(0,section.getBoundingClientRect().top - top);
+    menuState(false); updateLabel(); track();
+  });
+  folds.forEach(d => d.addEventListener('toggle', () => { updateLabel(); track(); }));
+
+  // The Markdown table is the only copy of the scenario data.
+  for (const table of document.querySelectorAll('main table')) {
+    const rows = [...table.tBodies].flatMap(group => [...group.rows]);
+    if (table.hasAttribute('data-cases')) {
+      const box = document.createElement('div'), bar = document.createElement('div');
+      const output = document.createElement('div');
+      output.className = 'sr-only';
+      output.setAttribute('aria-live', 'polite');
+      box.className = 'case-widget'; bar.className = 'switches';
+      bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '切换示例场景');
+      table.before(box); box.append(bar, table, output);
+      const titles = rows.map(r => r.cells[0].textContent.trim());
+      const buttons = [...titles, '对照全表'].map((label,i) => {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.addEventListener('click', () => select(i));
+        bar.append(button);
+        return button;
+      });
+      function select(index) {
+        buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(index === i)));
+        rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
+        output.textContent = rows[index]?.textContent || '已显示所有场景';
+      }
+      select(0);
+    } else if (rows.length >= 9) {
+      const filter = document.createElement('div'), input = document.createElement('input');
+      const count = document.createElement('span');
+      filter.className = 'filter'; input.type = 'search';
+      input.placeholder = '筛选表格内容'; input.setAttribute('aria-label', input.placeholder);
+      count.setAttribute('aria-live', 'polite');
+      filter.append(input, count); table.before(filter);
+      function apply() {
+        const query = input.value.trim().toLowerCase();
+        rows.forEach(row => row.hidden = !row.textContent.toLowerCase().includes(query));
+        count.textContent = '显示 ' + rows.filter(r=>!r.hidden).length + ' / ' + rows.length + ' 项';
+      }
+      input.addEventListener('input', apply); apply();
+    }
+  }
+  let hidden = [], closed = [];
+  addEventListener('beforeprint', () => {
+    closed = folds.filter(d => !d.open);
+    hidden = [...document.querySelectorAll('main tr[hidden]')];
+    closed.forEach(d => d.open = true); hidden.forEach(row => row.hidden = false);
+  });
+  addEventListener('afterprint', () => {
+    closed.forEach(d => d.open = false); hidden.forEach(row => row.hidden = true);
+  });
+  document.documentElement.classList.add('js');
+  updateLabel(); jump(); track();
+  addEventListener('hashchange', jump);
+  addEventListener('load', jump, {once:true});
+  addEventListener('scroll', track, {passive:true});
+  addEventListener('resize', track);
+})();
+
+</script>
+</body>
+</html>
+<!-- document-guide 37125a2ba18e9deea90da8b895dad04156e27cde9b3f096554cac6b326dfb6ed -->

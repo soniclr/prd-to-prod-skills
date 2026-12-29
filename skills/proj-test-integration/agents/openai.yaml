@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 测试 · 集成测试"
+  short_description: "验证组件间的接口契约、数据读写和消息传递，标明实际接通的环节"
+  default_prompt: "请用 $proj-test-integration 验证这两个组件如何传递和处理数据，核对双方实际结果并标明模拟范围。"

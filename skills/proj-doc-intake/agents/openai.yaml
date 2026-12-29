@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 原始需求整理"
+  short_description: "从客户原文、截图和会议记录整理有出处的诉求、冲突与待核实事项"
+  default_prompt: "请用 $proj-doc-intake 按来源梳理这些原始材料，保留原意和冲突，区分最新决定与疑问。"

@@ -1,0 +1,41 @@
+{
+  "revision": "S2",
+  "build": "lab-02",
+  "environment": "local-lab",
+  "rule": "S2",
+  "id": "AC-05",
+  "test": "owner",
+  "mode": "isolated",
+  "status": "passed",
+  "observed": "{\"返回\": {\"拒绝检查\": [\"拒绝\", \"拒绝\"], \"申请号\": \"Q-17\"}, \"申请数\": 1, \"原预约\": \"周四\"}",
+  "evidence": "evidence/AC-05.json",
+  "requirement": "R-03",
+  "expected": "本人明确确认后创建一条申请，返回申请号，原预约不变",
+  "before": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "after": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "requests": {
+    "OP-7": {
+      "id": "Q-17",
+      "day": "周五"
+    }
+  },
+  "events": [
+    "S2 签发确认卡",
+    "写入申请"
+  ],
+  "output": {
+    "拒绝检查": [
+      "拒绝",
+      "拒绝"
+    ],
+    "申请号": "Q-17"
+  }
+}

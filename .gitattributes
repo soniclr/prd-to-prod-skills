@@ -1,0 +1,4 @@
+# Preserve offline fixtures and distribution packages byte for byte.
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol
+*.zip binary

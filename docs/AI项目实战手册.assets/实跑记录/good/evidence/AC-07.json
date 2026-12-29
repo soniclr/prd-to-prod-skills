@@ -1,0 +1,41 @@
+{
+  "revision": "S2",
+  "build": "lab-02",
+  "environment": "local-lab",
+  "rule": "S2",
+  "id": "AC-07",
+  "test": "before_limit",
+  "mode": "isolated",
+  "status": "passed",
+  "observed": "{\"返回\": {\"秒\": 299, \"旧卡\": \"Q-17\", \"本轮签发卡\": \"Q-17\", \"本轮签发卡申请数\": 1, \"本轮签发卡原预约\": \"周四\"}, \"申请数\": 1, \"原预约\": \"周四\"}",
+  "evidence": "evidence/AC-07.json",
+  "requirement": "R-04",
+  "expected": "旧卡及本轮签发卡第 299 秒可提交",
+  "before": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "after": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "requests": {
+    "OP-7": {
+      "id": "Q-17",
+      "day": "周五"
+    }
+  },
+  "events": [
+    "S1 签发确认卡",
+    "写入申请"
+  ],
+  "output": {
+    "秒": 299,
+    "旧卡": "Q-17",
+    "本轮签发卡": "Q-17",
+    "本轮签发卡申请数": 1,
+    "本轮签发卡原预约": "周四"
+  }
+}

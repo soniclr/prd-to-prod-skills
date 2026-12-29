@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="528" viewBox="0 0 390 528" role="img" aria-labelledby="t d" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="t">七组技能与日常选择</title><desc id="d">文档 9、开发 6、测试 7、生产发布 3、持续运营 5。额外按需选择 AI 评测 4 项和规格驱动 5 项。运营反馈可回到需求和评测集。</desc>
+<rect x="0" y="0" width="390" height="528" rx="16" fill="#f3f7f9"/>
+<rect x="12" y="12" width="366" height="53" rx="10" fill="#fff"/>
+<text x="26" y="45" font-size="17" font-weight="650" fill="#112e43" text-anchor="start">文档</text>
+<text x="105" y="45" font-size="15" font-weight="550" fill="#112e43" text-anchor="start">9 项</text>
+<text x="161" y="45" font-size="16" font-weight="550" fill="#112e43" text-anchor="start">定义范围与验收</text>
+<rect x="12" y="71" width="366" height="53" rx="10" fill="#fff"/>
+<text x="26" y="104" font-size="17" font-weight="650" fill="#112e43" text-anchor="start">开发</text>
+<text x="105" y="104" font-size="15" font-weight="550" fill="#112e43" text-anchor="start">6 项</text>
+<text x="161" y="104" font-size="16" font-weight="550" fill="#112e43" text-anchor="start">实现或修复行为</text>
+<rect x="12" y="130" width="366" height="53" rx="10" fill="#fff"/>
+<text x="26" y="163" font-size="17" font-weight="650" fill="#112e43" text-anchor="start">测试</text>
+<text x="105" y="163" font-size="15" font-weight="550" fill="#112e43" text-anchor="start">7 项</text>
+<text x="161" y="163" font-size="16" font-weight="550" fill="#112e43" text-anchor="start">验证约定结果</text>
+<rect x="12" y="189" width="366" height="53" rx="10" fill="#d9f1e9"/>
+<text x="26" y="222" font-size="17" font-weight="650" fill="#006958" text-anchor="start">生产发布</text>
+<text x="105" y="222" font-size="15" font-weight="550" fill="#006958" text-anchor="start">3 项</text>
+<text x="161" y="222" font-size="16" font-weight="550" fill="#112e43" text-anchor="start">评审、放量、回退</text>
+<rect x="12" y="248" width="366" height="53" rx="10" fill="#d9f1e9"/>
+<text x="26" y="281" font-size="17" font-weight="650" fill="#006958" text-anchor="start">持续运营</text>
+<text x="105" y="281" font-size="15" font-weight="550" fill="#006958" text-anchor="start">5 项</text>
+<text x="161" y="281" font-size="16" font-weight="550" fill="#112e43" text-anchor="start">监控、响应、改进</text>
+<text x="195" y="331" font-size="15" font-weight="620" fill="#006958" text-anchor="middle">线上反馈用于改进需求、修复和回归样本</text>
+<rect x="12" y="347" width="366" height="78" rx="9" fill="#e1edf6"/>
+<text x="25" y="377" font-size="17" font-weight="650" fill="#19557f" text-anchor="start">AI 评测  ·  4 项</text>
+<text x="359" y="376" font-size="16" font-weight="550" fill="#19557f" text-anchor="end">proj-ai-*</text>
+<text x="25" y="405" font-size="16" font-weight="550" fill="#112e43" text-anchor="start">建样本 · 比回答 · 查引用 · 验动作</text>
+<rect x="12" y="432" width="366" height="78" rx="9" fill="#e3eaef"/>
+<text x="25" y="462" font-size="17" font-weight="650" fill="#112e43" text-anchor="start">规格驱动  ·  5 项</text>
+<text x="359" y="461" font-size="16" font-weight="550" fill="#112e43" text-anchor="end">proj-sdd-*</text>
+<text x="25" y="490" font-size="16" font-weight="550" fill="#112e43" text-anchor="start">规格 · 计划 · 实施 · 验证 · 变更</text>
+</svg>

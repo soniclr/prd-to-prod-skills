@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="448" viewBox="0 0 1100 448" role="img" aria-labelledby="title desc" font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">陈工的「我的导出」页面示例</title>
+<desc id="desc">任务 E-018 已提交，陈工可以关闭页面。11 月月报 E-017 已生成，可以下载。10 月月报 E-018 生成中，下载按钮不可用。9 月月报 E-019 生成失败，可以重新提交。</desc>
+<rect x="0.5" y="0.5" width="1099" height="447" rx="14" fill="#ffffff" stroke="#c9dae3"/>
+<rect x="0" y="0" width="1100" height="72" rx="14" fill="#112e43"/><rect x="0" y="36.0" width="1100" height="36.0" rx="0" fill="#112e43"/><g transform="translate(33.0 23.0) scale(1.0833)"><path d="M3 8h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1h5l4 4M12 10v7m-3-3 3 3 3-3" stroke="#adf0df" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="72" y="44.165" font-size="23" font-weight="670" text-anchor="start" fill="#ffffff">我的导出</text><circle cx="1007" cy="36.0" r="15" fill="#284c5e"/><g transform="translate(997.0 26.0) scale(0.8333)"><path d="M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M5 20a7 6 0 0 1 14 0" stroke="#adf0df" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1066" y="42.0" font-size="17" font-weight="570" text-anchor="end" fill="#ffffff">陈工</text>
+<rect x="28" y="94" width="1044" height="54" rx="9" fill="#e2f5ef" stroke="#c6e7dd"/>
+<g transform="translate(45.5 109.5) scale(0.9583)"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6" stroke="#006958" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="81" y="127" font-size="18" font-weight="650" text-anchor="start" fill="#006958">任务 E-018 已提交。</text>
+<text x="264" y="127" font-size="17" font-weight="500" text-anchor="start" fill="#305e55">现在可以关闭页面，稍后回到这里下载。</text>
+<rect x="28" y="168" width="1044" height="255" rx="11" fill="#f2f6f8"/>
+<rect x="28" y="196" width="1044" height="28" rx="0" fill="#f2f6f8"/>
+<rect x="28" y="217" width="1044" height="204" rx="0" fill="#ffffff"/>
+<text x="55" y="199" font-size="16" font-weight="600" text-anchor="start" fill="#526d7d">任务编号</text>
+<text x="277" y="199" font-size="16" font-weight="600" text-anchor="start" fill="#526d7d">报表名称</text>
+<text x="594" y="199" font-size="16" font-weight="600" text-anchor="start" fill="#526d7d">状态</text>
+<text x="904" y="199" font-size="16" font-weight="600" text-anchor="start" fill="#526d7d">操作</text>
+<path d="M29 217h1042" stroke="#d7e3e9" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="257" font-size="18" font-weight="560" text-anchor="start" fill="#324e61" font-family="SFMono-Regular, Menlo, Consolas, monospace">E-017</text>
+<rect x="277" y="233" width="36" height="36" rx="8" fill="#e9f1f7"/>
+<g transform="translate(284.0 240.0) scale(0.9167)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 18v-4m4 4v-7m4 7v-3" stroke="#1d5885" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="326" y="257" font-size="18" font-weight="630" text-anchor="start" fill="#112e43">11 月月报</text>
+<rect x="594" y="236" width="92" height="30" rx="15" fill="#d9f3e9"/><g transform="translate(604.0 242.0) scale(0.75)"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6" stroke="#006958" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="627" y="256.5" font-size="16" font-weight="600" text-anchor="start" fill="#006958">已生成</text>
+<rect x="904" y="232.0" width="132" height="38" rx="8" fill="#006958"/><g transform="translate(941.5 241.5) scale(0.7917)"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5" stroke="#ffffff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="967.0" y="256.5" font-size="16" font-weight="600" text-anchor="start" fill="#ffffff">下载</text>
+<path d="M29 286h1042" stroke="#d7e3e9" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="326" font-size="18" font-weight="560" text-anchor="start" fill="#324e61" font-family="SFMono-Regular, Menlo, Consolas, monospace">E-018</text>
+<rect x="277" y="302" width="36" height="36" rx="8" fill="#e9f1f7"/>
+<g transform="translate(284.0 309.0) scale(0.9167)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 18v-4m4 4v-7m4 7v-3" stroke="#1d5885" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="326" y="326" font-size="18" font-weight="630" text-anchor="start" fill="#112e43">10 月月报</text>
+<rect x="594" y="305" width="92" height="30" rx="15" fill="#fff1de"/><g transform="translate(604.0 311.0) scale(0.75)"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6.5v5.5l4 2.5" stroke="#92500a" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="627" y="325.5" font-size="16" font-weight="600" text-anchor="start" fill="#92500a">生成中</text>
+<rect x="904" y="301.0" width="132" height="38" rx="8" fill="#eef2f5"/><g transform="translate(941.5 310.5) scale(0.7917)"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5" stroke="#8297a3" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="967.0" y="325.5" font-size="16" font-weight="600" text-anchor="start" fill="#8297a3">下载</text>
+<path d="M29 355h1042" stroke="#d7e3e9" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="395" font-size="18" font-weight="560" text-anchor="start" fill="#324e61" font-family="SFMono-Regular, Menlo, Consolas, monospace">E-019</text>
+<rect x="277" y="371" width="36" height="36" rx="8" fill="#e9f1f7"/>
+<g transform="translate(284.0 378.0) scale(0.9167)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 18v-4m4 4v-7m4 7v-3" stroke="#1d5885" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="326" y="395" font-size="18" font-weight="630" text-anchor="start" fill="#112e43">9 月月报</text>
+<rect x="594" y="374" width="108" height="30" rx="15" fill="#fdecea"/><g transform="translate(604.0 380.0) scale(0.75)"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9l6 6M15 9l-6 6" stroke="#a23b37" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="627" y="394.5" font-size="16" font-weight="600" text-anchor="start" fill="#a23b37">生成失败</text>
+<rect x="904" y="370.0" width="132" height="38" rx="8" fill="#ffffff" stroke="#79aa9f"/><g transform="translate(925.5 379.5) scale(0.7917)"><path d="M4 5v6h6M4.3 10.6a8.1 8.1 0 1 1 2 7.1" stroke="#006958" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="951.0" y="394.5" font-size="16" font-weight="600" text-anchor="start" fill="#006958">重新提交</text>
+<rect x="28.5" y="168.5" width="1043" height="255" rx="11" fill="none" stroke="#d7e3e9"/>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "revision": "S2",
+  "build": "lab-02",
+  "environment": "local-lab",
+  "rule": "S1",
+  "id": "AC-03",
+  "test": "unknown",
+  "mode": "isolated",
+  "status": "passed",
+  "observed": "{\"返回\": {\"answer\": \"没有可核实的依据，请转人工\", \"sources\": []}, \"申请数\": 0, \"原预约\": \"周四\"}",
+  "evidence": "evidence/AC-03.json",
+  "requirement": "R-02",
+  "expected": "无手续费依据，提示转人工，未写入",
+  "before": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "after": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "requests": {},
+  "events": [],
+  "output": {
+    "answer": "没有可核实的依据，请转人工",
+    "sources": []
+  }
+}

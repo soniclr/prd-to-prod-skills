@@ -1,0 +1,16 @@
+start 3b37da490da20371d24ecd5b737077bf4315275675026f0e6b509e31be587ffa
+start 共 13 通过 13 失败 0
+daily aec413aa24741274fee7e1c4a58f73c58a5240aa192b7a11362add50a8e5e0fa
+daily 共 14 通过 14 失败 0
+sdd 42ad491bf743a81548066ee73bea65612f76120a49adfcf6cac268b8af3d550b
+sdd 共 16 通过 16 失败 0
+旧版实际输出 {"east": 7, "events": [{"action": "receive", "actor": "west", "key": "r1", "qty": 2, "reason": "", "version": 3}, {"action": "loss", "actor": "manager", "key": "r3", "qty": 3, "reason": "破损", "version": 4}], "id": "TR-017", "in_transit": 0, "initial": 12, "lost": 3, "name": "白瓷杯", "pending": 0, "shipped": 5, "sku": "C01", "status": "DONE", "version": 4, "west": 2}
+旧版拒绝新增选项 transfer.py: error: unrecognized arguments: --after-version 0
+daily 默认输出逐字节相同，筛选、错误输入和账本不变均已核实。
+sdd 默认输出逐字节相同，筛选、错误输入和账本不变均已核实。
+新增用例对旧版按预期失败。
+atomicity 共 7 通过 5 失败 2
+如期检出 test_event_failure_rolls_back_all_tables
+如期检出 test_retry_after_event_failure_has_one_matching_event
+atomicity 共 7 通过 7 失败 0
+恢复练习原实现后，全组通过。

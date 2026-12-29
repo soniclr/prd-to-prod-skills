@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议室预约候补方案</title>
+<meta name="description" content="会议室预约候补方案 · V0.1 · 产品与研发评审稿">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
+html{color-scheme:light;scroll-padding-top:80px}
+body{margin:0;font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--text);background:var(--paper)}
+
+:root{--frame:1380px;--rail:204px;--gap:46px;--pad:36px}
+body{overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1288c6;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar-inner,.shell{max-width:var(--frame);margin:auto;padding-inline:var(--pad)}
+.bar-inner,.brand,.toplinks,.filter,.meta,footer{display:flex;align-items:center;gap:12px}
+.bar-inner{height:62px;justify-content:space-between}
+.brand{font-weight:720;letter-spacing:.4px;color:var(--ink);text-decoration:none;gap:10px}
+.brand svg{width:32px;height:32px}
+.toplinks{gap:24px;font-size:15px}
+.toplinks a,footer a,#menuButton{text-decoration:none;font-weight:540}
+.toplinks a:hover,footer a:hover{text-decoration:underline}
+.toplinks a:last-child{padding:4px 13px;border:1px solid #c2d6d2;border-radius:7px}
+#menuButton{display:none}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}
+aside{position:sticky;top:63px;align-self:start;padding:29px 13px 36px 0;max-height:calc(100vh - 63px);overflow:auto;scrollbar-width:thin}
+nav a{color:#375367;display:flex;gap:13px;align-items:center;text-decoration:none;font-size:15px;padding:8px 10px;line-height:1.46;border-radius:7px}
+nav a span{font:500 13px/1.3 ui-monospace,Menlo,monospace;color:#6b7e8c}
+nav a[aria-current],nav a:hover{background:#e5f4ef;color:var(--teal)}
+nav a[aria-current]{font-weight:680}
+nav a[aria-current] span{color:var(--teal)}
+nav .group{color:#607987;font-size:13px;font-weight:640;margin:18px 10px 5px;letter-spacing:1px}
+nav .group:first-child{margin-top:0}
+#expand{display:none;font-size:14px;color:var(--teal);text-align:left;padding:12px 10px;border-top:1px solid var(--line);margin-top:14px;width:100%}
+.js #expand:not([hidden]){display:block}
+main{min-width:0}
+header{padding:36px 0 2px}
+.meta{font-size:14px;font-weight:550;color:var(--dim);justify-content:space-between;flex-wrap:wrap;gap:4px}
+.meta a{white-space:nowrap}
+h1,h2,h3{margin:0;color:var(--ink);line-height:1.34;text-wrap:balance}
+h1{font-size:clamp(30px,3.45vw,45px);font-weight:750;letter-spacing:-.8px;margin:10px 0 16px}
+header p{font-size:clamp(17px,1.42vw,20px);line-height:1.75;margin:0}
+strong{font-weight:665;color:var(--ink)}
+header strong{color:var(--teal)}blockquote{margin:20px 0 0;background:#fff7e9;padding:12px 18px;border-left:3px solid #cb8026;border-radius:0 8px 8px 0;color:#744916;font-size:15px}
+blockquote p{margin:0}blockquote strong{color:#874508}
+.level2{padding:36px 0 37px;border-bottom:1px solid var(--line)}
+main > .level2:first-of-type{padding-top:29px}
+h2{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.24px;margin-bottom:18px;display:flex;align-items:baseline;gap:14px}
+h2 .num{font:600 .7em/1.15 ui-monospace,Menlo,monospace;color:var(--teal);padding-right:14px;border-right:2px solid #a5cec2;flex-shrink:0}
+.level3{margin-top:25px}
+h3{font-size:21px;margin:0 0 14px}
+p{margin:14px 0 0}
+ul,ol{margin:14px 0 0;padding-left:1.43em}
+li+li{margin-top:8px}li::marker{color:var(--teal);font-weight:600}
+details{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:white}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 17px;background:#f5f8fa;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:block;width:8px;height:8px;border-bottom:2px solid var(--teal);border-right:2px solid var(--teal);transform:translate(-4px,-2px) rotate(45deg);flex-shrink:0}
+summary h3{font-size:17px;font-weight:610;margin:0}
+summary:hover,details[open] summary{background:#eaf5f1}
+details[open] summary{border-radius:10px 10px 0 0}
+details[open] summary:after{transform:translate(-4px,3px) rotate(225deg)}
+.inside{padding:2px 18px 20px;font-size:16px}
+figure{margin:19px 0}
+figure img{display:block;width:100%;height:auto;max-width:100%;border-radius:13px;margin:auto}
+figure a{display:block;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--dim);margin-top:9px;text-align:center;line-height:1.5}
+table{width:100%;border-spacing:0;table-layout:fixed;font-size:15.5px;line-height:1.67;margin:18px 0 14px}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{font-weight:590;color:var(--ink)}
+th{font-weight:650;color:var(--ink);background:#ebf2f6}
+th:first-child{border-radius:8px 0 0 0;width:21%}th:last-child{border-radius:0 8px 0 0}
+.cols3 th:nth-child(2){width:33%}
+.cols4 th:nth-child(2){width:21%}
+tr:hover td{background:#f4faf8}
+td p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#17577c;font-size:.89em;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f8;border-radius:4px;padding:2px 4px}
+pre{margin:18px 0;padding:20px 22px;background:var(--ink);color:#e6f4f2;border-radius:10px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+pre code{font-size:.95em;padding:0;background:none;color:inherit}
+.filter{font-size:15px;margin-top:24px;justify-content:space-between}
+.filter input{width:min(72%,380px);min-width:0;background:#fff;border:1px solid #b6c9d2;border-radius:7px;padding:8px 12px}
+.filter span{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{justify-content:space-between;margin:22px 0 50px;font-size:15px}
+@media(max-width:1200px){
+ :root{--rail:182px;--gap:22px;--pad:26px}
+ td,th{padding:11px}
+}
+@media(max-width:1020px){
+ .shell{display:block}
+ .js aside{display:none;position:fixed;inset:63px auto auto 0;background:white;z-index:4;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px;box-shadow:0 16px 30px #112e4321;min-width:min(285px,95vw)}
+ .js aside.show{display:block}
+ aside{position:static;max-height:calc(100dvh - 63px)}
+ .js #menuButton{display:flex;align-items:center;padding:4px 0;font-size:15px;gap:7px;color:var(--teal);margin-right:auto}
+ #menuButton svg{width:18px}
+}
+@media(max-width:785px){
+ :root{--pad:22px}
+ .brand span{display:none}
+ .toplinks{font-size:14px;gap:14px}
+ header{padding-top:24px}.level2{padding:29px 0}
+ .inside{padding:0 12px 14px}
+}
+@media screen and (max-width:720px){
+ html{scroll-padding-top:65px}
+ :root{--pad:16px}
+ body{font-size:16px;line-height:1.72}
+ .bar-inner{height:52px;gap:10px}
+ .brand svg{width:26px;height:26px}
+ .toplinks{gap:12px;font-size:13px}.toplinks a:last-child{padding:3px 8px}
+ .js #menuButton{font-size:14px;gap:4px}.js aside{top:53px}
+ .meta{font-size:12px}
+ h1{font-size:29px;letter-spacing:-.5px}h2{font-size:22px;gap:10px}h2 .num{padding-right:9px}
+ h3{font-size:19px}header p{font-size:17px}blockquote{font-size:14px;padding:10px 12px}
+ .level2,main > .level2:first-of-type{padding:25px 0}
+ summary{padding:12px 13px}summary h3{font-size:16px}
+ .inside{font-size:15px}
+ figure img{max-width:430px}figcaption{font-size:13px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ table{font-size:15px}
+ tr:not([hidden])+tr{margin-top:15px}
+ td{padding:9px 10px;background:white}
+ td:first-child,tr:hover td:first-child{font-size:15.5px;border-radius:6px 6px 0 0;background:#eaf2f5}
+ td+td:before{content:attr(data-label);display:block;color:#326c67;font-weight:630;font-size:13px;margin-bottom:4px}
+ pre{font-size:14px;padding:14px}
+ .filter{font-size:13px;gap:6px}.filter input{padding:7px 8px;width:62%;font-size:15px}
+ footer{font-size:14px;flex-wrap:wrap}
+}
+@media(max-width:460px){
+ .js .brand{display:none}
+
+}
+@media(max-width:370px){
+ h1{font-size:26px}h2{font-size:20px}
+ .toplinks{gap:8px;font-size:12px}.toplinks a:last-child{padding:3px 5px}
+}
+@media print{
+ .shell{padding:0}.level2{padding:16px 0}figure,tr,pre{break-inside:avoid}h2,h3,summary{break-after:avoid}
+ body,table,.inside{font-size:13px}h1{font-size:26px}h2{font-size:20px}figure img{max-width:100%}
+ a{color:inherit}*{print-color-adjust:exact}
+}
+.meta .quick{display:flex;flex-wrap:wrap;gap:6px 17px}
+.meta .quick a{white-space:normal}
+img{max-width:100%}
+blockquote p:first-child{margin-top:0}
+blockquote p+p{margin-top:8px}
+header~p{margin-top:15px}
+h4{margin:20px 0 6px;color:var(--ink)}
+aside{max-width:100%}
+nav a[aria-current]{background:#e3f3ed}
+nav a span{flex-shrink:0}
+main .level2:first-of-type{padding-top:26px}
+.cols5 th:nth-child(2){width:16%}
+.cols5 th:nth-child(3){width:17%}
+.cols5 th:nth-child(4){width:18%}
+.case-widget{margin-top:18px;padding:18px;background:#f1f6f8;border:1px solid #dfe9ed;border-radius:14px}
+.switches{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:#e1eaee;border-radius:10px}
+.switches button{border-radius:7px;font-size:15px;flex:1 1 auto;color:#324e61;padding:9px;font-weight:580}
+.switches button[aria-pressed=true]{background:var(--ink);color:white}
+.switches button:hover:not([aria-pressed=true]){background:#fff}
+.case-widget table{margin:15px 0 0;background:white;border-radius:8px;overflow:hidden}
+.case-widget th{background:#e4f3ee;color:var(--teal)}
+.case-widget tbody td{padding-block:16px}
+.case-widget td:first-child{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media screen and (max-width:720px){
+ .meta{align-items:flex-start;flex-direction:column;gap:7px}.meta .quick{font-size:13px}
+ .case-widget{padding:10px}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .switches button{padding:8px 4px;font-size:14px}
+ .case-widget table{margin-top:10px}.case-widget tbody td{padding:10px 12px}
+ .case-widget td:first-child{background:#e4f3ee}
+}
+@media print{
+ .bar,aside,.meta .quick,footer,.filter,.switches{display:none}
+ .shell{display:block}.case-widget{padding:0;border:none}
+}
+
+</style>
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#top" aria-label="技术方案，回到顶部">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#112e43"/>
+        <path d="M8 9h16M8 16h10M8 23h6" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M21 18v6m-3-3h6" stroke="#80dec8" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>技术方案</span>
+    </a>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="left">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2"/></svg>目录
+    </button>
+    <div class="toplinks"><a href="%E4%BC%9A%E8%AE%AE%E5%AE%A4%E5%80%99%E8%A1%A5.md">Markdown 源文</a></div>
+  </div>
+</div>
+<div class="shell">
+  <aside id="left">
+    <nav aria-label="章节目录"><a href="#journey"><span>01</span>候补顺序</a>
+<a href="#guard"><span>02</span>预约保护</a>
+<a href="#checks"><span>03</span>技术验证</a></nav>
+    <button type="button" id="expand">展开全部细节</button>
+  </aside>
+  <main>
+    <header>
+      <div class="meta"><span>V0.1 · 产品与研发评审稿</span><div class="quick"><a href="#cases">切换场景 ↓</a><a href="#checks">技术验证 ↓</a></div></div>
+      <h1 id="会议室预约候补方案">会议室预约候补方案</h1>
+
+      <p><strong>会议室已满时，点「加入候补」就可以离开页面。</strong> 时段空出后，系统按申请顺序只通知第一人。给他留足 5 分钟，未确认才轮到下一位。大家无需反复刷新。</p>
+
+    </header>
+    <blockquote>
+<p><strong>建议从站内通知可见时开始计时。</strong> 在这 5 分钟里，即使其他人刷到空位也不能直接预约。产品需在开发前确认计时起点和临近开会的处理方式。</p>
+</blockquote>
+<section id="journey" class="level2" data-nav="候补顺序">
+<h2 data-nav="候补顺序"><span class="num">01</span>谁能订到这间会议室</h2>
+<p>虚构示例中，小林和小周先后申请 A 室 14:00–15:00。13:00 原预约取消，小林收到通知，页面显示「请在 13:05 前确认」。</p>
+<figure>
+<a href="会议室候补.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E4%BC%9A%E8%AE%AE%E5%AE%A4%E5%80%99%E8%A1%A5.assets/flow-small.svg"><img src="会议室候补.assets/flow.svg" alt="图 1　同一时段只给一人确认，错过截止时间后由下一位接手">
+</picture></a><figcaption aria-hidden="true">图 1　同一时段只给一人确认，错过截止时间后由下一位接手</figcaption>
+</figure>
+<section id="cases" class="level3 quick cases" data-nav="切换场景">
+<h3 class="quick cases" data-nav="切换场景">1.1 相差一秒，结果会变吗</h3>
+<table class="cols3" data-cases="true">
+<thead>
+<tr>
+<th>服务端判定时间</th>
+<th>小林看到什么</th>
+<th>小周的候补状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="服务端判定时间">13:04:59</td>
+<td data-label="小林看到什么">预约成功，显示预约编号</td>
+<td data-label="小周的候补状态">继续排队，若小林取消可再获通知</td>
+</tr>
+<tr>
+<td data-label="服务端判定时间">13:05:00</td>
+<td data-label="小林看到什么">本次候补已过期，无法确认</td>
+<td data-label="小周的候补状态">收到通知，获得自己的 5 分钟</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="guard" class="level2" data-nav="预约保护">
+<h2 data-nav="预约保护"><span class="num">02</span>怎样防止重复预约</h2>
+<p>建议先支持固定时段。预约服务释放时段时一并为队首保留名额、写入站内通知和截止时间。队列为空时，恢复普通预约。若发出新通知前距开会已不足 5 分钟，建议结束候补、通知余下人员，并开放普通预约。</p>
+<details id="rules" class="fold">
+<summary><h3 class="fold">2.1 排队、确认和超时处理</h3>
+</summary><div class="inside"><ul>
+<li><strong>排队</strong>　服务端按同一会议室、日期和时段分配递增序号。同一人重复申请沿用原序号。</li>
+<li><strong>确认</strong>　普通预约、候补确认和超时处理都先锁定同一时段。确认时核对登录人、当前通知编号、预约权限和服务端时间。仅在截止前写入预约，重复确认返回原预约编号。</li>
+<li><strong>超时</strong>　后台扫描到期记录，核对通知编号后只递补一次。任务延迟也不能让已过期的确认生效。站内通知写入失败时回滚本次变更并重试，同一人保留原顺序。</li>
+</ul>
+</div></details>
+</section>
+<section id="checks" class="level2 quick" data-nav="技术验证">
+<h2 class="quick" data-nav="技术验证"><span class="num">03</span>如何验证时段锁与超时处理</h2>
+<p><strong>联调前</strong>　研发先核对时段划分及站内通知能否与保留记录同步生效。若做不到，需另定计时和通知失败方案。</p>
+<p><strong>并发验证</strong>　分别复现上表两种时间，同时让第三人直接预约、让小林重复确认。检查至多一笔预约生效，过期链接不能抢回名额，小周最多收到一次有效通知。</p>
+<p><strong>切换与回退</strong>　先开放一间会议室。出现插队或重复预约时暂停新增候补，保留已有确认机会并核对预约记录。本文仅为设计，尚未接入真实系统。</p>
+</section>
+
+    <footer><a href="%E4%BC%9A%E8%AE%AE%E5%AE%A4%E5%80%99%E8%A1%A5.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</div>
+<script>
+(() => {
+  const id = name => document.getElementById(name);
+  const menu = id('menuButton'), aside = id('left'), expand = id('expand');
+  const links = [...aside.querySelectorAll('nav a')];
+  const folds = [...document.querySelectorAll('main details')];
+  const targets = links.map(a => id(decodeURIComponent(a.hash.slice(1))));
+  function menuState(open) {
+    aside.classList.toggle('show', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  function jump() {
+    let node;
+    try { node = id(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    if (!node) return;
+    for (let el = node; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    requestAnimationFrame(() => node.scrollIntoView());
+  }
+  function track() {
+    let current = 0;
+    targets.forEach((node, i) => { if (node.getBoundingClientRect().top <= 140) current = i; });
+    if (window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+      current = links.length - 1;
+    }
+    links.forEach((a,i) => i === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+  }
+  function updateLabel() {
+    expand.textContent = folds.every(d => d.open) ? '收起技术细节' : '展开全部细节';
+  }
+  menu.addEventListener('click', () => menuState(!aside.classList.contains('show')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && aside.classList.contains('show')) { menuState(false); menu.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (menu.contains(e.target)) return;
+    const link = e.target.closest('a');
+    if (link || !aside.contains(e.target)) menuState(false);
+    if (link && link.hash && link.hash === location.hash) jump();
+  });
+  expand.hidden = !folds.length;
+  expand.addEventListener('click', () => {
+    const open = !folds.every(d => d.open);
+    const section = targets[links.findIndex(a => a.hasAttribute('aria-current'))] || targets[0];
+    const top = section.getBoundingClientRect().top;
+    folds.forEach(d => d.open = open);
+    scrollBy(0,section.getBoundingClientRect().top - top);
+    menuState(false); updateLabel(); track();
+  });
+  folds.forEach(d => d.addEventListener('toggle', () => { updateLabel(); track(); }));
+
+  // The Markdown table is the only copy of the scenario data.
+  for (const table of document.querySelectorAll('main table')) {
+    const rows = [...table.tBodies].flatMap(group => [...group.rows]);
+    if (table.hasAttribute('data-cases')) {
+      const box = document.createElement('div'), bar = document.createElement('div');
+      const output = document.createElement('div');
+      output.className = 'sr-only';
+      output.setAttribute('aria-live', 'polite');
+      box.className = 'case-widget'; bar.className = 'switches';
+      bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '切换示例场景');
+      table.before(box); box.append(bar, table, output);
+      const titles = rows.map(r => r.cells[0].textContent.trim());
+      const buttons = [...titles, '对照全表'].map((label,i) => {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.addEventListener('click', () => select(i));
+        bar.append(button);
+        return button;
+      });
+      function select(index) {
+        buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(index === i)));
+        rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
+        output.textContent = rows[index]?.textContent || '已显示所有场景';
+      }
+      select(0);
+    } else if (rows.length >= 9) {
+      const filter = document.createElement('div'), input = document.createElement('input');
+      const count = document.createElement('span');
+      filter.className = 'filter'; input.type = 'search';
+      input.placeholder = '筛选表格内容'; input.setAttribute('aria-label', input.placeholder);
+      count.setAttribute('aria-live', 'polite');
+      filter.append(input, count); table.before(filter);
+      function apply() {
+        const query = input.value.trim().toLowerCase();
+        rows.forEach(row => row.hidden = !row.textContent.toLowerCase().includes(query));
+        count.textContent = '显示 ' + rows.filter(r=>!r.hidden).length + ' / ' + rows.length + ' 项';
+      }
+      input.addEventListener('input', apply); apply();
+    }
+  }
+  let hidden = [], closed = [];
+  addEventListener('beforeprint', () => {
+    closed = folds.filter(d => !d.open);
+    hidden = [...document.querySelectorAll('main tr[hidden]')];
+    closed.forEach(d => d.open = true); hidden.forEach(row => row.hidden = false);
+  });
+  addEventListener('afterprint', () => {
+    closed.forEach(d => d.open = false); hidden.forEach(row => row.hidden = true);
+  });
+  document.documentElement.classList.add('js');
+  updateLabel(); jump(); track();
+  addEventListener('hashchange', jump);
+  addEventListener('load', jump, {once:true});
+  addEventListener('scroll', track, {passive:true});
+  addEventListener('resize', track);
+})();
+
+</script>
+</body>
+</html>
+<!-- proj-doc-tech-design fa27724a922c6fdc8ae971e96fcb50587c2c53b0ec2f321f4df4d943e944041e -->

@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 开发 · 变更审查"
+  short_description: "只读审查代码差异，定位可触发的缺陷并说明具体影响和证据"
+  default_prompt: "请用 $proj-dev-review 只读审查这次改动，按影响列出有证据的缺陷、触发条件和代码位置。"

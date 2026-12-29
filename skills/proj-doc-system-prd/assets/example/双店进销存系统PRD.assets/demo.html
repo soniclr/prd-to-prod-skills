@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>调拨单 TR-017 · 双店进销存 · 虚构演示</title>
+<style>
+:root{--ink:#112e43;--muted:#536b79;--green:#006958;--mint:#e4f5ef;--line:#dce7e6;--paper:#fff;--amber:#914600;--danger:#a13321;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8f7;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;border-radius:9px;background:transparent;display:inline-flex;align-items:center;justify-content:center;padding:0 15px;gap:7px;min-height:43px;font-weight:600;transition:background .15s,color .15s,box-shadow .15s}
+button:focus-visible,input:focus-visible{outline:3px solid #149781;outline-offset:3px}
+button:active{transform:translateY(1px)}
+button:disabled{cursor:wait;opacity:.62;transform:none}
+h1,h2,p,ol,dl,dd{margin:0}
+h1,h2,strong{font-weight:650}
+h1{font-size:29px;letter-spacing:-.025em;line-height:1.3}
+h2{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.4}
+svg.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1060px,92%);margin:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inline{display:inline-flex;align-items:center;gap:8px}
+.quiet{color:var(--muted);font-size:13px}
+.top{background:var(--ink);color:white}
+.top .wrap{height:65px}
+.brand{font-size:18px;font-weight:650;letter-spacing:.04em;gap:11px}
+.brand svg.icon{width:30px;height:30px;color:#91e2c6;stroke-width:1.5}
+.label{border-left:1px solid #577181;padding-left:16px;margin-left:5px;color:#c1d6df;font-size:13px;letter-spacing:.06em;font-weight:400}
+.reset{color:#eefbf7;font-size:14px;padding:0 11px;min-height:39px;border:1px solid #54717e}
+.reset:hover{background:#25475b}
+.reset:focus-visible{outline-color:#9cf0dc}
+.reset svg{width:16px;height:16px}
+.head{margin:28px 0 22px}
+.status{font-size:13px;font-weight:600;color:var(--green);background:#d9f0e7;padding:5px 11px;border-radius:100px;display:inline-flex;align-items:center;gap:6px}
+.status::before{content:"";height:6px;width:6px;background:currentColor;border-radius:50%}
+[data-stage="差异待核"] .status{color:var(--amber);background:#ffedcf}
+.who{font-size:14px;gap:14px}
+.roles{display:flex;background:#e4eeec;gap:3px;padding:4px;border-radius:12px}
+.roles button{font-size:14px;color:var(--muted);min-height:37px;white-space:nowrap;padding:0 16px}
+.roles button:hover{color:var(--green)}
+.roles button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 3px #112e431a,0 2px 10px #112e4308}
+.work{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:23px 26px;box-shadow:0 3px 10px #112e4303}
+.product{display:flex;flex-direction:column;justify-content:center}
+.cup{width:71px;height:71px;flex:none;border-radius:16px;background:#e9f5f1}
+.item{display:flex;align-items:center;gap:17px}
+.item .quiet{margin-top:4px}
+.qty{text-align:right}
+.qty b{font-size:26px;line-height:1.3;letter-spacing:-.03em}
+.qty small{font-weight:500;font-size:14px}
+.route{border-top:1px solid var(--line);padding-top:21px;margin-top:21px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
+.place{font-size:17px;font-weight:600;gap:7px}
+.place svg.icon{color:var(--green);width:21px;height:21px}
+.stock{font-size:14px;color:var(--muted);margin-top:4px;line-height:24px}
+.stock b{font-size:17px;color:var(--ink)}
+.stock .icon{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
+.to{text-align:right}
+.path{align-self:start;display:flex;align-items:center;justify-content:center;position:relative;margin-top:1px;color:var(--green)}
+.path::before{content:"";position:absolute;inset-inline:2px;top:50%;height:1px;background:repeating-linear-gradient(to right,#9bcabf 0 5px,transparent 5px 9px)}
+.path::after{content:"";position:absolute;right:2px;top:calc(50% - 3px);width:6px;height:6px;border-top:1.7px solid var(--green);border-right:1.7px solid var(--green);transform:rotate(45deg)}
+.path span{background:white;padding:0 9px;display:flex;position:relative}
+.path svg.icon{width:26px;height:26px}
+.task{display:flex;flex-direction:column;align-items:stretch;position:relative;gap:13px}
+.task h2 svg{color:var(--green)}
+.actor{color:var(--green);font-size:13px}
+#hint{font-size:14px;color:var(--muted);line-height:1.7}
+#actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:auto}
+#actions button{font-size:14px;flex:1 1 auto;min-height:45px}
+.primary{background:var(--green);color:white;border:1px solid var(--green)}
+.primary:hover{background:#005244}
+.secondary{background:white;border:1px solid #b4cdc6;color:var(--green)}
+.secondary:hover{background:var(--mint)}
+.check{background:#f5f8f8;color:var(--muted);border:1px solid var(--line)}
+.check:hover{border-color:#8699a3}
+.check .icon{width:16px;height:16px}
+#feedback{font-size:13px;color:var(--green);display:flex;align-items:center;gap:6px;min-height:21px}
+#feedback .icon{width:16px;height:16px}
+#feedback.error{color:var(--danger)}
+#feedback.idle{color:var(--muted)}
+#reasonBox{display:grid;gap:6px;font-size:14px;margin:0}
+#reasonBox[hidden]{display:none}
+input{padding:10px 12px;border:1px solid #b4cdc6;background:white;border-radius:8px;width:100%;font-size:16px}
+input::placeholder{color:#647b81;font-size:14px}
+input[aria-invalid=true]{border-color:var(--danger)}
+.journal{margin:18px 0;padding-top:19px;padding-bottom:19px}
+.journal .icon{color:var(--green)}
+#entries{list-style:none;padding:0;margin:12px 0 0}
+#entries li{display:grid;grid-template-columns:30px 118px 112px 1fr 90px;gap:8px;align-items:baseline;font-size:14px;padding-top:12px;border-top:1px solid #e8eeee}
+#entries li+li{margin-top:11px}
+#entries li .num{font-size:12px;color:#63828a;letter-spacing:.08em}
+#entries li .what{font-weight:600}
+#entries li .by{color:var(--muted)}
+#entries li .change{overflow-wrap:anywhere}
+#entries li .after{justify-self:end;color:var(--green);font-size:13px}
+#entries li.empty{display:block;color:var(--muted)}
+.teach{margin-top:23px;border-top:1px dashed #c1d4d0;padding-top:20px}
+.observe{background:var(--ink);border-radius:var(--radius);padding:21px 26px;color:white}
+.observe h2{color:#f0fffa}
+.observe h2 .icon{color:#92e2c6;width:22px;height:22px}
+.observe .quiet{color:#bfced9}
+.context{display:flex;align-items:center;gap:16px}
+.context p{border-left:1px solid #54717e;padding-left:16px}
+#balance{font-size:13px;color:#a9f1da;gap:6px}
+#balance .icon{width:17px;height:17px}
+.numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0 17px}
+.numbers dt{font-size:13px;color:#c0d3dc}
+.numbers dd{font-size:29px;line-height:1.3;font-weight:600;letter-spacing:-.025em;margin-top:3px}
+.numbers div:nth-child(3) dd{color:#98ecd1}
+.numbers div:nth-child(4){border-left:1px solid #3c5669;padding-left:30px}
+.numbers div:nth-child(n+5){padding-left:30px}
+.numbers .alert dd{color:#ffd396}
+#formula{border-top:1px solid #355064;padding-top:14px;font-size:14px;color:#deeeef;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#formula small{font-size:13px;color:#aec4cf}
+footer{padding:18px 0 30px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:930px){
+ .wrap{width:94%}.card,.observe{padding:20px}.work{grid-template-columns:1fr 1fr;gap:14px}
+ .roles button{padding-inline:12px}
+ .route{gap:9px}.item{gap:12px}.numbers div:nth-child(n+4){padding-left:18px}
+ #actions button{padding-inline:10px}
+ #entries li{grid-template-columns:28px 98px 92px 1fr 80px}
+}
+@media(max-width:760px){
+ .wrap{width:min(94%,590px)}
+ .head{flex-direction:column;align-items:stretch;gap:16px;margin:22px 0 16px}
+ .who{gap:10px}.roles{flex:1}.roles button{flex:1;padding:0 5px;min-height:39px}
+ .work{grid-template-columns:1fr;gap:13px}
+ .product{padding-top:16px;padding-bottom:16px}
+ .route{gap:16px;padding-top:16px;margin-top:15px}
+ .cup{width:60px;height:60px}
+ .task{gap:12px}.journal{margin:13px 0}
+ #entries li{grid-template-columns:auto 1fr auto;gap:4px 10px}
+ #entries li .num{display:none}
+ #entries li .after{grid-column:3;grid-row:1}
+ #entries li .change{grid-column:1/-1;color:var(--muted)}
+ .teach{margin-top:18px;padding-top:16px}
+ .context{align-items:flex-start;flex-direction:column;gap:5px}.context p{border:0;padding:0}
+ .observe>.row{align-items:flex-start}.numbers{grid-template-columns:repeat(3,1fr);row-gap:16px;margin-top:18px}
+ .numbers div:nth-child(n+4){border:0;padding-left:0}
+ .numbers dd{font-size:25px}#formula{gap:4px;line-height:1.8}
+}
+@media(max-width:480px){
+ .wrap{width:calc(100% - 30px)}
+ .brand{font-size:16px;gap:7px}.brand svg.icon{width:25px;height:25px}
+ .label{font-size:12px;padding-left:9px;margin-left:1px;letter-spacing:0}
+ .top .wrap{height:59px}.reset{padding:0 9px;font-size:13px;gap:5px;min-height:35px}
+ h1{font-size:24px}h2{font-size:17px}
+ .who{display:block}.who>.quiet{display:none}
+ .card,.observe{padding:17px}.route{gap:10px}
+ .place{font-size:16px}.stock{font-size:13px}.stock b{font-size:16px}
+ #actions button{min-height:44px}.context .quiet{font-size:12px}
+ #formula{font-size:13px}.numbers dt{font-size:13px}.numbers{gap:13px 8px}
+ .observe{position:relative}#balance{position:absolute;right:17px;top:19px}
+}
+@media(max-width:360px){
+ .wrap{width:calc(100% - 22px)}.card,.observe{padding:14px}
+ .brand{font-size:15px}.label{padding-left:6px}.reset{padding:0 6px}
+ .roles button{font-size:13px}.route{gap:5px}.path span{padding:0 5px}
+ h1{font-size:22px}#balance{right:14px;top:17px}.numbers dt{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9.5 5.3v9.4L12 22l-9.5-5.3V7.3L12 2Zm0 20V12L2.5 7.3M12 12l9.5-4.7M7.4 4.6l9.4 5.1v4.1"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10a8.7 8.7 0 1 1 1.4 7"/></symbol>
+ <symbol id="shop" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 9l2-6h16l2 6M2 9a3.33 3.33 0 0 0 6.67 0A3.33 3.33 0 0 0 15.33 9 3.33 3.33 0 0 0 22 9M8.67 9l.83-6m5.83 6-.83-6M9 21v-5h6v5"/></symbol>
+ <symbol id="truck" viewBox="0 0 24 24"><path d="M2 17h2m4 0h7V5H2v12Zm13-9h4l3 4v5h-1m-4 0h-2"/><circle cx="6" cy="17.5" r="2.2"/><circle cx="19" cy="17.5" r="2.2"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="m7.8 12.5 2.8 2.8 5.8-6.1"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.3"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M8 4H4v17h16V4h-4M8 11l1.3 1.3L12 9.5M14 12h2M8 16h8"/><rect x="8" y="2" width="8" height="4" rx="1.5"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><path d="M3 4v5h5M3.4 9a9 9 0 1 1 .5 7M12 7v5l3 2"/></symbol>
+ <symbol id="observe" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+</svg>
+<header class="top">
+ <div class="wrap row">
+  <div class="brand inline"><svg class="icon" aria-hidden="true"><use href="#box"/></svg>双店进销存<span class="label">虚构演示</span></div>
+  <button type="button" class="reset" id="restart"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>重置演练</button>
+ </div>
+</header>
+<main class="wrap">
+ <div id="business">
+  <div class="head row">
+   <div class="inline"><h1>调拨单 TR-017</h1><span id="stage" class="status"></span></div>
+   <div class="who inline">
+    <span class="quiet">切换身份</span>
+    <div class="roles" role="group" aria-label="切换身份">
+     <button type="button" data-role="east">东店店员</button>
+     <button type="button" data-role="west">西店店员</button>
+     <button type="button" data-role="lead">运营主管</button>
+    </div>
+   </div>
+  </div>
+  <div class="work">
+   <section class="product card" aria-label="调拨明细">
+    <div class="row">
+     <div class="item">
+      <svg class="cup" viewBox="0 0 96 96" role="img" aria-label="白瓷杯">
+       <defs>
+        <linearGradient id="porcelain"><stop stop-color="#cbdedc"/><stop offset=".22" stop-color="white"/><stop offset=".58" stop-color="#f6fbfa"/><stop offset="1" stop-color="#b4cdc9"/></linearGradient>
+        <linearGradient id="inside" x2=".85" y2=".8"><stop stop-color="#94b4b1"/><stop offset="1" stop-color="#f6fbfa"/></linearGradient>
+       </defs>
+       <ellipse cx="47" cy="73" rx="30" ry="6" fill="#aecfc6" opacity=".58"/>
+       <path d="M62 36C87 24 85 57 63 57" stroke="#aac2bc" stroke-width="9" fill="none"/>
+       <path d="M62 35C86 23 84 56 63 56" stroke="#fbffff" stroke-width="6" fill="none"/>
+       <path d="M20 29C21 59 23 73 44 73S67 59 68 29Z" fill="url(#porcelain)" stroke="#b3cec5"/>
+       <ellipse cx="44" cy="29" rx="24" ry="8.4" fill="white" stroke="#b3cec5"/>
+       <ellipse cx="44" cy="29" rx="21.6" ry="6.5" fill="url(#inside)"/>
+       <path d="M26 39q1 17 5 22" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <div><h2>白瓷杯</h2><p class="quiet">商品编号 C01</p></div>
+     </div>
+     <div class="qty"><p class="quiet">调拨数量</p><b>5 <small>件</small></b></div>
+    </div>
+    <div class="route">
+     <div><div class="place inline"><svg class="icon" aria-hidden="true"><use href="#shop"/></svg>东店</div><p id="eastStock" class="stock"></p></div>
+     <div class="path" aria-label="调往"><span><svg class="icon" aria-hidden="true"><use href="#truck"/></svg></span></div>
+     <div class="to"><div class="place inline"><svg class="icon" aria-hidden="true"><use href="#shop"/></svg>西店</div><p id="westStock" class="stock"></p></div>
+    </div>
+   </section>
+   <section class="task card" aria-labelledby="heading">
+    <div class="row">
+     <h2 id="heading"><svg class="icon" aria-hidden="true"><use href="#list"/></svg><span id="step"></span></h2><span id="actor" class="actor"></span>
+    </div>
+    <p id="hint"></p>
+    <label id="reasonBox" hidden>损耗原因（必填）<input id="reason" placeholder="请填写本次损耗的实际原因" autocomplete="off" maxlength="80" aria-describedby="feedback"></label>
+    <div id="actions"></div>
+    <p id="feedback" role="status" aria-atomic="true"></p>
+   </section>
+  </div>
+  <section class="journal card" aria-label="入账历史">
+   <div class="row"><h2><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>入账历史</h2><span class="quiet" id="count"></span></div>
+   <ol id="entries"></ol>
+  </section>
+ </div>
+ <aside class="teach" aria-labelledby="observer">
+  <div class="observe">
+   <div class="row">
+    <div class="context">
+     <h2 id="observer"><svg class="icon" aria-hidden="true"><use href="#observe"/></svg>教学观察区</h2>
+     <p class="quiet">独立展示双店数据，数量单位为件</p>
+    </div>
+    <div id="balance" class="inline"></div>
+   </div>
+   <dl class="numbers">
+    <div><dt>东店可售</dt><dd id="east"></dd></div>
+    <div><dt>西店可售</dt><dd id="west"></dd></div>
+    <div><dt>可售合计</dt><dd id="available"></dd></div>
+    <div><dt>在途</dt><dd id="transit"></dd></div>
+    <div><dt>待核差异</dt><dd id="pending"></dd></div>
+    <div><dt>累计损耗</dt><dd id="lost"></dd></div>
+   </dl>
+   <div id="formula"></div>
+  </div>
+ </aside>
+ <footer>离线演练仅使用虚构数据，刷新页面会重新开始。</footer>
+</main>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const icon = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+  const roles = {east:"东店店员", west:"西店店员", lead:"运营主管"};
+  // 数量变化依次为东店可售、西店可售、在途、待核差异、累计损耗。
+  const rules = {
+    ship:  {from:"待发货", to:"待收货", role:"east", name:"发货 5 件",       change:[-5,0,5,0,0], note:"东店可售 −5，在途 +5"},
+    full:  {from:"待收货", to:"已完成", role:"west", name:"全部签收 5 件",  change:[0,5,-5,0,0], note:"在途 −5，西店可售 +5"},
+    short: {from:"待收货", to:"差异待核",role:"west", name:"实收 4 件",     change:[0,4,-5,1,0], note:"在途 −5，西店可售 +4，待核差异 +1"},
+    extra: {from:"差异待核",to:"已完成",role:"west", name:"补收 1 件",      change:[0,1,0,-1,0], note:"待核差异 −1，西店可售 +1"},
+    loss:  {from:"差异待核",to:"已完成",role:"lead", name:"确认损耗 1 件",  change:[0,0,0,-1,1], note:"待核差异 −1，累计损耗 +1"}
+  };
+  const entries = [];
+  const initial = [12,0,0,0,0];
+  let role = "east";
+  let version = 0;
+  const stage = () => entries.length ? rules[entries[entries.length-1].key].to : "待发货";
+  function quantities() {
+    return entries.reduce((prev, entry) => prev.map((count,i)=>count + rules[entry.key].change[i]), initial);
+  }
+  function feedback(text, kind = "done") {
+    $("feedback").className = kind;
+    $("feedback").innerHTML = icon(kind === "done" ? "ok" : kind === "error" ? "lock" : "info");
+    $("feedback").append(text);
+  }
+  function switchRole(next) {
+    if (next === role) return;
+    role = next;
+    render("已切换到" + roles[role] + "。");
+  }
+  function reset() {
+    role = "east";
+    entries.length = 0;
+    $("reason").value = "";
+    render("演练已重置，调拨单恢复为待发货。");
+  }
+  function apply(key, expected) {
+    const rule = rules[key];
+    if (version !== expected || stage() !== rule.from) return;
+    if (role !== rule.role) {
+      feedback("操作被拒绝，仅" + roles[rule.role] + "可执行。未入账。","error");
+      return;
+    }
+    const reason = key === "loss" ? $("reason").value.trim() : "";
+    if (key === "loss" && !reason) {
+      $("reason").setAttribute("aria-invalid","true");
+      $("reason").focus();
+      feedback("请填写损耗原因，差异仍待核实。","error");
+      return;
+    }
+    entries.push({key, reason});
+    $("reason").value = "";
+    render("已入账 · " + rule.name + "，单据" + rule.to + "。", true);
+  }
+  function action(label, type, handler, symbol, delay) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = type;
+    button.innerHTML = symbol ? icon(symbol) : "";
+    button.append(label);
+    if (delay) {
+      button.disabled = true;
+      setTimeout(()=>{button.disabled = false}, 450);
+    }
+    button.onclick = e => { if (e.detail < 2) handler(); };
+    $("actions").append(button);
+  }
+  function task(state, delay) {
+    const expected = version;
+    const run = (key, style="primary") => {
+      const rule = rules[key], denied = role !== rule.role;
+      action((denied ? "尝试" : "")+rule.name, denied ? "check" : style,
+        ()=>apply(key, expected), denied ? "lock" : "", delay);
+    };
+    const switchTo = (next, style="primary") => action("切换到"+roles[next],style,()=>switchRole(next));
+    const describe = (step, hint) => {
+      $("step").textContent = step;
+      $("hint").textContent = hint;
+    };
+    $("actor").textContent = "当前 · " + roles[role];
+    $("actions").replaceChildren();
+    $("reasonBox").hidden = state !== "差异待核" || role !== "lead";
+    $("reason").removeAttribute("aria-invalid");
+    if (state === "待发货") {
+      describe("东店发货",role === "east" ? "核对商品与数量。发货后，5 件白瓷杯从东店可售库存转为在途。" : "请切换到东店店员办理发货。也可用当前身份尝试发货，查看权限校验结果。");
+      if (role !== "east") switchTo("east");
+      run("ship");
+    } else if (state === "待收货") {
+      describe("西店收货",role === "west" ? "按实际到货数量签收。若只收到 4 件，少收的 1 件将转为待核差异。" : "5 件白瓷杯正在运往西店。请切换到西店店员，按实际到货数量签收。");
+      if (role !== "west") switchTo("west");
+      run("full");
+      if (role === "west") run("short","secondary");
+    } else if (state === "差异待核") {
+      if (role === "lead") {
+        describe("核实损耗","西店少收 1 件。确认损耗后将记录原因并结单，损耗不计入库存。");
+        run("loss"); switchTo("west","secondary");
+      } else if (role === "west") {
+        describe("处理少收","若缺少的 1 件已到货，请补收。若核实为损耗，请切换到运营主管填写原因。");
+        run("extra"); switchTo("lead","secondary");
+      } else {
+        describe("处理少收","西店少收 1 件。西店店员可补收，运营主管可填写原因并确认损耗。");
+        switchTo("west"); run("extra");
+      }
+    } else {
+      const lost = entries[entries.length-1].key === "loss";
+      describe("调拨完成", lost ? "西店实收 4 件，运营主管已确认损耗 1 件。全部差异已处理。" : "西店已收到全部 5 件白瓷杯。无在途或待核差异。");
+      action("重新演练其他分支","secondary",reset,"reset",delay);
+    }
+  }
+  function journal() {
+    $("count").textContent = entries.length + " 笔";
+    $("entries").replaceChildren();
+    if (!entries.length) {
+      const empty = document.createElement("li");
+      empty.className = "empty";
+      empty.textContent = "尚未入账。东店发货后，这里会记录每次变动。";
+      $("entries").append(empty);
+    }
+    entries.forEach(({key,reason},i)=>{
+      const rule = rules[key];
+      const li = document.createElement("li");
+      const row = {num:String(i+1).padStart(2,"0"), what:rule.name, by:roles[rule.role], change:rule.note+(reason ? " · 原因「"+reason+"」" : ""), after:rule.to};
+      for(const [name,text] of Object.entries(row)) {
+        const cell = document.createElement("span");
+        cell.className = name;
+        cell.textContent = text;
+        li.append(cell);
+      }
+      $("entries").append(li);
+    });
+  }
+  function observe([east,west,transit,pending,lost]) {
+    const available = east + west, total = available + transit + pending + lost;
+    for (const [id,num] of Object.entries({east,west,available,transit,pending,lost})) {
+      $(id).textContent = num;
+      $(id).parentElement.classList.toggle("alert", (id === "pending" || id === "lost") && num > 0);
+    }
+    $("balance").innerHTML = total === initial[0] ? icon("ok")+"数量平衡" : icon("info")+"数量异常";
+    $("formula").textContent = "可售 "+available+" ＋ 在途 "+transit+" ＋ 待核差异 "+pending+" ＋ 损耗 "+lost+" ＝ 初始 "+initial[0]+" 件";
+    const note = document.createElement("small");
+    note.textContent = "损耗只参与核对，不计入库存。";
+    $("formula").append(note);
+  }
+  function render(message, delay=false) {
+    version++;
+    const current = stage(), counts = quantities();
+    $("business").dataset.stage = current;
+    $("stage").textContent = current;
+    document.querySelectorAll("[data-role]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.role===role)));
+    ["east","west"].forEach((store,i)=>{
+      $(store+"Stock").innerHTML = role === "lead" || role === store
+        ? "可售 <b>"+counts[i]+"</b> 件" : icon("lock")+"库存不可见";
+    });
+    task(current, delay);
+    journal();
+    observe(counts);
+    feedback(message || "切换身份可演练权限校验。",message ? "done" : "idle");
+  }
+  document.querySelectorAll("[data-role]").forEach(button=>button.onclick=()=>switchRole(button.dataset.role));
+  $("restart").onclick=reset;
+  $("reason").oninput=()=>{if($("reason").hasAttribute("aria-invalid")){
+    $("reason").removeAttribute("aria-invalid");
+    feedback("填写原因后可确认损耗。","idle");
+  }};
+  render();
+})();
+</script>
+</body>
+</html>

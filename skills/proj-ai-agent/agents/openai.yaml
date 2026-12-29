@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · AI 评测 · 智能体执行评测"
+  short_description: "核对智能体在多轮任务中的工具选择、授权边界、实际结果和重复执行风险"
+  default_prompt: "请用 $proj-ai-agent 用隔离样本验证任务改期，覆盖临时改口、超时重试和取消，核对最终状态与实际写入次数。"

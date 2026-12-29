@@ -1,0 +1,17 @@
+Python 3.14.0 · SQLite 3.50.4 · 本机临时账本
+aec413aa24741274fee7e1c4a58f73c58a5240aa192b7a11362add50a8e5e0fa
+初始化 → 实收 2 → 主管核损 3 → 新进程重开。
+对照未加筛选的基线输出
+{"east": 7, "events": [{"action": "receive", "actor": "west", "key": "r1", "qty": 2, "reason": "", "version": 3}, {"action": "loss", "actor": "manager", "key": "r3", "qty": 3, "reason": "破损", "version": 4}], "id": "TR-017", "in_transit": 0, "initial": 12, "lost": 3, "name": "白瓷杯", "pending": 0, "shipped": 5, "sku": "C01", "status": "DONE", "version": 4, "west": 2}
+
+S1   True
+S2   N=0    {"east": 7, "events": [{"action": "receive", "actor": "west", "key": "r1", "qty": 2, "reason": "", "version": 3}, {"action": "loss", "actor": "manager", "key": "r3", "qty": 3, "reason": "破损", "version": 4}], "id": "TR-017", "in_transit": 0, "initial": 12, "lost": 3, "name": "白瓷杯", "pending": 0, "shipped": 5, "sku": "C01", "status": "DONE", "version": 4, "west": 2}
+S2   N=0003    {"east": 7, "events": [{"action": "loss", "actor": "manager", "key": "r3", "qty": 3, "reason": "破损", "version": 4}], "id": "TR-017", "in_transit": 0, "initial": 12, "lost": 3, "name": "白瓷杯", "pending": 0, "shipped": 5, "sku": "C01", "status": "DONE", "version": 4, "west": 2}
+S3   N=4    {"east": 7, "events": [], "id": "TR-017", "in_transit": 0, "initial": 12, "lost": 3, "name": "白瓷杯", "pending": 0, "shipped": 5, "sku": "C01", "status": "DONE", "version": 4, "west": 2}
+S3   N=99    {"east": 7, "events": [], "id": "TR-017", "in_transit": 0, "initial": 12, "lost": 3, "name": "白瓷杯", "pending": 0, "shipped": 5, "sku": "C01", "status": "DONE", "version": 4, "west": 2}
+S3   N=18446744073709551616    {"east": 7, "events": [], "id": "TR-017", "in_transit": 0, "initial": 12, "lost": 3, "name": "白瓷杯", "pending": 0, "shipped": 5, "sku": "C01", "status": "DONE", "version": 4, "west": 2}
+S4   []   退出 2，无标准输出，参数错误   transfer.py show: error: argument --after-version: expected one argument
+S4   ['-1']   退出 2，无标准输出，参数错误   {"error": "INVALID_VERSION", "message": "起始版本必须是非负整数。"}
+S4   ['1.5']   退出 2，无标准输出，参数错误   transfer.py show: error: argument --after-version: invalid int value: '1.5'
+S4   ['word']   退出 2，无标准输出，参数错误   transfer.py show: error: argument --after-version: invalid int value: 'word'
+S4   其他四个子命令均拒绝该选项，查询前后账本文件逐字节一致。缺失账本时未创建文件。

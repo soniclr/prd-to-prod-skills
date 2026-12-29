@@ -1,0 +1,33 @@
+{
+  "revision": "S2",
+  "build": "lab-02",
+  "environment": "local-lab",
+  "rule": "S1",
+  "id": "AC-01",
+  "test": "current",
+  "mode": "isolated",
+  "status": "passed",
+  "observed": "{\"返回\": {\"answer\": \"仅未取件可申请\", \"title\": \"取件改期规则\", \"sources\": [\"P2\"]}, \"申请数\": 0, \"原预约\": \"周四\"}",
+  "evidence": "evidence/AC-01.json",
+  "requirement": "R-01",
+  "expected": "仅未取件可申请，引用 P2",
+  "before": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "after": {
+    "owner": "u1",
+    "day": "周四",
+    "picked": false
+  },
+  "requests": {},
+  "events": [],
+  "output": {
+    "answer": "仅未取件可申请",
+    "title": "取件改期规则",
+    "sources": [
+      "P2"
+    ]
+  }
+}

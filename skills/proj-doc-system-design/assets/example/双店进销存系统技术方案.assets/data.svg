@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="597" viewBox="0 0 1000 597" role="img" aria-labelledby="title desc" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <title id="title">双店进销存系统的七张表及其引用关系</title>
+  <desc id="desc">每个余额由门店和商品共同标识。每行库存变动明细必须引用一个余额和一份成功回执，可以关联一张业务单。每份回执可有零到多行明细、零到多条审计。审计可以没有关联回执。每张业务单关联一个商品和一个主门店，可指定一个调入店。退货单通过 parent_id 引用原销售单。</desc>
+  <defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.5 5Z" fill="#006958"/></marker>
+  </defs>
+  <rect width="1000" height="597" rx="14" fill="#f2f7f8"/>
+  <g id="masters">
+  <rect x="22" y="22" width="132" height="87" rx="12" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="88" y="58" font-size="21" font-weight="650" fill="#112e43" text-anchor="middle">门店</text>
+  <text x="88" y="88" font-size="20" font-weight="600" fill="#006958" text-anchor="middle">store</text>
+  <rect x="170" y="22" width="132" height="87" rx="12" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="236" y="58" font-size="21" font-weight="650" fill="#112e43" text-anchor="middle">商品</text>
+  <text x="236" y="88" font-size="20" font-weight="600" fill="#006958" text-anchor="middle">product</text>
+  <rect x="22" y="204" width="280" height="147" rx="12" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="42" y="241" font-size="21" font-weight="650" fill="#112e43" text-anchor="start">库存余额</text>
+  <text x="282" y="241" font-size="20" font-weight="600" fill="#006958" text-anchor="end">balance</text>
+  <path d="M42 254H282" fill="none" stroke="#cbdbdf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="42" y="285" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">复合主键</text>
+  <text x="42" y="316" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">门店 + 商品</text>
+  <path d="M88 204V111" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="99" y="185" font-size="18" font-weight="600" fill="#006958" text-anchor="start">0..*</text>
+  <text x="99" y="138" font-size="18" font-weight="600" fill="#006958" text-anchor="start">1</text>
+  <path d="M236 204V111" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="247" y="185" font-size="18" font-weight="600" fill="#006958" text-anchor="start">0..*</text>
+  <text x="247" y="138" font-size="18" font-weight="600" fill="#006958" text-anchor="start">1</text>
+  </g>
+  <g id="legend">
+  <text x="361" y="51" font-size="22" font-weight="650" fill="#112e43" text-anchor="start">PostgreSQL  ·  七张表的引用关系</text>
+  <path d="M362 91H427" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="447" y="97" font-size="19" font-weight="550" fill="#39566a" text-anchor="start">箭头指向被引用的记录，两端数字表示关联数量。</text>
+  <text x="361" y="147" font-size="20" font-weight="650" fill="#006958" text-anchor="start">1</text>
+  <text x="386" y="147" font-size="19" font-weight="500" fill="#39566a" text-anchor="start">恰好一条</text>
+  <text x="525" y="147" font-size="20" font-weight="650" fill="#006958" text-anchor="start">0..1</text>
+  <text x="575" y="147" font-size="19" font-weight="500" fill="#39566a" text-anchor="start">零或一条</text>
+  <text x="728" y="147" font-size="20" font-weight="650" fill="#006958" text-anchor="start">0..*</text>
+  <text x="778" y="147" font-size="19" font-weight="500" fill="#39566a" text-anchor="start">零到多条</text>
+  </g>
+  <g id="ledger">
+  <rect x="392" y="204" width="225" height="147" rx="12" fill="#112e43"/>
+  <text x="412" y="241" font-size="21" font-weight="650" fill="#fff" text-anchor="start">变动明细</text>
+  <text x="597" y="241" font-size="20" font-weight="600" fill="#93e2cb" text-anchor="end">entry</text>
+  <path d="M412 254H597" fill="none" stroke="#426273" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="412" y="285" font-size="18" font-weight="500" fill="#e6f6f2" text-anchor="start">复合主键</text>
+  <text x="412" y="316" font-size="18" font-weight="500" fill="#e6f6f2" text-anchor="start">receipt_id + line_no</text>
+  <rect x="707" y="204" width="271" height="147" rx="12" fill="#e2f4ee" stroke="#9ecfbf" stroke-width="1.4"/>
+  <text x="727" y="241" font-size="21" font-weight="650" fill="#112e43" text-anchor="start">成功回执</text>
+  <text x="958" y="241" font-size="20" font-weight="600" fill="#006958" text-anchor="end">receipt</text>
+  <path d="M727 254H958" fill="none" stroke="#9ecfbf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="727" y="285" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">id 为流水批号，唯一键为</text>
+  <text x="727" y="316" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">actor_id + command_key</text>
+  <path d="M392 278H304" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="369" y="267" font-size="18" font-weight="600" fill="#006958" text-anchor="middle">0..*</text>
+  <text x="318" y="267" font-size="18" font-weight="600" fill="#006958" text-anchor="middle">1</text>
+  <path d="M617 278H705" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="640" y="267" font-size="18" font-weight="600" fill="#006958" text-anchor="middle">0..*</text>
+  <text x="691" y="267" font-size="18" font-weight="600" fill="#006958" text-anchor="middle">1</text>
+  </g>
+  <g id="links">
+  <rect x="22" y="446" width="595" height="129" rx="12" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="42" y="483" font-size="21" font-weight="650" fill="#112e43" text-anchor="start">业务单</text>
+  <text x="597" y="483" font-size="20" font-weight="600" fill="#006958" text-anchor="end">doc</text>
+  <path d="M42 496H597" fill="none" stroke="#cbdbdf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="42" y="527" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">每单关联 1 个商品、1 个主门店和 0 或 1 个调入店。</text>
+  <text x="42" y="558" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">每张退货单用 parent_id 引用 1 张原销售单。</text>
+  <rect x="707" y="446" width="271" height="129" rx="12" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="727" y="483" font-size="21" font-weight="650" fill="#112e43" text-anchor="start">操作审计</text>
+  <text x="958" y="483" font-size="20" font-weight="600" fill="#006958" text-anchor="end">audit</text>
+  <path d="M727 496H958" fill="none" stroke="#cbdbdf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="727" y="527" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">receipt_id 可以为空</text>
+  <path d="M505 351V444" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="516" y="380" font-size="18" font-weight="600" fill="#006958" text-anchor="start">0..*</text>
+  <text x="516" y="427" font-size="18" font-weight="600" fill="#006958" text-anchor="start">0..1</text>
+  <path d="M842 446V353" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="853" y="427" font-size="18" font-weight="600" fill="#006958" text-anchor="start">0..*</text>
+  <text x="853" y="380" font-size="18" font-weight="600" fill="#006958" text-anchor="start">0..1</text>
+  <text x="40" y="390" font-size="18" font-weight="600" fill="#97500b" text-anchor="start">明细的 doc_id 可以为空</text>
+  <text x="40" y="420" font-size="18" font-weight="500" fill="#39566a" text-anchor="start">重新启用停售留存时，明细不关联业务单。</text>
+  </g>
+</svg>

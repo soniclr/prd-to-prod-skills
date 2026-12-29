@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>调拨演练 · TR-017 | 传统软件项目实战手册</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132d40;--text:#2e4a5c;--dim:#526b7a;--line:#d9e6ea;--green:#076955;--mint:#e3f5ef;--brown:#914716;--sand:#fff1e2;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:light}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line)}
+header>div,main{width:min(1040px,100% - 48px);margin:auto}
+header>div,.row,.title,.check{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{min-height:58px}
+header a,header button{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--green);font-weight:600;text-decoration:none}
+header svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+a:hover,header button:hover{text-decoration:underline;text-underline-offset:4px}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;min-height:42px;border:0;padding:0;background:transparent;font-weight:600;touch-action:manipulation}
+input{accent-color:var(--green)}
+:focus-visible,.tabs input:focus-visible+span{outline:3px solid #3885b2;outline-offset:3px}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,strong{color:var(--ink)}
+h1{font-size:clamp(30px,3.7vw,40px);letter-spacing:-1px;line-height:1.3}
+h2{font-size:21px;line-height:1.5}
+.title{justify-content:flex-start;gap:16px;margin:26px 0 7px}
+.title b{font:600 17px/1.4 var(--mono);letter-spacing:.03em;padding-left:15px;color:var(--green);border-left:1px solid #b1c8d1}
+.title small{margin-left:auto;color:var(--dim);font-size:14px}
+.lead{font-size:17px}
+.stock{margin:20px 0 28px;background:var(--ink);color:#fff;padding:21px 28px 17px;border-radius:13px}
+.east{--tone:#a6d4f2}.west{--tone:#75dbb9}.road{--tone:#f4cf78}.hold{--tone:#ff9c78}.loss{--tone:#bfc4cf}
+.totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0}
+.totals>div{text-align:center}
+.totals>div+div{border-left:1px solid #365162}
+.totals dt{display:flex;align-items:center;justify-content:center;font-size:15px;gap:8px;color:#f3fbff}
+.totals dt::before{content:"";width:10px;height:10px;background:var(--tone);border-radius:2px}
+.totals dd{font:600 36px/1.15 var(--mono);margin:5px 0 0}
+#boxes{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:19px 0 14px}
+#boxes i{background:var(--tone);height:21px;position:relative;border-radius:3px}
+#boxes i::before,#boxes i::after{content:"";position:absolute;background:var(--ink);opacity:.42}
+#boxes i::before{height:42%;width:17%;top:0;left:41.5%}
+#boxes i::after{height:2px;width:19%;bottom:21%;left:12%}
+#boxes i.loss{background:repeating-linear-gradient(-45deg,var(--tone) 0 3px,#5e7584 3px 6px)}
+.check{font-size:14px;color:#d1e1e7}
+.check b{color:#a1eed0;font-weight:600}
+#sum{margin-left:12px;font:500 14px/1.6 var(--mono);color:#fff}
+.columns{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:34px}
+.work{min-width:0}
+.journal{min-width:0;border-left:1px solid var(--line);padding-left:33px}
+.badge,.count{font-size:14px;font-weight:600}
+.badge{background:var(--mint);color:var(--green);padding:3px 10px;border-radius:5px}
+.badge.pending{color:var(--brown);background:var(--sand)}
+.count{color:var(--green)}
+.field{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;margin-top:15px}
+.field>span,.field>label{font-size:15px;font-weight:600;color:var(--text)}
+.tabs{position:relative;display:flex;border-radius:9px;padding:3px;gap:3px;background:#eaf0f3}
+.tabs label{flex:1 1 0;display:flex;min-width:0}
+.tabs span{display:grid;align-items:center;width:100%;text-align:center;cursor:pointer;color:#365363;min-height:39px;border-radius:6px;font-weight:600;font-size:15px;line-height:1.3;padding:4px}
+.tabs input{position:absolute;clip-path:inset(50%);margin:0;width:1px;height:1px}
+.tabs label:hover span{background:white}
+.tabs input:checked+span{background:var(--ink);color:white}
+#rules input:checked+span{background:var(--green);color:white}
+#locked{font-size:14px;font-weight:500}
+.action{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.hint,.note{font-size:15px;color:var(--dim)}
+.actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.primary,.secondary,.replay{border-radius:7px;padding:8px 18px}
+.primary{color:white;background:var(--green);min-height:44px}
+.primary:hover{background:#045040}
+.primary.lossButton{background:var(--brown)}
+.primary.lossButton:hover{background:#733610}
+.secondary,.replay{color:var(--green);border:1px solid #aecfc8}
+.secondary:hover,.replay:hover{background:var(--mint)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button,.qty input,#reason{border:1px solid #adc2ca;border-radius:7px;height:43px}
+.qty button{width:43px;font-size:22px;font-weight:500;color:var(--green)}
+.qty button:hover{background:var(--mint)}
+.qty input{text-align:center;width:66px;font:600 20px/1 var(--mono);appearance:textfield}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none}
+#receive .field{margin-top:0}
+#note,#accept{margin-top:12px;font-size:15px}
+#accept{display:flex;align-items:flex-start;gap:9px;cursor:pointer;color:var(--brown)}
+#accept input{margin:3px 0 0;width:19px;height:19px;flex-shrink:0;cursor:pointer}
+#settle .actions{align-items:stretch}
+#reason{width:100%;min-width:0;padding:7px 10px;margin-top:6px}
+.lossArea{border-top:1px dashed #bfd0d7;margin-top:16px;padding-top:12px}
+.lossArea label{font-size:15px;font-weight:600}
+#feedback{background:var(--mint);color:var(--green);border-radius:7px;padding:10px 13px;font-size:15px;margin-top:14px}
+#feedback.error{background:var(--sand);color:var(--brown)}
+#feedback:empty{display:none}
+#empty{margin-top:17px;background:#f1f6f8;border-radius:8px;padding:16px;font-size:15px}
+#entries{list-style:none;margin:4px 0 0;padding:0}
+#entries li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:13px 0}
+#entries li:last-child{border:0}
+#entries li p{font-size:14px;color:var(--dim);margin-top:5px}
+#entries code{font:500 13px/1.55 var(--mono);color:#1c5575;background:#eaf2f6;border-radius:4px;padding:3px 5px;white-space:nowrap;display:inline-block;margin-right:7px}
+.replay{font-size:14px;padding:6px 10px}
+#entries .repeatNote{color:var(--green)}
+#entries .repeatNote.error{color:var(--brown)}
+.guide{font-size:14px;margin-top:17px;padding:0 0 0 13px;border-left:3px solid #8bceba;color:var(--dim)}
+.guide b{margin-right:6px;color:var(--green)}
+footer{border-top:1px solid var(--line);margin:32px 0;padding-top:17px;color:var(--dim);font-size:14px}
+noscript p{background:var(--sand);color:var(--brown);padding:15px}
+@media(max-width:850px){
+ header>div,main{width:calc(100% - 32px)}
+ .columns{gap:20px}.journal{padding-left:19px}
+ .field{grid-template-columns:62px 1fr;gap:6px}
+ .tabs span{font-size:14px}
+}
+@media(max-width:750px){
+ .columns{display:block}
+ .journal{padding:20px 0 0;margin-top:24px;border-left:none;border-top:1px solid var(--line)}
+ .title{margin:18px 0 6px;gap:10px}
+ .title b{font-size:14px;padding-left:10px}
+ .title small{font-size:13px}
+ header>div{min-height:50px}
+ header a,header button{font-size:14px;gap:5px}
+ .lead{font-size:16px}
+ .stock{padding:15px 12px;margin:14px 0 19px}
+ .totals dt{font-size:13px;gap:4px}
+ .totals dt::before{width:7px;height:7px}
+ .totals dd{font-size:27px}
+ #boxes{gap:3px;margin:14px 0 9px}
+ #boxes i{height:17px;border-radius:2px}
+ .check{justify-content:center;font-size:13px}
+ #sum{font-size:13px;margin-left:7px}
+ .detail{display:none}
+ h2{font-size:20px}.field{margin-top:11px}
+ .action{margin-top:13px;padding-top:13px}
+ .actions{margin-top:11px}.primary,.secondary{padding:9px 14px}
+ footer{margin:24px 0}
+}
+@media(max-width:490px){
+ .hideMobile{display:none}
+ .title small{color:var(--green)}
+}
+@media(max-width:385px){
+ header>div,main{width:calc(100% - 24px)}
+ .stock{padding:13px 6px}
+ .totals{grid-template-columns:repeat(4,1fr) 1.25fr}
+ .totals dt{gap:3px;font-size:12px;white-space:nowrap}
+ .totals dt::before{width:6px;height:6px}
+ .field{grid-template-columns:57px 1fr}
+ .field>span,.field>label{font-size:14px}
+ .tabs span{font-size:13px;padding:3px 0}
+ .title{gap:7px}
+ header a,header button{font-size:13px}
+ .primary,.secondary{font-size:15px}
+ #sum{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div>
+ <a href="../传统软件项目实战手册.html#change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>返回<span class="hideMobile">传统软件项目实战</span>手册</span></a>
+ <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重置练习</button>
+</div></header>
+<main>
+ <div class="title"><h1>调拨演练</h1><b>TR-017</b><small>离线模拟<span class="hideMobile"> · 刷新后清空记录</span></small></div>
+ <p class="lead">东店发出 5 件，西店只收到 4 件。少的那一件该记在哪儿？</p>
+ <noscript><p>请在浏览器中启用 JavaScript，打开这份离线演练。</p></noscript>
+ <section class="stock" aria-label="库存账本，单位为件" aria-live="polite" aria-atomic="true">
+  <dl class="totals">
+   <div class="east"><dt>东店</dt><dd id="east">12</dd></div>
+   <div class="west"><dt>西店</dt><dd id="west">3</dd></div>
+   <div class="road"><dt>在途</dt><dd id="road">0</dd></div>
+   <div class="hold"><dt>待核</dt><dd id="hold">0</dd></div>
+   <div class="loss"><dt>累计损耗</dt><dd id="loss">0</dd></div>
+  </dl>
+  <div id="boxes" aria-hidden="true"></div>
+  <div class="check"><span><b>✓ 数量守恒</b><span id="sum">12 + 3 + 0 + 0 + 0 = 15 件</span></span><span class="detail">每个色块代表 1 件</span></div>
+ </section>
+ <div class="columns">
+  <section class="work" aria-labelledby="step">
+   <div class="row"><h2 id="step" tabindex="-1">东店发货</h2><span id="state" class="badge">待发货</span></div>
+   <div class="field"><span id="roleLabel">模拟岗位</span>
+    <div id="roles" class="tabs" role="radiogroup" aria-labelledby="roleLabel">
+     <label><input type="radio" name="role" value="东店" autocomplete="off" checked><span>东店</span></label>
+     <label><input type="radio" name="role" value="西店" autocomplete="off"><span>西店</span></label>
+     <label><input type="radio" name="role" value="主管" autocomplete="off"><span>主管</span></label>
+    </div>
+   </div>
+   <div class="field"><span id="ruleLabel">收货规则</span>
+    <div id="rules" class="tabs" role="radiogroup" aria-labelledby="ruleLabel">
+     <label><input type="radio" name="rule" value="S1" autocomplete="off"><span>S1 只许足额</span></label>
+     <label><input type="radio" name="rule" value="S2" autocomplete="off" checked><span>S2 确认后可短收</span></label>
+    </div>
+    <span id="locked" hidden></span>
+   </div>
+   <div class="action">
+    <div id="send">
+     <p class="hint">发货后，东店扣减 5 件，西店要等到收货才增加库存。</p>
+     <div class="actions"><button class="primary" id="sendBtn">发出 5 件</button><button class="secondary" data-role="东店" hidden>切换到东店</button></div>
+    </div>
+    <div id="receive" hidden>
+     <div class="field"><label for="qty">西店实收</label>
+      <div class="qty"><button id="minus" aria-label="减少一件">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="5" step="1" value="4" autocomplete="off" aria-describedby="range"><button id="plus" aria-label="增加一件">+</button><span id="range">件（1–5）</span></div>
+     </div>
+     <p id="note" class="hint"></p>
+     <label id="accept" hidden><input type="checkbox" id="confirm" autocomplete="off"><span id="confirmText"></span></label>
+     <div class="actions"><button class="primary" id="receiveBtn">提交收货</button><button class="secondary" data-role="西店">切换到西店</button></div>
+    </div>
+    <div id="settle" hidden>
+     <p id="choice" class="hint"></p>
+     <div class="actions"><button id="fillBtn" class="primary"></button><button class="secondary" data-role="西店">切换到西店</button></div>
+     <div class="lossArea">
+      <label for="reason">主管核损原因</label>
+      <input id="reason" type="text" autocomplete="off" maxlength="80" placeholder="例如，运输中破损，已核实无法入库">
+      <div class="actions"><button id="lossBtn" class="primary lossButton"></button><button class="secondary" data-role="主管">切换到主管</button></div>
+     </div>
+    </div>
+    <div id="done" hidden>
+     <p id="result"></p>
+     <div class="actions"><button id="again" class="secondary">重置后再试一次</button></div>
+    </div>
+    <p id="feedback" role="status" aria-atomic="true"></p>
+   </div>
+  </section>
+  <section class="journal" aria-labelledby="journalTitle">
+   <div class="row"><h2 id="journalTitle">业务流水</h2><span id="count" class="count">已入账 0 次</span></div>
+   <p id="empty">还没有流水。东店发货后，这里会列出库存变化。</p>
+   <ol id="entries"></ol>
+   <p class="guide"><b>试一试</b><span id="tip">先切到西店尝试发货，检查错误岗位能否改变库存。</span></p>
+  </section>
+ </div>
+ <footer>仅供离线教学。岗位、入账和重放都在当前页面内模拟，刷新后清空。这里的流水不能作为真实系统的验收证据。</footer>
+</main>
+<script>
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const radio = name => document.querySelector('input[name="'+name+'"]:checked').value;
+ const choose = (name,value) => {document.querySelector('input[name="'+name+'"][value="'+value+'"]').checked=true};
+ const TOTAL=15, SENT=5;
+ const start = () => ({east:12,west:3,road:0,hold:0,loss:0});
+ const actors = {send:'东店',receive:'西店',fill:'西店',loss:'主管'};
+ const accounts={east:'东店',west:'西店',road:'在途',hold:'待核',loss:'累计损耗'};
+ const titles={send:'东店发货',receive:'西店收货',settle:'处理差额',done:'调拨完成'};
+ const statuses={send:'待发货',receive:'在途',settle:'待核',done:'已结清'};
+ let stock,stage,entries;
+ const boxes = Array.from({length:TOTAL},()=> $('boxes').appendChild(document.createElement('i')));
+ function feedback(msg='',error=false){
+   $('feedback').classList.toggle('error',error);
+   $('feedback').textContent=msg;
+ }
+ function updateBoxes(){
+   let i=0;
+   for(const [key,n] of Object.entries(stock)){
+     $(key).textContent=n;
+     for(let j=0;j<n;j++) boxes[i++].className=key;
+   }
+   $('sum').textContent=Object.values(stock).join(' + ')+' = '+i+' 件';
+ }
+ function qtyValid(n){return Number.isInteger(n)&&n>=1&&n<=SENT}
+ function checkReceipt(){
+   const qty=$('qty').valueAsNumber;
+   const short=qtyValid(qty)&&qty<SENT;
+   $('confirm').checked=false;
+   $('accept').hidden=!(short&&radio('rule')==='S2');
+   $('confirmText').textContent=short?'我确认只收到 '+qty+' 件，剩余 '+(SENT-qty)+' 件转待核。':'';
+   $('note').textContent=!qtyValid(qty)?'请输入 1 至 5 的整数。':
+       !short?'足额收货后，5 件全部转入西店，本单结清。':
+       radio('rule')==='S1'?'S1 只允许足额收货。实物不足时，保留在途记录。':'短收后，在途清零。待核数量仍计入总数。';
+ }
+ function showRecommendations(){
+   document.querySelectorAll('[data-role]').forEach(btn=>btn.hidden=btn.dataset.role===radio('role'));
+ }
+ function render(){
+   updateBoxes();
+   $('step').textContent=titles[stage];
+   $('state').textContent=statuses[stage];
+   $('state').classList.toggle('pending',stage==='settle');
+   Object.keys(titles).forEach(id=>$(id).hidden=id!==stage);
+   const received=entries.find(e=>e.request.type==='receive');
+   $('rules').hidden=Boolean(received);
+   $('locked').hidden=!received;
+   if(received) $('locked').textContent=(received.request.rule==='S1'?'S1 只许足额':'S2 确认后可短收')+' · 已按此规则入账';
+   showRecommendations();
+   if(stage==='receive') checkReceipt();
+   if(stage==='settle'){
+     $('choice').textContent='还有 '+stock.hold+' 件待核。若货已到，由西店一次补齐。若确认损失，由主管一次核损。两种处理只能选一种。';
+     $('fillBtn').textContent='西店补齐 '+stock.hold+' 件';
+     $('lossBtn').textContent='主管核损 '+stock.hold+' 件';
+   }
+   if(stage==='done'){
+     const last=entries[entries.length-1].request;
+     $('result').textContent=last.type==='loss'?'西店实收 '+received.request.qty+' 件。主管已将剩余 '+last.qty+' 件记作损耗，不能再补齐。':
+          last.type==='fill'?'西店已补齐 '+last.qty+' 件，累计收到 5 件，不能再核损。':'西店足额收到 5 件，无需处理差额。';
+   }
+   $('count').textContent='已入账 '+entries.length+' 次';
+   $('empty').hidden=entries.length!==0;
+   $('tip').textContent={
+     send:'先切到西店尝试发货，检查错误岗位能否改变库存。',
+     receive:'切到西店，实收填 4。先用 S1 提交，再换 S2 确认短收，比较两次结果。',
+     settle:'先走一遍补齐。重置后保持相同的实收数量，再走一遍核损，比较两次西店库存。',
+     done:'用原岗位重放一笔已成功的操作。即使单据已经结清，原操作号仍只入账一次。'
+   }[stage];
+ }
+ function appendEntry(record){
+   const li=document.createElement('li');
+   const content=document.createElement('div');
+   const id=document.createElement('code');
+   const label=document.createElement('strong');
+   const detail=document.createElement('p');
+   const replay=document.createElement('button');
+   const replayNote=document.createElement('p');
+   id.textContent=record.request.id;
+   label.textContent=record.title;
+   detail.textContent=record.detail;
+   replay.className='replay';
+   replay.textContent='原号重放';
+   replay.setAttribute('aria-label','原号重放 '+record.request.id+' '+record.title);
+   replayNote.className='repeatNote';
+   replayNote.setAttribute('role','status');
+   replayNote.hidden=true;
+   content.append(id,label,detail);
+   if(record.request.type==='loss'){
+     const reason=document.createElement('p');
+     reason.textContent='原因：'+record.request.reason;
+     content.append(reason);
+   }
+   content.append(replayNote);
+   replay.addEventListener('click',()=>submit({...record.request},replayNote));
+   li.append(content,replay);
+   $('entries').append(li);
+ }
+ function submit(request,replayNote){
+   const {id,type,qty,role,rule,confirmed,reason}=request;
+   const reject=message=>{
+     if(replayNote){
+       replayNote.hidden=false;
+       replayNote.classList.add('error');
+       replayNote.textContent=message+' 账本未变。';
+     }else feedback(message+' 账本未变。',true);
+   };
+   if(role!==actors[type]||radio('role')!==role) return reject('请切换到'+actors[type]+'岗位。');
+   const previous=entries.find(e=>e.request.id===id);
+   if(previous){
+     if(Object.keys(previous.request).some(key=>previous.request[key]!==request[key])) return reject('操作号已用于另一笔请求。');
+     previous.replays++;
+     replayNote.hidden=false;
+     replayNote.classList.remove('error');
+     replayNote.textContent='已重放 '+previous.replays+' 次，沿用原结果。仍只入账 1 次。';
+     feedback();
+     return;
+   }
+   if((type==='fill'||type==='loss')?stage!=='settle':stage!==type) return reject('当前状态不允许这项操作。');
+   if(!qtyValid(qty)) return reject('实收数量必须为 1 至 5 的整数。');
+   const next={...stock};
+   let nextStage, title;
+   if(type==='send'){
+     if(qty!==SENT||stock.east<qty) return reject('发货数量与调拨单或库存不符。');
+     next.east-=qty;
+     next.road+=qty;
+     nextStage='receive';
+     title='东店发货 '+qty+' 件';
+   }else if(type==='receive'){
+     if(!['S1','S2'].includes(rule)||qty>stock.road) return reject('收货规则或数量无效。');
+     if(qty<stock.road&&rule==='S1') return reject('S1 只许足额收货，不能短收。');
+     if(qty<stock.road&&!confirmed) return reject('请先勾选确认短收。');
+     next.west+=qty;
+     next.hold+=stock.road-qty;
+     next.road=0;
+     nextStage=next.hold?'settle':'done';
+     title='西店实收 '+qty+' 件 · '+rule;
+   }else{
+     if(qty!==stock.hold) return reject('请一次处理全部待核数量。');
+     if(type==='loss'&&!reason.trim()) return reject('主管必须填写核损原因。');
+     next.hold=0;
+     next[type==='fill'?'west':'loss']+=qty;
+     nextStage='done';
+     title=(type==='fill'?'西店补齐 ':'主管核损 ')+qty+' 件';
+   }
+   const values=Object.values(next);
+   if(values.some(n=>!Number.isInteger(n)||n<0)||values.reduce((a,b)=>a+b,0)!==TOTAL)
+     return reject('数量核对失败。');
+   const detail=Object.keys(next).filter(k=>next[k]!==stock[k]).map(k=>{
+     const diff=next[k]-stock[k];
+     return accounts[k]+(diff<0?' −':' +')+Math.abs(diff);
+   }).join('　');
+   const record={request,title,detail,replays:0};
+   stock=next;
+   stage=nextStage;
+   entries.push(record);
+   appendEntry(record);
+   render();
+   feedback(id+' 已入账。'+detail+'。');
+   $('step').focus({preventScroll:true});
+ }
+ function operate(type){
+   const qty=type==='send'?SENT:type==='receive'?$('qty').valueAsNumber:stock.hold;
+   submit(Object.freeze({
+     id:'OP-0'+(entries.length+1),type,qty,role:radio('role'),
+     rule:type==='receive'?radio('rule'):null,
+     confirmed:type==='receive'&&$('confirm').checked,
+     reason:type==='loss'?$('reason').value.trim():''
+   }));
+ }
+ function changeRole(){
+   document.querySelectorAll('.repeatNote.error').forEach(note=>note.hidden=true);
+   showRecommendations();
+   checkReceipt();
+   feedback();
+ }
+ function reset(){
+   stock=start();
+   stage='send';
+   entries=[];
+   $('entries').replaceChildren();
+   choose('role','东店');
+   choose('rule','S2');
+   $('qty').value='4';
+   $('reason').value='';
+   $('confirm').checked=false;
+   feedback();
+   render();
+ }
+ ['send','receive','fill','loss'].forEach(type=>$(type+'Btn').addEventListener('click',()=>operate(type)));
+ ['reset','again'].forEach(id=>$(id).addEventListener('click',()=>{
+   reset();
+   feedback('已恢复初始账本，练习记录已清空。');
+   $('step').focus();
+ }));
+ $('roles').addEventListener('change',changeRole);
+ document.querySelectorAll('[data-role]').forEach(btn=>btn.addEventListener('click',()=>{
+   choose('role',btn.dataset.role);
+   changeRole();
+   document.querySelector('input[name="role"]:checked').focus({preventScroll:true});
+ }));
+ $('rules').addEventListener('change',()=>{checkReceipt();feedback()});
+ $('qty').addEventListener('input',()=>{checkReceipt();feedback()});
+ $('confirm').addEventListener('change',()=>feedback());
+ $('reason').addEventListener('input',()=>feedback());
+ for(const [id,step] of [['minus',-1],['plus',1]]) $(id).addEventListener('click',()=>{
+   const q=$('qty').valueAsNumber;
+   $('qty').value=String(qtyValid(q)?Math.min(SENT,Math.max(1,q+step)):4);
+   checkReceipt();
+   feedback();
+ });
+ reset();
+})();
+</script>
+</body>
+</html>

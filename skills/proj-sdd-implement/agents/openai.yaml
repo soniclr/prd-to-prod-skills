@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · SDD · 按规格实施"
+  short_description: "从明确的规格或任务继续落地，完成代码、实际验证和可恢复的进度记录"
+  default_prompt: "请用 $proj-sdd-implement 按规格驱动方式完成这次变更，落实约定范围、验证关键行为并更新进度。"

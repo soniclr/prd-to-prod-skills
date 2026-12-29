@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="296" viewBox="0 0 1100 296" role="img" aria-labelledby="name info" font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">月报从提交到下载</title>
+<desc id="info">陈工点击导出月报，服务登记任务并返回编号 E-017。重复提交同一请求沿用原编号。收到编号后，陈工可以关闭页面，后台继续生成文件。陈工从「我的导出」下载时，服务重新校验当前权限。仍有权限时才发送文件，权限已撤销时拒绝下载。</desc>
+<rect x="0" y="0" width="1100" height="296" rx="16" fill="#f2f6f8" stroke="none" stroke-width="1.2"/>
+<g transform="translate(22 20)">
+<rect x="0" y="0" width="326" height="256" rx="13" fill="#fff" stroke="#c8d9e2" stroke-width="1.2"/>
+<rect x="0" y="0" width="326" height="56" rx="13" fill="#112e43" stroke="none" stroke-width="1.2"/>
+<rect x="0" y="30" width="326" height="26" rx="0" fill="#112e43" stroke="none" stroke-width="1.2"/>
+<circle cx="33" cy="28" r="15" fill="#adf0df"/>
+<text x="33" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#112e43">1</text>
+<text x="62" y="35" text-anchor="start" font-size="20" font-weight="700" fill="white">提交导出任务</text>
+<g transform="translate(278 15) scale(1.08)">
+<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9M13 3v7h7L13 3M8 10h1M8 14h8M8 18h6" stroke="#adf0df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="22" y="91" text-anchor="start" font-size="17" font-weight="500" fill="#465f71">陈工点击「导出月报」</text>
+<text x="22" y="119" text-anchor="start" font-size="17" font-weight="500" fill="#465f71">服务登记任务并返回编号</text>
+<rect x="18" y="139" width="290" height="56" rx="9" fill="#e5eff7" stroke="none" stroke-width="1.2"/>
+<g transform="translate(33 155) scale(1)">
+<path d="M5 3h14a1 1 0 0 1 1 1v5a3 3 0 0 0 0 6v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5a3 3 0 0 0 0-6V4a1 1 0 0 1 1-1M9 7h6M9 11h6M9 15h3" stroke="#1d5885" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="68" y="175" text-anchor="start" font-size="23" font-weight="700" fill="#1d5885">E-017</text>
+<text x="289" y="173" text-anchor="end" font-size="17" font-weight="600" fill="#1d5885">已登记</text>
+<g transform="translate(23 211) scale(0.86)">
+<path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5" stroke="#465f71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="53" y="228" text-anchor="start" font-size="16" font-weight="500" fill="#465f71">重复点击沿用同一编号</text>
+</g>
+<path d="M355 148h25m-7-6 7 6-7 6" stroke="#006958" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(387 20)">
+<rect x="0" y="0" width="326" height="256" rx="13" fill="#fff" stroke="#c8d9e2" stroke-width="1.2"/>
+<rect x="0" y="0" width="326" height="56" rx="13" fill="#112e43" stroke="none" stroke-width="1.2"/>
+<rect x="0" y="30" width="326" height="26" rx="0" fill="#112e43" stroke="none" stroke-width="1.2"/>
+<circle cx="33" cy="28" r="15" fill="#adf0df"/>
+<text x="33" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#112e43">2</text>
+<text x="62" y="35" text-anchor="start" font-size="20" font-weight="700" fill="white">后台生成文件</text>
+<g transform="translate(278 15) scale(1.08)">
+<path d="M4 3h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M4 14h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1M7 6.5h.5M7 17.5h.5" stroke="#adf0df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="22" y="91" text-anchor="start" font-size="17" font-weight="500" fill="#465f71">拿到编号后，陈工可以关闭页面</text>
+<text x="22" y="119" text-anchor="start" font-size="17" font-weight="500" fill="#465f71">后台继续处理任务 E-017</text>
+<path d="M85 169h42m-6-5 6 5-6 5M199 169h42m-6-5 6 5-6 5" stroke="#7392a4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="52" cy="169" r="25" fill="#e5eff7"/>
+<circle cx="163" cy="169" r="25" fill="#fff1de"/>
+<circle cx="274" cy="169" r="25" fill="#d9f3e9"/>
+<g transform="translate(39 156) scale(1.1)">
+<path d="M2 5h2m5 0h13M2 12h2m5 0h13M2 19h2m5 0h13" stroke="#1d5885" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g transform="translate(150 156) scale(1.1)">
+<path d="M12 3a9 9 0 1 1-9 9M3 9a9 9 0 0 1 1-2M7 4l1-.5M12 7v5l4 2" stroke="#98500a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g transform="translate(261 156) scale(1.1)">
+<path d="M5 2h10l5 5v15H5ZM14 2v6h6M9 14l2.5 2.5 5-5" stroke="#006958" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="52" y="227" text-anchor="middle" font-size="16" font-weight="600" fill="#1d5885">排队</text>
+<text x="163" y="227" text-anchor="middle" font-size="16" font-weight="600" fill="#98500a">生成中</text>
+<text x="274" y="227" text-anchor="middle" font-size="16" font-weight="600" fill="#006958">已生成</text>
+</g>
+<path d="M720 148h25m-7-6 7 6-7 6" stroke="#006958" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(752 20)">
+<rect x="0" y="0" width="326" height="256" rx="13" fill="#fff" stroke="#c8d9e2" stroke-width="1.2"/>
+<rect x="0" y="0" width="326" height="56" rx="13" fill="#112e43" stroke="none" stroke-width="1.2"/>
+<rect x="0" y="30" width="326" height="26" rx="0" fill="#112e43" stroke="none" stroke-width="1.2"/>
+<circle cx="33" cy="28" r="15" fill="#adf0df"/>
+<text x="33" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#112e43">3</text>
+<text x="62" y="35" text-anchor="start" font-size="20" font-weight="700" fill="white">下载前再校验</text>
+<g transform="translate(278 15) scale(1.08)">
+<path d="M12 2c3 2 6 3 9 3v6c0 6-4 9-9 11-5-2-9-5-9-11V5c3 0 6-1 9-3Z M8 12l3 3 5-6" stroke="#adf0df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="22" y="91" text-anchor="start" font-size="17" font-weight="500" fill="#465f71">陈工在「我的导出」点击下载</text>
+<text x="22" y="119" text-anchor="start" font-size="17" font-weight="500" fill="#465f71">服务重新核对陈工当前的权限</text>
+<rect x="18" y="139" width="290" height="43" rx="8" fill="#d9f3e9" stroke="none" stroke-width="1.2"/>
+<rect x="18" y="193" width="290" height="43" rx="8" fill="#fff1de" stroke="none" stroke-width="1.2"/>
+<g transform="translate(30 149) scale(0.96)">
+<path d="M4 12l5 5 11-11" stroke="#006958" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g transform="translate(30 203) scale(0.96)">
+<path d="M5 5l14 14M19 5 5 19" stroke="#98500a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<text x="65" y="167" text-anchor="start" font-size="17" font-weight="600" fill="#006958">仍有权限</text>
+<text x="65" y="221" text-anchor="start" font-size="17" font-weight="600" fill="#98500a">权限已撤销</text>
+<path d="M166 160h22m-5-5 5 5-5 5" stroke="#006958" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M166 214h22m-5-5 5 5-5 5" stroke="#98500a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="214" y="167" text-anchor="start" font-size="17" font-weight="600" fill="#006958">发送文件</text>
+<text x="214" y="221" text-anchor="start" font-size="17" font-weight="600" fill="#98500a">拒绝下载</text>
+</g>
+</svg>

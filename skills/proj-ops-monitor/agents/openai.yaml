@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 持续运营 · 监控与告警"
+  short_description: "从关键任务定义可测的服务目标，用历史事件验证告警能否及时通知对的人"
+  default_prompt: "请用 $proj-ops-monitor 给关键任务设计服务水平目标和告警，说明怎么算、何时通知、如何验证。"

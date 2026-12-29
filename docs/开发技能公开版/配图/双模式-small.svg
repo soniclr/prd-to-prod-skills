@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="500" viewBox="0 0 320 500" xml:lang="zh-CN" role="img" aria-labelledby="modes-small-title modes-small-desc" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Heiti SC, sans-serif" font-size="16" fill="#112e43">
+  <title id="modes-small-title">给调拨查询增加版本筛选</title>
+  <desc id="modes-small-desc">日常模式沿原有查询入口修改代码并自测，对照新旧结果。SDD 规格驱动明确边界与反例，设计并拆任务，实现并逐条核验，按需同步变更。可以一次完成，也可接着已有材料做。两种模式都在本机临时账本实测，默认列出第 3、4 版事件，查第 3 版之后只返回第 4 版，西店库存仍为 2 件。未验证生产环境。</desc>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g id="goal">
+    <path d="M34 13H56L48 22V30L42 33V22Z" fill="#ddf1eb" stroke="#006958" stroke-width="2" stroke-linejoin="round"/>
+    <text x="66" y="31" font-size="20" font-weight="700">给调拨查询增加版本筛选</text>
+  </g>
+  <g id="daily" text-anchor="middle">
+    <rect y="52" width="156" height="236" rx="10" fill="#eef4f8"/>
+    <text x="78" y="83" font-size="18" font-weight="700">日常模式</text>
+    <path d="M17 99H139" stroke="#c1d4e0"/>
+    <g font-weight="550">
+      <text x="78" y="129">找到查询入口</text>
+      <text x="78" y="197">改代码并自测</text>
+      <text x="78" y="265">核对新旧结果</text>
+    </g>
+    <g fill="none" stroke="#537b92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M78 143V170M72 164L78 170L84 164"/>
+      <path d="M78 211V238M72 232L78 238L84 232"/>
+    </g>
+  </g>
+  <g id="sdd" fill="#005d50">
+    <rect x="164" y="52" width="156" height="236" rx="10" fill="#e5f5ef"/>
+    <text x="242" y="83" text-anchor="middle" font-size="18" font-weight="700">SDD 规格驱动</text>
+    <path d="M181 99H303" stroke="#accec3"/>
+    <g text-anchor="middle" font-weight="550">
+      <text x="242" y="129">明确边界与反例</text>
+      <text x="242" y="174">设计并拆任务</text>
+      <text x="242" y="219">实现并逐条核验</text>
+      <text x="242" y="265">按需同步变更</text>
+    </g>
+    <g fill="none" stroke="#26816d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M242 139V151M237 146L242 151L247 146"/>
+      <path d="M242 184V196M237 191L242 196L247 191"/>
+      <path d="M237 237L242 242L247 237"/>
+      <path d="M242 229V242" stroke-dasharray="2 4"/>
+      <path d="M10 316H18Q23 316 23 311V303M18 308L23 303L28 308"/>
+    </g>
+    <text x="37" y="318">SDD 可一次完成。已有规格或计划时，</text>
+    <text x="37" y="341">可以从相应步骤继续。</text>
+  </g>
+  <g id="observations">
+    <path d="M8 359H312" stroke="#d3e0e6"/>
+    <path d="M10 382L15 387L25 376" fill="none" stroke="#006958" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="37" y="388" font-weight="700" fill="#006958">两种模式的实测结果</text>
+    <text x="37" y="413">默认列出第 3、4 版事件。</text>
+    <text x="37" y="436">查第 3 版之后的事件，只返回第 4 版。</text>
+    <text x="37" y="459">西店库存仍为 2 件。</text>
+    <path d="M10 484A8 8 0 1 0 26 484A8 8 0 1 0 10 484Z" fill="#fff2dc" stroke="#b36a19" stroke-width="1.75"/>
+    <path d="M18 480V485M18 488V488.2" stroke="#97500b" stroke-width="2" stroke-linecap="round"/>
+    <text x="37" y="490" fill="#97500b">本机临时账本实测，未验证生产环境。</text>
+  </g>
+</svg>

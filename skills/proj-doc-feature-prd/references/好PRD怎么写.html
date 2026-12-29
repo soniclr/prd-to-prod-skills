@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一份好 PRD 要写清什么？</title>
+<meta name="description" content="一份好 PRD 要写清什么？ · V1.0 · 写作指南 · 附公开案例和交互样稿">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
+html{color-scheme:light;scroll-padding-top:80px}
+body{margin:0;font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--text);background:var(--paper)}
+
+:root{--frame:1380px;--rail:204px;--gap:46px;--pad:36px}
+body{overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1288c6;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar-inner,.shell{max-width:var(--frame);margin:auto;padding-inline:var(--pad)}
+.bar-inner,.brand,.toplinks,.filter,.meta,footer{display:flex;align-items:center;gap:12px}
+.bar-inner{height:62px;justify-content:space-between}
+.brand{font-weight:720;letter-spacing:.4px;color:var(--ink);text-decoration:none;gap:10px}
+.brand svg{width:32px;height:32px}
+.toplinks{gap:24px;font-size:15px}
+.toplinks a,footer a,#menuButton{text-decoration:none;font-weight:540}
+.toplinks a:hover,footer a:hover{text-decoration:underline}
+.toplinks a:last-child{padding:4px 13px;border:1px solid #c2d6d2;border-radius:7px}
+#menuButton{display:none}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}
+aside{position:sticky;top:63px;align-self:start;padding:29px 13px 36px 0;max-height:calc(100vh - 63px);overflow:auto;scrollbar-width:thin}
+nav a{color:#375367;display:flex;gap:13px;align-items:center;text-decoration:none;font-size:15px;padding:8px 10px;line-height:1.46;border-radius:7px}
+nav a span{font:500 13px/1.3 ui-monospace,Menlo,monospace;color:#6b7e8c}
+nav a[aria-current],nav a:hover{background:#e5f4ef;color:var(--teal)}
+nav a[aria-current]{font-weight:680}
+nav a[aria-current] span{color:var(--teal)}
+nav .group{color:#607987;font-size:13px;font-weight:640;margin:18px 10px 5px;letter-spacing:1px}
+nav .group:first-child{margin-top:0}
+#expand{display:none;font-size:14px;color:var(--teal);text-align:left;padding:12px 10px;border-top:1px solid var(--line);margin-top:14px;width:100%}
+.js #expand:not([hidden]){display:block}
+main{min-width:0}
+header{padding:36px 0 2px}
+.meta{font-size:14px;font-weight:550;color:var(--dim);justify-content:space-between;flex-wrap:wrap;gap:4px}
+.meta a{white-space:nowrap}
+h1,h2,h3{margin:0;color:var(--ink);line-height:1.34;text-wrap:balance}
+h1{font-size:clamp(30px,3.45vw,45px);font-weight:750;letter-spacing:-.8px;margin:10px 0 16px}
+header p{font-size:clamp(17px,1.42vw,20px);line-height:1.75;margin:0}
+strong{font-weight:665;color:var(--ink)}
+header strong{color:var(--teal)}blockquote{margin:20px 0 0;background:#fff7e9;padding:12px 18px;border-left:3px solid #cb8026;border-radius:0 8px 8px 0;color:#744916;font-size:15px}
+blockquote p{margin:0}blockquote strong{color:#874508}
+.level2{padding:36px 0 37px;border-bottom:1px solid var(--line)}
+main > .level2:first-of-type{padding-top:29px}
+h2{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.24px;margin-bottom:18px;display:flex;align-items:baseline;gap:14px}
+h2 .num{font:600 .7em/1.15 ui-monospace,Menlo,monospace;color:var(--teal);padding-right:14px;border-right:2px solid #a5cec2;flex-shrink:0}
+.level3{margin-top:25px}
+h3{font-size:21px;margin:0 0 14px}
+p{margin:14px 0 0}
+ul,ol{margin:14px 0 0;padding-left:1.43em}
+li+li{margin-top:8px}li::marker{color:var(--teal);font-weight:600}
+details{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:white}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 17px;background:#f5f8fa;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:block;width:8px;height:8px;border-bottom:2px solid var(--teal);border-right:2px solid var(--teal);transform:translate(-4px,-2px) rotate(45deg);flex-shrink:0}
+summary h3{font-size:17px;font-weight:610;margin:0}
+summary:hover,details[open] summary{background:#eaf5f1}
+details[open] summary{border-radius:10px 10px 0 0}
+details[open] summary:after{transform:translate(-4px,3px) rotate(225deg)}
+.inside{padding:2px 18px 20px;font-size:16px}
+figure{margin:19px 0}
+figure img{display:block;width:100%;height:auto;max-width:100%;border-radius:13px;margin:auto}
+figure a{display:block;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--dim);margin-top:9px;text-align:center;line-height:1.5}
+table{width:100%;border-spacing:0;table-layout:fixed;font-size:15.5px;line-height:1.67;margin:18px 0 14px}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{font-weight:590;color:var(--ink)}
+th{font-weight:650;color:var(--ink);background:#ebf2f6}
+th:first-child{border-radius:8px 0 0 0;width:21%}th:last-child{border-radius:0 8px 0 0}
+.cols3 th:nth-child(2){width:33%}
+.cols4 th:nth-child(2){width:21%}
+tr:hover td{background:#f4faf8}
+td p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#17577c;font-size:.89em;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f8;border-radius:4px;padding:2px 4px}
+pre{margin:18px 0;padding:20px 22px;background:var(--ink);color:#e6f4f2;border-radius:10px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+pre code{font-size:.95em;padding:0;background:none;color:inherit}
+.filter{font-size:15px;margin-top:24px;justify-content:space-between}
+.filter input{width:min(72%,380px);min-width:0;background:#fff;border:1px solid #b6c9d2;border-radius:7px;padding:8px 12px}
+.filter span{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{justify-content:space-between;margin:22px 0 50px;font-size:15px}
+@media(max-width:1200px){
+ :root{--rail:182px;--gap:22px;--pad:26px}
+ td,th{padding:11px}
+}
+@media(max-width:1020px){
+ .shell{display:block}
+ .js aside{display:none;position:fixed;inset:63px auto auto 0;background:white;z-index:4;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px;box-shadow:0 16px 30px #112e4321;min-width:min(285px,95vw)}
+ .js aside.show{display:block}
+ aside{position:static;max-height:calc(100dvh - 63px)}
+ .js #menuButton{display:flex;align-items:center;padding:4px 0;font-size:15px;gap:7px;color:var(--teal);margin-right:auto}
+ #menuButton svg{width:18px}
+}
+@media(max-width:785px){
+ :root{--pad:22px}
+ .brand span{display:none}
+ .toplinks{font-size:14px;gap:14px}
+ header{padding-top:24px}.level2{padding:29px 0}
+ .inside{padding:0 12px 14px}
+}
+@media screen and (max-width:720px){
+ html{scroll-padding-top:65px}
+ :root{--pad:16px}
+ body{font-size:16px;line-height:1.72}
+ .bar-inner{height:52px;gap:10px}
+ .brand svg{width:26px;height:26px}
+ .toplinks{gap:12px;font-size:13px}.toplinks a:last-child{padding:3px 8px}
+ .js #menuButton{font-size:14px;gap:4px}.js aside{top:53px}
+ .meta{font-size:12px}
+ h1{font-size:29px;letter-spacing:-.5px}h2{font-size:22px;gap:10px}h2 .num{padding-right:9px}
+ h3{font-size:19px}header p{font-size:17px}blockquote{font-size:14px;padding:10px 12px}
+ .level2,main > .level2:first-of-type{padding:25px 0}
+ summary{padding:12px 13px}summary h3{font-size:16px}
+ .inside{font-size:15px}
+ figure img{max-width:430px}figcaption{font-size:13px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ table{font-size:15px}
+ tr:not([hidden])+tr{margin-top:15px}
+ td{padding:9px 10px;background:white}
+ td:first-child,tr:hover td:first-child{font-size:15.5px;border-radius:6px 6px 0 0;background:#eaf2f5}
+ td+td:before{content:attr(data-label);display:block;color:#326c67;font-weight:630;font-size:13px;margin-bottom:4px}
+ pre{font-size:14px;padding:14px}
+ .filter{font-size:13px;gap:6px}.filter input{padding:7px 8px;width:62%;font-size:15px}
+ footer{font-size:14px;flex-wrap:wrap}
+}
+@media(max-width:460px){
+ .js .brand{display:none}
+
+}
+@media(max-width:370px){
+ h1{font-size:26px}h2{font-size:20px}
+ .toplinks{gap:8px;font-size:12px}.toplinks a:last-child{padding:3px 5px}
+}
+@media print{
+ .shell{padding:0}.level2{padding:16px 0}figure,tr,pre{break-inside:avoid}h2,h3,summary{break-after:avoid}
+ body,table,.inside{font-size:13px}h1{font-size:26px}h2{font-size:20px}figure img{max-width:100%}
+ a{color:inherit}*{print-color-adjust:exact}
+}
+.meta .quick{display:flex;flex-wrap:wrap;gap:6px 17px}
+.meta .quick a{white-space:normal}
+img{max-width:100%}
+blockquote p:first-child{margin-top:0}
+blockquote p+p{margin-top:8px}
+header~p{margin-top:15px}
+h4{margin:20px 0 6px;color:var(--ink)}
+aside{max-width:100%}
+nav a[aria-current]{background:#e3f3ed}
+nav a span{flex-shrink:0}
+main .level2:first-of-type{padding-top:26px}
+.cols5 th:nth-child(2){width:16%}
+.cols5 th:nth-child(3){width:17%}
+.cols5 th:nth-child(4){width:18%}
+.case-widget{margin-top:18px;padding:18px;background:#f1f6f8;border:1px solid #dfe9ed;border-radius:14px}
+.switches{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:#e1eaee;border-radius:10px}
+.switches button{border-radius:7px;font-size:15px;flex:1 1 auto;color:#324e61;padding:9px;font-weight:580}
+.switches button[aria-pressed=true]{background:var(--ink);color:white}
+.switches button:hover:not([aria-pressed=true]){background:#fff}
+.case-widget table{margin:15px 0 0;background:white;border-radius:8px;overflow:hidden}
+.case-widget th{background:#e4f3ee;color:var(--teal)}
+.case-widget tbody td{padding-block:16px}
+.case-widget td:first-child{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media screen and (max-width:720px){
+ .meta{align-items:flex-start;flex-direction:column;gap:7px}.meta .quick{font-size:13px}
+ .case-widget{padding:10px}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .switches button{padding:8px 4px;font-size:14px}
+ .case-widget table{margin-top:10px}.case-widget tbody td{padding:10px 12px}
+ .case-widget td:first-child{background:#e4f3ee}
+}
+@media print{
+ .bar,aside,.meta .quick,footer,.filter,.switches{display:none}
+ .shell{display:block}.case-widget{padding:0;border:none}
+}
+
+.trace{font-size:15px;color:var(--dim);padding:.55em .9em;background:#eff8f6;border-left:3px solid #55ac99}
+.trace a,table[data-trace] td a{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr[id],section[id],details[id]{scroll-margin-top:12px}
+table[data-trace] tr:target td{background:#dcf5ec}
+.level3:target h3,details:target summary{color:var(--teal)}
+table[data-trace] th:first-child,table[data-trace] th:nth-child(2){width:13%}
+table[data-trace] th:nth-child(3){width:21%}
+table[data-trace] th:nth-child(4){width:19%}
+@media screen and (min-width:721px) and (max-width:1200px){
+ table[data-trace] td,table[data-trace] th{font-size:14.5px;padding:9px 7px}
+}
+
+</style>
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#top" aria-label="产品需求文档，回到顶部">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#112e43"/>
+        <path d="M8 9h16M8 16h10M8 23h6" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M21 18v6m-3-3h6" stroke="#80dec8" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>产品需求文档</span>
+    </a>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="left">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2"/></svg>目录
+    </button>
+    <div class="toplinks"><a href="%E5%A5%BDPRD%E6%80%8E%E4%B9%88%E5%86%99.md">Markdown 源文</a></div>
+  </div>
+</div>
+<div class="shell">
+  <aside id="left">
+    <nav aria-label="章节目录"><div class="group">动手写</div>
+<a href="#example"><span>01</span>从一句话开始</a>
+<a href="#ask"><span>02</span>需求访谈</a>
+<a href="#review"><span>03</span>评审与衡量</a>
+<div class="group">公开资料</div>
+<a href="#methods"><span>04</span>方法与来源</a>
+<a href="#reading"><span>05</span>案例选读</a>
+<div class="group">开始使用</div>
+<a href="#use"><span>06</span>团队用法</a></nav>
+    <button type="button" id="expand">展开全部细节</button>
+  </aside>
+  <main>
+    <header>
+      <div class="meta"><span>V1.0 · 写作指南 · 附公开案例和交互样稿</span><div class="quick"><a href="#compare">试一下验收 ↓</a><a href="#reading">案例选读 ↓</a></div></div>
+      <h1 id="一份好-prd-要写清什么">一份好 PRD 要写清什么？</h1>
+
+      <p><strong>评审时先请大家走一遍用户的任务，再故意改变一个条件。</strong> 如果产品、设计、研发和测试对结果的理解一致，这份 PRD 就解决了最要紧的问题。</p>
+
+    </header>
+    <p>从<a href="../assets/example/月报后台导出PRD.html">完整月报示例</a>开始，或用<a href="../assets/template.md">空白模板</a>起稿。示范模板包含七个部分，需求较小时可以合并。</p>
+<section id="example" class="level2" data-group="动手写" data-nav="从一句话开始">
+<h2 data-group="动手写" data-nav="从一句话开始"><span class="num">01</span>把一句需求写到能验收</h2>
+<p>收到一句「支持后台导出」，设计师还不知道什么时候可以提示用户关页，测试也无法判断什么叫完成。试着补上三句话。</p>
+<ol type="1">
+<li><strong>为什么做</strong>　陈工月底要导出几个月的报表。关掉页面后，他不知道上一次是否还在处理，常常重新提交。</li>
+<li><strong>这次改什么</strong>　提交后先显示任务编号。陈工拿到编号就可以离开，回来从「我的导出」领取文件。邮件提醒留到后续，先验证站内能否找回文件。</li>
+<li><strong>哪些结果不能发生</strong>　同一次点击重试不能多建任务。即使文件已经生成，领取时权限不足也不能拿到文件。</li>
+</ol>
+<figure>
+<a href="../assets/example/月报后台导出PRD.assets/exports.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="../assets/example/%E6%9C%88%E6%8A%A5%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BAPRD.assets/exports-small.svg"><img src="../assets/example/月报后台导出PRD.assets/exports.svg" alt="图 1　虚构的「我的导出」。请观察同一个列表怎样告诉陈工哪份可领、哪份要等、哪份需重试。">
+</picture></a><figcaption aria-hidden="true">图 1　虚构的「我的导出」。请观察同一个列表怎样告诉陈工哪份可领、哪份要等、哪份需重试。</figcaption>
+</figure>
+<section id="compare" class="level3 cases quick" data-nav="试一下验收">
+<h3 class="cases quick" data-nav="试一下验收">只改变领取条件</h3>
+<table class="cols4" data-cases="true">
+<thead>
+<tr>
+<th>场景</th>
+<th>前提</th>
+<th>执行动作</th>
+<th>可核验的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="场景">正常领取</td>
+<td data-label="前提">11 月月报已生成，本人仍有完整权限</td>
+<td data-label="执行动作">点击下载</td>
+<td data-label="可核验的结果">收到本人选定范围的 11 月月报</td>
+</tr>
+<tr>
+<td data-label="场景">权限缩小</td>
+<td data-label="前提">打开列表后，部分数据授权被收回</td>
+<td data-label="执行动作">在原页点击下载</td>
+<td data-label="可核验的结果">提示无权，文件不发放，任务仍为已生成</td>
+</tr>
+<tr>
+<td data-label="场景">换成同事</td>
+<td data-label="前提">同事也有 11 月月报的权限</td>
+<td data-label="执行动作">打开陈工的领取链接</td>
+<td data-label="可核验的结果">同事看不到报表名、状态或文件</td>
+</tr>
+<tr>
+<td data-label="场景">暂时无法核对</td>
+<td data-label="前提">文件已生成，当前权限无法确认</td>
+<td data-label="执行动作">点击下载</td>
+<td data-label="可核验的结果">提示稍后重试，不发文件</td>
+</tr>
+</tbody>
+</table>
+<p><strong>把结论放在能找到的位置。</strong> 打开样稿的 <a href="../assets/example/月报后台导出PRD.html#fr-003">FR-003 领取条件</a>，点击关联的 AC-007 可以直接看测试如何复现。验收行里的需求编号可以带你回到规则。若产品改变领取规则，两个方向都要核对。</p>
+</section>
+</section>
+<section id="ask" class="level2" data-nav="需求访谈">
+<h2 data-nav="需求访谈"><span class="num">02</span>哪些事情值得先问</h2>
+<p>先读用户已给的资料、现有版本和最近一次变更。未决问题按对范围和结果的影响排序，先问最关键的一个。直接要稿时，把问题连同建议放进草稿，已明确的部分照常写。</p>
+<table class="cols3">
+<thead>
+<tr>
+<th>需要澄清</th>
+<th>更有用的问法</th>
+<th>答案会改变什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="需要澄清">谁遇到了困难</td>
+<td data-label="更有用的问法">最近一次导出时，谁在哪一步停下来了？</td>
+<td data-label="答案会改变什么">决定先解决等待、找回文件还是导出失败</td>
+</tr>
+<tr>
+<td data-label="需要澄清">首期边界</td>
+<td data-label="更有用的问法">能在站内找回文件就够了吗？还有谁必须收到通知？</td>
+<td data-label="答案会改变什么">决定是否包含通知和共享</td>
+</tr>
+<tr>
+<td data-label="需要澄清">例外政策</td>
+<td data-label="更有用的问法">文件生成后权限变了，用户还能看到哪些信息？</td>
+<td data-label="答案会改变什么">决定状态、操作和禁止披露的内容</td>
+</tr>
+<tr>
+<td data-label="需要澄清">如何知道有用</td>
+<td data-label="更有用的问法">哪个现象能证明用户可以放心离开？现在能观察到它吗？</td>
+<td data-label="答案会改变什么">决定试点记录和评估口径</td>
+</tr>
+</tbody>
+</table>
+<p><strong>材料不完整时的写法</strong>　「保留期限待产品与数据负责人在生命周期设计前确定。建议从生成成功时计时。该选择影响列表过期状态、领取限制和统计周期。」团队据此知道哪些可以先做，哪些要等决定。</p>
+</section>
+<section id="review" class="level2" data-nav="评审与衡量">
+<h2 data-nav="评审与衡量"><span class="num">03</span>把评审和验收分开</h2>
+<table class="cols3">
+<thead>
+<tr>
+<th>时机</th>
+<th>请谁回答什么</th>
+<th>月报示例怎么判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时机">产品评审</td>
+<td data-label="请谁回答什么">使用者遇到的困难有何证据？首期能否独立完成任务？</td>
+<td data-label="月报示例怎么判断">从提交一直走到领取，失败时有恢复入口。确认邮件通知能否后置</td>
+</tr>
+<tr>
+<td data-label="时机">设计评审</td>
+<td data-label="请谁回答什么">每个关键状态下，用户看到什么、下一步能做什么？</td>
+<td data-label="月报示例怎么判断">已提交时能离页，生成中不能下载，失败后可重新提交</td>
+</tr>
+<tr>
+<td data-label="时机">研发与测试交接</td>
+<td data-label="请谁回答什么">改一个条件，预期结果还能唯一确定吗？</td>
+<td data-label="月报示例怎么判断">对照 AC-007 和 AC-008，区分本人失权与他人访问</td>
+</tr>
+<tr>
+<td data-label="时机">上线后复盘</td>
+<td data-label="请谁回答什么">行为有变化吗？真正的收益是什么？有没有带来新风险？</td>
+<td data-label="月报示例怎么判断">看离页后成功领取的比例，再看整体领取率和越权交付次数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>功能验收</strong>能证明某次操作符合约定。<strong>效果指标</strong>要在真实使用中观察。例如离页后领取率需要定义哪些任务进入分母、何时停止观察、缺少离页记录怎么办。拿不到数据就把采集缺口写出来，不要预填提升幅度。</p>
+</section>
+<section id="methods" class="level2" data-group="公开资料" data-nav="方法与来源">
+<h2 data-group="公开资料" data-nav="方法与来源"><span class="num">04</span>Claude、OpenAI 和产品团队各有什么值得学</h2>
+<table class="cols3">
+<thead>
+<tr>
+<th>参考资料</th>
+<th>最值得借鉴的做法</th>
+<th>写入 PRD 的方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参考资料"><a href="https://academy.claude.com/zh-CN/use-cases/prd-from-a-one-pager">Claude Academy 的需求访谈</a></td>
+<td data-label="最值得借鉴的做法">先谈用户、约束和衡量方式。结合团队模板与一份满意的旧稿，说明排除项的理由</td>
+<td data-label="写入 PRD 的方式">模糊需求先走一遍场景。列清已定、建议和待决，注明由谁决定</td>
+</tr>
+<tr>
+<td data-label="参考资料"><a href="https://academy.openai.com/public/clubs/work-users-ynjqu/resources/use-cases-product">OpenAI 的产品工作示例</a>与 <a href="https://academy.openai.com/public/clubs/champions-ecqup/resources/ai-workflow-prd-and-test-case-generator-2026-07-07">AI 工作流 PRD 指南</a></td>
+<td data-label="最值得借鉴的做法">将意图写成可观察行为，为必须发生和禁止发生的结果设计测试。涉及 AI 时写人工检查与失败处理</td>
+<td data-label="写入 PRD 的方式">每条需求都能验收。对自动操作加上需确认、无法判断和转人工的情况</td>
+</tr>
+<tr>
+<td data-label="参考资料"><a href="https://academy.openai.com/public/blogs/colin-knudsen-proaction-codex-customer-demos">OpenAI Academy 的 Codex 客户演示案例</a></td>
+<td data-label="最值得借鉴的做法">用演示数据做可操作原型，让客户从提交测试报告一直看到照片和数据出现在看板</td>
+<td data-label="写入 PRD 的方式">高分歧流程先验证一次真实任务。记录已验证的交互和仍未实施的部分</td>
+</tr>
+<tr>
+<td data-label="参考资料"><a href="https://github.com/github/spec-kit/blob/main/templates/spec-template.md">GitHub Spec Kit 的功能规格模板</a></td>
+<td data-label="最值得借鉴的做法">用户旅程按优先级排列，分别设计独立验证方式及边界场景</td>
+<td data-label="写入 PRD 的方式">先验收可独立使用的首期路径，再看附加功能</td>
+</tr>
+<tr>
+<td data-label="参考资料"><a href="https://www.atlassian.com/software/confluence/templates/product-requirements">Atlassian 的 PRD 模板</a>与 <a href="https://linear.app/now/how-we-run-projects-at-linear">Linear 的项目实践</a></td>
+<td data-label="最值得借鉴的做法">前者给团队共同的阅读结构，后者从反馈和访谈中提炼方向，以短稿征求意见</td>
+<td data-label="写入 PRD 的方式">开头只放用户问题、价值、核心旅程和待决项，后面再展开规则</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reading" class="level2 quick" data-nav="案例选读">
+<h2 class="quick" data-nav="案例选读"><span class="num">05</span>有哪些值得读的成稿和案例</h2>
+<section id="看一句话如何写成精简评审稿" class="level3">
+<h3>看一句话如何写成精简评审稿</h3>
+<p>「门店缺货可订阅到货提醒，登录顾客每款只订一次，补货只发一条站内信，取消后不再收到。」打开<a href="../assets/example/门店到货提醒PRD.html">门店到货提醒样稿</a>，先读开头的待决事项，再跳到 <a href="../assets/example/门店到货提醒PRD.html#ac-009">AC-009</a>。同一句「取消后不再收到」，当取消发生在补货之后、站内信送达之前，团队仍需约定以哪个时刻为准。</p>
+</section>
+<section id="看一份填完的-prd" class="level3">
+<h3>看一份填完的 PRD</h3>
+<p><a href="https://www.prodpad.com/blog/prd-example/">ProdPad 的 LearnSphere 示例</a>用虚构的培训产品讲解自适应学习路径。建议对照阅读用户痛点与成功指标，看看课程完成率和课后成绩分别能说明什么。文中的数值用于演示写法。</p>
+</section>
+<section id="看团队怎么缩小一个大需求" class="level3">
+<h3>看团队怎么缩小一个大需求</h3>
+<p><a href="https://basecamp.com/shapeup/1.1-chapter-02">Basecamp 的日历案例</a>把「做日历」缩到六周内可交付的只读双月视图。用户用圆点找到有活动的日期，再查看当天列表。拖动改期、跨日条和分类配色先放下。再读<a href="https://basecamp.com/shapeup/1.5-chapter-06">两份原始产品提案</a>，看团队怎样用草图和旧做法解释取舍。提案适合学范围判断，交接时仍要补足验收。</p>
+</section>
+<section id="看真实项目如何标注尚未敲定的指标" class="level3">
+<h3>看真实项目如何标注尚未敲定的指标</h3>
+<p><a href="https://www.mediawiki.org/wiki/Community_configuration">Wikimedia 社区配置项目</a>把目标、不希望出现的结果和备选衡量方式分别列出，并说明哪些结果还要与编辑群体商定。适合多人、多角色产品参考，尤其要留意提议与承诺之间的差别。</p>
+</section>
+</section>
+<section id="use" class="level2" data-group="开始使用" data-nav="团队用法">
+<h2 data-group="开始使用" data-nav="团队用法"><span class="num">06</span>团队起稿和交接</h2>
+<p><strong>想法还模糊时</strong>　「请用 $proj-doc-feature-prd 陪我梳理月报导出。先走一个用户场景，只问会改变首期范围的问题。」</p>
+<p><strong>要一版完整稿时</strong>　「请用 $proj-doc-feature-prd 根据这些讨论写图文 PRD。保留已确定的规则，标出待决项，给页面状态与正反验收。」</p>
+<p><strong>收到反馈后</strong>　「仅修改领取时失权的行为，保留其他决定和编号。同步页面、规则、验收与交接说明，列出受影响的需求。」</p>
+<p>从<a href="../assets/template.md">标准模板</a>开始，用<a href="../assets/example/月报后台导出PRD.html">完整图文样稿</a>对照深度。七部分依次是背景与目标、角色与范围、旅程与原型、功能需求、业务约束、验收标准和交付说明。小需求可合并相邻章节。交付说明只保留相关依赖、待决项与必要的交接建议。</p>
+</section>
+
+    <footer><a href="%E5%A5%BDPRD%E6%80%8E%E4%B9%88%E5%86%99.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</div>
+<script>
+(() => {
+  const id = name => document.getElementById(name);
+  const menu = id('menuButton'), aside = id('left'), expand = id('expand');
+  const links = [...aside.querySelectorAll('nav a')];
+  const folds = [...document.querySelectorAll('main details')];
+  const targets = links.map(a => id(decodeURIComponent(a.hash.slice(1))));
+  function menuState(open) {
+    aside.classList.toggle('show', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  function jump() {
+    let node;
+    try { node = id(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    if (!node) return;
+    if (node.matches('tr[hidden]')) {
+      const search = node.closest('table')?.previousElementSibling?.querySelector('input[type=search]');
+      if (search) {
+        search.value = '';
+        search.dispatchEvent(new Event('input'));
+      }
+    }
+    for (let el = node; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    requestAnimationFrame(() => node.scrollIntoView());
+  }
+  function track() {
+    let current = 0;
+    targets.forEach((node, i) => { if (node.getBoundingClientRect().top <= 140) current = i; });
+    if (window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+      current = links.length - 1;
+    }
+    links.forEach((a,i) => i === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+  }
+  function updateLabel() {
+    expand.textContent = folds.every(d => d.open) ? '收起全部细节' : '展开全部细节';
+  }
+  menu.addEventListener('click', () => menuState(!aside.classList.contains('show')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && aside.classList.contains('show')) { menuState(false); menu.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (menu.contains(e.target)) return;
+    const link = e.target.closest('a');
+    if (link || !aside.contains(e.target)) menuState(false);
+    if (link && link.hash && link.hash === location.hash) jump();
+  });
+  expand.hidden = !folds.length;
+  expand.addEventListener('click', () => {
+    const open = !folds.every(d => d.open);
+    const section = targets[links.findIndex(a => a.hasAttribute('aria-current'))] || targets[0];
+    const top = section.getBoundingClientRect().top;
+    folds.forEach(d => d.open = open);
+    scrollBy(0,section.getBoundingClientRect().top - top);
+    menuState(false); updateLabel(); track();
+  });
+  folds.forEach(d => d.addEventListener('toggle', () => { updateLabel(); track(); }));
+
+  // The Markdown table is the only copy of the scenario data.
+  for (const table of document.querySelectorAll('main table')) {
+    const rows = [...table.tBodies].flatMap(group => [...group.rows]);
+    if (table.hasAttribute('data-cases')) {
+      const box = document.createElement('div'), bar = document.createElement('div');
+      const output = document.createElement('div');
+      output.className = 'sr-only';
+      output.setAttribute('aria-live', 'polite');
+      box.className = 'case-widget'; bar.className = 'switches';
+      bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '切换示例场景');
+      table.before(box); box.append(bar, table, output);
+      const titles = rows.map(r => r.cells[0].textContent.trim());
+      const buttons = [...titles, '对照全表'].map((label,i) => {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.addEventListener('click', () => select(i));
+        bar.append(button);
+        return button;
+      });
+      function select(index) {
+        buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(index === i)));
+        rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
+        output.textContent = rows[index]?.textContent || '已显示所有场景';
+      }
+      select(0);
+    } else if (rows.length >= 9) {
+      const filter = document.createElement('div'), input = document.createElement('input');
+      const count = document.createElement('span');
+      filter.className = 'filter'; input.type = 'search';
+      input.placeholder = '筛选表格内容'; input.setAttribute('aria-label', input.placeholder);
+      count.setAttribute('aria-live', 'polite');
+      filter.append(input, count); table.before(filter);
+      function apply() {
+        const query = input.value.trim().toLowerCase();
+        rows.forEach(row => row.hidden = !row.textContent.toLowerCase().includes(query));
+        count.textContent = '显示 ' + rows.filter(r=>!r.hidden).length + ' / ' + rows.length + ' 项';
+      }
+      input.addEventListener('input', apply); apply();
+    }
+  }
+  let hidden = [], closed = [];
+  addEventListener('beforeprint', () => {
+    closed = folds.filter(d => !d.open);
+    hidden = [...document.querySelectorAll('main tr[hidden]')];
+    closed.forEach(d => d.open = true); hidden.forEach(row => row.hidden = false);
+  });
+  addEventListener('afterprint', () => {
+    closed.forEach(d => d.open = false); hidden.forEach(row => row.hidden = true);
+  });
+  document.documentElement.classList.add('js');
+  updateLabel(); jump(); track();
+  addEventListener('hashchange', jump);
+  addEventListener('load', jump, {once:true});
+  addEventListener('scroll', track, {passive:true});
+  addEventListener('resize', track);
+})();
+
+</script>
+</body>
+</html>
+<!-- proj-doc-feature-prd 729750358a52a05f0bfae3f104b5209f3d3419ae444a487bb20c48f1b3fbe0db -->

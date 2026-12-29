@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install PRD to PROD Skills</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16344a;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;border-top:5px solid #0c7965}
+main{max-width:1000px;width:92%;margin:auto;padding:36px 0 72px}
+h1,h2{line-height:1.32;color:#132e41}h1{font-size:clamp(26px,4.5vw,44px);margin:.55em 0 .35em}
+h2{font-size:24px;margin:2em 0 .7em;scroll-margin-top:20px}
+a{color:#006856;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:#8f4816}
+nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap;font-size:14px;font-weight:600}
+nav>a{margin-right:auto;text-decoration:none;color:#19344a}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:0;list-style:none}
+nav>ul{display:contents}nav>ul>li{display:contents}nav>ul>li>a{display:none}
+header{border-bottom:1px solid #c9dce0;padding-bottom:18px}
+table{width:100%;border-collapse:collapse;line-height:1.65}
+td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe8eb}
+th{background:#e9f4f2;color:#114f46}
+td:first-child{width:22%;font-weight:600}
+td,th{overflow-wrap:anywhere}
+code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
+pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}
+ul,ol{padding-left:1.5em}
+@media(max-width:680px){main{padding-top:18px}body{font-size:15px}
+header{padding-bottom:10px}h2{font-size:21px}
+table:first-of-type thead{display:none}table:first-of-type tr{display:block;margin:.9em 0;background:#f1f7f6;padding:10px 12px}
+table:first-of-type td{display:block;border:none;padding:4px 0;width:100%!important}
+td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
+</style>
+</head>
+<body id="top">
+<main>
+<header><nav aria-label="Contents"><a href="https://github.com/soniclr/prd-to-prod-skills">GitHub ↗</a><ul>
+<li><a href="#install-prd-to-prod-skills" id="toc-install-prd-to-prod-skills">Install PRD to PROD Skills</a>
+<ul>
+<li><a href="#steps-for-the-installing-agent" id="toc-steps-for-the-installing-agent">Steps for the installing agent</a></li>
+<li><a href="#choose-a-client" id="toc-choose-a-client">Choose a client</a></li>
+<li><a href="#choose-which-skills-to-install" id="toc-choose-which-skills-to-install">Choose which skills to install</a></li>
+<li><a href="#verify-the-installation" id="toc-verify-the-installation">Verify the installation</a></li>
+</ul></li>
+</ul></nav></header>
+<h1 id="install-prd-to-prod-skills">Install PRD to PROD Skills</h1>
+<p><a href="INSTALL.html">简体中文</a> · <strong>English</strong> · <a href="README.en.html">Back to the project</a></p>
+<p>Send this prompt to Claude Code or Codex in a session that can work with local files. By default, skills are available to your user account across projects in the client you ask.</p>
+<pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
+<p>If you already have this repository open in your client, use the local copy.</p>
+<pre class="text"><code>Install all skills from the current repository and verify the installation using INSTALL.en.md.</code></pre>
+<p>To try a smaller set, replace “all skills” with “the testing skills” or a name such as <code>proj-doc-system-prd</code>. To install for both clients, add “for both Claude Code and Codex” to the prompt.</p>
+<h2 id="steps-for-the-installing-agent">Steps for the installing agent</h2>
+<ol type="1">
+<li><strong>Check the source.</strong> Use the open local repository when available. If given a trusted Git URL, clone it into a separate temporary directory and honor any requested branch or version. Check that <code>skills/</code>, <code>scripts/install.py</code> and this guide come from the same revision. Do not change the user’s project or its remotes or push any changes.</li>
+<li><strong>Select the target and scope.</strong> Use the requesting client by default. Select <code>both</code> only when requested. Install all skills unless the user names specific skills or groups. If you cannot determine the source or client, explain what is missing before proceeding.</li>
+<li><strong>Preview, install and verify.</strong> Review the installer and run it from the repository root with Python 3.10 or later. Keep the same target and scope throughout. Run with <code>--dry-run</code> first. If the preview succeeds, run without that flag, then run with <code>--check</code>. Stop on errors. The installer works offline and never runs scripts bundled with individual skills.</li>
+<li><strong>Report the outcome.</strong> Give the destination paths, the number of skills selected, what was added or already present, any conflicts and what remains unverified. A full installation for both clients typically has 78 directory entries for 39 distinct skills. After checking files, confirm that the client lists the selected names if possible. If you cannot write files or list skills, report how far you got.</li>
+</ol>
+<p><strong>Conflict handling</strong> The installer reuses identical copies. Different contents, broken links, links into the source repository or a separate same-name entry in the legacy Codex directory block the entire batch before any writes. Do not delete or overwrite existing files or switch destinations automatically. After a disk or permissions error during installation, preserve the files and use <code>--check</code> to inspect the partial result.</p>
+<h2 id="choose-a-client">Choose a client</h2>
+<table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Target</th>
+<th>Default user directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://developers.openai.com/codex/skills/">Codex</a></td>
+<td><code>--target codex</code></td>
+<td><code>~/.agents/skills/</code>. Other tools that read this shared directory may also discover the skills.</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/skills">Claude Code</a></td>
+<td><code>--target claude</code></td>
+<td><code>~/.claude/skills/</code>. If you set <code>CLAUDE_CONFIG_DIR</code>, use an absolute path. The installer uses its <code>skills/</code> subdirectory.</td>
+</tr>
+<tr>
+<td>Both clients</td>
+<td><code>--target both</code></td>
+<td>On a fresh install, Claude Code links to the shared copy. If directory links are unavailable, the installer creates a separate copy.</td>
+</tr>
+</tbody>
+</table>
+<p>The installer copies files from <code>skills/proj-*/</code> only. It never links to the temporary checkout, copies the project handbooks or changes other client settings. For Codex it also checks for matching names under <code>~/.codex/skills/</code> or, if <code>CODEX_HOME</code> is set to an absolute path, its <code>skills/</code> subdirectory.</p>
+<p><strong><a href="https://antigravity.google/docs/skills/">Antigravity</a></strong> For manual installation, import the complete directory for each selected skill using the method supported by your version. The installer has no Antigravity target.</p>
+<h2 id="choose-which-skills-to-install">Choose which skills to install</h2>
+<p>Omit scope flags to install everything. Use <code>--group</code> to select a category or <code>--skill</code> for an exact name. Repeat either flag to select multiple items. The two flags are mutually exclusive. See the <a href="docs/项目技能总览.html">skill catalog in Chinese</a> for exact names.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Flag</th>
+<th style="text-align: right;">Skills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documentation</td>
+<td><code>--group doc</code></td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Development</td>
+<td><code>--group dev</code></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td><code>--group test</code></td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Spec-driven development</td>
+<td><code>--group sdd</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>AI evaluation</td>
+<td><code>--group ai</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Production releases</td>
+<td><code>--group release</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td><code>--group ops</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="install-all-39-skills-for-codex">Install all 39 skills for Codex</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex <span class="at">--dry-run</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex <span class="at">--check</span></span></code></pre></div>
+<h3 id="install-only-the-two-prd-skills-for-claude-code">Install only the two PRD skills for Claude Code</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> claude <span class="at">--skill</span> proj-doc-system-prd <span class="at">--skill</span> proj-doc-feature-prd <span class="at">--dry-run</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> claude <span class="at">--skill</span> proj-doc-system-prd <span class="at">--skill</span> proj-doc-feature-prd</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> claude <span class="at">--skill</span> proj-doc-system-prd <span class="at">--skill</span> proj-doc-feature-prd <span class="at">--check</span></span></code></pre></div>
+<h3 id="install-13-development-and-testing-skills-for-both-clients">Install 13 development and testing skills for both clients</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--dry-run</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--check</span></span></code></pre></div>
+<h2 id="verify-the-installation">Verify the installation</h2>
+<p><strong>Check the files.</strong> The installer prints messages in Chinese. Exit code 0 means the requested step succeeded. A preview writes nothing. Verification compares each selected skill’s entry file, references, templates and scripts. A nonzero exit code means you should review the output for errors or missing files.</p>
+<p><strong>Check the client.</strong> Open a new session and look for a skill you installed. If you installed the intake skill, type <code>/proj-doc-intake</code> in Claude Code or <code>$proj-doc-intake</code> in Codex and check whether it appears in the selector. If it is missing, check that the installer and client used the same computer, account and container. Restart the client if needed.</p>
+<p><strong>If you only have a ZIP file.</strong> Individual skill archives and the full 39-skill bundle contain skill directories. Extract the archive and place each selected <code>proj-…</code> directory in the appropriate location above. Keep all supporting files together. The automated installer ships with the full repository.</p>
+<p><a href="README.en.html">Back to the project</a> · <a href="docs/项目技能总览.html">Skill catalog in Chinese</a> · <a href="docs/项目技能总览.html">Offline catalog in Chinese</a></p>
+<footer><a href="#top">Back to top ↑</a><a href="INSTALL.en.md">Markdown source</a></footer>
+</main>
+</body>
+</html>

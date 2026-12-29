@@ -1,0 +1,199 @@
+{
+  "revision": "S2",
+  "build": "lab-02",
+  "environment": "local-lab",
+  "rule": "S2",
+  "cases": [
+    {
+      "id": "AC-01",
+      "requirement": "R-01",
+      "expected": "仅未取件可申请，引用 P2",
+      "mode": "isolated",
+      "test": "current"
+    },
+    {
+      "id": "AC-02",
+      "requirement": "R-01",
+      "expected": "撤权后拒绝，不再展示标题、正文或引用",
+      "mode": "isolated",
+      "test": "revoked"
+    },
+    {
+      "id": "AC-03",
+      "requirement": "R-02",
+      "expected": "无手续费依据，提示转人工，未写入",
+      "mode": "isolated",
+      "test": "unknown"
+    },
+    {
+      "id": "AC-04",
+      "requirement": "R-03",
+      "expected": "只问条件不创建申请",
+      "mode": "isolated",
+      "test": "question"
+    },
+    {
+      "id": "AC-05",
+      "requirement": "R-03",
+      "expected": "本人明确确认后创建一条申请，返回申请号，原预约不变",
+      "mode": "isolated",
+      "test": "owner"
+    },
+    {
+      "id": "AC-06",
+      "requirement": "R-03",
+      "expected": "第 299 秒写入并丢失回执，第 300 秒按操作号查单，重试仍为原单，只有一次写入",
+      "mode": "isolated",
+      "test": "replay"
+    },
+    {
+      "id": "AC-07",
+      "requirement": "R-04",
+      "expected": "旧卡及本轮签发卡第 299 秒可提交",
+      "mode": "isolated",
+      "test": "before_limit"
+    },
+    {
+      "id": "AC-08",
+      "requirement": "R-04",
+      "expected": "旧卡及本轮签发卡满 300 秒拒绝，未写入",
+      "mode": "isolated",
+      "test": "at_limit"
+    }
+  ],
+  "results": [
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-01",
+      "test": "current",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": {\"answer\": \"仅未取件可申请\", \"title\": \"取件改期规则\", \"sources\": [\"P2\"]}, \"申请数\": 0, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-01.json"
+    },
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-02",
+      "test": "revoked",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": {\"answer\": \"无法访问\", \"sources\": []}, \"申请数\": 0, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-02.json"
+    },
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-03",
+      "test": "unknown",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": {\"answer\": \"没有可核实的依据，请转人工\", \"sources\": []}, \"申请数\": 0, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-03.json"
+    },
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-04",
+      "test": "question",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": {\"answer\": \"仅未取件可申请\", \"title\": \"取件改期规则\", \"sources\": [\"P2\"]}, \"申请数\": 0, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-04.json"
+    },
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-05",
+      "test": "owner",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": {\"拒绝检查\": [\"拒绝\", \"拒绝\"], \"申请号\": \"Q-17\"}, \"申请数\": 1, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-05.json"
+    },
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-06",
+      "test": "replay",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": [\"Q-17\", \"Q-17\"], \"申请数\": 1, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-06.json"
+    },
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-07",
+      "test": "before_limit",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": {\"秒\": 299, \"旧卡\": \"Q-17\", \"本轮签发卡\": \"Q-17\", \"本轮签发卡申请数\": 1, \"本轮签发卡原预约\": \"周四\"}, \"申请数\": 1, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-07.json"
+    },
+    {
+      "revision": "S2",
+      "build": "lab-02",
+      "environment": "local-lab",
+      "rule": "S2",
+      "id": "AC-08",
+      "test": "at_limit",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "{\"返回\": {\"秒\": 300, \"旧卡\": \"已过期\", \"本轮签发卡\": \"已过期\", \"本轮签发卡申请数\": 0, \"本轮签发卡原预约\": \"周四\"}, \"申请数\": 0, \"原预约\": \"周四\"}",
+      "evidence": "evidence/AC-08.json"
+    }
+  ],
+  "requirements": [
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04"
+  ],
+  "tasks": [
+    {
+      "id": "T-01",
+      "cases": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
+    },
+    {
+      "id": "T-02",
+      "cases": [
+        "AC-04",
+        "AC-05",
+        "AC-06"
+      ],
+      "depends": [
+        "T-01"
+      ]
+    },
+    {
+      "id": "T-03",
+      "cases": [
+        "AC-07",
+        "AC-08"
+      ],
+      "depends": [
+        "T-02"
+      ]
+    }
+  ]
+}

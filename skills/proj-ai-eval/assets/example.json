@@ -1,0 +1,77 @@
+{
+  "dataset": "synthetic-v1",
+  "rubric": "facts-v1",
+  "versions": [
+    "A",
+    "B"
+  ],
+  "trials": 2,
+  "cases": [
+    {
+      "id": "q1",
+      "group": "日期提取"
+    },
+    {
+      "id": "q2",
+      "group": "信息不足"
+    }
+  ],
+  "results": [
+    {
+      "id": "q1",
+      "version": "A",
+      "trial": 1,
+      "status": "fail",
+      "evidence": "demo-1"
+    },
+    {
+      "id": "q1",
+      "version": "B",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "demo-2"
+    },
+    {
+      "id": "q1",
+      "version": "A",
+      "trial": 2,
+      "status": "fail",
+      "evidence": "demo-3"
+    },
+    {
+      "id": "q1",
+      "version": "B",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "demo-4"
+    },
+    {
+      "id": "q2",
+      "version": "A",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "demo-5"
+    },
+    {
+      "id": "q2",
+      "version": "B",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "demo-6"
+    },
+    {
+      "id": "q2",
+      "version": "A",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "demo-7"
+    },
+    {
+      "id": "q2",
+      "version": "B",
+      "trial": 2,
+      "status": "fail",
+      "evidence": "demo-8"
+    }
+  ]
+}

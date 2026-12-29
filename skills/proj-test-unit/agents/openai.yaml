@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 测试 · 单元测试"
+  short_description: "为独立逻辑或组件补写并运行单元测试，检查边界条件与可观察结果"
+  default_prompt: "请用 $proj-test-unit 为这段逻辑补写并运行单元测试，验证关键边界和失败时的状态。"

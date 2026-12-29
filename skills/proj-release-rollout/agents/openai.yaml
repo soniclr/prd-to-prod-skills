@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 生产发布 · 分批发布"
+  short_description: "制定发布批次和观察条件，获授权后按范围执行并核对用户实际结果"
+  default_prompt: "请用 $proj-release-rollout 为这次上线设计首批范围、观察条件和暂停办法，只出方案。"

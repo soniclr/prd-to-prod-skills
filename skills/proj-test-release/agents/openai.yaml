@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 测试 · 版本验收"
+  short_description: "核对指定版本、运行环境与实测证据，判断约定范围是否达到交付条件"
+  default_prompt: "请用 $proj-test-release 验收这次改动，依据项目约定选择目标和检查方式，说明哪些通过、哪些还缺证据。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 生产发布 · 上线准备评审"
+  short_description: "只读核对目标环境、制品、数据兼容与恢复条件，给出上线建议和阻塞项"
+  default_prompt: "请用 $proj-release-readiness 评审这版能否在计划窗口上线，列出阻塞项和补证办法，只读检查。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 测试 · 性能测试"
+  short_description: "在受控负载下测量时延、吞吐量和错误率，说明可验证的容量范围"
+  default_prompt: "请用 $proj-test-performance 在隔离条件下测量这项操作的性能，报告实际负载、耗时分布和测试限制。"

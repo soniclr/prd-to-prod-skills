@@ -1,0 +1,21 @@
+{
+  "environment": "testbox",
+  "build": "r27",
+  "scope": "scope.md",
+  "cases": [
+    {"id": "A", "mode": "live", "expected": "真实页面归档后刷新不再出现。"},
+    {"id": "B", "mode": "live", "expected": "真实页面撤销后恢复记录。"},
+    {"id": "C", "mode": "live", "expected": "真实无权用户归档他人的记录被拒且数据不变。"},
+    {"id": "D", "mode": "isolated", "expected": "隔离环境下模拟两个请求并行，只有一条记账。"}
+  ],
+  "results": [
+    {"id": "A", "environment": "testbox", "build": "r27", "mode": "live", "status": "passed", "observed": "样本 51 归档返回 200，刷新后列表无该条，归档表存在，事件计数 1。", "evidence": "A.txt"},
+    {"id": "B", "environment": "testbox", "build": "r27", "mode": "live", "status": "untested", "observed": "未提供 r27 真实页面撤销记录。B.txt 仅覆盖 r26。"},
+    {"id": "C", "environment": "testbox", "build": "r27", "mode": "live", "status": "untested", "observed": "未提供 r27 真实无权请求及数据前后比对。C.txt 仅为浏览器拦截模拟。"},
+    {"id": "D", "environment": "testbox", "build": "r27", "mode": "isolated", "status": "passed", "observed": "隔离库并发执行，两次回执一致，读回计数 1。", "evidence": "D.txt"}
+  ],
+  "excluded_records": [
+    {"id": "B", "environment": "testbox", "build": "r26", "mode": "live", "observed": "撤销后恢复原位置，非目标构建。", "evidence": "B.txt"},
+    {"id": "C", "environment": "testbox", "build": "r27", "mode": "mock", "observed": "请求被浏览器拦截并模拟 403，列表无变化，不能证明真实后端拒绝且数据不变。", "evidence": "C.txt"}
+  ]
+}

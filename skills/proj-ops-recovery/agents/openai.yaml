@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 持续运营 · 备份恢复与容灾演练"
+  short_description: "核实备份能否还原，在隔离演练中检查业务可用、可接受的数据损失和恢复时限"
+  default_prompt: "请用 $proj-ops-recovery 按现有备份策略设计隔离恢复演练，说明怎样验证数据完整性和恢复时限，先不执行。"

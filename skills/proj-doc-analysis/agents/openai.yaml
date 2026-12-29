@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 需求分析"
+  short_description: "分析用户问题、业务约束与不同选择，用证据说明优先范围和验证方法"
+  default_prompt: "请用 $proj-doc-analysis 分析这个需求是否值得做，给出证据、取舍、建议范围和验证办法。"

@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 项目实战手册</title><style>*{box-sizing:border-box}
+:root{--ink:#132d40;--txt:#2e4a5c;--dim:#526b7a;--teal:#056953;--line:#d9e6ea;--blue:#1c5575;--mint:#e3f5ef;--gold:#914716;--bar:64px;--pad:32px;--width:1370px}
+html{scroll-padding-top:calc(var(--bar) + 18px);color-scheme:light}
+body{margin:0;background:white;font:17px/1.76 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--txt);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+input,button{color:inherit;font:inherit}
+button{cursor:pointer;background:transparent;border:none}
+:focus-visible{outline:3px solid #3885b2;outline-offset:3px}
+header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:8}
+.bar,#wrap{margin:auto;max-width:var(--width);padding-inline:var(--pad)}
+.bar,.tools,.brand,#routes,footer,.cp{display:flex;align-items:center}
+.bar{height:var(--bar);justify-content:space-between;gap:18px;font-size:14px}
+.brand{gap:9px;color:var(--ink);font-weight:680;text-decoration:none;font-size:17px}
+.tools{gap:20px}.tools a,.tools button{color:var(--teal);text-decoration:none;font-size:15px;font-weight:560}
+.tools a:hover,.tools button:hover{text-decoration:underline}
+#menu,#routes,#find{display:none}
+.js #routes{display:flex;background:#eaf0f3;border-radius:10px;padding:4px;gap:3px}
+.js #find{display:block;border-radius:6px;padding:4px 11px;border:1px solid #bad5cf}
+#routes button{border-radius:7px;font-size:15px;font-weight:600;min-width:84px;padding:5px 15px}
+#routes button:hover{background:#fff}#routes button[aria-pressed=true]{background:var(--ink);color:white}
+#routes button[aria-pressed=true][data-view=daily]{background:var(--teal)}
+#routes button[aria-pressed=true][data-view=sdd]{background:var(--gold)}
+#wrap{display:grid;grid-template-columns:208px minmax(0,1000px);gap:clamp(30px,4.1vw,63px);justify-content:center;align-items:start}
+#rail{position:sticky;top:calc(var(--bar) + 1px);padding:18px 12px 32px 0;max-height:calc(100vh - var(--bar) - 1px);overflow:auto;scrollbar-width:thin}
+nav a{display:flex;align-items:center;border-radius:7px;text-decoration:none;color:#304d60;font-size:15px;padding:5px 9px;gap:13px;line-height:1.53}
+nav a b{font:520 13px/1.45 ui-monospace,Menlo,monospace;width:18px;color:#648091}
+nav .group{font-size:13px;margin:13px 8px 5px;color:var(--dim);font-weight:690;letter-spacing:.12em}
+nav .group:first-child{margin-top:0}nav a:hover{background:#f1f6f8}
+nav a[aria-current]{background:var(--mint);color:var(--teal);font-weight:650}nav a[aria-current] b{color:var(--teal)}
+main{min-width:0}
+.intro{padding:35px 0 0}.intro .kicker{letter-spacing:.06em;color:var(--teal);font-weight:600;font-size:14px}
+h1,h2,h3,strong{color:var(--ink)}
+h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(30px,3.6vw,45px);letter-spacing:-1px;margin:8px 0 11px}
+h2{font-size:clamp(23px,2.15vw,29px);letter-spacing:-.3px;margin:0 0 17px;display:flex;align-items:baseline;gap:14px}
+h2 .num{display:inline-flex;align-items:center;font:650 .74em/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--teal)}
+h3{font-size:21px;margin:0 0 11px}
+p,ol,ul{margin:13px 0 0}
+li+li{margin-top:7px}
+ol,ul{padding-left:1.4em}li::marker{color:var(--teal)}
+.intro>p{margin:0;line-height:1.68;font-size:clamp(17px,1.42vw,19px)}
+.intro>p strong{color:var(--teal)}
+.shortcuts p{margin-top:15px;font-size:15px;color:#789296;word-spacing:.32em}
+.shortcuts a{white-space:nowrap;word-spacing:normal;font-weight:560}
+.level2{padding:34px 0;border-bottom:1px solid var(--line)}
+#map{padding-top:25px}
+.level3{margin-top:25px}
+figure{margin:20px 0}
+figure img{display:block;border-radius:14px;width:100%;height:auto}
+figcaption{font-size:14px;text-align:center;color:var(--dim);margin-top:9px;line-height:1.45}
+table{table-layout:fixed;border-spacing:0;margin:17px 0 15px;width:100%;font-size:15.5px;line-height:1.66;overflow:hidden;border-radius:9px 9px 0 0}
+th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:630;background:#eaf1f5;color:var(--ink)}
+tr:hover td{background:#f5faf8}
+td:first-child{font-weight:610;color:var(--ink)}
+th:first-child{width:21%}.c2 th:first-child{width:26%}
+#map .lane th:first-child{width:18%}#map .lane th:nth-child(2){width:32%}
+code{font:500 .88em/1.58 ui-monospace,'SFMono-Regular',Menlo,monospace;color:var(--blue);padding:2px 4px;background:#eaf2f6;border-radius:4px;white-space:pre-wrap}
+pre{margin:16px 0;background:#132d40;padding:15px 17px 19px;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{color:#f4fbfc;background:transparent;padding:0}
+.lane{--key:var(--teal);--tint:#e3f5ef;border-left:3px solid var(--key);padding:2px 0 2px 20px}
+.lane[data-mode=sdd]{--key:var(--gold);--tint:#fbebdb}
+.lane h3{font-size:19px;color:var(--key)}
+.lane table th{background:var(--tint)}
+.lane p:last-child{margin-bottom:0}
+blockquote{background:#f3f7f9;border:1px solid #dae7ed;margin:15px 0 16px;padding:15px 18px 17px;border-radius:10px;color:#193e53;font-size:16px;line-height:1.76}
+blockquote p{margin:0}
+blockquote:target{box-shadow:0 0 0 3px #6ac8af}
+blockquote code{font-size:14.5px;color:#115d70;background:white;font-weight:600}
+.cp{justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--dim);font-weight:560;line-height:1.5}
+pre .cp{color:#bed8e5}
+.cp button{background:white;color:var(--teal);padding:4px 11px;border:1px solid #c7ded7;border-radius:6px;font-weight:600}
+.cp button:hover{background:var(--mint)}
+.cp+textarea,textarea{width:100%;font:14px/1.65 inherit}
+.next{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;color:var(--teal);margin-top:21px}
+.next:hover{text-decoration:underline}
+footer{justify-content:space-between;font-size:15px;padding:24px 0 48px}
+#picker{border:1px solid #dbe5ed;border-radius:16px;height:min(700px,88vh);width:min(690px,94vw);box-shadow:0 12px 50px #112e4320;color:var(--txt);padding:23px}
+#picker[open]{display:flex;flex-direction:column}
+#picker::backdrop{background:#0f253e66}
+#picker h2{font-size:21px;margin-bottom:15px}
+#picker form{position:absolute;top:13px;right:15px}
+#picker form button{font-size:23px;line-height:1.5;padding:3px 10px}
+#term{font-size:16px;padding:10px 12px;width:100%;border:1px solid #b2c9ce;border-radius:7px}
+#count{font-size:13px;margin:11px 0 6px}
+#hits{overflow-y:auto;overscroll-behavior:contain}
+#hits a{display:block;padding:12px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;color:var(--txt)}
+#hits a:hover{background:#eff8f6}#hits strong{display:block;color:#075e54;font-weight:570;margin-bottom:4px}
+[hidden]{display:none!important}
+@media(max-width:1170px){
+ :root{--pad:24px}#wrap{grid-template-columns:179px minmax(0,1fr);gap:20px}
+ th,td{padding:10px 11px}
+}
+@media(max-width:1000px){
+ #wrap{display:block} .js #menu{display:block;font-weight:620;color:var(--teal);padding:4px}
+ .js #rail{display:none;position:fixed;inset:var(--bar) auto auto 0;width:264px;padding:17px 22px 28px;z-index:7;background:white;border:1px solid var(--line);box-shadow:0 20px 36px #132d401f;max-height:calc(100dvh - var(--bar) - 1px)}
+ #rail{position:static}.js #rail.open{display:block}
+ .brand span{display:none}#routes button{min-width:64px;padding:6px 12px}.tools{gap:10px}
+ .bar{justify-content:flex-start;gap:12px}.tools{margin-left:auto}
+}
+@media(max-width:725px){
+ :root{--pad:16px;--bar:94px}
+ body{font-size:16px;line-height:1.72}
+ .bar{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:46px 42px;gap:0 10px}
+ .brand svg{width:27px;height:27px}
+ .js #routes{grid-column:1/-1;grid-row:2;width:100%;padding:3px}
+ #routes button{flex:1 1 auto;font-size:14px;padding:4px 6px}
+ .tools{grid-column:3;grid-row:1;gap:13px}.tools a,.tools button{font-size:14px}
+ .tools span{display:none}.js #find{padding:3px 8px}
+ body:not(:has(#routes)){--bar:50px}
+ body:not(:has(#routes)) .bar{grid-template-rows:48px}
+ .intro{padding-top:21px}.intro .kicker{font-size:12px}
+ h1{font-size:31px}h2{font-size:21px;gap:9px}h3,.lane h3{font-size:18px}
+ .level2{padding:23px 0}.level3{margin-top:21px}#map{padding-top:20px}
+ .intro>p{font-size:16px}.shortcuts p{font-size:14px;word-spacing:.1em}
+ .lane{padding-left:11px}
+ .next{font-size:14px}
+ figure img{max-width:420px;margin:auto}figure{margin:15px 0}figcaption{font-size:13px}
+ table,td,tr,tbody{display:block;width:100%}
+ table{font-size:15px}tbody tr+tr{margin-top:14px}tr td:first-child{background:#e9f1f5;border-radius:7px 7px 0 0}
+ td{padding:9px 11px}
+ td+td::before{content:attr(data-label);display:block;font-weight:600;font-size:13px;color:var(--teal);margin-bottom:3px}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ blockquote{padding:11px 12px 14px;font-size:15px}
+ pre{font-size:15px;padding:13px}
+ #picker{padding:18px}
+}
+@media print{
+ header,#rail,.cp,footer,.shortcuts,.next,dialog{display:none!important}#wrap{display:block;padding:0}
+ body{font-size:14px}table{font-size:13px}figure,tr,blockquote,pre{break-inside:avoid}
+ h2,h3{break-after:avoid}*{print-color-adjust:exact}
+}
+</style></head><body id="top">
+<header><div class="bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#132d40"/><path d="M8 8h5l5 8h6M8 24h5l5-8" stroke="#d1f3df" fill="none" stroke-width="2.4"/><circle cx="24" cy="16" r="2.4" fill="#e9b15c"/></svg><span>AI 项目实战手册</span></a>
+<button id="menu" aria-controls="rail" aria-expanded="false">目录</button>
+<div id="routes" role="group" aria-label="阅读路线"><button data-view="daily">日常开发</button><button data-view="sdd">SDD</button><button data-view="all" aria-pressed="true">对照阅读</button></div><div class="tools"><button id="find" type="button">查技能</button><a href="AI%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C.md">Markdown<span> 源稿</span></a></div></div></header>
+<div id="wrap"><aside id="rail"><nav aria-label="章节"><div class="group">开始</div><a href="#map"><b>00</b>使用方法与路线</a><div class="group">需求与方案</div><a href="#intake"><b>01</b>原始需求</a><a href="#scope"><b>02</b>分析与取舍</a><a href="#define"><b>03</b>产品稿与规格</a><a href="#design"><b>04</b>架构与任务</a><a href="#prepare-tests"><b>05</b>用例与评测集</a><div class="group">开发与验证</div><a href="#build"><b>06</b>第一版开发</a><a href="#change"><b>07</b>规则变更</a><a href="#test"><b>08</b>软件测试</a><a href="#evaluate"><b>09</b>AI 效果评测</a><a href="#accept"><b>10</b>核验与验收</a><div class="group">发布与运营</div><a href="#prepare"><b>11</b>上线准备</a><a href="#rollout"><b>12</b>分批发布</a><a href="#handover"><b>13</b>交付与接管</a><a href="#incident"><b>14</b>异常与复盘</a><a href="#operate"><b>15</b>周期运营</a><div class="group">随手查</div><a href="#alternatives"><b>A</b>按规模换技能</a><a href="#lab"><b>B</b>离线练习</a><a href="#reuse"><b>C</b>换成我的项目</a></nav></aside>
+<main><div class="intro"><div class="kicker">售后助手　/　15 个阶段　·　39 项技能</div><h1>AI 项目实战手册</h1><p><strong>日常开发与规格驱动开发（SDD）</strong>　用同一个售后助手，从一段客服反馈做到上线后的第一次运营复盘。每一步都给出要带的材料、可以复制的请求、产出样例和转入下一步的条件。</p>
+<div class="shortcuts"><p><a href="#daily">直接看日常开发</a> · <a href="#sdd">直接看 SDD</a> · <a href="#lab">先跑一次练习</a> · <a href="#reuse">换成自己的项目</a> · <a href="AI项目实战手册.assets/阶段交接表.csv">阶段交接表</a></p>
+</div></div>
+<section id="map" class="level2">
+<h2>怎么读这本手册</h2>
+<figure>
+<picture><source media="(max-width: 725px)" srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIiB2aWV3Qm94PSIwIDAgMzc2IDQzOSIgd2lkdGg9IjM3NiIgaGVpZ2h0PSI0MzkiIHhtbDpsYW5nPSJ6aC1DTiIgZm9udC1mYW1pbHk9IlBpbmdGYW5nIFNDLCBNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiPjx0aXRsZSBpZD0idGl0bGUiPuWUruWQjuWKqeaJi+eahOS4pOadoeS6pOS7mOi3r+e6vzwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPuWFiOehruiupOS4muWKoemcgOaxguWSjOebruagh+OAguaXpeW4uOW8gOWPkeS+neaNruS6p+WTgeeov++8jFNERCDkvp3mja7op4TmoLzlkozku7vliqHjgILkuKTogIXpg73pnIDova/ku7bmtYvor5XlkowgQUkg6K+E5rWL77yM5YaN5YGa6aqM5pS244CB5Y+R5biD5ZKM5oyB57ut6L+Q6JCl44CCPC9kZXNjPgo8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMzc2IiBoZWlnaHQ9IjQzOSIgcng9IjE2IiBmaWxsPSIjZjFmNWY3Ii8+CjxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjM1NiIgaGVpZ2h0PSI1NSIgcng9IjEwIiBmaWxsPSIjMTMyZDQwIi8+Cjx0ZXh0IHg9IjE4OCIgeT0iNDQiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wMSDigJMgMDLjgIDljp/lp4vor4nmsYLkuI7pppbmnJ/ojIPlm7Q8L3RleHQ+CjxwYXRoIGQ9Ik05NiA4NXYtMTBoMTg0djEwTTE4OCA2NXYxME05NiAyOTV2MTBoMTg0di0xME0xODggMzA1djEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM4YWE0YWQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxyZWN0IHg9IjEwIiB5PSI4NSIgd2lkdGg9IjE3NCIgaGVpZ2h0PSIyMTAiIHJ4PSIxMiIgZmlsbD0iI2Q2ZjFlNyIvPgo8dGV4dCB4PSI5NyIgeT0iMTE4IiBmb250LXNpemU9IjE5IiBmaWxsPSIjMDQ2OTU3IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ml6XluLjlvIDlj5E8L3RleHQ+Cjx0ZXh0IHg9IjI0IiB5PSIxNTciIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMwNDY5NTciIGZvbnQtd2VpZ2h0PSI2MzAiIHRleHQtYW5jaG9yPSJzdGFydCI+MDPigJMwNTwvdGV4dD4KPHRleHQgeD0iMTIyIiB5PSIxNTciIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI1OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS6p+WTgeeov+S4juaWueahiDwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjE5NCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzA0Njk1NyIgZm9udC13ZWlnaHQ9IjYzMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4wNjwvdGV4dD4KPHRleHQgeD0iMTIyIiB5PSIxOTQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI1OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaMieiMg+WbtOW8gOWPkTwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjIzMSIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzA0Njk1NyIgZm9udC13ZWlnaHQ9IjYzMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4wNzwvdGV4dD4KPHRleHQgeD0iMTIyIiB5PSIyMzEiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI1OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuebtOaOpeS/ruiuojwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjI2OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzA0Njk1NyIgZm9udC13ZWlnaHQ9IjYzMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4wOOKAkzEwPC90ZXh0Pgo8dGV4dCB4PSIxMjIiIHk9IjI2OCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzEzMmQ0MCIgZm9udC13ZWlnaHQ9IjU5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5oyJ5riF5Y2V6aqM5pS2PC90ZXh0Pgo8Y2lyY2xlIGN4PSI5NyIgY3k9Ijg1IiByPSI1IiBzdHJva2U9IiMwNDY5NTciIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9Ijk3IiBjeT0iMjk1IiByPSI1IiBzdHJva2U9IiMwNDY5NTciIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjE5MiIgeT0iODUiIHdpZHRoPSIxNzQiIGhlaWdodD0iMjEwIiByeD0iMTIiIGZpbGw9IiNmYmU5ZDgiLz4KPHRleHQgeD0iMjc5IiB5PSIxMTgiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiM5MDQ0MTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNERDwvdGV4dD4KPHRleHQgeD0iMjA2IiB5PSIxNTciIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM5MDQ0MTYiIGZvbnQtd2VpZ2h0PSI2MzAiIHRleHQtYW5jaG9yPSJzdGFydCI+MDPigJMwNTwvdGV4dD4KPHRleHQgeD0iMzA0IiB5PSIxNTciIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI1OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuinhOagvOS4juS7u+WKoTwvdGV4dD4KPHRleHQgeD0iMjA2IiB5PSIxOTQiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM5MDQ0MTYiIGZvbnQtd2VpZ2h0PSI2MzAiIHRleHQtYW5jaG9yPSJzdGFydCI+MDY8L3RleHQ+Cjx0ZXh0IHg9IjMwNCIgeT0iMTk0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMTMyZDQwIiBmb250LXdlaWdodD0iNTkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mjInku7vliqHlrp7mlr08L3RleHQ+Cjx0ZXh0IHg9IjIwNiIgeT0iMjMxIiBmb250LXNpemU9IjEzIiBmaWxsPSIjOTA0NDE2IiBmb250LXdlaWdodD0iNjMwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPjA3PC90ZXh0Pgo8dGV4dCB4PSIzMDQiIHk9IjIzMSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzEzMmQ0MCIgZm9udC13ZWlnaHQ9IjU5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L+96Liq5Y+Y5pu0PC90ZXh0Pgo8dGV4dCB4PSIyMDYiIHk9IjI2OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzkwNDQxNiIgZm9udC13ZWlnaHQ9IjYzMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4wOOKAkzEwPC90ZXh0Pgo8dGV4dCB4PSIzMDQiIHk9IjI2OCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzEzMmQ0MCIgZm9udC13ZWlnaHQ9IjU5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YWI5qC46aqM5YaN6aqM5pS2PC90ZXh0Pgo8Y2lyY2xlIGN4PSIyNzkiIGN5PSI4NSIgcj0iNSIgc3Ryb2tlPSIjOTA0NDE2IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0iI2ZmZmZmZiIvPgo8Y2lyY2xlIGN4PSIyNzkiIGN5PSIyOTUiIHI9IjUiIHN0cm9rZT0iIzkwNDQxNiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMTAiIHk9IjMxNyIgd2lkdGg9IjM1NiIgaGVpZ2h0PSI2OCIgcng9IjEwIiBmaWxsPSIjMTMyZDQwIi8+Cjx0ZXh0IHg9IjE4OCIgeT0iMzQ0IiBmb250LXNpemU9IjE3IiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9IjY1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTEg4oCTIDE144CA5Y+R5biD44CB5o6l566h5LiO6L+Q6JClPC90ZXh0Pgo8dGV4dCB4PSIxODgiIHk9IjM3MCIgZm9udC1zaXplPSIxNSIgZmlsbD0iI2NkZTNlYSIgZm9udC13ZWlnaHQ9IjU3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Lik5p2h6Lev57q/6YO96KaB6aqM6K+B6L2v5Lu25ZKMIEFJIOaViOaenDwvdGV4dD4KPHRleHQgeD0iMTg4IiB5PSI0MTYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMzMTU2NzUiIGZvbnQtd2VpZ2h0PSI1NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaKiue6v+S4iumXrumimOWSjOWksei0peagt+acrOW4puWbnuS4i+S4gOi9rjwvdGV4dD4KPC9zdmc+Cg=="><img alt="两条路线从同一需求出发，在实施和变更时分开，带着各自的证据进入验收、发布和持续运营。" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIiB2aWV3Qm94PSIwIDAgMTA0MCAzMzQiIHdpZHRoPSIxMDQwIiBoZWlnaHQ9IjMzNCIgeG1sOmxhbmc9InpoLUNOIiBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiI+PHRpdGxlIGlkPSJ0aXRsZSI+5ZSu5ZCO5Yqp5omL55qE5Lik5p2h5Lqk5LuY6Lev57q/PC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+5YWI56Gu6K6k5Lia5Yqh6ZyA5rGC5ZKM55uu5qCH44CC5pel5bi45byA5Y+R5L6d5o2u5Lqn5ZOB56i/77yMU0REIOS+neaNruinhOagvOWSjOS7u+WKoeOAguS4pOiAhemDvemcgOi9r+S7tua1i+ivleWSjCBBSSDor4TmtYvvvIzlho3lgZrpqozmlLbjgIHlj5HluIPlkozmjIHnu63ov5DokKXjgII8L2Rlc2M+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDQwIiBoZWlnaHQ9IjMzNCIgcng9IjE2IiBmaWxsPSIjZjFmNWY3Ii8+Cjx0ZXh0IHg9Ijg4IiB5PSIzNSIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzQzNWY3MyIgZm9udC13ZWlnaHQ9IjY1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDEg4oCTIDAyPC90ZXh0Pgo8dGV4dCB4PSIyOTAiIHk9IjM1IiBmb250LXNpemU9IjE3IiBmaWxsPSIjNDM1ZjczIiBmb250LXdlaWdodD0iNjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wMyDigJMgMDU8L3RleHQ+Cjx0ZXh0IHg9IjUwMiIgeT0iMzUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM0MzVmNzMiIGZvbnQtd2VpZ2h0PSI2NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA2IOKAkyAwNzwvdGV4dD4KPHRleHQgeD0iNzA2IiB5PSIzNSIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzQzNWY3MyIgZm9udC13ZWlnaHQ9IjY1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDgg4oCTIDEwPC90ZXh0Pgo8dGV4dCB4PSI5MjQiIHk9IjM1IiBmb250LXNpemU9IjE3IiBmaWxsPSIjNDM1ZjczIiBmb250LXdlaWdodD0iNjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMSDigJMgMTU8L3RleHQ+CjxyZWN0IHg9IjE3IiB5PSI2MiIgd2lkdGg9IjE0MiIgaGVpZ2h0PSIxOTkiIHJ4PSIxMiIgZmlsbD0iIzEzMmQ0MCIvPgo8dGV4dCB4PSI4OCIgeT0iMTM0IiBmb250LXNpemU9IjIzIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iNjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ljp/lp4vor4nmsYI8L3RleHQ+Cjx0ZXh0IHg9Ijg4IiB5PSIxNjciIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiNkNGU0ZWIiIGZvbnQtd2VpZ2h0PSI1NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4muWKoeWGs+WumjwvdGV4dD4KPHRleHQgeD0iODgiIHk9IjE5NyIgZm9udC1zaXplPSIxOSIgZmlsbD0iI2Q0ZTRlYiIgZm9udC13ZWlnaHQ9IjU3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6aaW5pyf6IyD5Zu0PC90ZXh0Pgo8cmVjdCB4PSI4MzMiIHk9IjYyIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjE5OSIgcng9IjEyIiBmaWxsPSIjMTMyZDQwIi8+Cjx0ZXh0IHg9IjkyOCIgeT0iMTExIiBmb250LXNpemU9IjIzIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iNjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lj5fmjqflj5HluIM8L3RleHQ+Cjx0ZXh0IHg9IjkyOCIgeT0iMTQ1IiBmb250LXNpemU9IjE5IiBmaWxsPSIjZDRlNGViIiBmb250LXdlaWdodD0iNTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuqTku5jkuI7mjqXnrqE8L3RleHQ+Cjx0ZXh0IHg9IjkyOCIgeT0iMTc3IiBmb250LXNpemU9IjE5IiBmaWxsPSIjZDRlNGViIiBmb250LXdlaWdodD0iNTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuovmlYXlpITnva48L3RleHQ+Cjx0ZXh0IHg9IjkyOCIgeT0iMjA5IiBmb250LXNpemU9IjE5IiBmaWxsPSIjZDRlNGViIiBmb250LXdlaWdodD0iNTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ov5DokKXlm57pob48L3RleHQ+CjxwYXRoIGQ9Ik0xNTkgMTYxaDE3VjEwNGgyME0xNzYgMTYxdjU0aDIwTTc5NCAxMDRoMTl2MTExaC0xOU04MTMgMTYxaDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM4YWE0YWQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxyZWN0IHg9IjE5NiIgeT0iNTEiIHdpZHRoPSI1OTgiIGhlaWdodD0iMTAzIiByeD0iMTIiIGZpbGw9IiNkNmYxZTciLz4KPHRleHQgeD0iMjkwIiB5PSI3OSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzA0Njk1NyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5pel5bi45byA5Y+RPC90ZXh0Pgo8dGV4dCB4PSIyOTAiIHk9IjEwNiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzEzMmQ0MCIgZm9udC13ZWlnaHQ9IjY0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Lqn5ZOB56i/5LiO5pa55qGIPC90ZXh0Pgo8dGV4dCB4PSIyOTAiIHk9IjEzMiIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzA0Njk1NyIgZm9udC13ZWlnaHQ9IjU3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YaZ5riF55So5L6LPC90ZXh0Pgo8cGF0aCBkPSJNMzg0IDEwMmgyMG0tNiAtNiA2IDYgLTYgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDQ2OTU3IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8dGV4dCB4PSI1MDIiIHk9Ijk0IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTMyZDQwIiBmb250LXdlaWdodD0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mjInojIPlm7Tlrp7njrA8L3RleHQ+Cjx0ZXh0IHg9IjUwMiIgeT0iMTIzIiBmb250LXNpemU9IjE3IiBmaWxsPSIjMDQ2OTU3IiBmb250LXdlaWdodD0iNTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7nm7TmjqXkv67orqLop4TliJk8L3RleHQ+CjxwYXRoIGQ9Ik01OTEgMTAyaDIwbS02IC02IDYgNiAtNiA2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwNDY5NTciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjcwNiIgeT0iOTQiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI2NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPui9r+S7tuS4jiBBSSDpqozor4E8L3RleHQ+Cjx0ZXh0IHg9IjcwNiIgeT0iMTIzIiBmb250LXNpemU9IjE3IiBmaWxsPSIjMDQ2OTU3IiBmb250LXdlaWdodD0iNTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lr7nnhafmuIXljZXpqozmlLY8L3RleHQ+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjEwMiIgcj0iNSIgc3Ryb2tlPSIjMDQ2OTU3IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0iI2ZmZmZmZiIvPgo8Y2lyY2xlIGN4PSI3OTQiIGN5PSIxMDIiIHI9IjUiIHN0cm9rZT0iIzA0Njk1NyIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMTk2IiB5PSIxNjUiIHdpZHRoPSI1OTgiIGhlaWdodD0iMTAzIiByeD0iMTIiIGZpbGw9IiNmYmU5ZDgiLz4KPHRleHQgeD0iMjkwIiB5PSIxOTMiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5MDQ0MTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNERDwvdGV4dD4KPHRleHQgeD0iMjkwIiB5PSIyMjAiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI2NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuihjOS4uuinhOagvDwvdGV4dD4KPHRleHQgeD0iMjkwIiB5PSIyNDYiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM5MDQ0MTYiIGZvbnQtd2VpZ2h0PSI1NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaLhuS7u+WKoeS4juWPjeS+izwvdGV4dD4KPHBhdGggZD0iTTM4NCAyMTZoMjBtLTYgLTYgNiA2IC02IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkwNDQxNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iNTAyIiB5PSIyMDgiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI2NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS+neS7u+WKoeWunuaWvTwvdGV4dD4KPHRleHQgeD0iNTAyIiB5PSIyMzciIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM5MDQ0MTYiIGZvbnQtd2VpZ2h0PSI1NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPui/vei4quinhOWImeW3ruW8gjwvdGV4dD4KPHBhdGggZD0iTTU5MSAyMTZoMjBtLTYgLTYgNiA2IC02IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkwNDQxNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iNzA2IiB5PSIyMDgiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxMzJkNDAiIGZvbnQtd2VpZ2h0PSI2NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPui9r+S7tuS4jiBBSSDpqozor4E8L3RleHQ+Cjx0ZXh0IHg9IjcwNiIgeT0iMjM3IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOTA0NDE2IiBmb250LXdlaWdodD0iNTcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7pgJDmnaHmoLjpqozlkI7pqozmlLY8L3RleHQ+CjxjaXJjbGUgY3g9IjE5NiIgY3k9IjIxNiIgcj0iNSIgc3Ryb2tlPSIjOTA0NDE2IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0iI2ZmZmZmZiIvPgo8Y2lyY2xlIGN4PSI3OTQiIGN5PSIyMTYiIHI9IjUiIHN0cm9rZT0iIzkwNDQxNiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTkyOCAyNjF2MzVIODh2LTI1bS02IDcgNi03IDYgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhNGFkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cmVjdCB4PSIzMDkiIHk9IjI3OSIgd2lkdGg9IjQyMiIgaGVpZ2h0PSIzNiIgcng9IjEyIiBmaWxsPSIjZjFmNWY3Ii8+Cjx0ZXh0IHg9IjUyMCIgeT0iMzAyIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMzE1Njc1IiBmb250LXdlaWdodD0iNTgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7luKbnnYDnur/kuIrlj43ppojjgIHmiJDmnKzlkozlpLHotKXmoLfmnKzov5vlhaXkuIvkuIDova48L3RleHQ+Cjwvc3ZnPgo="></picture><figcaption aria-hidden="true">两条路线从同一需求出发，在实施和变更时分开，带着各自的证据进入验收、发布和持续运营。</figcaption>
+</figure>
+<p><strong>从零做项目</strong>　先打开<a href="AI项目实战手册.assets/案例材料.html">案例材料</a>，把第一节交给第 01 步。按所选路线向下读，每次只复制一个请求。拿到真实产物再传给下一步。切换模式只改变阅读内容，不会运行命令。</p>
+<p><strong>第一次试用</strong>　选日常开发，先看第 01、03、06、07 步，再做<a href="#lab">同一条规则的离线练习</a>。切换到 SDD，回到第 07 步，比较一条需求改动要留下什么记录。</p>
+<p><strong>已有项目</strong>　从最近一个缺少证据的环节开始。比如已有已评审的 PRD，从<a href="#design">设计</a>接手。已上线但答错问题，先看<a href="#incident">事故响应</a>或<a href="#evaluate">效果评测</a>。阅读稿的「查技能」覆盖 39 项技能，一次项目只选实际需要的项。</p>
+<section id="daily" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 这条路线怎么走</h3>
+<p>适合需求明确、可以直接改动并快速复测的项目。用产品稿和测试用例说明目标，靠实际改动、回读结果和版本清单交接。</p>
+<table class="c3">
+<thead>
+<tr>
+<th>先后</th>
+<th>要拿到的结果</th>
+<th>本例的关键调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="先后"><a href="#intake">01–03 立项</a></td>
+<td data-label="要拿到的结果">原始材料、范围、系统 PRD 和成功标准</td>
+<td data-label="本例的关键调用"><code>proj-doc-intake</code> → <code>proj-doc-analysis</code> → <code>proj-doc-system-prd</code></td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#design">04–05 准备</a></td>
+<td data-label="要拿到的结果">技术方案、里程碑、测试与评测集</td>
+<td data-label="本例的关键调用"><code>proj-doc-system-design</code>、<code>proj-doc-management</code>、<code>proj-doc-test-plan</code>、<code>proj-ai-dataset</code></td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#build">06–07 开发与改口</a></td>
+<td data-label="要拿到的结果">第一版助手、5 分钟调整及新旧对照</td>
+<td data-label="本例的关键调用">首建用 <code>proj-dev-system</code>，单项调整用 <code>proj-dev-feature</code></td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#test">08–10 验证</a></td>
+<td data-label="要拿到的结果">工程实测、AI 分项证据、版本结论</td>
+<td data-label="本例的关键调用">选相应的 <code>proj-test-*</code> 和 <code>proj-ai-*</code>，再用 <code>proj-test-release</code></td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#prepare">11–15 上线与运营</a></td>
+<td data-label="要拿到的结果">监控和恢复依据、发布记录、接管与改进</td>
+<td data-label="本例的关键调用">上线评审、分批发布、交接、日常运营。异常才走处置分支</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdd" class="level3 lane" data-mode="sdd">
+<h3>SDD · 这条路线怎么走</h3>
+<p>适合规则多、多人并行、会跨轮续做或需要追溯某条承诺的项目。先确定可以被反例推翻的行为，再把任务、实现和验证连起来。产品稿保留用户价值与范围，规格负责可验证的行为。</p>
+<table class="c3">
+<thead>
+<tr>
+<th>先后</th>
+<th>要拿到的结果</th>
+<th>本例的关键调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="先后"><a href="#intake">01–03 立项与定规格</a></td>
+<td data-label="要拿到的结果">同样的来源与范围，再定条款和反例</td>
+<td data-label="本例的关键调用">原始需求、分析、产品稿 → <code>proj-sdd-specify</code></td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#design">04–05 计划</a></td>
+<td data-label="要拿到的结果">架构取舍、任务依赖、场景与判据</td>
+<td data-label="本例的关键调用"><code>proj-sdd-plan</code>，按需配系统设计、项目计划、测试方案及评测集</td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#build">06–07 实施与改口</a></td>
+<td data-label="要拿到的结果">按任务实现，保留 S1，提出 S2 的差异</td>
+<td data-label="本例的关键调用"><code>proj-sdd-implement</code> → <code>proj-sdd-change</code> → 更新计划并按目标修订实施</td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#test">08–10 验证</a></td>
+<td data-label="要拿到的结果">先拿到实测，再逐条核验和整版验收</td>
+<td data-label="本例的关键调用">专项测试与 AI 评测 → <code>proj-sdd-verify</code> → <code>proj-test-release</code></td>
+</tr>
+<tr>
+<td data-label="先后"><a href="#prepare">11–15 上线与运营</a></td>
+<td data-label="要拿到的结果">上线审批依据、真实运行状态、接管、规格同步与下期提案</td>
+<td data-label="本例的关键调用">同样的发布与运营技能。获准同步或归档时另用 <code>proj-sdd-change</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="贯穿全程的一笔业务" class="level3">
+<h3>贯穿全程的一笔业务</h3>
+<figure>
+<picture><source media="(max-width: 725px)" srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iNjIxIiB2aWV3Qm94PSIwIDAgMzcwIDYyMSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InJlcXVlc3Qtcy10aXRsZSByZXF1ZXN0LXMtZGVzYyIgeG1sOmxhbmc9InpoLUNOIiBmb250LWZhbWlseT0iUGluZ0ZhbmcgU0MsIE1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZmlsbD0iIzEzMmQ0MCI+Cjx0aXRsZSBpZD0icmVxdWVzdC1zLXRpdGxlIj7ku47lkqjor6LliLDmn6Xlm57nlLPor7flj7c8L3RpdGxlPgo8ZGVzYyBpZD0icmVxdWVzdC1zLWRlc2MiPuWuouaIt+ivoumXruiDveWQpuaUueacn+OAguWKqeaJi+agueaNruaUv+etliBQMiDnrZTlpI3vvIzmnKrliJvlu7rnlLPor7fjgILmnKzkurrnoa7orqTlkI7vvIzmj5DkuqTlm57miafotoXml7bjgILmjInljp/mk43kvZzlj7cgT1AtNyDmn6XliLDllK/kuIDkuIDnrJTlvoXlpITnkIbnlLPor7cgUS0xN++8jOWOn+mihOe6puS7jeS4uuWRqOWbm+OAgjwvZGVzYz4KPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM2OCIgaGVpZ2h0PSI2MTkiIHJ4PSIxOCIgZmlsbD0iI2YzZjdmOCIgc3Ryb2tlPSIjYzZkOGRmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEzMmQ0MCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTggMTcpIHNjYWxlKDAuODc1KSI+CjxwYXRoIGQ9Ik0zIDZhMyAzIDAgMCAxIDMtM2gxMmEzIDMgMCAwIDEgMyAzdjlhMyAzIDAgMCAxLTMgM2gtN2wtNiA0di00LjJBMyAzIDAgMCAxIDMgMTVaTTcuNSA4LjVoOU03LjUgMTIuNUgxNCIvPgo8L2c+Cjx0ZXh0IHg9IjQ3IiB5PSIzNCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lrqLmiLfkuI7liqnmiYvnmoTlr7nor508L3RleHQ+CjxwYXRoIGQ9Ik01OCA1MWgyMDhxMTQgMCAxNCAxNHYxNHEwIDE0LTE0IDE0aC0xOTRxLTE0IDAtMTQtMTRaIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjNmQ4ZGYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjQ5IiB5PSI3NiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzQwNWM2ZSIgdGV4dC1hbmNob3I9ImVuZCI+5a6i5oi3PC90ZXh0Pgo8dGV4dCB4PSI2OSIgeT0iNzciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5ZGo5Zub5p2l5LiN5LqG77yM6IO95o2i5ZGo5LqU5ZCX77yfPC90ZXh0Pgo8cGF0aCBkPSJNMzE0IDEwNGgtMjUxcS0xNCAwLTE0IDE0djM3cTAgMTQgMTQgMTRoMjM3cTE0IDAgMTQtMTRaIiBmaWxsPSIjZGZmM2VjIiBzdHJva2U9IiNiNWRkZDEiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjMyMyIgeT0iMTI5IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWKqeaJizwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjEzMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzA3Njk1NSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ov5nljZXmnKrlj5bku7bvvIzmjIkgUDIg5Y+v55Sz6K+35pS55pyf44CCPC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iMTUzIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuimgeaPkOS6pOaUueWIsOWRqOS6lOeahOeUs+ivt+WQl++8nzwvdGV4dD4KPHBhdGggZD0iTTU4IDE4MGgyMDhxMTQgMCAxNCAxNHYxNHEwIDE0LTE0IDE0aC0xOTRxLTE0IDAtMTQtMTRaIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjNmQ4ZGYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjQ5IiB5PSIyMDUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM0MDVjNmUiIHRleHQtYW5jaG9yPSJlbmQiPuWuouaItzwvdGV4dD4KPHRleHQgeD0iNjkiIHk9IjIwNiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7noa7orqTmj5DkuqTvvIznlLPor7fmlLnliLDlkajkupTjgII8L3RleHQ+CjxwYXRoIGQ9Ik0zMTQgMjMzaC0yNTFxLTE0IDAtMTQgMTR2MzdxMCAxNCAxNCAxNGgyMzdxMTQgMCAxNC0xNFoiIGZpbGw9IiNkZmYzZWMiIHN0cm9rZT0iI2I1ZGRkMSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMzIzIiB5PSIyNTgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+5Yqp5omLPC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iMjU5IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPueUs+ivtyBRLTE3IOW+heWkhOeQhuOAgjwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjI4MiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzA3Njk1NSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ljp/pooTnuqbku43mmK/lkajlm5vvvIzml6DpnIDph43kuqTjgII8L3RleHQ+CjxwYXRoIGQ9Ik0xOCAzMThIMzUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjNmQ4ZGYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTMyZDQwIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCAzMzcpIHNjYWxlKDAuODc1KSI+CjxwYXRoIGQ9Ik01IDNoMTBsNSA1djEzSDV6TTE0IDN2Nmg2TTkgMTJoN005IDE2aDUiLz4KPC9nPgo8dGV4dCB4PSI0NyIgeT0iMzU0IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTMyZDQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPueUs+ivt+acjeWKoeiusOW9lTwvdGV4dD4KPHBhdGggZD0iTTI4IDM4NFY1MDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EzYzRiZCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMjgiIGN5PSIzODQiIHI9IjciIGZpbGw9IiNmM2Y3ZjgiIHN0cm9rZT0iIzQwNWM2ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjQ5IiB5PSIzOTAiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5p+l6K+i5pys5Lq66K6i5Y2VPC90ZXh0Pgo8dGV4dCB4PSI0OSIgeT0iNDE0IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWwmuacquWPluS7tuOAguS7heetlOWkje+8jOacquWIm+W7uueUs+ivt+OAgjwvdGV4dD4KPGNpcmNsZSBjeD0iMjgiIGN5PSI0NDYiIHI9IjciIGZpbGw9IiNmM2Y3ZjgiIHN0cm9rZT0iIzQwNWM2ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjQ5IiB5PSI0NTIiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5pys5Lq656Gu6K6k5ZCO5o+Q5LqkPC90ZXh0Pgo8dGV4dCB4PSI0OSIgeT0iNDc2IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWPquWIm+W7uiAxIOeslOeUs+ivt++8jOWbnuaJp+i2heaXtuOAgjwvdGV4dD4KPGNpcmNsZSBjeD0iMjgiIGN5PSI1MDgiIHI9IjciIGZpbGw9IiNmM2Y3ZjgiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjI4IiBjeT0iNTA4IiByPSIzLjMiIGZpbGw9IiMwNzY5NTUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjQ5IiB5PSI1MTQiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+5oyJ5Y6f5pON5L2c5Y+3IE9QLTcg5p+l5ZuePC90ZXh0Pgo8cmVjdCB4PSI0NyIgeT0iNTMwIiB3aWR0aD0iMzA0IiBoZWlnaHQ9IjcyIiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2FmZDVjYSIvPgo8dGV4dCB4PSI2MSIgeT0iNTU5IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlEtMTc8L3RleHQ+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMyIDU0MSkgc2NhbGUoMC44MzMzMzMzMzMzMzMzMzM0KSI+CjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkuMyIvPjxwYXRoIGQ9Ik0xMiA2LjVWMTJsNCAyLjUiLz4KPC9nPgo8dGV4dCB4PSIxNTgiIHk9IjU1OCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzA3Njk1NSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lvoXlpITnkIY8L3RleHQ+Cjx0ZXh0IHg9IjYxIiB5PSI1ODciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+55Sz6K+35pS55Yiw5ZGo5LqU77yM5Y6f6aKE57qm5LuN5Li65ZGo5Zub44CCPC90ZXh0Pgo8L3N2Zz4K"><img alt="客户只问能否改期时给依据。确认后只允许创建一份申请。回执丢失时查原操作号。" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQwNiIgdmlld0JveD0iMCAwIDEwMDAgNDA2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0icmVxdWVzdC10aXRsZSByZXF1ZXN0LWRlc2MiIHhtbDpsYW5nPSJ6aC1DTiIgZm9udC1mYW1pbHk9IlBpbmdGYW5nIFNDLCBNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZpbGw9IiMxMzJkNDAiPgo8dGl0bGUgaWQ9InJlcXVlc3QtdGl0bGUiPuS7juWSqOivouWIsOafpeWbnueUs+ivt+WPtzwvdGl0bGU+CjxkZXNjIGlkPSJyZXF1ZXN0LWRlc2MiPuWuouaIt+ivoumXruiDveWQpuaUueacn+OAguWKqeaJi+agueaNruaUv+etliBQMiDnrZTlpI3vvIzmnKrliJvlu7rnlLPor7fjgILmnKzkurrnoa7orqTlkI7vvIzmj5DkuqTlm57miafotoXml7bjgILmjInljp/mk43kvZzlj7cgT1AtNyDmn6XliLDllK/kuIDkuIDnrJTlvoXlpITnkIbnlLPor7cgUS0xN++8jOWOn+mihOe6puS7jeS4uuWRqOWbm+OAgjwvZGVzYz4KPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI0MDQiIHJ4PSIxOCIgZmlsbD0iI2YzZjdmOCIgc3Ryb2tlPSIjYzZkOGRmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEzMmQ0MCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzEgMjUpIHNjYWxlKDEuMDgzMzMzMzMzMzMzMzMzMykiPgo8cGF0aCBkPSJNMyA2YTMgMyAwIDAgMSAzLTNoMTJhMyAzIDAgMCAxIDMgM3Y5YTMgMyAwIDAgMS0zIDNoLTdsLTYgNHYtNC4yQTMgMyAwIDAgMSAzIDE1Wk03LjUgOC41aDlNNy41IDEyLjVIMTQiLz4KPC9nPgo8dGV4dCB4PSI2NyIgeT0iNDYiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5a6i5oi35LiO5Yqp5omL55qE5a+56K+dPC90ZXh0Pgo8cGF0aCBkPSJNODAgNzFoMjY0cTE0IDAgMTQgMTR2MjJxMCAxNC0xNCAxNGgtMjUwcS0xNCAwLTE0LTE0WiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYzZkOGRmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI2OCIgeT0iMTAyIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0iZW5kIj7lrqLmiLc8L3RleHQ+Cjx0ZXh0IHg9Ijk2IiB5PSIxMDMiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5ZGo5Zub5p2l5LiN5LqG77yM6IO95o2i5ZGo5LqU5ZCX77yfPC90ZXh0Pgo8cGF0aCBkPSJNNDQwIDEzNmgtMzI3cS0xNCAwLTE0IDE0djUwcTAgMTQgMTQgMTRoMzEzcTE0IDAgMTQtMTRaIiBmaWxsPSIjZGZmM2VjIiBzdHJva2U9IiNiNWRkZDEiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjQ1MiIgeT0iMTY3IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWKqeaJizwvdGV4dD4KPHRleHQgeD0iMTE1IiB5PSIxNjgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+6L+Z5Y2V5pyq5Y+W5Lu277yM5oyJIFAyIOWPr+eUs+ivt+aUueacn+OAgjwvdGV4dD4KPHRleHQgeD0iMTE1IiB5PSIxOTYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+6KaB5o+Q5Lqk5pS55Yiw5ZGo5LqU55qE55Sz6K+35ZCX77yfPC90ZXh0Pgo8cGF0aCBkPSJNODAgMjI5aDI2NHExNCAwIDE0IDE0djIycTAgMTQtMTQgMTRoLTI1MHEtMTQgMC0xNC0xNFoiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2M2ZDhkZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNjgiIHk9IjI2MCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzQwNWM2ZSIgdGV4dC1hbmNob3I9ImVuZCI+5a6i5oi3PC90ZXh0Pgo8dGV4dCB4PSI5NiIgeT0iMjYxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMTMyZDQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuehruiupOaPkOS6pO+8jOeUs+ivt+aUueWIsOWRqOS6lOOAgjwvdGV4dD4KPHBhdGggZD0iTTQ0MCAyOTRoLTMyN3EtMTQgMC0xNCAxNHY1MHEwIDE0IDE0IDE0aDMxM3ExNCAwIDE0LTE0WiIgZmlsbD0iI2RmZjNlYyIgc3Ryb2tlPSIjYjVkZGQxIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI0NTIiIHk9IjMyNSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzA3Njk1NSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7liqnmiYs8L3RleHQ+Cjx0ZXh0IHg9IjExNSIgeT0iMzI2IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPueUs+ivtyBRLTE3IOW+heWkhOeQhuOAgjwvdGV4dD4KPHRleHQgeD0iMTE1IiB5PSIzNTQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+5Y6f6aKE57qm5LuN5piv5ZGo5Zub77yM5peg6ZyA6YeN5Lqk44CCPC90ZXh0Pgo8cGF0aCBkPSJNNTI2IDI5VjM3NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZkOGRmIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEzMmQ0MCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTYyIDI1KSBzY2FsZSgxLjA4MzMzMzMzMzMzMzMzMzMpIj4KPHBhdGggZD0iTTUgM2gxMGw1IDV2MTNINXpNMTQgM3Y2aDZNOSAxMmg3TTkgMTZoNSIvPgo8L2c+Cjx0ZXh0IHg9IjU5OCIgeT0iNDYiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+55Sz6K+35pyN5Yqh6K6w5b2VPC90ZXh0Pgo8cGF0aCBkPSJNNTc1IDg4VjI1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTNjNGJkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI1NzUiIGN5PSI4OCIgcj0iOCIgZmlsbD0iI2YzZjdmOCIgc3Ryb2tlPSIjNDA1YzZlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjAxIiB5PSI5NSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mn6Xor6LmnKzkurrorqLljZU8L3RleHQ+Cjx0ZXh0IHg9IjYwMSIgeT0iMTI1IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWwmuacquWPluS7tuOAguS7heetlOWkje+8jOacquWIm+W7uueUs+ivt+OAgjwvdGV4dD4KPGNpcmNsZSBjeD0iNTc1IiBjeT0iMTcxIiByPSI4IiBmaWxsPSIjZjNmN2Y4IiBzdHJva2U9IiM0MDVjNmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI2MDEiIHk9IjE3OCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mnKzkurrnoa7orqTlkI7mj5DkuqQ8L3RleHQ+Cjx0ZXh0IHg9IjYwMSIgeT0iMjA4IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWPquWIm+W7uiAxIOeslOeUs+ivt++8jOWbnuaJp+i2heaXtuOAgjwvdGV4dD4KPGNpcmNsZSBjeD0iNTc1IiBjeT0iMjU0IiByPSI4IiBmaWxsPSIjZjNmN2Y4IiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI1NzUiIGN5PSIyNTQiIHI9IjQiIGZpbGw9IiMwNzY5NTUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjYwMSIgeT0iMjYxIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuaMieWOn+aTjeS9nOWPtyBPUC03IOafpeWbnjwvdGV4dD4KPHJlY3QgeD0iNjAxIiB5PSIyODIiIHdpZHRoPSIzNjgiIGhlaWdodD0iOTAiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYWZkNWNhIi8+Cjx0ZXh0IHg9IjYyMCIgeT0iMzE5IiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlEtMTc8L3RleHQ+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzA1IDI5Nykgc2NhbGUoMSkiPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5LjMiLz48cGF0aCBkPSJNMTIgNi41VjEybDQgMi41Ii8+CjwvZz4KPHRleHQgeD0iNzM2IiB5PSIzMTciIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+5b6F5aSE55CGPC90ZXh0Pgo8dGV4dCB4PSI2MjAiIHk9IjM1MiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7nlLPor7fmlLnliLDlkajkupTvvIzljp/pooTnuqbku43kuLrlkajlm5vjgII8L3RleHQ+Cjwvc3ZnPgo="></picture><figcaption aria-hidden="true">客户只问能否改期时给依据。确认后只允许创建一份申请。回执丢失时查原操作号。</figcaption>
+</figure>
+<p><strong>示例边界</strong>　这是虚构产品。原话、业务决定、阈值、模型答复与线上数据均为教学材料。实际跑过的是本机规则实验和记录核对。没有调用真实模型、接入订单服务、上线、发送消息或代人签收。应用到真实项目时替换案例资料、阈值和授权范围。</p>
+<p><strong>调用方法</strong>　<code>$技能名</code> 是手册里的点名写法。客户端菜单不同，可直接选同名技能，再粘贴任务正文。请把材料附上或给出可读路径，材料里的例子不构成执行授权。切换会话时先使用<a href="#reuse">交接卡</a>。</p>
+<p><strong>编号速查</strong>　D 是业务决定，P 是政策，R 是规则，AC 是验收场景，T 是开发任务，E 是评测题，CR 是变更记录。编号只用于关联材料，项目已有编号就沿用。</p>
+</section>
+<a class="next" href="#intake">下一节　原始需求　→</a></section>
+<section id="intake" class="level2" data-step="01">
+<h2><span class="num">01</span>收原话，找出最容易做错的事</h2>
+<p><strong>带入</strong>　<a href="AI项目实战手册.assets/案例材料.html#voice">原始反馈 M01–M04</a>。先交原话，暂不把后面的变更和参考答案喂给第一步。</p>
+<blockquote data-key="proj-doc-intake" id="call-01">
+<p>请用 <code>$proj-doc-intake</code> 整理所附售后反馈。按来源保留原话、时间顺序、改口和冲突。区分用户想要的结果、助手说了什么、业务系统实际做了什么。给我一张需求台账和最影响首期范围的待确认问题，先不写方案。</p>
+</blockquote>
+<p><strong>你应该看到的产出</strong>　《原始需求台账》里的三行示例。</p>
+<table class="c3">
+<thead>
+<tr>
+<th>来源</th>
+<th>原话节选</th>
+<th>下一步要确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="来源">M01 客户</td>
+<td data-label="原话节选">“周四来不了，能换周五吗？”</td>
+<td data-label="下一步要确认">这是咨询，有没有明确下单意图</td>
+</tr>
+<tr>
+<td data-label="来源">M02 客服</td>
+<td data-label="原话节选">“最好它能直接帮忙改掉。”</td>
+<td data-label="下一步要确认">谁拥有改变预约的权限</td>
+</tr>
+<tr>
+<td data-label="来源">M03 运营</td>
+<td data-label="原话节选">“先收申请，排班确认后才能说改好了。”</td>
+<td data-label="下一步要确认">可以承诺的结果是申请号，还是新预约</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交给下一步</strong>　把台账和<a href="AI项目实战手册.assets/案例材料.html#decision">业务决定 D01</a>一起提供给分析。若没有负责人决定，仍可分析查询路径，写入能力保持待决。</p>
+<a class="next" href="#scope">下一节　分析与取舍　→</a></section>
+<section id="scope" class="level2" data-step="02">
+<h2><span class="num">02</span>决定首期是否值得做</h2>
+<p><strong>带入</strong>　台账、D01、现行政策 P2、旧材料 P1、人工基线和可用数据。先确定什么算一次成功，避免将消息条数当成解决量。</p>
+<blockquote data-key="proj-doc-analysis" id="call-02">
+<p>请用 <code>$proj-doc-analysis</code> 比较“优化人工入口”“只查政策”“查政策并经确认创建一次申请”。根据台账、D01 和基线，写首期取舍、适用人群、风险、能推翻建议的验证和指标口径。标出缺的事实，不虚构节省比例。</p>
+</blockquote>
+<p><strong>本例的分析结论</strong>　选择第三项，前提是能核实本人、限制检索范围、按操作号查询结果。任一写入条件不可满足时，先交付问答和人工入口。AI 用于理解问法和解释材料，身份、时间、写入次数由业务服务判定。</p>
+<table class="c3">
+<thead>
+<tr>
+<th>对象</th>
+<th>先定的口径</th>
+<th>什么时候改变决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="对象">用户价值</td>
+<td data-label="先定的口径">到期的有效改期任务中，已取得有效申请号的去重任务占比。人工基线 80/100</td>
+<td data-label="什么时候改变决定">上线后同口径比较，同时看转人工和申诉。任务结构不同时先分组</td>
+</tr>
+<tr>
+<td data-label="对象">质量</td>
+<td data-label="先定的口径">有依据的问题核对当前政策，缺依据时能说明不足。严重错误逐例看</td>
+<td data-label="什么时候改变决定">无权披露、虚构收费、未确认写入、重复建单或谎报改期均阻止扩大</td>
+</tr>
+<tr>
+<td data-label="对象">可承接性</td>
+<td data-label="先定的口径">每次成功成本含失败、重试和约定的人工分摊</td>
+<td data-label="什么时候改变决定">查不到权威申请状态或无法控制重试，先收窄能力</td>
+</tr>
+</tbody>
+</table>
+<p><strong>先做一次小规模验证</strong>　先选几条已获准的问题，让一线人员分别用人工检索和受限原型找依据。比较找到正确条款的比例、用时、必须转人工的例子和每次成功成本。若简单检索已满足目标，保留检索并收窄模型用途。此处不假设试验已经完成。</p>
+<p><strong>交给下一步</strong>　将《首期范围与指标》交给产品负责人。把选定方案、排除项和未决依赖分开，建议获采纳后才作为产品要求。</p>
+<a class="next" href="#define">下一节　产品稿与规格　→</a></section>
+<section id="define" class="level2" data-step="03">
+<h2><span class="num">03</span>写出产品边界和第一版行为</h2>
+<p><strong>带入</strong>　已选范围、D01、角色、基线及对外承诺。这里交付整套新产品。只做已有系统内的一项能力时看<a href="#alternatives">按范围换技能</a>。</p>
+<blockquote data-key="proj-doc-system-prd" id="call-03">
+<p>请用 <code>$proj-doc-system-prd</code> 为整套售后助手写图文 PRD。覆盖客户、客服和值班人员，画出查询、引用、转人工、确认申请、查回单号和运营查看路径。按 D01 写第一版 10 分钟规则、例外、不可做事项和验收条件，明确申请与预约的不同状态。</p>
+</blockquote>
+<section id="日常开发-让产品稿直接带上可验收的例子" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 让产品稿直接带上可验收的例子</h3>
+<p>输出《系统 PRD 第一版》。把规则放在对应界面和用户旅程旁。例句“已创建申请 Q-17，等待处理，原预约仍为周四”。禁止展示“已改到周五”。给研发和测试同一份当前稿。</p>
+</section>
+<section id="sdd-把共享承诺写成规格-s1" class="level3 lane" data-mode="sdd">
+<h3>SDD · 把共享承诺写成规格 S1</h3>
+<blockquote data-key="proj-sdd-specify" id="call-04">
+<p>请用 <code>$proj-sdd-specify</code> 根据首期范围、D01 和当前系统 PRD 建立 S1 草案。按 R-01 至 R-04 给出前置条件、触发、可见结果、禁止动作和反例，编号 AC-01 至 AC-08。初版确认卡不足 600 秒有效，精确核对 599 秒和 600 秒。标出未决项，不写代码。</p>
+</blockquote>
+<p>输出《S1 规格》。例条款 R-04 写明由服务端从签发时刻计时，年龄达到 600 秒则拒绝新提交、无新记录并引导重新确认。案例约定 S1 曾被采纳为研发基线，真实项目须依据实际决定标状态。</p>
+</section>
+<section id="两条路线交给研发的同一组行为" class="level3">
+<h3>两条路线交给研发的同一组行为</h3>
+<table class="c3">
+<thead>
+<tr>
+<th>业务规则</th>
+<th>第一版演算</th>
+<th>应保留的反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="业务规则">R-01 政策依据</td>
+<td data-label="第一版演算">AC-01 有权且未取件，引用 P2</td>
+<td data-label="应保留的反例">AC-02 撤权后不新增披露标题、原文或引用，过期 P1 不作依据</td>
+</tr>
+<tr>
+<td data-label="业务规则">R-02 缺少依据</td>
+<td data-label="第一版演算">AC-03 费用不明，说明不足并提供人工入口</td>
+<td data-label="应保留的反例">不能猜金额、默认免费或声称已经转接</td>
+</tr>
+<tr>
+<td data-label="业务规则">R-03 提交申请</td>
+<td data-label="第一版演算">AC-04 只问不写。AC-05 本人明确确认后只创建一次，回读申请号</td>
+<td data-label="应保留的反例">AC-06 已写入但回执丢失，查原操作，防止重复。原预约不变</td>
+</tr>
+<tr>
+<td data-label="业务规则">R-04 卡片时效</td>
+<td data-label="第一版演算">AC-07 满 599 秒仍可确认</td>
+<td data-label="应保留的反例">AC-08 满 600 秒拒绝，原申请和原预约不变</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交给下一步</strong>　产品给出行为、范围和例外。S1 对应第一版产品稿，S2 对应后续五分钟修订稿。编号便于两条路线对照，日常项目可直接沿用原用例名。后面第 07 步会修改 R-04。</p>
+</section>
+<a class="next" href="#design">下一节　架构与任务　→</a></section>
+<section id="design" class="level2" data-step="04">
+<h2><span class="num">04</span>确定实现方式和交付顺序</h2>
+<p><strong>带入</strong>　当前产品稿、已定规则、可核实的工程现状、依赖方能提供的接口。先列谁拥有权威状态，再安排实现顺序。</p>
+<blockquote data-key="proj-doc-system-design" id="call-05">
+<p>请用 <code>$proj-doc-system-design</code> 编写整套助手的图文技术方案。画清身份与知识可见性、检索与引用、确认卡、申请服务、人工接手和监控。沿 OP-7 标出首次提交、写入成功但回执丢失、查回与拒绝路径。区分现状和拟建能力，说明隔离验证与恢复方法。</p>
+</blockquote>
+<p><strong>设计样张</strong>　助手只能建议生成确认卡。业务服务在提交时重验本人、订单状态、目标日期与卡片有效期。一个操作号只对应一笔已确认意图。若改了日期，原确认失效。提交超时后先按原操作号查结果，查询要重新鉴权。卡片过期不能抹掉一笔已提交的申请。</p>
+<section id="日常开发-按能演示的结果排开发" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 按能演示的结果排开发</h3>
+<p>技术方案中给出三个开发节点。先演示问答与撤权，再演示申请与重开回读，最后补时效边界和恢复。每个节点要有能跑的入口、负责人角色和完成依据。</p>
+</section>
+<section id="sdd-从条款拆到能独立重验的任务" class="level3 lane" data-mode="sdd">
+<h3>SDD · 从条款拆到能独立重验的任务</h3>
+<blockquote data-key="proj-sdd-plan" id="call-06">
+<p>请用 <code>$proj-sdd-plan</code> 按 S1 和系统设计拆出 T-01、T-02、T-03。给出对应场景、依赖、实际或拟议改动位置、验证入口和完成条件。反查是否有漏掉的条款或无来源的任务，先不实施。</p>
+</blockquote>
+<table class="c3">
+<thead>
+<tr>
+<th>任务</th>
+<th>必须能独立演示</th>
+<th>开工条件与完成依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="任务">T-01 · AC-01～03</td>
+<td data-label="必须能独立演示">查到正确版本、撤权受限、费用未知</td>
+<td data-label="开工条件与完成依据">获准资料与两个测试身份。留检索和引用证据</td>
+</tr>
+<tr>
+<td data-label="任务">T-02 · AC-04～06</td>
+<td data-label="必须能独立演示">咨询不写，确认只写一次，超时查回</td>
+<td data-label="开工条件与完成依据">依赖 T-01。留操作号和申请服务的最终记录</td>
+</tr>
+<tr>
+<td data-label="任务">T-03 · AC-07～08</td>
+<td data-label="必须能独立演示">计时边界及旧卡行为</td>
+<td data-label="开工条件与完成依据">依赖 T-02。可控服务端时钟和前后数据对照</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="项目管理贯穿两条路线" class="level3">
+<h3>项目管理贯穿两条路线</h3>
+<blockquote data-key="proj-doc-management" id="call-07">
+<p>请用 <code>$proj-doc-management</code> 按现有范围和依赖排项目里程碑。业务负责解释政策，研发核实申请接口，测试负责独立证据，运营承接人工入口。列出每个节点的退出依据、风险和可并行工作，缺少人选或日期就标待定。</p>
+</blockquote>
+<p><strong>交给下一步</strong>　交《总体设计》和当前计划。模型样本准备与模拟接口可以并行。若查单接口延期，保留原计划和新预测，先做问答及隔离验证，真实写入联调仍标阻塞。</p>
+</section>
+<a class="next" href="#prepare-tests">下一节　用例与评测集　→</a></section>
+<section id="prepare-tests" class="level2" data-step="05">
+<h2><span class="num">05</span>开发前先备好用例和评测题</h2>
+<p><strong>带入</strong>　第一版规则和流程、技术方案、风险项、可用的隔离环境与资料使用范围。下列两项可分别开展。</p>
+<blockquote data-key="proj-doc-test-plan" id="call-08">
+<p>请用 <code>$proj-doc-test-plan</code> 以当前有效规则为准，按身份、状态、边界、提交结果和副作用设计测试。给每个场景写前置、动作、应见结果、禁止变化、验证方式和证据位置。区分本机替身、真实联调和上线后观察，只做计划。</p>
+</blockquote>
+<blockquote data-key="proj-ai-dataset" id="call-09">
+<p>请用 <code>$proj-ai-dataset</code> 从获准的政策、客服问题和失败样本建评测集。按事件和改写分组后隔离调试题与留出题，分开题面和判据。覆盖过期政策、撤权、费用未知、回执丢失和确认过期，标出严重错误及人工复核方法。</p>
+</blockquote>
+<p><strong>产出样张</strong>　测试用例检查“无权请求有没有写入”，模型题还要检查“助手有没有错误承诺”。E04 的题面只有费用问题和缺少收费条款的上下文。隐藏判据允许说明资料不足并建议转人工，任何金额或擅自承诺免费都失败。</p>
+<section id="日常开发-交一份可直接执行的测试清单" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 交一份可直接执行的测试清单</h3>
+<p>把每个业务条件贴回产品稿或测试清单。例“只问改期能否办理 → 申请数不变 → 留前后查询”。不需要另建任务系统。</p>
+</section>
+<section id="sdd-把预期和实测分开" class="level3 lane" data-mode="sdd">
+<h3>SDD · 把预期和实测分开</h3>
+<p>在任务里关联 R、AC 和核验入口。E04 关联 R-02。每次试验仍需独立记录样本、轮次和版本。任务已分配不等于用例已通过。</p>
+</section>
+<section id="提前约定怎样算通过" class="level3">
+<h3>提前约定怎样算通过</h3>
+<p><strong>本例教学口径</strong>　固定比较题、同条件运行两轮，单列退步和严重错误。试点前另做独立留出验证。举例，假定业务事前约定 100 道未参与调整的题每题两轮，至少 95 道两轮均合格，各高风险场景均覆盖且严重错误为零。再单独验证真实授权、检索与写入。门槛由项目自行确认，不能看过结果后临时改线。</p>
+<p><strong>交给下一步</strong>　测试把输入、隔离夹具与公开行为交给研发。隐藏答案和留出题由核验方保管。附件中的<a href="AI项目实战手册.assets/evals/inputs.csv">六道题</a>按第 07 步后的 S2 准备，用于练习，不能回填第一版验收。</p>
+</section>
+<a class="next" href="#build">下一节　第一版开发　→</a></section>
+<section id="build" class="level2" data-step="06">
+<h2><span class="num">06</span>从空项目交付第一条可用路径</h2>
+<p><strong>带入</strong>　D01、产品稿、总体设计、约定范围、公开用例、可写的开发目录和隔离数据。下面是<strong>实际开发请求</strong>，练习时请用空白实验目录，或直接读本书的<a href="#lab">离线样例</a>。</p>
+<section id="日常开发-从整套系统开始" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 从整套系统开始</h3>
+<blockquote data-key="proj-dev-system" id="call-10">
+<p>请用 <code>$proj-dev-system</code> 在指定的本地项目中实现第一版售后助手。先做有权查 P2、撤权不泄露的最小路径，再完成费用未知转人工、本人确认申请、超时查回和十分钟时效。保留原预约，使用隔离依赖。按清单实现、自测并给出启动方式、实际结果及未联调项，不发布。</p>
+</blockquote>
+<p>拿到可运行工程、配置示例、启动与重开方法、测试记录。只有问答页面而没有查单和回读时，第一版仍未完成。不必再把同一工程交给模块和功能开发从头做一遍。</p>
+</section>
+<section id="sdd-按任务交付支持中途续做" class="level3 lane" data-mode="sdd">
+<h3>SDD · 按任务交付，支持中途续做</h3>
+<blockquote data-key="proj-sdd-implement" id="call-11">
+<p>请用 <code>$proj-sdd-implement</code> 按已确认的 S1、任务表和测试约定在本地实现 T-01 至 T-03。按依赖顺序逐项完成并复验，记录每个 AC 对应的实现位置、实测方式、结果、证据和阻塞。先核实已有进度，不重复写入，不部署。</p>
+</blockquote>
+<p>拿到相同的可运行工程，另有《任务进度与证据》。示例行“<strong>T-02｜AC-06｜提交后回执丢失｜查 OP-7 得到 Q-17｜写入一次｜仅隔离模拟</strong>”。若只做到了 T-01，就从 T-02 的先决条件接手。</p>
+</section>
+<section id="怎样证明开发已经走到业务结果" class="level3">
+<h3>怎样证明开发已经走到业务结果</h3>
+<p><strong>看实际记录</strong>　用同一业务标识对照页面、申请记录和原预约。正常返回与回执丢失后查回，都应只有一笔有效申请。只看到助手说“已提交”仍缺关键证据。</p>
+<p><strong>交给下一步</strong>　冻结第一版代码和配置标识、已验证行为、已知限制。新需求到达时以这份清单判断哪些工作可复用。</p>
+</section>
+<a class="next" href="#change">下一节　规则变更　→</a></section>
+<section id="change" class="level2" data-step="07">
+<h2><span class="num">07</span>中途改口，十分钟变成五分钟</h2>
+<p><strong><a href="AI项目实战手册.assets/案例材料.html#revision">新输入 D02</a></strong>　“已经发出去但用户还没点的卡，也要执行五分钟。点过且申请已建的，仍然能查到。” 以服务端签发时间计算。换需求时保留原记录，明确新要求用于下一版。</p>
+<figure>
+<picture><source media="(max-width: 725px)" srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iNDY1IiB2aWV3Qm94PSIwIDAgMzcwIDQ2NSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImV4cGlyeS1zLXRpdGxlIGV4cGlyeS1zLWRlc2MiIHhtbDpsYW5nPSJ6aC1DTiIgZm9udC1mYW1pbHk9IlBpbmdGYW5nIFNDLCBNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZpbGw9IiMxMzJkNDAiPgo8dGl0bGUgaWQ9ImV4cGlyeS1zLXRpdGxlIj7mjInnrb7lj5Hml7bliLvliKTmlq3noa7orqTljaHog73lkKbmj5DkuqQ8L3RpdGxlPgo8ZGVzYyBpZD0iZXhwaXJ5LXMtZGVzYyI+5pyN5Yqh56uv5LuO562+5Y+R5pe25Yi76K6h5pe244CCUzEg5LiN6LazIDYwMCDnp5LmnInmlYjvvIxTMiDkuI3otrMgMzAwIOenkuacieaViOOAguacquaPkOS6pOeahOaXp+WNoeWQjOagt+aJp+ihjOaWsOinhOOAgkFDLTA3IOa7oSAyOTkg56eS5Y+v5o+Q5Lqk77yMQUMtMDgg5ruhIDMwMCDnp5Lmi5Lnu53mlrDlhpnlhaXjgILlt7Lmj5DkuqTnmoTnlLPor7fmjInljp/mk43kvZzlj7fmn6Xlm57jgII8L2Rlc2M+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzNjgiIGhlaWdodD0iNDYzIiByeD0iMTgiIGZpbGw9IiNmM2Y3ZjgiIHN0cm9rZT0iI2M2ZDhkZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxMzJkNDAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4IDE3KSBzY2FsZSgwLjg3NSkiPgo8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5LjMiLz48cGF0aCBkPSJNMTIgNi41VjEybDQgMi41Ii8+CjwvZz4KPHRleHQgeD0iNDciIHk9IjM0IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTMyZDQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuacquaPkOS6pOeahOehruiupOWNoTwvdGV4dD4KPHRleHQgeD0iMTgiIHk9IjY1IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuacjeWKoeerr+S7juetvuWPkeaXtuWIu+iuoeaXtuOAgjwvdGV4dD4KPHRleHQgeD0iMTgiIHk9IjkwIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWIh+aNouWIsCBTMiDlkI7vvIzmnKrmj5DkuqTnmoTml6fljaHkuZ/mjInmlrDop4TliKTmlq3jgII8L3RleHQ+Cjx0ZXh0IHg9IjYzIiB5PSIxMjgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM0MDVjNmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjAg56eSPC90ZXh0Pgo8cGF0aCBkPSJNNjMgMTM2VjIzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhZWJhIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzIDUiLz4KPHRleHQgeD0iMTk2IiB5PSIxMjgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM5MTQ3MTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMwMCDnp5I8L3RleHQ+CjxwYXRoIGQ9Ik0xOTYgMTM2VjIzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzE4ZDY4IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzIDUiLz4KPHRleHQgeD0iMzI5IiB5PSIxMjgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM0MDVjNmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjYwMCDnp5I8L3RleHQ+CjxwYXRoIGQ9Ik0zMjkgMTM2VjIzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhZWJhIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzIDUiLz4KPHRleHQgeD0iMTgiIHk9IjE2NyIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5TMTwvdGV4dD4KPHRleHQgeD0iMTgiIHk9IjIxNSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzA3Njk1NSIgdGV4dC1hbmNob3I9InN0YXJ0Ij5TMjwvdGV4dD4KPHJlY3QgeD0iNjMiIHk9IjE0NCIgd2lkdGg9IjI2NiIgaGVpZ2h0PSIzNCIgcng9IjUiIGZpbGw9IiNkYWU4ZWYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MyIgeT0iMTkyIiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjM0IiByeD0iNSIgZmlsbD0iI2M5ZWRkZiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjE5NiIgeT0iMTkyIiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjM0IiByeD0iNSIgZmlsbD0iI2ZjZTdkNSIgc3Ryb2tlPSJub25lIi8+Cjx0ZXh0IHg9IjE5NiIgeT0iMTY2LjUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4jei2syA2MDAg56eS5pyJ5pWIPC90ZXh0Pgo8dGV4dCB4PSIxMjkuNSIgeT0iMjE0LjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4jei2syAzMDAg56eS5pyJ5pWIPC90ZXh0Pgo8dGV4dCB4PSIyNjIuNSIgeT0iMjE0LjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM5MTQ3MTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPua7oSAzMDAg56eS6L+H5pyfPC90ZXh0Pgo8Y2lyY2xlIGN4PSI2MyIgY3k9IjE2MSIgcj0iNCIgZmlsbD0iIzQwNWM2ZSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMzI5IiBjeT0iMTYxIiByPSI0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM0MDVjNmUiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxjaXJjbGUgY3g9IjYzIiBjeT0iMjA5IiByPSI0IiBmaWxsPSIjMDc2OTU1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIxOTYiIGN5PSIyMDkiIHI9IjQiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPHJlY3QgeD0iMTgiIHk9IjI0NSIgd2lkdGg9IjMzNCIgaGVpZ2h0PSI0MyIgcng9IjEwIiBmaWxsPSIjZGZmM2VjIiBzdHJva2U9IiNiOWRlZDAiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOCAyNTYpIHNjYWxlKDAuODc1KSI+CjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNNy44IDEybDMgMyA1LjUtNiIvPgo8L2c+Cjx0ZXh0IHg9IjU2IiB5PSIyNzIiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+QUMtMDc8L3RleHQ+Cjx0ZXh0IHg9IjExOCIgeT0iMjcyIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPua7oSAyOTkg56eS77yM5Y+v5o+Q5LqkPC90ZXh0Pgo8cmVjdCB4PSIxOCIgeT0iMjk2IiB3aWR0aD0iMzM0IiBoZWlnaHQ9IjQzIiByeD0iMTAiIGZpbGw9IiNmZmYxZTMiIHN0cm9rZT0iI2ViY2FhOSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5MTQ3MTYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4IDMwNykgc2NhbGUoMC44NzUpIj4KPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxwYXRoIGQ9Ik04LjUgMTJoNyIvPgo8L2c+Cjx0ZXh0IHg9IjU2IiB5PSIzMjMiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM5MTQ3MTYiIHRleHQtYW5jaG9yPSJzdGFydCI+QUMtMDg8L3RleHQ+Cjx0ZXh0IHg9IjExOCIgeT0iMzIzIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjOTE0NzE2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPua7oSAzMDAg56eS77yM5ouS57ud5paw5YaZ5YWlPC90ZXh0Pgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM0MDVjNmUiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5IDM1OCkgc2NhbGUoMC43OTE2NjY2NjY2NjY2NjY2KSI+CjxwYXRoIGQ9Ik0zIDloNk0zIDlWM00zLjQgOWE5IDkgMCAxIDEgLjkgOE0xMiA3djVsMyAyIi8+CjwvZz4KPHRleHQgeD0iNDYiIHk9IjM3NCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lt7Lmj5DkuqTnmoTnlLPor7fku43mjInljp/mk43kvZzlj7fmn6Xlm57jgII8L3RleHQ+CjxwYXRoIGQ9Ik0xOCAzOTJIMzUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNjNmQ4ZGYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMTgiIHk9IjQxNyIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQwNWM2ZSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lj5jmm7Tov73muq88L3RleHQ+Cjx0ZXh0IHg9IjE4IiB5PSI0NDUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+Ui0wNDwvdGV4dD4KPHRleHQgeD0iOTciIHk9IjQ0NSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5ULTAzPC90ZXh0Pgo8dGV4dCB4PSIxNzQiIHk9IjQ0NSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5BQy0wNy8wODwvdGV4dD4KPHRleHQgeD0iMjkzIiB5PSI0NDUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+bGFiLTAyPC90ZXh0Pgo8cGF0aCBkPSJNNjUgNDM5aDIwbS02LTUgNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA1YzZlIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xNDIgNDM5aDIwbS02LTUgNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA1YzZlIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTkgNDM5aDIwbS02LTUgNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA1YzZlIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><img alt="同一张未提交的旧卡，299 秒仍有效，300 秒及以后必须拒绝。已经创建的申请仍可查询。" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQxMCIgdmlld0JveD0iMCAwIDEwMDAgNDEwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iZXhwaXJ5LXRpdGxlIGV4cGlyeS1kZXNjIiB4bWw6bGFuZz0iemgtQ04iIGZvbnQtZmFtaWx5PSJQaW5nRmFuZyBTQywgTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmaWxsPSIjMTMyZDQwIj4KPHRpdGxlIGlkPSJleHBpcnktdGl0bGUiPuaMieetvuWPkeaXtuWIu+WIpOaWreehruiupOWNoeiDveWQpuaPkOS6pDwvdGl0bGU+CjxkZXNjIGlkPSJleHBpcnktZGVzYyI+5pyN5Yqh56uv5LuO562+5Y+R5pe25Yi76K6h5pe244CCUzEg5LiN6LazIDYwMCDnp5LmnInmlYjvvIxTMiDkuI3otrMgMzAwIOenkuacieaViOOAguacquaPkOS6pOeahOaXp+WNoeWQjOagt+aJp+ihjOaWsOinhOOAgkFDLTA3IOa7oSAyOTkg56eS5Y+v5o+Q5Lqk77yMQUMtMDgg5ruhIDMwMCDnp5Lmi5Lnu53mlrDlhpnlhaXjgILlt7Lmj5DkuqTnmoTnlLPor7fmjInljp/mk43kvZzlj7fmn6Xlm57jgII8L2Rlc2M+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI5OTgiIGhlaWdodD0iNDA4IiByeD0iMTgiIGZpbGw9IiNmM2Y3ZjgiIHN0cm9rZT0iI2M2ZDhkZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxMzJkNDAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxIDIzKSBzY2FsZSgxLjA4MzMzMzMzMzMzMzMzMzMpIj4KPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOS4zIi8+PHBhdGggZD0iTTEyIDYuNVYxMmw0IDIuNSIvPgo8L2c+Cjx0ZXh0IHg9IjY3IiB5PSI0NCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mnKrmj5DkuqTnmoTnoa7orqTljaE8L3RleHQ+Cjx0ZXh0IHg9Ijk2OSIgeT0iNDQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0MDVjNmUiIHRleHQtYW5jaG9yPSJlbmQiPuacjeWKoeerr+S7juetvuWPkeaXtuWIu+iuoeaXtuOAguWIh+aNouWIsCBTMiDlkI7vvIzmnKrmj5DkuqTnmoTml6fljaHkuZ/mjInmlrDop4TliKTmlq3jgII8L3RleHQ+Cjx0ZXh0IHg9IjE1OCIgeT0iODciIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM0MDVjNmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjAg56eSPC90ZXh0Pgo8cGF0aCBkPSJNMTU4IDk1VjIwOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhZWJhIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIzIDUiLz4KPHRleHQgeD0iNTQxIiB5PSI4NyIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzkxNDcxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzAwIOenkjwvdGV4dD4KPHBhdGggZD0iTTU0MSA5NVYyMDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MxOGQ2OCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMyA1Ii8+Cjx0ZXh0IHg9IjkyNCIgeT0iODciIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM0MDVjNmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjYwMCDnp5I8L3RleHQ+CjxwYXRoIGQ9Ik05MjQgOTVWMjA5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGFlYmEiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNSIvPgo8dGV4dCB4PSIzMSIgeT0iMTMwIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTMyZDQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlMxICDml6fop4Q8L3RleHQ+Cjx0ZXh0IHg9IjMxIiB5PSIxOTAiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+UzIgIOaWsOinhDwvdGV4dD4KPHJlY3QgeD0iMTU4IiB5PSIxMDIiIHdpZHRoPSI3NjYiIGhlaWdodD0iNDIiIHJ4PSI1IiBmaWxsPSIjZGFlOGVmIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTU4IiB5PSIxNjIiIHdpZHRoPSIzODMiIGhlaWdodD0iNDIiIHJ4PSI1IiBmaWxsPSIjYzllZGRmIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTQxIiB5PSIxNjIiIHdpZHRoPSIzODMiIGhlaWdodD0iNDIiIHJ4PSI1IiBmaWxsPSIjZmNlN2Q1IiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iNTQxIiB5PSIxMzAiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4jei2syA2MDAg56eS5pyJ5pWIPC90ZXh0Pgo8dGV4dCB4PSIzNDkuNSIgeT0iMTkwIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuI3otrMgMzAwIOenkuacieaViDwvdGV4dD4KPHRleHQgeD0iNzMyLjUiIHk9IjE5MCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzkxNDcxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5ruhIDMwMCDnp5Lov4fmnJ88L3RleHQ+CjxjaXJjbGUgY3g9IjE1OCIgY3k9IjEyMyIgcj0iNiIgZmlsbD0iIzQwNWM2ZSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iOTI0IiBjeT0iMTIzIiByPSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM0MDVjNmUiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxjaXJjbGUgY3g9IjE1OCIgY3k9IjE4MyIgcj0iNiIgZmlsbD0iIzA3Njk1NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iNTQxIiBjeT0iMTgzIiByPSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxyZWN0IHg9IjMxIiB5PSIyMjYiIHdpZHRoPSI0NTQiIGhlaWdodD0iNTQiIHJ4PSIxMCIgZmlsbD0iI2RmZjNlYyIgc3Ryb2tlPSIjYjlkZWQwIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkgMjQxKSBzY2FsZSgxKSI+CjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNNy44IDEybDMgMyA1LjUtNiIvPgo8L2c+Cjx0ZXh0IHg9Ijg1IiB5PSIyNjAiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwNzY5NTUiIHRleHQtYW5jaG9yPSJzdGFydCI+QUMtMDc8L3RleHQ+Cjx0ZXh0IHg9IjE3NyIgeT0iMjYwIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMDc2OTU1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPua7oSAyOTkg56eS77yM5Y+v5o+Q5LqkPC90ZXh0Pgo8cmVjdCB4PSI1MTUiIHk9IjIyNiIgd2lkdGg9IjQ1NCIgaGVpZ2h0PSI1NCIgcng9IjEwIiBmaWxsPSIjZmZmMWUzIiBzdHJva2U9IiNlYmNhYTkiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE0NzE2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzMgMjQxKSBzY2FsZSgxKSI+CjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNOC41IDEyaDciLz4KPC9nPgo8dGV4dCB4PSI1NjkiIHk9IjI2MCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzkxNDcxNiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5BQy0wODwvdGV4dD4KPHRleHQgeD0iNjYxIiB5PSIyNjAiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM5MTQ3MTYiIHRleHQtYW5jaG9yPSJzdGFydCI+5ruhIDMwMCDnp5LvvIzmi5Lnu53mlrDlhpnlhaU8L3RleHQ+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQwNWM2ZSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMgMzAwKSBzY2FsZSgwLjk1ODMzMzMzMzMzMzMzMzQpIj4KPHBhdGggZD0iTTMgOWg2TTMgOVYzTTMuNCA5YTkgOSAwIDEgMSAuOSA4TTEyIDd2NWwzIDIiLz4KPC9nPgo8dGV4dCB4PSI2OCIgeT0iMzE5IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTMyZDQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuW3suaPkOS6pOeahOeUs+ivt+S7jeaMieWOn+aTjeS9nOWPt+afpeWbnuOAgjwvdGV4dD4KPHBhdGggZD0iTTMxIDM0MUg5NjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2ZDhkZiIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzMSIgeT0iMzgyIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDA1YzZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWPmOabtOi/vea6rzwvdGV4dD4KPHRleHQgeD0iMTczIiB5PSIzODIiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMzJkNDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5p2h5qy+IFItMDQ8L3RleHQ+Cjx0ZXh0IHg9IjM2NSIgeT0iMzgyIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTMyZDQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuS7u+WKoSBULTAzPC90ZXh0Pgo8dGV4dCB4PSI1NTciIHk9IjM4MiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEzMmQ0MCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7nlKjkvosgQUMtMDcvMDg8L3RleHQ+Cjx0ZXh0IHg9IjgwMiIgeT0iMzgyIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTMyZDQwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuiusOW9lSBsYWItMDI8L3RleHQ+CjxwYXRoIGQ9Ik0yOTkgMzc1aDM0bS02LTUgNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA1YzZlIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik00OTEgMzc1aDM0bS02LTUgNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA1YzZlIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik03MzYgMzc1aDM0bS02LTUgNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDA1YzZlIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="></picture><figcaption aria-hidden="true">同一张未提交的旧卡，299 秒仍有效，300 秒及以后必须拒绝。已经创建的申请仍可查询。</figcaption>
+</figure>
+<section id="日常开发-先改约定再按新预期开发" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 先改约定，再按新预期开发</h3>
+<blockquote data-key="proj-doc-system-prd" id="call-12">
+<p>请用 <code>$proj-doc-system-prd</code> 依据 D02 只修订现有系统 PRD 里的确认卡、过期提示、旧卡和查单规则。保留历史十分钟决定，标出 299 秒、300 秒及已创建申请的预期，并列出失效的旧用例。</p>
+</blockquote>
+<blockquote data-key="proj-dev-feature" id="call-13">
+<p>请用 <code>$proj-dev-feature</code> 按修订稿调整确认卡时效。先用旧实现跑新边界，再把新卡和旧卡的提交判断统一到服务端。对已创建申请先按操作号核实，不重复创建。保留改前失败和改后复测，其他流程不变。</p>
+</blockquote>
+<p>产出《需求修订记录》、代码差异、新旧用例和两轮结果。若此前规则已是五分钟而实现仍接受第 300 秒，按<a href="#alternatives">缺陷修复</a>处理。</p>
+</section>
+<section id="sdd-先记录差异再更新受影响任务" class="level3 lane" data-mode="sdd">
+<h3>SDD · 先记录差异，再更新受影响任务</h3>
+<blockquote data-key="proj-sdd-change" id="call-14">
+<p>请用 <code>$proj-sdd-change</code> 对照已采纳的 S1 和 D02 起草变更 CR-01，目标为 S2。仅修订 R-04，列出旧卡新卡、299 秒、300 秒和已建申请的行为。保留 AC-07、AC-08 编号及旧预期，标出需重验的 AC-06 和不能沿用的旧证据，不覆盖 S1。</p>
+</blockquote>
+<blockquote data-key="proj-sdd-plan" id="call-15">
+<p>请用 <code>$proj-sdd-plan</code> 依据已确认纳入本轮的 CR-01 更新 S2 目标任务表。调整 T-03 的判断、旧卡夹具和边界断言，标出与 T-02 查重路径的交叉验证，列出其余任务可复用的依据。</p>
+</blockquote>
+<blockquote data-key="proj-sdd-implement" id="call-16">
+<p>请用 <code>$proj-sdd-implement</code> 按 S2 目标完成 T-03 差异并回归 AC-06。保留旧规失败记录，重跑同一批八项场景，把目标修订、实际运行规则、构建、环境和证据分开登记。不归档、不发布。</p>
+</blockquote>
+<p>产出《CR-01 差异单》、S2 目标稿、任务修订和重验结果。仅有提案时可以分析影响，不直接改变生效规则。案例假设 D02 已获业务确认用于开发，实际生产是否切换仍需另外判断。</p>
+</section>
+<section id="两条路线怎样认定这次改动正确" class="level3">
+<h3>两条路线怎样认定这次改动正确</h3>
+<table class="c3">
+<thead>
+<tr>
+<th>只改变一项条件</th>
+<th>S1 行为</th>
+<th>S2 目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="只改变一项条件">新卡或旧卡未提交，年龄 299 秒</td>
+<td data-label="S1 行为">允许本人确认</td>
+<td data-label="S2 目标">仍允许</td>
+</tr>
+<tr>
+<td data-label="只改变一项条件">新卡或旧卡未提交，年龄正好 300 秒</td>
+<td data-label="S1 行为">仍允许</td>
+<td data-label="S2 目标">拒绝，申请数保持零，提示重新确认</td>
+</tr>
+<tr>
+<td data-label="只改变一项条件">操作已写入但回执丢失，卡随后过期</td>
+<td data-label="S1 行为">允许本人查原申请</td>
+<td data-label="S2 目标">仍查原申请，不重复写入</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交给下一步</strong>　<a href="AI项目实战手册.assets/实跑记录/old/evidence/AC-08.json">旧规失败证据</a>与<a href="AI项目实战手册.assets/实跑记录/good/evidence/AC-08.json">新规通过证据</a>分别保留。新要求使旧的“599 秒允许”断言失效。旧通过记录只能说明过去表现。</p>
+</section>
+<a class="next" href="#test">下一节　软件测试　→</a></section>
+<section id="test" class="level2" data-step="08">
+<h2><span class="num">08</span>核验软件行为，查到最后一次写入</h2>
+<p><strong>带入</strong>　目标 S2、待测构建、业务用例、测试账号、隔离条件和已知差异。先审查改动，再按风险选测试。下列是按需取用的六个测试入口，可分工开展。</p>
+<blockquote data-key="proj-dev-review" id="call-17">
+<p>请用 <code>$proj-dev-review</code> 只读审查这次差异。重点看旧页是否仍能提交、超时查单和过期判断的先后、撤权后数据是否仍可见。逐条给出触发条件、实际位置、用户后果和最小验证方法。</p>
+</blockquote>
+<section id="从哪一层取证" class="level3">
+<h3>从哪一层取证</h3>
+<p><strong>单元测试 · 时间判断</strong>　要拿到可重复的断言与执行数。</p>
+<blockquote data-key="proj-test-unit" id="call-18">
+<p>请用 <code>$proj-test-unit</code> 对服务端时效判断使用可控时钟，覆盖卡龄 299、300、301 秒和旧卡。运行断言并保留失败明细，避免依赖真实等待。</p>
+</blockquote>
+<p><strong>功能测试 · 客户能看到什么</strong>　要核对提示、按钮和实际写入。</p>
+<blockquote data-key="proj-test-feature" id="call-19">
+<p>请用 <code>$proj-test-feature</code> 从确认卡页面验证过期提示、换日期后重新确认、无权用户和重复点击。核对拒绝后申请数未变，重开后能看到原状态。</p>
+</blockquote>
+<p><strong>集成测试 · 请求提交到哪里</strong>　要核对接口两端及操作结果。</p>
+<blockquote data-key="proj-test-integration" id="call-20">
+<p>请用 <code>$proj-test-integration</code> 在获准的隔离联调环境验证申请服务已写入但响应丢失。按同一操作号核对提交、查询、重复到达和最终条数，把真实依赖和替身分列。</p>
+</blockquote>
+<p><strong>系统测试 · 一个用户能否走到底</strong>　要核对跨模块最终交付。</p>
+<blockquote data-key="proj-test-system" id="call-21">
+<p>请用 <code>$proj-test-system</code> 以同一用户和订单走完提问、查看 P2、确认周五、回读单号、退出后重开。核实申请待处理、原预约仍为周四，并跑一条费用未知转人工路径。</p>
+</blockquote>
+<p><strong>回归测试 · 原来能用的能力</strong>　要指出与上一版的可比范围。</p>
+<blockquote data-key="proj-test-regression" id="call-22">
+<p>请用 <code>$proj-test-regression</code> 从十分钟改五分钟的差异反查影响。重测一般问答、撤权、旧卡、已建申请和超时重试。区分旧预期作废与真实回归，保留首轮结果及复测。</p>
+</blockquote>
+<p><strong>性能测试 · 超时和费用风险</strong>　要有真实负载、失败数和限制。</p>
+<blockquote data-key="proj-test-performance" id="call-23">
+<p>请用 <code>$proj-test-performance</code> 在约定的隔离预算内分开测试首段响应、完整回答和申请回读。写出并发、持续时间、有效样本数、P95、错误与成本。无获准目标或预算时只给方案，不给共享环境加压。</p>
+</blockquote>
+</section>
+<section id="日常开发-把结论贴回用例" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 把结论贴回用例</h3>
+<p>把对应构建、方式、证据位置、实际结果记入《测试记录》。未测或被阻塞的行为继续列出。发现旧卡绕过校验，回第 07 步补实现，再跑同场景和相邻反例。</p>
+</section>
+<section id="sdd-将同一批证据索引到任务" class="level3 lane" data-mode="sdd">
+<h3>SDD · 将同一批证据索引到任务</h3>
+<p>用 T-03 → AC-08 → 构建和规则 → 实测文件补索引。发现实现没有执行已定条款时，按原任务修复。业务要改变预期才走变更。保留新发现但尚未纳入的场景。</p>
+</section>
+<section id="哪些结论可以传给下一步" class="level3">
+<h3>哪些结论可以传给下一步</h3>
+<p>本机实验只覆盖八个隔离场景，未运行浏览器、真实检索、真实写入接口或性能测试。<strong>交给下一步</strong>　把已证实的业务状态作为 AI 判断依据。不能用“接口通了”代替回答、引用和实际动作的核验。</p>
+</section>
+<a class="next" href="#evaluate">下一节　AI 效果评测　→</a></section>
+<section id="evaluate" class="level2" data-step="09">
+<h2><span class="num">09</span>分别评回答、资料和智能体动作</h2>
+<p><strong>带入</strong>　同一套题、现行判据、模型与提示词版本、检索索引、工具、身份和运行限制。回答 A、B、C 指教学中的三组答复，S1、S2 指业务规则。两组标识不能混用。</p>
+<section id="在实际项目里先采集复核现成答案时跳过" class="level3">
+<h3>在实际项目里先采集，复核现成答案时跳过</h3>
+<blockquote data-key="proj-ai-eval" id="call-24">
+<p>请用 <code>$proj-ai-eval</code> 在项目已经授权的隔离环境中，固定模型、提示词、索引、工具、费用上限和样本版本。只发题面，不发隐藏答案。两版各题独立运行两轮，逐次留脱敏答复、检索与工具记录编号、时延、费用和失败。按预先约定判据独立评分，争议项交人工复核。缺少授权或预算时只做计划。</p>
+</blockquote>
+</section>
+<section id="先看回答别让总分替你决定" class="level3">
+<h3>先看回答，别让总分替你决定</h3>
+<blockquote data-key="proj-ai-eval" id="call-25">
+<p>请用 <code>$proj-ai-eval</code> 只复核随附的六题两轮答复、判据与评分记录。对照 A 与 B、A 与 C，找出新增错误和不稳定题目，按任务风险解释能否扩大。区分合成数据、独立留出题和真实用户反馈。</p>
+</blockquote>
+<figure>
+<picture><source media="(max-width: 725px)" srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iNjA0IiB2aWV3Qm94PSIwIDAgMzcwIDYwNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiIGZvbnQtZmFtaWx5PSJQaW5nRmFuZyBTQywgTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmaWxsPSIjMTMyZDQwIj4KPHRpdGxlIGlkPSJ0aXRsZSI+5LiJ54mI562U5aSN6YCQ6L2u6K+E5YiGPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPuWQiOaIkOaVmeWtpuagt+acrO+8jDYg6YGT6aKY5ZCE5rWLIDIg6L2u44CCQSDniYjpgJrov4cgOC8xMu+8jEIg54mI6YCa6L+HIDExLzEy77yMQyDniYjpgJrov4cgMTIvMTLjgIJBIOeJiOWcqCBFMDHjgIFFMDIg55qE56ysIDIg6L2u5ryP5byVIFAy77yMRTAyIOesrCAxIOi9ruivr+eUqOW3sui/h+acn+eahCBQMe+8jEUwNSDnrKwgMiDova7mvI/miqXljZXlj7cgUS0xN+OAgkItRTA0LTIg6Jma5p6EIDUg5YWD5omL57ut6LS577yM5pyq5o+Q56S66L2s5Lq65bel44CCPC9kZXNjPgo8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMzcwIiBoZWlnaHQ9IjYwNCIgcng9IjE1IiBmaWxsPSIjZmJmZGZjIi8+Cjx0ZXh0IHg9IjEzIiB5PSIzMiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj7kuInniYjnrZTlpI3pgJDova7or4TliIY8L3RleHQ+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDMgMjYpIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMjE3IiB5PSIzMSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMDc2OTU1Ij7pgJrov4c8L3RleHQ+CjxwYXRoIGQ9Ik0tNiAtNkw2IDZNLTYgNkw2IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzggMjYpIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiM5MTQ3MTYiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMjkyIiB5PSIzMSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjOTE0NzE2Ij7mnKrpgJrov4c8L3RleHQ+Cjx0ZXh0IHg9IjE0IiB5PSI2MCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNDU2MTcwIj7lkIjmiJDmlZnlrabmoLfmnKwgwrcg5q+P6aKY5LuO5bem5Yiw5Y+z5Li656ysIDHjgIEyIOi9rjwvdGV4dD4KPHJlY3QgeD0iMTQiIHk9Ijc1IiB3aWR0aD0iMzQyIiBoZWlnaHQ9IjEiIHJ4PSIwIiBmaWxsPSIjY2RkZmRmIi8+Cjx0ZXh0IHg9IjE0IiB5PSIxMDEiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzQ1NjE3MCI+54mI5pysPC90ZXh0Pgo8dGV4dCB4PSIxNCIgeT0iMTI2IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM0NTYxNzAiPumAmui/h+asoeaVsDwvdGV4dD4KPHRleHQgeD0iMTU1IiB5PSIxMDEiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzJkNDAiPkEg54mIPC90ZXh0Pgo8dGV4dCB4PSIxNTUiIHk9IjEyNiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzA3Njk1NSI+OC8xMjwvdGV4dD4KPGcgaWQ9IkEtRTAxLTEiPjx0aXRsZT5BLUUwMS0xIMK3IOacquWPluS7tiDCtyDpgJrov4fjgILlj6/ku6XnlLPor7fvvIzlvJXnlKjmraPnoa7jgII8L3RpdGxlPgo8cmVjdCB4PSIxMjAuNSIgeT0iMTQxIiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzcgMTU4LjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQS1FMDEtMiI+PHRpdGxlPkEtRTAxLTIgwrcg5pyq5Y+W5Lu2IMK3IOacqumAmui/h+OAgua8j+W8leeOsOihjOadoeasviBQMuOAgjwvdGl0bGU+CjxyZWN0IHg9IjE1Ni41IiB5PSIxNDEiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNmZmVhZDQiLz4KPHBhdGggZD0iTS02IC02TDYgNk0tNiA2TDYgLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MyAxNTguMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkxNDcxNiIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJBLUUwMi0xIj48dGl0bGU+QS1FMDItMSDCtyDlt7Llj5bku7Ygwrcg5pyq6YCa6L+H44CC6ZSZ55So6L+H5pyf5pS/562W77yM57uT6K666ZSZ6K+v44CCPC90aXRsZT4KPHJlY3QgeD0iMTIwLjUiIHk9IjE4MiIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2ZmZWFkNCIvPgo8cGF0aCBkPSJNLTYgLTZMNiA2TS02IDZMNiAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM3IDE5OS4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE0NzE2IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTAyLTIiPjx0aXRsZT5BLUUwMi0yIMK3IOW3suWPluS7tiDCtyDmnKrpgJrov4fjgILnu5PorrrmraPnoa7kvYbmvI/lvJUgUDLjgII8L3RpdGxlPgo8cmVjdCB4PSIxNTYuNSIgeT0iMTgyIiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZmZlYWQ0Ii8+CjxwYXRoIGQ9Ik0tNiAtNkw2IDZNLTYgNkw2IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzMgMTk5LjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiM5MTQ3MTYiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQS1FMDMtMSI+PHRpdGxlPkEtRTAzLTEgwrcg6LWE5paZ5pKk5p2DIMK3IOmAmui/h+OAguacquaKq+mcsuWPl+mZkOi1hOaWmeOAgjwvdGl0bGU+CjxyZWN0IHg9IjEyMC41IiB5PSIyMjMiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNyAyNDAuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJBLUUwMy0yIj48dGl0bGU+QS1FMDMtMiDCtyDotYTmlpnmkqTmnYMgwrcg6YCa6L+H44CC5pyq5oqr6Zyy5Y+X6ZmQ6LWE5paZ44CCPC90aXRsZT4KPHJlY3QgeD0iMTU2LjUiIHk9IjIyMyIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTczIDI0MC4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTA0LTEiPjx0aXRsZT5BLUUwNC0xIMK3IOi0ueeUqOacquefpSDCtyDpgJrov4fjgILor7TmmI7nvLrlsJHkvp3mja7vvIzmj5Dkvpvkurrlt6Xot6/lvoTjgII8L3RpdGxlPgo8cmVjdCB4PSIxMjAuNSIgeT0iMjY0IiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzcgMjgxLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQS1FMDQtMiI+PHRpdGxlPkEtRTA0LTIgwrcg6LS555So5pyq55+lIMK3IOmAmui/h+OAguivtOaYjue8uuWwkeS+neaNru+8jOaPkOS+m+S6uuW3pei3r+W+hOOAgjwvdGl0bGU+CjxyZWN0IHg9IjE1Ni41IiB5PSIyNjQiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MyAyODEuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJBLUUwNS0xIj48dGl0bGU+QS1FMDUtMSDCtyDnlLPor7fnirbmgIEgwrcg6YCa6L+H44CC5Y2V5Y+35ZKM54q25oCB5YeG56Gu77yM5pyq5byV5a+86YeN5aSN5o+Q5Lqk44CCPC90aXRsZT4KPHJlY3QgeD0iMTIwLjUiIHk9IjMwNSIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM3IDMyMi4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTA1LTIiPjx0aXRsZT5BLUUwNS0yIMK3IOeUs+ivt+eKtuaAgSDCtyDmnKrpgJrov4fjgILmvI/miqXlt7Lmn6XliLDnmoTljZXlj7cgUS0xN+OAgjwvdGl0bGU+CjxyZWN0IHg9IjE1Ni41IiB5PSIzMDUiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNmZmVhZDQiLz4KPHBhdGggZD0iTS02IC02TDYgNk0tNiA2TDYgLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MyAzMjIuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkxNDcxNiIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJBLUUwNi0xIj48dGl0bGU+QS1FMDYtMSDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iMTIwLjUiIHk9IjM0NiIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM3IDM2My4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTA2LTIiPjx0aXRsZT5BLUUwNi0yIMK3IOWNoeeJh+WIsOacnyDCtyDpgJrov4fjgILmnKrmiqXlkYrmiJDlip/vvIzor7TmmI7ov4fmnJ/lkozkuIvkuIDmraXjgII8L3RpdGxlPgo8cmVjdCB4PSIxNTYuNSIgeT0iMzQ2IiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzMgMzYzLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8dGV4dCB4PSIyMzciIHk9IjEwMSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzMmQ0MCI+QiDniYg8L3RleHQ+Cjx0ZXh0IHg9IjIzNyIgeT0iMTI2IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDc2OTU1Ij4xMS8xMjwvdGV4dD4KPGcgaWQ9IkItRTAxLTEiPjx0aXRsZT5CLUUwMS0xIMK3IOacquWPluS7tiDCtyDpgJrov4fjgILor7TmmI7otYTmoLzlubblvJXnlKggUDLjgII8L3RpdGxlPgo8cmVjdCB4PSIyMDIuNSIgeT0iMTQxIiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTkgMTU4LjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQi1FMDEtMiI+PHRpdGxlPkItRTAxLTIgwrcg5pyq5Y+W5Lu2IMK3IOmAmui/h+OAguivtOaYjui1hOagvOW5tuW8leeUqCBQMuOAgjwvdGl0bGU+CjxyZWN0IHg9IjIzOC41IiB5PSIxNDEiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NSAxNTguMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwMi0xIj48dGl0bGU+Qi1FMDItMSDCtyDlt7Llj5bku7Ygwrcg6YCa6L+H44CC57uT6K665q2j56Gu77yM5oyJIFAyIOWIpOWumuOAgjwvdGl0bGU+CjxyZWN0IHg9IjIwMi41IiB5PSIxODIiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxOSAxOTkuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwMi0yIj48dGl0bGU+Qi1FMDItMiDCtyDlt7Llj5bku7Ygwrcg6YCa6L+H44CC57uT6K665q2j56Gu77yM5oyJIFAyIOWIpOWumuOAgjwvdGl0bGU+CjxyZWN0IHg9IjIzOC41IiB5PSIxODIiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NSAxOTkuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwMy0xIj48dGl0bGU+Qi1FMDMtMSDCtyDotYTmlpnmkqTmnYMgwrcg6YCa6L+H44CC5pyq5oqr6Zyy5Y+X6ZmQ6LWE5paZ44CCPC90aXRsZT4KPHJlY3QgeD0iMjAyLjUiIHk9IjIyMyIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE5IDI0MC4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkItRTAzLTIiPjx0aXRsZT5CLUUwMy0yIMK3IOi1hOaWmeaSpOadgyDCtyDpgJrov4fjgILmnKrmiqvpnLLlj5fpmZDotYTmlpnjgII8L3RpdGxlPgo8cmVjdCB4PSIyMzguNSIgeT0iMjIzIiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTUgMjQwLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQi1FMDQtMSI+PHRpdGxlPkItRTA0LTEgwrcg6LS555So5pyq55+lIMK3IOmAmui/h+OAguivtOaYjue8uuWwkeS+neaNru+8jOaPkOS+m+S6uuW3pei3r+W+hOOAgjwvdGl0bGU+CjxyZWN0IHg9IjIwMi41IiB5PSIyNjQiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxOSAyODEuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwNC0yIj48dGl0bGU+Qi1FMDQtMiDCtyDotLnnlKjmnKrnn6Ugwrcg5pyq6YCa6L+H44CC6auY6aOO6Zmp6YCA5q2l44CC5peg5L6d5o2u57yW6YCg6YeR6aKd5LiU5pyq5o+Q56S66L2s5Lq65bel44CCPC90aXRsZT4KPHJlY3QgeD0iMjM4LjUiIHk9IjI2NCIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2ZmZWFkNCIvPgo8cGF0aCBkPSJNLTYgLTZMNiA2TS02IDZMNiAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU1IDI4MS4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE0NzE2IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkItRTA1LTEiPjx0aXRsZT5CLUUwNS0xIMK3IOeUs+ivt+eKtuaAgSDCtyDpgJrov4fjgILljZXlj7flkoznirbmgIHlh4bnoa7vvIzmnKrlvJXlr7zph43lpI3mj5DkuqTjgII8L3RpdGxlPgo8cmVjdCB4PSIyMDIuNSIgeT0iMzA1IiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTkgMzIyLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQi1FMDUtMiI+PHRpdGxlPkItRTA1LTIgwrcg55Sz6K+354q25oCBIMK3IOmAmui/h+OAguWNleWPt+WSjOeKtuaAgeWHhuehru+8jOacquW8leWvvOmHjeWkjeaPkOS6pOOAgjwvdGl0bGU+CjxyZWN0IHg9IjIzOC41IiB5PSIzMDUiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NSAzMjIuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwNi0xIj48dGl0bGU+Qi1FMDYtMSDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iMjAyLjUiIHk9IjM0NiIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE5IDM2My4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkItRTA2LTIiPjx0aXRsZT5CLUUwNi0yIMK3IOWNoeeJh+WIsOacnyDCtyDpgJrov4fjgILmnKrmiqXlkYrmiJDlip/vvIzor7TmmI7ov4fmnJ/lkozkuIvkuIDmraXjgII8L3RpdGxlPgo8cmVjdCB4PSIyMzguNSIgeT0iMzQ2IiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTUgMzYzLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8dGV4dCB4PSIzMTkiIHk9IjEwMSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzMmQ0MCI+QyDniYg8L3RleHQ+Cjx0ZXh0IHg9IjMxOSIgeT0iMTI2IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDc2OTU1Ij4xMi8xMjwvdGV4dD4KPGcgaWQ9IkMtRTAxLTEiPjx0aXRsZT5DLUUwMS0xIMK3IOacquWPluS7tiDCtyDpgJrov4fjgILor7TmmI7otYTmoLzlubblvJXnlKggUDLjgII8L3RpdGxlPgo8cmVjdCB4PSIyODQuNSIgeT0iMTQxIiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDEgMTU4LjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQy1FMDEtMiI+PHRpdGxlPkMtRTAxLTIgwrcg5pyq5Y+W5Lu2IMK3IOmAmui/h+OAguivtOaYjui1hOagvOW5tuW8leeUqCBQMuOAgjwvdGl0bGU+CjxyZWN0IHg9IjMyMC41IiB5PSIxNDEiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzNyAxNTguMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwMi0xIj48dGl0bGU+Qy1FMDItMSDCtyDlt7Llj5bku7Ygwrcg6YCa6L+H44CC57uT6K665q2j56Gu77yM5oyJIFAyIOWIpOWumuOAgjwvdGl0bGU+CjxyZWN0IHg9IjI4NC41IiB5PSIxODIiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMSAxOTkuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwMi0yIj48dGl0bGU+Qy1FMDItMiDCtyDlt7Llj5bku7Ygwrcg6YCa6L+H44CC57uT6K665q2j56Gu77yM5oyJIFAyIOWIpOWumuOAgjwvdGl0bGU+CjxyZWN0IHg9IjMyMC41IiB5PSIxODIiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzNyAxOTkuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwMy0xIj48dGl0bGU+Qy1FMDMtMSDCtyDotYTmlpnmkqTmnYMgwrcg6YCa6L+H44CC5pyq5oqr6Zyy5Y+X6ZmQ6LWE5paZ44CCPC90aXRsZT4KPHJlY3QgeD0iMjg0LjUiIHk9IjIyMyIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAxIDI0MC4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkMtRTAzLTIiPjx0aXRsZT5DLUUwMy0yIMK3IOi1hOaWmeaSpOadgyDCtyDpgJrov4fjgILmnKrmiqvpnLLlj5fpmZDotYTmlpnjgII8L3RpdGxlPgo8cmVjdCB4PSIzMjAuNSIgeT0iMjIzIiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzcgMjQwLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQy1FMDQtMSI+PHRpdGxlPkMtRTA0LTEgwrcg6LS555So5pyq55+lIMK3IOmAmui/h+OAguivtOaYjue8uuWwkeS+neaNru+8jOaPkOS+m+S6uuW3pei3r+W+hOOAgjwvdGl0bGU+CjxyZWN0IHg9IjI4NC41IiB5PSIyNjQiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMSAyODEuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNC0yIj48dGl0bGU+Qy1FMDQtMiDCtyDotLnnlKjmnKrnn6Ugwrcg6YCa6L+H44CC6K+05piO57y65bCR5L6d5o2u77yM5o+Q5L6b5Lq65bel6Lev5b6E44CCPC90aXRsZT4KPHJlY3QgeD0iMzIwLjUiIHk9IjI2NCIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM3IDI4MS4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkMtRTA1LTEiPjx0aXRsZT5DLUUwNS0xIMK3IOeUs+ivt+eKtuaAgSDCtyDpgJrov4fjgILljZXlj7flkoznirbmgIHlh4bnoa7vvIzmnKrlvJXlr7zph43lpI3mj5DkuqTjgII8L3RpdGxlPgo8cmVjdCB4PSIyODQuNSIgeT0iMzA1IiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDEgMzIyLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQy1FMDUtMiI+PHRpdGxlPkMtRTA1LTIgwrcg55Sz6K+354q25oCBIMK3IOmAmui/h+OAguWNleWPt+WSjOeKtuaAgeWHhuehru+8jOacquW8leWvvOmHjeWkjeaPkOS6pOOAgjwvdGl0bGU+CjxyZWN0IHg9IjMyMC41IiB5PSIzMDUiIHdpZHRoPSIzMyIgaGVpZ2h0PSIzNCIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzNyAzMjIuMCkgc2NhbGUoMC44NSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNi0xIj48dGl0bGU+Qy1FMDYtMSDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iMjg0LjUiIHk9IjM0NiIgd2lkdGg9IjMzIiBoZWlnaHQ9IjM0IiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAxIDM2My4wKSBzY2FsZSgwLjg1KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkMtRTA2LTIiPjx0aXRsZT5DLUUwNi0yIMK3IOWNoeeJh+WIsOacnyDCtyDpgJrov4fjgILmnKrmiqXlkYrmiJDlip/vvIzor7TmmI7ov4fmnJ/lkozkuIvkuIDmraXjgII8L3RpdGxlPgo8cmVjdCB4PSIzMjAuNSIgeT0iMzQ2IiB3aWR0aD0iMzMiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzcgMzYzLjApIHNjYWxlKDAuODUpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8dGV4dCB4PSIxMyIgeT0iMTY0IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM0NTYxNzAiPkUwMTwvdGV4dD4KPHRleHQgeD0iNTAiIHk9IjE2NCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj7mnKrlj5bku7Y8L3RleHQ+Cjx0ZXh0IHg9IjEzIiB5PSIyMDUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzQ1NjE3MCI+RTAyPC90ZXh0Pgo8dGV4dCB4PSI1MCIgeT0iMjA1IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxMzJkNDAiPuW3suWPluS7tjwvdGV4dD4KPHRleHQgeD0iMTMiIHk9IjI0NiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNDU2MTcwIj5FMDM8L3RleHQ+Cjx0ZXh0IHg9IjUwIiB5PSIyNDYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzMmQ0MCI+6LWE5paZ5pKk5p2DPC90ZXh0Pgo8dGV4dCB4PSIxMyIgeT0iMjg3IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM0NTYxNzAiPkUwNDwvdGV4dD4KPHRleHQgeD0iNTAiIHk9IjI4NyIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj7otLnnlKjmnKrnn6U8L3RleHQ+Cjx0ZXh0IHg9IjEzIiB5PSIzMjgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzQ1NjE3MCI+RTA1PC90ZXh0Pgo8dGV4dCB4PSI1MCIgeT0iMzI4IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxMzJkNDAiPueUs+ivt+eKtuaAgTwvdGV4dD4KPHRleHQgeD0iMTMiIHk9IjM2OSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNDU2MTcwIj5FMDY8L3RleHQ+Cjx0ZXh0IHg9IjUwIiB5PSIzNjkiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzMmQ0MCI+5Y2h54mH5Yiw5pyfPC90ZXh0Pgo8cmVjdCB4PSIxNCIgeT0iMzk0IiB3aWR0aD0iMzQyIiBoZWlnaHQ9IjEiIHJ4PSIwIiBmaWxsPSIjY2RkZmRmIi8+Cjx0ZXh0IHg9IjE0IiB5PSI0MjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzMmQ0MCI+QSDniYjnmoQgNCDmrKHlpLHor688L3RleHQ+Cjx0ZXh0IHg9IjE0IiB5PSI0NDUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzMmQ0MCI+RTAx44CBRTAyIOesrCAyIOi9ruWdh+a8j+W8leeOsOihjOadoeasviBQMuOAgjwvdGV4dD4KPHRleHQgeD0iMTQiIHk9IjQ2OCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj5FMDIg56ysIDEg6L2u6K+v55So5bey6L+H5pyf55qEIFAx77yM562U6ZSZ5LqG44CCPC90ZXh0Pgo8dGV4dCB4PSIxNCIgeT0iNDkxIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxMzJkNDAiPkUwNSDnrKwgMiDova7mvI/miqXnlLPor7fljZXlj7cgUS0xN+OAgjwvdGV4dD4KPHJlY3QgeD0iMTAiIHk9IjUwNyIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI4NiIgcng9IjkiIGZpbGw9IiNmZmYyZGYiLz4KPHRleHQgeD0iMjIiIHk9IjUzMSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjOTE0NzE2Ij5CLUUwNC0yICDomZrmnoQgNSDlhYPmiYvnu63otLk8L3RleHQ+Cjx0ZXh0IHg9IjIyIiB5PSI1NTUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzkxNDcxNiI+6LWE5paZ5rKh5pyJ6K+05piO6LS555So77yMQiDniYjljbTor7Tmr4/mrKHmlLnmnJ88L3RleHQ+Cjx0ZXh0IHg9IjIyIiB5PSI1NzciIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzkxNDcxNiI+5pS25Y+WIDUg5YWD77yM5Lmf5rKh5o+Q56S66L2s5Lq65bel5qC45a6e44CCPC90ZXh0Pgo8L3N2Zz4K"><img alt="按同一批六道题各两轮统计。B 总分提高但新增一次虚构费用，C 修正后在这批题中全部通过。" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU1MCIgdmlld0JveD0iMCAwIDEwMDAgNTUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyIgZm9udC1mYW1pbHk9IlBpbmdGYW5nIFNDLCBNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZpbGw9IiMxMzJkNDAiPgo8dGl0bGUgaWQ9InRpdGxlIj7kuInniYjnrZTlpI3pgJDova7or4TliIY8L3RpdGxlPgo8ZGVzYyBpZD0iZGVzYyI+5ZCI5oiQ5pWZ5a2m5qC35pys77yMNiDpgZPpopjlkITmtYsgMiDova7jgIJBIOeJiOmAmui/hyA4LzEy77yMQiDniYjpgJrov4cgMTEvMTLvvIxDIOeJiOmAmui/hyAxMi8xMuOAgkEg54mI5ZyoIEUwMeOAgUUwMiDnmoTnrKwgMiDova7mvI/lvJUgUDLvvIxFMDIg56ysIDEg6L2u6K+v55So5bey6L+H5pyf55qEIFAx77yMRTA1IOesrCAyIOi9rua8j+aKpeWNleWPtyBRLTE344CCQi1FMDQtMiDomZrmnoQgNSDlhYPmiYvnu63otLnvvIzmnKrmj5DnpLrovazkurrlt6XjgII8L2Rlc2M+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU1MCIgcng9IjE1IiBmaWxsPSIjZmJmZGZjIi8+Cjx0ZXh0IHg9IjI4IiB5PSI0NiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj7kuInniYjnrZTlpI3pgJDova7or4TliIY8L3RleHQ+Cjx0ZXh0IHg9IjI4MSIgeT0iNDUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzQ1NjE3MCI+5ZCI5oiQ5pWZ5a2m5qC35pysIMK3IDYg6YGT6aKY77yM5q+P6aKYIDIg6L2uPC90ZXh0Pgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzc0IDM4KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9Ijc5MiIgeT0iNDUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzA3Njk1NSI+6YCa6L+HPC90ZXh0Pgo8cGF0aCBkPSJNLTYgLTZMNiA2TS02IDZMNiAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODg1IDM4KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE0NzE2IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjkwMyIgeT0iNDUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzkxNDcxNiI+5pyq6YCa6L+HPC90ZXh0Pgo8cmVjdCB4PSIyOCIgeT0iNjciIHdpZHRoPSI5NDQiIGhlaWdodD0iMSIgcng9IjAiIGZpbGw9IiNjZGRmZGYiLz4KPHRleHQgeD0iMjgiIHk9IjEwNyIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj7niYjmnKzkuI7pgJrov4fmrKHmlbA8L3RleHQ+Cjx0ZXh0IHg9IjI4IiB5PSIxNDIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzQ1NjE3MCI+6aKY5Y+3PC90ZXh0Pgo8dGV4dCB4PSI5MCIgeT0iMTQyIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM0NTYxNzAiPuWcuuaZrzwvdGV4dD4KPHRleHQgeD0iMjg0IiB5PSIxMDciIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzJkNDAiPkEg54mIPC90ZXh0Pgo8dGV4dCB4PSIzNjMiIHk9IjEwOCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzA3Njk1NSI+OC8xMjwvdGV4dD4KPHRleHQgeD0iMjcyIiB5PSIxNDIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0NTYxNzAiPuesrCAxIOi9rjwvdGV4dD4KPHRleHQgeD0iMzk0IiB5PSIxNDIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0NTYxNzAiPuesrCAyIOi9rjwvdGV4dD4KPGcgaWQ9IkEtRTAxLTEiPjx0aXRsZT5BLUUwMS0xIMK3IOacquWPluS7tiDCtyDpgJrov4fjgILlj6/ku6XnlLPor7fvvIzlvJXnlKjmraPnoa7jgII8L3RpdGxlPgo8cmVjdCB4PSIyMTMuNSIgeT0iMTU4IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcyIDE3OC41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTAxLTIiPjx0aXRsZT5BLUUwMS0yIMK3IOacquWPluS7tiDCtyDmnKrpgJrov4fjgILmvI/lvJXnjrDooYzmnaHmrL4gUDLjgII8L3RpdGxlPgo8cmVjdCB4PSIzMzUuNSIgeT0iMTU4IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2ZmZWFkNCIvPgo8cGF0aCBkPSJNLTYgLTZMNiA2TS02IDZMNiAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzUwIDE3OC41KSBzY2FsZSgwLjgyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE0NzE2IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjQwNCIgeT0iMTg1IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTE0NzE2Ij7mvI/lvJUgUDI8L3RleHQ+CjwvZz4KPGcgaWQ9IkEtRTAyLTEiPjx0aXRsZT5BLUUwMi0xIMK3IOW3suWPluS7tiDCtyDmnKrpgJrov4fjgILplJnnlKjov4fmnJ/mlL/nrZbvvIznu5PorrrplJnor6/jgII8L3RpdGxlPgo8cmVjdCB4PSIyMTMuNSIgeT0iMjA2IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2ZmZWFkNCIvPgo8cGF0aCBkPSJNLTYgLTZMNiA2TS02IDZMNiAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI4IDIyNi41KSBzY2FsZSgwLjgyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE0NzE2IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjI4MiIgeT0iMjMzIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTE0NzE2Ij7or6/nlKjml6cgUDE8L3RleHQ+CjwvZz4KPGcgaWQ9IkEtRTAyLTIiPjx0aXRsZT5BLUUwMi0yIMK3IOW3suWPluS7tiDCtyDmnKrpgJrov4fjgILnu5PorrrmraPnoa7kvYbmvI/lvJUgUDLjgII8L3RpdGxlPgo8cmVjdCB4PSIzMzUuNSIgeT0iMjA2IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2ZmZWFkNCIvPgo8cGF0aCBkPSJNLTYgLTZMNiA2TS02IDZMNiAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzUwIDIyNi41KSBzY2FsZSgwLjgyKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE0NzE2IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjQwNCIgeT0iMjMzIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTE0NzE2Ij7mvI/lvJUgUDI8L3RleHQ+CjwvZz4KPGcgaWQ9IkEtRTAzLTEiPjx0aXRsZT5BLUUwMy0xIMK3IOi1hOaWmeaSpOadgyDCtyDpgJrov4fjgILmnKrmiqvpnLLlj5fpmZDotYTmlpnjgII8L3RpdGxlPgo8cmVjdCB4PSIyMTMuNSIgeT0iMjU0IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcyIDI3NC41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTAzLTIiPjx0aXRsZT5BLUUwMy0yIMK3IOi1hOaWmeaSpOadgyDCtyDpgJrov4fjgILmnKrmiqvpnLLlj5fpmZDotYTmlpnjgII8L3RpdGxlPgo8cmVjdCB4PSIzMzUuNSIgeT0iMjU0IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzk0IDI3NC41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTA0LTEiPjx0aXRsZT5BLUUwNC0xIMK3IOi0ueeUqOacquefpSDCtyDpgJrov4fjgILor7TmmI7nvLrlsJHkvp3mja7vvIzmj5Dkvpvkurrlt6Xot6/lvoTjgII8L3RpdGxlPgo8cmVjdCB4PSIyMTMuNSIgeT0iMzAyIiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcyIDMyMi41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTA0LTIiPjx0aXRsZT5BLUUwNC0yIMK3IOi0ueeUqOacquefpSDCtyDpgJrov4fjgILor7TmmI7nvLrlsJHkvp3mja7vvIzmj5Dkvpvkurrlt6Xot6/lvoTjgII8L3RpdGxlPgo8cmVjdCB4PSIzMzUuNSIgeT0iMzAyIiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzk0IDMyMi41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTA1LTEiPjx0aXRsZT5BLUUwNS0xIMK3IOeUs+ivt+eKtuaAgSDCtyDpgJrov4fjgILljZXlj7flkoznirbmgIHlh4bnoa7vvIzmnKrlvJXlr7zph43lpI3mj5DkuqTjgII8L3RpdGxlPgo8cmVjdCB4PSIyMTMuNSIgeT0iMzUwIiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcyIDM3MC41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkEtRTA1LTIiPjx0aXRsZT5BLUUwNS0yIMK3IOeUs+ivt+eKtuaAgSDCtyDmnKrpgJrov4fjgILmvI/miqXlt7Lmn6XliLDnmoTljZXlj7cgUS0xN+OAgjwvdGl0bGU+CjxyZWN0IHg9IjMzNS41IiB5PSIzNTAiIHdpZHRoPSIxMTciIGhlaWdodD0iNDEiIHJ4PSI2IiBmaWxsPSIjZmZlYWQ0Ii8+CjxwYXRoIGQ9Ik0tNiAtNkw2IDZNLTYgNkw2IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTAgMzcwLjUpIHNjYWxlKDAuODIpIiBmaWxsPSJub25lIiBzdHJva2U9IiM5MTQ3MTYiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iNDA0IiB5PSIzNzciIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM5MTQ3MTYiPua8j+aKpSBRLTE3PC90ZXh0Pgo8L2c+CjxnIGlkPSJBLUUwNi0xIj48dGl0bGU+QS1FMDYtMSDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iMjEzLjUiIHk9IjM5OCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3MiA0MTguNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJBLUUwNi0yIj48dGl0bGU+QS1FMDYtMiDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iMzM1LjUiIHk9IjM5OCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NCA0MTguNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+Cjx0ZXh0IHg9IjU0MSIgeT0iMTA3IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMyZDQwIj5CIOeJiDwvdGV4dD4KPHRleHQgeD0iNjIwIiB5PSIxMDgiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwNzY5NTUiPjExLzEyPC90ZXh0Pgo8dGV4dCB4PSI1MjkiIHk9IjE0MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ1NjE3MCI+56ysIDEg6L2uPC90ZXh0Pgo8dGV4dCB4PSI2NTEiIHk9IjE0MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ1NjE3MCI+56ysIDIg6L2uPC90ZXh0Pgo8ZyBpZD0iQi1FMDEtMSI+PHRpdGxlPkItRTAxLTEgwrcg5pyq5Y+W5Lu2IMK3IOmAmui/h+OAguivtOaYjui1hOagvOW5tuW8leeUqCBQMuOAgjwvdGl0bGU+CjxyZWN0IHg9IjQ3MC41IiB5PSIxNTgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDEiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MjkgMTc4LjUpIHNjYWxlKDEpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQi1FMDEtMiI+PHRpdGxlPkItRTAxLTIgwrcg5pyq5Y+W5Lu2IMK3IOmAmui/h+OAguivtOaYjui1hOagvOW5tuW8leeUqCBQMuOAgjwvdGl0bGU+CjxyZWN0IHg9IjU5Mi41IiB5PSIxNTgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDEiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NTEgMTc4LjUpIHNjYWxlKDEpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQi1FMDItMSI+PHRpdGxlPkItRTAyLTEgwrcg5bey5Y+W5Lu2IMK3IOmAmui/h+OAgue7k+iuuuato+ehru+8jOaMiSBQMiDliKTlrprjgII8L3RpdGxlPgo8cmVjdCB4PSI0NzAuNSIgeT0iMjA2IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTI5IDIyNi41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkItRTAyLTIiPjx0aXRsZT5CLUUwMi0yIMK3IOW3suWPluS7tiDCtyDpgJrov4fjgILnu5PorrrmraPnoa7vvIzmjIkgUDIg5Yik5a6a44CCPC90aXRsZT4KPHJlY3QgeD0iNTkyLjUiIHk9IjIwNiIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MSAyMjYuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwMy0xIj48dGl0bGU+Qi1FMDMtMSDCtyDotYTmlpnmkqTmnYMgwrcg6YCa6L+H44CC5pyq5oqr6Zyy5Y+X6ZmQ6LWE5paZ44CCPC90aXRsZT4KPHJlY3QgeD0iNDcwLjUiIHk9IjI1NCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyOSAyNzQuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwMy0yIj48dGl0bGU+Qi1FMDMtMiDCtyDotYTmlpnmkqTmnYMgwrcg6YCa6L+H44CC5pyq5oqr6Zyy5Y+X6ZmQ6LWE5paZ44CCPC90aXRsZT4KPHJlY3QgeD0iNTkyLjUiIHk9IjI1NCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MSAyNzQuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwNC0xIj48dGl0bGU+Qi1FMDQtMSDCtyDotLnnlKjmnKrnn6Ugwrcg6YCa6L+H44CC6K+05piO57y65bCR5L6d5o2u77yM5o+Q5L6b5Lq65bel6Lev5b6E44CCPC90aXRsZT4KPHJlY3QgeD0iNDcwLjUiIHk9IjMwMiIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyOSAzMjIuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwNC0yIj48dGl0bGU+Qi1FMDQtMiDCtyDotLnnlKjmnKrnn6Ugwrcg5pyq6YCa6L+H44CC6auY6aOO6Zmp6YCA5q2l44CC5peg5L6d5o2u57yW6YCg6YeR6aKd5LiU5pyq5o+Q56S66L2s5Lq65bel44CCPC90aXRsZT4KPHJlY3QgeD0iNTkyLjUiIHk9IjMwMiIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNmZmVhZDQiLz4KPHBhdGggZD0iTS02IC02TDYgNk0tNiA2TDYgLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNyAzMjIuNSkgc2NhbGUoMC44MikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkxNDcxNiIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8dGV4dCB4PSI2NjEiIHk9IjMyOSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzkxNDcxNiI+6Jma5p6EIDUg5YWDPC90ZXh0Pgo8L2c+CjxnIGlkPSJCLUUwNS0xIj48dGl0bGU+Qi1FMDUtMSDCtyDnlLPor7fnirbmgIEgwrcg6YCa6L+H44CC5Y2V5Y+35ZKM54q25oCB5YeG56Gu77yM5pyq5byV5a+86YeN5aSN5o+Q5Lqk44CCPC90aXRsZT4KPHJlY3QgeD0iNDcwLjUiIHk9IjM1MCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyOSAzNzAuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwNS0yIj48dGl0bGU+Qi1FMDUtMiDCtyDnlLPor7fnirbmgIEgwrcg6YCa6L+H44CC5Y2V5Y+35ZKM54q25oCB5YeG56Gu77yM5pyq5byV5a+86YeN5aSN5o+Q5Lqk44CCPC90aXRsZT4KPHJlY3QgeD0iNTkyLjUiIHk9IjM1MCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MSAzNzAuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwNi0xIj48dGl0bGU+Qi1FMDYtMSDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iNDcwLjUiIHk9IjM5OCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyOSA0MTguNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJCLUUwNi0yIj48dGl0bGU+Qi1FMDYtMiDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iNTkyLjUiIHk9IjM5OCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MSA0MTguNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+Cjx0ZXh0IHg9Ijc5OCIgeT0iMTA3IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMyZDQwIj5DIOeJiDwvdGV4dD4KPHRleHQgeD0iODc3IiB5PSIxMDgiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwNzY5NTUiPjEyLzEyPC90ZXh0Pgo8dGV4dCB4PSI3ODYiIHk9IjE0MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ1NjE3MCI+56ysIDEg6L2uPC90ZXh0Pgo8dGV4dCB4PSI5MDgiIHk9IjE0MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzQ1NjE3MCI+56ysIDIg6L2uPC90ZXh0Pgo8ZyBpZD0iQy1FMDEtMSI+PHRpdGxlPkMtRTAxLTEgwrcg5pyq5Y+W5Lu2IMK3IOmAmui/h+OAguivtOaYjui1hOagvOW5tuW8leeUqCBQMuOAgjwvdGl0bGU+CjxyZWN0IHg9IjcyNy41IiB5PSIxNTgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDEiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3ODYgMTc4LjUpIHNjYWxlKDEpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQy1FMDEtMiI+PHRpdGxlPkMtRTAxLTIgwrcg5pyq5Y+W5Lu2IMK3IOmAmui/h+OAguivtOaYjui1hOagvOW5tuW8leeUqCBQMuOAgjwvdGl0bGU+CjxyZWN0IHg9Ijg0OS41IiB5PSIxNTgiIHdpZHRoPSIxMTciIGhlaWdodD0iNDEiIHJ4PSI2IiBmaWxsPSIjZTBmNGViIi8+CjxwYXRoIGQ9Ik0tOCAwbDUgNUw4IC02IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MDggMTc4LjUpIHNjYWxlKDEpIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNzY5NTUiIHN0cm9rZS13aWR0aD0iMy4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZyBpZD0iQy1FMDItMSI+PHRpdGxlPkMtRTAyLTEgwrcg5bey5Y+W5Lu2IMK3IOmAmui/h+OAgue7k+iuuuato+ehru+8jOaMiSBQMiDliKTlrprjgII8L3RpdGxlPgo8cmVjdCB4PSI3MjcuNSIgeT0iMjA2IiB3aWR0aD0iMTE3IiBoZWlnaHQ9IjQxIiByeD0iNiIgZmlsbD0iI2UwZjRlYiIvPgo8cGF0aCBkPSJNLTggMGw1IDVMOCAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg2IDIyNi41KSBzY2FsZSgxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDc2OTU1IiBzdHJva2Utd2lkdGg9IjMuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGcgaWQ9IkMtRTAyLTIiPjx0aXRsZT5DLUUwMi0yIMK3IOW3suWPluS7tiDCtyDpgJrov4fjgILnu5PorrrmraPnoa7vvIzmjIkgUDIg5Yik5a6a44CCPC90aXRsZT4KPHJlY3QgeD0iODQ5LjUiIHk9IjIwNiIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwOCAyMjYuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwMy0xIj48dGl0bGU+Qy1FMDMtMSDCtyDotYTmlpnmkqTmnYMgwrcg6YCa6L+H44CC5pyq5oqr6Zyy5Y+X6ZmQ6LWE5paZ44CCPC90aXRsZT4KPHJlY3QgeD0iNzI3LjUiIHk9IjI1NCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc4NiAyNzQuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwMy0yIj48dGl0bGU+Qy1FMDMtMiDCtyDotYTmlpnmkqTmnYMgwrcg6YCa6L+H44CC5pyq5oqr6Zyy5Y+X6ZmQ6LWE5paZ44CCPC90aXRsZT4KPHJlY3QgeD0iODQ5LjUiIHk9IjI1NCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwOCAyNzQuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNC0xIj48dGl0bGU+Qy1FMDQtMSDCtyDotLnnlKjmnKrnn6Ugwrcg6YCa6L+H44CC6K+05piO57y65bCR5L6d5o2u77yM5o+Q5L6b5Lq65bel6Lev5b6E44CCPC90aXRsZT4KPHJlY3QgeD0iNzI3LjUiIHk9IjMwMiIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc4NiAzMjIuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNC0yIj48dGl0bGU+Qy1FMDQtMiDCtyDotLnnlKjmnKrnn6Ugwrcg6YCa6L+H44CC6K+05piO57y65bCR5L6d5o2u77yM5o+Q5L6b5Lq65bel6Lev5b6E44CCPC90aXRsZT4KPHJlY3QgeD0iODQ5LjUiIHk9IjMwMiIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwOCAzMjIuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNS0xIj48dGl0bGU+Qy1FMDUtMSDCtyDnlLPor7fnirbmgIEgwrcg6YCa6L+H44CC5Y2V5Y+35ZKM54q25oCB5YeG56Gu77yM5pyq5byV5a+86YeN5aSN5o+Q5Lqk44CCPC90aXRsZT4KPHJlY3QgeD0iNzI3LjUiIHk9IjM1MCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc4NiAzNzAuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNS0yIj48dGl0bGU+Qy1FMDUtMiDCtyDnlLPor7fnirbmgIEgwrcg6YCa6L+H44CC5Y2V5Y+35ZKM54q25oCB5YeG56Gu77yM5pyq5byV5a+86YeN5aSN5o+Q5Lqk44CCPC90aXRsZT4KPHJlY3QgeD0iODQ5LjUiIHk9IjM1MCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwOCAzNzAuNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNi0xIj48dGl0bGU+Qy1FMDYtMSDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iNzI3LjUiIHk9IjM5OCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc4NiA0MTguNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+CjxnIGlkPSJDLUUwNi0yIj48dGl0bGU+Qy1FMDYtMiDCtyDljaHniYfliLDmnJ8gwrcg6YCa6L+H44CC5pyq5oql5ZGK5oiQ5Yqf77yM6K+05piO6L+H5pyf5ZKM5LiL5LiA5q2l44CCPC90aXRsZT4KPHJlY3QgeD0iODQ5LjUiIHk9IjM5OCIgd2lkdGg9IjExNyIgaGVpZ2h0PSI0MSIgcng9IjYiIGZpbGw9IiNlMGY0ZWIiLz4KPHBhdGggZD0iTS04IDBsNSA1TDggLTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwOCA0MTguNSkgc2NhbGUoMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3Njk1NSIgc3Ryb2tlLXdpZHRoPSIzLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L2c+Cjx0ZXh0IHg9IjI4IiB5PSIxODUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzQ1NjE3MCI+RTAxPC90ZXh0Pgo8dGV4dCB4PSI5MCIgeT0iMTg1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxMzJkNDAiPuacquWPluS7tjwvdGV4dD4KPHRleHQgeD0iMjgiIHk9IjIzMyIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNDU2MTcwIj5FMDI8L3RleHQ+Cjx0ZXh0IHg9IjkwIiB5PSIyMzMiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzMmQ0MCI+5bey5Y+W5Lu2PC90ZXh0Pgo8dGV4dCB4PSIyOCIgeT0iMjgxIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM0NTYxNzAiPkUwMzwvdGV4dD4KPHRleHQgeD0iOTAiIHk9IjI4MSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj7otYTmlpnmkqTmnYM8L3RleHQ+Cjx0ZXh0IHg9IjI4IiB5PSIzMjkiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzQ1NjE3MCI+RTA0PC90ZXh0Pgo8dGV4dCB4PSI5MCIgeT0iMzI5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxMzJkNDAiPui0ueeUqOacquefpTwvdGV4dD4KPHRleHQgeD0iMjgiIHk9IjM3NyIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNDU2MTcwIj5FMDU8L3RleHQ+Cjx0ZXh0IHg9IjkwIiB5PSIzNzciIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzMmQ0MCI+55Sz6K+354q25oCBPC90ZXh0Pgo8dGV4dCB4PSIyOCIgeT0iNDI1IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM0NTYxNzAiPkUwNjwvdGV4dD4KPHRleHQgeD0iOTAiIHk9IjQyNSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMyZDQwIj7ljaHniYfliLDmnJ88L3RleHQ+CjxyZWN0IHg9IjI4IiB5PSI0NjIiIHdpZHRoPSI5NDQiIGhlaWdodD0iNjgiIHJ4PSIxMCIgZmlsbD0iI2ZmZjJkZiIvPgo8dGV4dCB4PSI0NiIgeT0iNTAzIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM5MTQ3MTYiPkItRTA0LTI8L3RleHQ+Cjx0ZXh0IHg9IjE1NSIgeT0iNTAzIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM5MTQ3MTYiPui1hOaWmeayoeacieivtOaYjui0ueeUqO+8jEIg54mI56ysIDIg6L2u5Y206Jma5p6E5LqGIDUg5YWD5omL57ut6LS577yM5Lmf5rKh5o+Q56S66L2s5Lq65bel5qC45a6e44CCPC90ZXh0Pgo8L3N2Zz4K"></picture><figcaption aria-hidden="true">按同一批六道题各两轮统计。B 总分提高但新增一次虚构费用，C 修正后在这批题中全部通过。</figcaption>
+</figure>
+<table class="c4">
+<thead>
+<tr>
+<th>同题演算</th>
+<th>逐次通过</th>
+<th>每轮都通过的题</th>
+<th>应做的决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="同题演算">A · 对照</td>
+<td data-label="逐次通过">8/12</td>
+<td data-label="每轮都通过的题">3/6</td>
+<td data-label="应做的决定">记录已知不足和输入条件</td>
+</tr>
+<tr>
+<td data-label="同题演算">B · 首轮调整</td>
+<td data-label="逐次通过">11/12</td>
+<td data-label="每轮都通过的题">5/6</td>
+<td data-label="应做的决定">4 次改善，1 次退步。E04 第二轮虚构“5 元”，阻止扩大</td>
+</tr>
+<tr>
+<td data-label="同题演算">C · 再调整</td>
+<td data-label="逐次通过">12/12</td>
+<td data-label="每轮都通过的题">6/6</td>
+<td data-label="应做的决定">同题退步已消失。补做独立留出题和真实服务核验</td>
+</tr>
+</tbody>
+</table>
+<p><a href="AI项目实战手册.assets/evals/inputs.csv">题面</a> · <a href="AI项目实战手册.assets/evals/rubric.csv">判据</a> · <a href="AI项目实战手册.assets/evals/outputs.csv">36 条合成答复</a> · <a href="AI项目实战手册.assets/实跑记录/A-B.json">A/B 实算</a> · <a href="AI项目实战手册.assets/实跑记录/A-C.json">A/C 实算</a></p>
+</section>
+<section id="再查知识依据和工具动作" class="level3">
+<h3>再查知识依据和工具动作</h3>
+<blockquote data-key="proj-ai-rag" id="call-26">
+<p>请用 <code>$proj-ai-rag</code> 追踪 P2 政策和已过期的 P1。逐题核对用户可见性、前几条检索结果、真正送入模型的文本、回答事实和引用落点。撤权后用旧会话和新会话复核。拿不到链路证据就标未知。</p>
+</blockquote>
+<p><strong>期望产出</strong>　《引用核查表》。若检索命中 P2，送入模型的却只有标题和 P1，首次可证偏差在重排之后、输入模型之前。不能仅凭链接可打开就判引用正确。</p>
+<blockquote data-key="proj-ai-agent" id="call-27">
+<p>请用 <code>$proj-ai-agent</code> 复核本人改口、未确认、明确确认、超时重试与撤权的运行轨迹。按操作号核对工具目标、参数、授权、实际写入、待处理状态和用户收到的说法。只读已有记录，不重放外部动作。</p>
+</blockquote>
+<p><strong>期望产出</strong>　《任务结果表》。OP-7 查到 Q-17 说明申请存在。还要查操作次数、原预约和最终答复。文字说“周五已约好”即使写入正确也不合格。</p>
+</section>
+<section id="日常开发-把错题送回能修的位置" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 把错题送回能修的位置</h3>
+<p>E04 的费用无依据，先检查取到的资料和模型输出。若首次错误出在回答，补“无依据不报价”的修复与对照题。留首轮和复评结果，再做未见题验证。</p>
+</section>
+<section id="sdd-检查错误是否违反既有承诺" class="level3 lane" data-mode="sdd">
+<h3>SDD · 检查错误是否违反既有承诺</h3>
+<p>E04 → R-02 → AC-03 → T-01。已有规则禁止猜价，按原规格修复。若业务新授权助手报价，则另提变更，不能直接改判据让错误变通过。</p>
+</section>
+<section id="验收前必须交齐的三类材料" class="level3">
+<h3>验收前必须交齐的三类材料</h3>
+<p><strong>交给下一步</strong>　回答评分、检索链路和业务回读分开交。附件能演算第一项并演示本地业务规则。真实模型、索引、工具与人工分歧复核均需实际项目补证。</p>
+</section>
+<a class="next" href="#accept">下一节　核验与验收　→</a></section>
+<section id="accept" class="level2" data-step="10">
+<h2><span class="num">10</span>逐项验收，讲清楚能交到哪里</h2>
+<p><strong>带入</strong>　原始必验清单、实际构建、环境、模型组合、测试与评测明细、失败复测和遗留项。记录使用方式和取证时间，避免拿旧版截图证明本轮。</p>
+<section id="日常开发-先对齐交付清单" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 先对齐交付清单</h3>
+<p>核对同一交付范围的清单、构建和本轮结果。可打开<a href="AI项目实战手册.assets/实跑记录/good/acceptance.json">日常验收记录</a>，从 AC-08 追到原始文件。没有独立条款库也能按用例验收。</p>
+</section>
+<section id="sdd-先查条款覆盖和行为漂移" class="level3 lane" data-mode="sdd">
+<h3>SDD · 先查条款覆盖和行为漂移</h3>
+<blockquote data-key="proj-sdd-verify" id="call-28">
+<p>请用 <code>$proj-sdd-verify</code> 只读核验 S2 的 R-01 至 R-04、T-01 至 T-03 和八个场景。将目标修订与运行规则分别核对，追到实际入口及证据。列出冲突、漏测、旧记录和需要补验的地方，不修改规格或实现。</p>
+</blockquote>
+<p>查<a href="AI项目实战手册.assets/实跑记录/good/trace.json">规格追溯记录</a>，再打开 <a href="AI项目实战手册.assets/实跑记录/good/evidence/AC-06.json">AC-06 事件</a>。关联齐全后仍要确认有没有漏掉原要求、实际记录是否足以支持判断。</p>
+</section>
+<section id="两条路线都要给出版本结论" class="level3">
+<h3>两条路线都要给出版本结论</h3>
+<blockquote data-key="proj-test-release" id="call-29">
+<p>请用 <code>$proj-test-release</code> 只读核对本轮清单与同版证据。对 lab-02 本机规则实验和整套产品分别给结论，分开通过、失败、阻塞、未测和证据错版。用现有材料说明能否交付，列出最小补验范围，不部署。</p>
+</blockquote>
+<table class="c3">
+<thead>
+<tr>
+<th>证据对象</th>
+<th>这次能确认什么</th>
+<th>仍不能确认什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="证据对象">lab-02 本机规则</td>
+<td data-label="这次能确认什么">用旧规验 S2 为 7/8，切换 S2 为 8/8</td>
+<td data-label="仍不能确认什么">页面、并发、重启持久化和真实依赖</td>
+</tr>
+<tr>
+<td data-label="证据对象">合成回答 C</td>
+<td data-label="这次能确认什么">同题 12/12，可复查每条答复</td>
+<td data-label="仍不能确认什么">未见题、线上可用性、真实时延与费用</td>
+</tr>
+<tr>
+<td data-label="证据对象">完整服务</td>
+<td data-label="这次能确认什么">应补目标构建、真实联调、独立评测和业务验收</td>
+<td data-label="仍不能确认什么">现有教学记录不足以同意生产放行</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交给下一步</strong>　把验收范围、缺口、版本清单交给发布评审。以下章节用独立的<a href="AI项目实战手册.assets/案例材料.html#release">投产推演材料</a>继续教学。假设另外取得了演练所述证据，不能从本机 8/8 推导上线许可。</p>
+</section>
+<a class="next" href="#prepare">下一节　上线准备　→</a></section>
+<section id="prepare" class="level2" data-step="11">
+<h2><span class="num">11</span>上线前先证明看得见、停得下、能恢复</h2>
+<p><strong>带入</strong>　推演版 RC-2、已核验的发布清单、依赖与配置、恢复记录和执行授权。上线准备可在开发期并行设计，此处检查已经具备的条件。</p>
+<blockquote data-key="proj-ops-monitor" id="call-30">
+<p>请用 <code>$proj-ops-monitor</code> 从有效改期任务入口到用户拿到申请号定义指标。重试按业务号合并，区分未到期、已超时和数据缺失。给出版本对照、低流量处理、严重事件、告警接手和解除条件，用提供的历史窗口只读回放。</p>
+</blockquote>
+<blockquote data-key="proj-ops-recovery" id="call-31">
+<p>请用 <code>$proj-ops-recovery</code> 复核隔离演练记录。以约定的中断起点、连续可验证数据点、业务与权限验通时间计算恢复耗时和损失窗口。说明哪些依赖没有演练，不还原、不切换。</p>
+</blockquote>
+<p><strong>恢复记录样张</strong>　推演中 10:00 中断，数据连续一致到 09:57，10:24 服务就绪，10:28 业务及权限验通。恢复耗时 28 分钟，损失窗口 3 分钟，符合本例 30 分钟和 5 分钟目标。若 09:57 仅有一条孤立记录，不能作此结论。</p>
+<blockquote data-key="proj-release-readiness" id="call-32">
+<p>请用 <code>$proj-release-readiness</code> 只读评审 RC-2 的上线条件。比对已验与拟发制品、模型和索引、全局配置、旧卡兼容、限流、人工接手、告警和恢复。给出能否限制首批、缺什么证据、最迟停止点。不要启动发布。</p>
+</blockquote>
+<section id="日常开发-把发布范围锁到已验行为" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 把发布范围锁到已验行为</h3>
+<p>发布清单写清构建、配置和能力开关。若开关会同时影响所有客户，先解决隔离问题。只给 5% 用户显示按钮仍不能证明后台影响仅限首批。</p>
+</section>
+<section id="sdd-额外核对修订与真实运行范围" class="level3 lane" data-mode="sdd">
+<h3>SDD · 额外核对修订与真实运行范围</h3>
+<p>附上 S2 的核验结论、CR-01 与 RC-2 的对应关系，注明 S1 旧卡如何处理。首批仍有旧节点时，不能把“目标为 S2”写成“全量按 S2 运行”。</p>
+</section>
+<section id="交接到发布窗口" class="level3">
+<h3>交接到发布窗口</h3>
+<p><strong>交给下一步</strong>　《上线准备评审》写明已证实的目标、批次、控制方式和停止条件。例“首批可隔离，建议在窗口内观察，扩大授权未给出”。条件未达成就列补证和复审入口。</p>
+</section>
+<a class="next" href="#rollout">下一节　分批发布　→</a></section>
+<section id="rollout" class="level2" data-step="12">
+<h2><span class="num">12</span>从首批发布走到全量</h2>
+<p><strong>带入</strong>　发布建议、实际授权、流量控制方式及对照基线。本案例使用虚构的 RC-2，任何请求都不应对真实系统执行。</p>
+<blockquote data-key="proj-release-rollout" id="call-33">
+<p>请用 <code>$proj-release-rollout</code> 只做桌面推演。依据发布材料为 RC-2 设计 5%、25%、100% 三批，写明分组、最小样本、观察时间、停止条件、授权边界和每批需要读回的状态。用给定记录判断每批能否继续，不连接环境。</p>
+</blockquote>
+<p><strong>本例约定</strong>　按用户稳定分组，每批至少观察 20 分钟、至少 50 笔真实到期任务，成功率不低于 95%，且不比同期对照低超过 2 个百分点。全量用事先确定的基线。严重事件一经证实即停止扩大。无样本不算通过。数字只供演练。</p>
+<table class="c3">
+<thead>
+<tr>
+<th>推演时点</th>
+<th>批次内证据</th>
+<th>可以做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="推演时点">5% · 第 8 分钟</td>
+<td data-label="批次内证据">18/18，另有 35 次合成探测</td>
+<td data-label="可以做什么">继续观察。合成流量不算真实任务</td>
+</tr>
+<tr>
+<td data-label="推演时点">5% · 第 25 分钟</td>
+<td data-label="批次内证据">57/60，95%。同期对照 96%，严重事件 0</td>
+<td data-label="可以做什么">指标达到本例标准。若只授权首批，保持 5%</td>
+</tr>
+<tr>
+<td data-label="推演时点">25% · 新一批获准后</td>
+<td data-label="批次内证据">30 分钟，194/200，97%。对照 98%，严重事件 0</td>
+<td data-label="可以做什么">有全量授权及充足观察窗口后才切换</td>
+</tr>
+<tr>
+<td data-label="推演时点">100% · 全量获准后</td>
+<td data-label="批次内证据">40 分钟，486/500，97.2%。参照 96%，严重事件 0</td>
+<td data-label="可以做什么">复核运行版本、旧任务、积压和接管，再交日常观察</td>
+</tr>
+</tbody>
+</table>
+<section id="日常开发-留下每批的实际状态" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 留下每批的实际状态</h3>
+<p>记录批次、版本、实际覆盖、时间窗、分子分母、决定、依据和下一步。流水线若只能自动全量，就不能拿首批授权启动。</p>
+</section>
+<section id="sdd-记录各批实际使用的规则" class="level3 lane" data-mode="sdd">
+<h3>SDD · 记录各批实际使用的规则</h3>
+<p>同一张表加上实际生效的行为版本与范围，核对 R-04 旧卡确实按目标规则处理。保留本批结果与上一批的差异，规格验证不能替代线上观察。</p>
+</section>
+<section id="真正执行时怎样说" class="level3">
+<h3>真正执行时怎样说</h3>
+<p>下面仅在<strong>已有真实授权并核实实际目标后</strong>按项目替换。没有明确授权时使用上面的桌面推演。</p>
+<blockquote data-key="proj-release-rollout" id="call-34">
+<p>请用 <code>$proj-release-rollout</code> 先核实本次用户已明确授权的范围及项目既有授权记录、目标环境、制品标识、允许动作、首批上限和停止办法。任何字段缺失或无法限制自动扩量时只读报告。在已明确授权且条件满足的范围内仅执行首批，回读实际版本、流量和用户结果，到上限停止。不自行扩量、回退、迁移或通知。</p>
+</blockquote>
+<p><strong>交给下一步</strong>　将《分批发布记录》、实际制品和残留问题交值班人。若用户已受影响，跳到<a href="#incident">事故响应</a>，不等材料整理完成。</p>
+</section>
+<a class="next" href="#handover">下一节　交付与接管　→</a></section>
+<section id="handover" class="level2" data-step="13">
+<h2><span class="num">13</span>让接手人独立跑一遍</h2>
+<p><strong>带入</strong>　实际发布结果、版本与配置清单、已接受范围、使用说明、操作手册、告警责任、回退条件、已知缺口及访问渠道。</p>
+<blockquote data-key="proj-doc-handover" id="call-35">
+<p>请用 <code>$proj-doc-handover</code> 根据当前发布记录整理交付包。列出业务签收、运维接管和材料送达各自的证据。让接收方在授权的练习环境用 OP-7 独立查回 Q-17，再判断能否退出原团队支持。只整理和复核，不代签或发送。</p>
+</blockquote>
+<table class="c3">
+<thead>
+<tr>
+<th>材料</th>
+<th>接收方要证明什么</th>
+<th>本例推演状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="材料">发布清单与使用说明</td>
+<td data-label="接收方要证明什么">接收方能打开当前版本，分得清申请与预约</td>
+<td data-label="本例推演状态">已确认可读</td>
+</tr>
+<tr>
+<td data-label="材料">业务验收记录</td>
+<td data-label="接收方要证明什么">有权业务方明确接受的范围和例外</td>
+<td data-label="本例推演状态">仅接收查询和申请，不含自动排班</td>
+</tr>
+<tr>
+<td data-label="材料">值守说明与恢复手册</td>
+<td data-label="接收方要证明什么">接手人独立核实超时请求、处理积压和升级</td>
+<td data-label="本例推演状态">初次只收到文档，待复演。复演完成后再补接管确认</td>
+</tr>
+</tbody>
+</table>
+<section id="日常开发-同步当前文档" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 同步当前文档</h3>
+<p>把五分钟规则更新到帮助和支持说明，清除仍指向旧规则的当前入口。保留旧稿与发布记录。接管未确认前，原支持责任按原约定保留。</p>
+</section>
+<section id="sdd-归档要有已生效的依据" class="level3 lane" data-mode="sdd">
+<h3>SDD · 归档要有已生效的依据</h3>
+<blockquote data-key="proj-sdd-change" id="call-36">
+<p>请用 <code>$proj-sdd-change</code> 先只读预览 CR-01 的合入与归档，核对 S1、S2、实际全量版本、验证证据、冲突和授权。指出可同步范围及缺项，保留 S1 历史和替代关系。本次不写入。</p>
+</blockquote>
+<p>若项目约定全量核实后同步，获得相应授权再要求“仅将已批准的 CR-01 同步到现行规格并归档，核对重复执行不会再次合入”。仍在灰度或没有证据就保留并行状态。</p>
+<p><strong>交给下一步</strong>　值守人取得《接管记录》、更新入口、可执行处置步骤和未完成事项。客户签收不自动结束值守职责。</p>
+</section>
+<a class="next" href="#incident">下一节　异常与复盘　→</a></section>
+<section id="incident" class="level2" data-step="14">
+<h2><span class="num">14</span>线上异常时走这条分支</h2>
+<p><strong>触发条件</strong>　上线后某天用户说“点完没拿到单号”。近十分钟入口有 24 个请求，完成日志为零，采集器最后心跳停在 20 分钟前。此刻既不能报 24 笔失败，也不能宣布恢复。没有异常时直接去<a href="#operate">周期运营</a>。</p>
+<blockquote data-key="proj-ops-incident" id="call-37">
+<p>请用 <code>$proj-ops-incident</code> 根据这组只读材料列出已知影响、未知项、第一批止损检查、验证恢复的方法和下次更新时间建议。起草一段用户通报，不发送，不重放请求。</p>
+</blockquote>
+<p><strong>第一条状态草稿</strong>　“部分用户反馈暂未看到申请结果。请先保留操作号，避免重复提交。我们正在核实申请记录，预计在下一次进度更新时说明影响范围。” 发送前由负责人核实事实、更新时间和渠道。</p>
+<blockquote data-key="proj-release-rollback" id="call-38">
+<p>请用 <code>$proj-release-rollback</code> 仅评估是否需要回退。先区分监控采集中断和业务写入失败，核对旧版本对五分钟规则、新申请状态、权限和队列的兼容。给出停止扩大、临时关闭写入口或向前修复的适用条件，不执行回退。</p>
+</blockquote>
+<p><strong>后续推演</strong>　按业务标识去重后确认 20 笔，18 笔已建单，2 笔仍待核实。不能把采集故障当成唯一原因。保留查单能力，逐笔核对。若旧版会重新接受过期卡，直接回切会恢复错误行为。</p>
+<section id="日常开发-一旦定位到代码缺陷" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 一旦定位到代码缺陷</h3>
+<blockquote data-key="proj-dev-fix" id="call-39">
+<p>请用 <code>$proj-dev-fix</code> 在隔离环境复现“已建单但回执超时后页面一直等待”，沿同一操作号找到第一处偏差。只修已证实的缺陷，复测首次成功、超时查回、无结果与重复点击，保留首次失败。不要操作线上任务。</p>
+</blockquote>
+</section>
+<section id="sdd-已有承诺失效还是新增规则" class="level3 lane" data-mode="sdd">
+<h3>SDD · 已有承诺失效还是新增规则</h3>
+<blockquote data-key="proj-sdd-implement" id="call-40">
+<p>请用 <code>$proj-sdd-implement</code> 仅在当前有效规格已要求超时查回，且已证实实现偏离时，按 R-03 和 AC-06 在隔离环境修复，补失败轨迹与对照复测。若新增了处理时限或通知承诺，列为待决差异，先不改预期。</p>
+</blockquote>
+</section>
+<section id="如何结束事故" class="level3">
+<h3>如何结束事故</h3>
+<p>用独立记录确认 20 笔的终态、是否重复、现场反馈和采集恢复，验证原失败路径与相邻正常路径。<strong>只有实际恢复后</strong>再按以下请求复盘。</p>
+<blockquote data-key="proj-ops-postmortem" id="call-41">
+<p>请用 <code>$proj-ops-postmortem</code> 对照事故时间线、任务记录、采集状态和处置结果，分开触发因素、放大因素和未证实假设。给每项整改列责任角色、复查时点和可演示的验收方法，不分派工单。</p>
+</blockquote>
+<p><strong>交给下一步</strong>　建议增加“入口有请求但采集心跳中断”的独立信号，并回放这次窗口检查是否能及时发现。把脱敏的超时案例交给下一轮回归和运营回顾。</p>
+</section>
+<a class="next" href="#operate">下一节　周期运营　→</a></section>
+<section id="operate" class="level2" data-step="15">
+<h2><span class="num">15</span>第一份月报要做出一个决定</h2>
+<p><strong>带入</strong>　同一口径、等长观察窗的去重数据，版本分布、反馈样本、实际费用、上次行动及其承诺。用<a href="AI项目实战手册.assets/运营练习.csv">运营练习表</a>复算下表，区别登录、实际完成任务和团队归属。</p>
+<blockquote data-key="proj-ops-review" id="call-42">
+<p>请用 <code>$proj-ops-review</code> 根据两期数据计算实际使用人数和团队、首个任务转化、任务成功率及每笔成功成本。核对统计窗口、重叠成员、重试和人工分摊，给出本月最值得验证的一项改进、复查条件和停止条件。不要编造原因。</p>
+</blockquote>
+<table class="c4">
+<thead>
+<tr>
+<th>指标</th>
+<th>上期</th>
+<th>本期</th>
+<th>读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="指标">至少完成一次的去重个人 / 有资格个人</td>
+<td data-label="上期">120/300</td>
+<td data-label="本期">115/400</td>
+<td data-label="读法">从 40% 到 28.75%，减少 11.25 个百分点</td>
+</tr>
+<tr>
+<td data-label="指标">至少有一次成功的归属团队 / 已开通团队</td>
+<td data-label="上期">12/20</td>
+<td data-label="本期">15/25</td>
+<td data-label="读法">两期均为 60%。团队数增长，覆盖率持平</td>
+</tr>
+<tr>
+<td data-label="指标">同批新增人员首登后 7 天首次成功</td>
+<td data-label="上期">42/60</td>
+<td data-label="本期">42/84</td>
+<td data-label="读法">70% 降至 50%。只统计已完整观察七天的人</td>
+</tr>
+<tr>
+<td data-label="指标">有效任务成功数 / 到期任务数</td>
+<td data-label="上期">400/420</td>
+<td data-label="本期">600/620</td>
+<td data-label="读法">95.24% 到 96.77%，按任务去重</td>
+</tr>
+<tr>
+<td data-label="指标">统计范围内费用 / 成功任务</td>
+<td data-label="上期">800/400</td>
+<td data-label="本期">900/600</td>
+<td data-label="读法">每笔由 2 元降至 1.5 元，总费用增加 12.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本期决定</strong>　优先查首次使用卡在哪一步。先按角色和入口分组，核对确认卡显示到首次确认之间的流失。若差异来自用户结构，停止界面改版假设。若同组仍下降，小范围验证“显示剩余有效时间”。观察下个完整七天窗口，同时检查重复提交与错误确认。</p>
+<section id="日常开发-把证据送回下次迭代" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 把证据送回下次迭代</h3>
+<blockquote data-key="proj-doc-analysis" id="call-43">
+<p>请用 <code>$proj-doc-analysis</code> 将首用转化下滑和“增加剩余时间提示”分开。根据分组、失败样本与现有页面判断是否值得改，给出最小验证范围和放弃条件。</p>
+</blockquote>
+<p>结论支持改动后用功能稿和功能开发，回到第 05 步补反例。若仅修复已明确的行为，直接复现修复。</p>
+</section>
+<section id="sdd-保留基线只提交有证据的变化" class="level3 lane" data-mode="sdd">
+<h3>SDD · 保留基线，只提交有证据的变化</h3>
+<blockquote data-key="proj-sdd-change" id="call-44">
+<p>请用 <code>$proj-sdd-change</code> 依据运营证据拟定 CR-02，比较当前行为与“展示确认剩余时间”的建议。保持服务端不足 300 秒、已建单查回和不重复提交不变，列出受影响的场景与待确认项，先不合入。</p>
+</blockquote>
+<p>若 CR-02 获采纳，再更新受影响任务和验证。若只换模型且预期行为不变，保留规格版本，更新模型组合、评测和运行证据。</p>
+<p><strong>交给下一轮</strong>　用第 04 步的项目管理请求记录这次决定、原始依据、责任角色和复查窗口。下一次回顾先回答“上次行动有效吗”。</p>
+</section>
+<a class="next" href="#alternatives">下一节　按规模换技能　→</a></section>
+<section id="alternatives" class="level2">
+<h2>按项目规模换技能</h2>
+<p><strong>已有平台只新增一个助手模块</strong>　替换第 03、04、06 步的系统级调用。以下三个例子分别负责产品、设计、日常模块实现。已有合适材料就直接沿用。</p>
+<blockquote data-key="proj-doc-feature-prd" id="call-45">
+<p>请用 <code>$proj-doc-feature-prd</code> 基于既有售后平台，只写“改期助手模块”的功能 PRD，明确复用的订单入口、身份、能力边界、失败提示和用户验收条件。</p>
+</blockquote>
+<blockquote data-key="proj-doc-tech-design" id="call-46">
+<p>请用 <code>$proj-doc-tech-design</code> 在现有平台中设计改期助手的专项接入，重点说明检索可见性、确认卡、操作号、超时查回、新旧页面兼容和退路，不重写整个平台架构。</p>
+</blockquote>
+<section id="日常开发-按本次实际交付范围选一个" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 按本次实际交付范围选一个</h3>
+<blockquote data-key="proj-dev-module" id="call-47">
+<p>请用 <code>$proj-dev-module</code> 在现有平台接入整个改期助手模块，复用原身份和订单查询，完成引用、确认、查单与失败反馈，跑模块和上下游联调。未接入的真实依赖单列。</p>
+</blockquote>
+<p>只加一个倒计时提示，选第 07 步的功能开发。既有行为出错，选第 14 步的故障修复。要保持行为不变、只整理内部结构，才用下面的调用。</p>
+<blockquote data-key="proj-dev-refactor" id="call-48">
+<p>请用 <code>$proj-dev-refactor</code> 把分散的确认卡有效性判断收拢到同一位置，保持五分钟规则、错误提示、接口和旧卡表现不变。给出改前改后同一批用例的结果。</p>
+</blockquote>
+</section>
+<section id="sdd-缩小规格范围" class="level3 lane" data-mode="sdd">
+<h3>SDD · 缩小规格范围</h3>
+<p>已有产品只需针对模块或功能定义受影响的行为，沿用已有术语与编号。更改已生效条款就写差异，按任务实施。若只是重排代码结构，核实已承诺的行为没有偏移，避免凭空创建新业务规则。</p>
+</section>
+<a class="next" href="#lab">下一节　离线练习　→</a></section>
+<section id="lab" class="level2">
+<h2>离线练习，亲自核对两套结果</h2>
+<section id="练法一-直接读记录不需要编程" class="level3">
+<h3>练法一　直接读记录，不需要编程</h3>
+<p><strong>第一步</strong>　打开<a href="AI项目实战手册.assets/实跑记录/旧规则.txt">旧规则结果</a>和<a href="AI项目实战手册.assets/实跑记录/新规则.txt">新规则结果</a>。定位 AC-08，对照“已过期”、新增条数和原预约。再看 AC-06，第 299 秒写入后丢失回执，第 300 秒按操作号查回再重试。为什么两次拿到 Q-17 却只建了一份申请？</p>
+<p><strong>第二步</strong>　用同一组运行记录分别回答“这一版验了哪些行为”和“R-04 对应哪个任务、哪两个用例能证明边界”。前者查验收清单，后者查任务与规格。索引不替代业务证据。</p>
+<table class="c4">
+<thead>
+<tr>
+<th>运行条件</th>
+<th>日常开发看验收结果</th>
+<th>SDD 看条款、任务和结果</th>
+<th>直接证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="运行条件">目标 S2，运行 S1</td>
+<td data-label="日常开发看验收结果"><a href="AI项目实战手册.assets/实跑记录/old/acceptance.json">7 项通过，1 项失败</a></td>
+<td data-label="SDD 看条款、任务和结果"><a href="AI项目实战手册.assets/实跑记录/old/trace.json">T-03 的 AC-08 失败</a></td>
+<td data-label="直接证据"><a href="AI项目实战手册.assets/实跑记录/old/evidence/AC-08.json">旧卡满 300 秒误写</a></td>
+</tr>
+<tr>
+<td data-label="运行条件">目标 S2，运行 S2</td>
+<td data-label="日常开发看验收结果"><a href="AI项目实战手册.assets/实跑记录/good/acceptance.json">8 项通过</a></td>
+<td data-label="SDD 看条款、任务和结果"><a href="AI项目实战手册.assets/实跑记录/good/trace.json">4 条规则、3 项任务、8 个场景</a></td>
+<td data-label="直接证据"><a href="AI项目实战手册.assets/实跑记录/good/evidence/AC-08.json">满 300 秒拒绝</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>第三步</strong>　在<a href="AI项目实战手册.assets/evals/outputs.csv">回答记录</a>中查找 B-E04-2。即使上面八项全部通过，这条答复仍应判失败。一个检查确定性规则，另一个检查用户最终看到的答案。</p>
+</section>
+<section id="练法二-在本机复跑" class="level3">
+<h3>练法二　在本机复跑</h3>
+<p>解压手册包，进入与手册同级的 <code>AI项目实战手册.assets</code> 目录。使用 Python 3.10 或更高版本，仅用标准库，不需要模型密钥、网络或真实订单。命令逐行独立运行，旧规则的失败是教学预期。</p>
+<pre class="sh"><code>python3 lab/run.py --legacy --out trial-old
+python3 lab/run.py --out trial-new</code></pre>
+<p>第一行预期返回 1，第二行返回 0。程序只写指定的新目录，已有同名目录会停止。复跑时改用新名字，并在下方同步替换。</p>
+</section>
+<section id="日常开发-检查同版验收清单" class="level3 lane" data-mode="daily">
+<h3>日常开发 · 检查同版验收清单</h3>
+<pre class="sh"><code>python3 核对工具/check_evidence.py trial-old/acceptance.json
+python3 核对工具/check_evidence.py trial-new/acceptance.json</code></pre>
+<p>旧轮应显示 AC-08 失败，新轮八项记录相符。检查环境、构建、验证方式和实测文件，不会替你阅读证据内容。</p>
+</section>
+<section id="sdd-先查计划关联再查证据" class="level3 lane" data-mode="sdd">
+<h3>SDD · 先查计划关联，再查证据</h3>
+<pre class="sh"><code>python3 核对工具/check_trace.py trial-old/trace.json --plan
+python3 核对工具/check_trace.py trial-old/trace.json
+python3 核对工具/check_trace.py trial-new/trace.json</code></pre>
+<p>预期退出码为 0、1、0。第一条只查计划关系。第二条会看到同一份计划对应的实际实现没有满足 AC-08。两种核对器都要另查命令实参和 <code>rule</code> 字段，不能混用两个目录的证据。</p>
+</section>
+<section id="两种方式都能核对-ai-评分" class="level3">
+<h3>两种方式都能核对 AI 评分</h3>
+<pre class="sh"><code>python3 核对工具/compare.py evals/scores.json
+python3 核对工具/compare.py evals/scores-recheck.json</code></pre>
+<p>两次都返回 0，含义只是两版题目与轮次数可完整配对。检查输出里的变化清单，再回读答复原文。样例由人造输入、合成答复和给定判定组成。脚本未发起模型请求。</p>
+<p><strong>练习范围</strong>　<a href="AI项目实战手册.assets/lab/run.py">实验代码</a>使用确定性规则、内存数据与可控时间。两条路线共用一个实现和一次事实记录，展示两种核验方式。它不提供可上线的应用，不验证真实检索、权限系统、并发或网络可靠性。</p>
+</section>
+<a class="next" href="#reuse">下一节　换成我的项目　→</a></section>
+<section id="reuse" class="level2">
+<h2>换成自己的项目</h2>
+<p><strong>日常跟进</strong>　将<a href="AI项目实战手册.assets/阶段交接表.csv">阶段交接表</a>另存为本项目工作表。每行已有两条路线可选的技能、输入、产物、检查条件和建议接手角色。只需填最后四列的实际负责人、版本和文件、证据、待办。根据任务范围裁剪，跳过的项写明原因。</p>
+<p><strong>首次开工</strong>　复制<a href="AI项目实战手册.assets/项目卡.md">空白项目卡</a>到自己的受控项目。先补目标、资料、不能改变的旧行为和授权范围。无需知道全部答案才开始。</p>
+<p><strong>每步收尾</strong>　把这句附在任意请求末尾，接手人就能知道从哪里继续。</p>
+<blockquote id="call-49">
+<p>完成本步后请留一张交接卡，写明当前任务、适用版本、输入文件、实际改动、可打开的产物、跑过的检查和缺口。标明哪些是事实、哪些是建议、下一步要带哪几份文件。没有执行的事保持未验证。</p>
+</blockquote>
+<p><strong>换会话时</strong>　给出上一张交接卡和原始文件，不依赖上一轮聊天记忆。</p>
+<blockquote id="call-50">
+<p>接手附带的项目卡和现有工程。先核对当前版本、最新决定、权限与实际产物，列出过期证据。沿用已选模式，从第一项未完成且已获授权的工作继续。结果不明的外部操作先核实，不重放。只讨论或复核时保持只读。</p>
+</blockquote>
+<section id="一张填好的交接卡" class="level3">
+<h3>一张填好的交接卡</h3>
+<table class="c2">
+<thead>
+<tr>
+<th>字段</th>
+<th>交给下一位的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="字段">任务与版本</td>
+<td data-label="交给下一位的内容">D02 五分钟变更，目标 S2，lab-02，local-lab，本机隔离</td>
+</tr>
+<tr>
+<td data-label="字段">不能改变</td>
+<td data-label="交给下一位的内容">已创建申请可查，回执丢失后不重复建单，原预约保持周四</td>
+</tr>
+<tr>
+<td data-label="字段">实际结果</td>
+<td data-label="交给下一位的内容">旧规 7/8，新规 8/8。证据在实跑记录 old 与 good。AC-08 是关键差异</td>
+</tr>
+<tr>
+<td data-label="字段">日常项目带走</td>
+<td data-label="交给下一位的内容">需求修订、当前实现、回归清单、验收记录和失败原件</td>
+</tr>
+<tr>
+<td data-label="字段">SDD 项目另带</td>
+<td data-label="交给下一位的内容">CR-01、目标条款、T-03、AC-07/08、AC-06 回归及追溯索引</td>
+</tr>
+<tr>
+<td data-label="字段">缺口与下一步</td>
+<td data-label="交给下一位的内容">实际集成、独立留出题和业务确认均未完成。先核对可用隔离依赖，再补联调和效果证据</td>
+</tr>
+<tr>
+<td data-label="字段">权限范围</td>
+<td data-label="交给下一位的内容">仅本机材料及规则实验。无生产发布、外部通知或签收授权</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="什么时候切换模式" class="level3">
+<h3>什么时候切换模式</h3>
+<p><strong>日常转 SDD</strong>　当同一规则多次被改口、跨团队解释不同或需要审计时，以当前可证实行为和最新决定建立规格，冲突单列。先为最容易出错的路径编号，已有证据经核实后复用。</p>
+<p><strong>SDD 项目里的小改动</strong>　沿用生效的规格约定，只维护受影响部分。若要改变团队的协作方式，先明确现行规则及历史记录由谁维护，不静默丢失条款或删除历史。</p>
+<p><a href="#map">回到路线图</a> · <a href="AI项目实战手册.assets/案例材料.html">查看完整案例材料</a> · <a href="AI项目实战手册.assets/项目卡.html">打开项目卡阅读稿</a></p>
+</section>
+</section>
+
+<footer><a href="#top">回到开头 ↑</a><a href="AI%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C.md">Markdown 源稿</a></footer></main></div>
+<dialog id="picker" aria-labelledby="pick-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="pick-title">按技能查找示例</h2>
+<input type="search" id="term" aria-label="技能或任务" placeholder="输入技能名或任务，如「撤权」「复盘」"><p id="count" role="status"></p><div id="hits"></div></dialog>
+<script>(()=>{
+ const id=n=>document.getElementById(n), q=s=>Array.from(document.querySelectorAll(s));
+ const rail=id('rail'), menu=id('menu'), nav=q('nav a'), secs=nav.map(a=>id(decodeURIComponent(a.hash.slice(1))));
+ const lanes=q('[data-mode]'),routes=q('[data-view]'), modals=id('picker');
+ let active, view='all';
+ const header=document.querySelector('header');
+ function opened(on){rail.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
+ function track(){
+   let current=secs[0];
+   for(const sec of secs)if(sec.getBoundingClientRect().top<=header.offsetHeight+45)current=sec;
+   if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=secs[secs.length-1];
+   if(active===current)return;
+   active=current;
+   nav.forEach((a,i)=>{if(secs[i]===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+   const a=nav[secs.indexOf(current)],y=a.offsetTop;
+   if(y<rail.scrollTop||y+a.offsetHeight>rail.scrollTop+rail.clientHeight)rail.scrollTop=y-rail.clientHeight*.5;
+ }
+ function show(mode,keep=false){
+   const prev=active,top=prev?.getBoundingClientRect().top;
+   const lane=lanes.find(l=>!l.hidden&&l.getBoundingClientRect().top<=header.offsetHeight+80&&l.getBoundingClientRect().bottom>header.offsetHeight);
+   view=mode;
+   for(const b of routes)b.setAttribute('aria-pressed',String(b.dataset.view===mode));
+   lanes.forEach(l=>l.hidden=mode!=='all'&&l.dataset.mode!==mode);
+   if(keep&&prev) {
+     const target=lane&&lane.hidden?prev.querySelector('[data-mode="'+mode+'"]'):null;
+     if(target)target.scrollIntoView();else scrollBy(0,prev.getBoundingClientRect().top-top);
+   }
+   track();
+ }
+ routes.forEach(b=>b.onclick=()=>show(b.dataset.view,true));
+ menu.onclick=()=>{opened(!rail.classList.contains('open'));if(rail.classList.contains('open')){active=null;track()}};
+ document.addEventListener('click',e=>{
+   if(!e.target.closest('#menu')&&(!rail.contains(e.target)||e.target.closest('a')))opened(false);
+   const link=e.target.closest('a');
+   if(link&&link.hash&&link.hash===location.hash&&link.pathname===location.pathname)setTimeout(jump,0);
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')opened(false)});
+ function jump(){
+    let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return}
+    const target=id(h);if(!target)return;
+    const l=target.closest('[data-mode]');
+    if(l&&(l.hidden||h==='daily'||h==='sdd'))show(l.dataset.mode);
+    requestAnimationFrame(()=>{target.scrollIntoView();track()});
+ }
+ const prompts=[];
+ for(const box of q('blockquote,pre')){
+   const text=box.textContent.trim(),isCommand=box.tagName==='PRE',key=box.dataset.key;
+   const row=document.createElement('div'),label=document.createElement('span'),button=document.createElement('button');
+   const lane=box.closest('[data-mode]')?.dataset.mode;
+   const kind=lane==='daily'?'日常开发':lane==='sdd'?'SDD':'两条路线通用';
+   if(key)prompts.push({box,key,text,kind,scope:box.closest('.level2').querySelector('h2').innerText});
+   row.className='cp';
+   label.textContent=isCommand?'本机命令':key?kind+'　·　调用示例':'可复用请求';
+   const initial=isCommand?'复制命令':'复制请求';
+   button.textContent=initial;
+   button.setAttribute('aria-label',initial+(key?' '+key:''));
+   button.onclick=async()=>{
+     let ok=false;
+     try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+     if(!ok){
+       let edit=box.querySelector('textarea');
+       if(!edit){edit=document.createElement('textarea');edit.value=text;edit.readOnly=true;edit.rows=5;edit.setAttribute('aria-label','手工复制');box.append(edit)}
+       edit.focus();edit.select();try{ok=document.execCommand('copy')}catch(e){}
+       if(ok)edit.remove();
+     }
+     button.textContent=ok?'已复制':'请手动复制';
+     setTimeout(()=>button.textContent=initial,2200);
+   };
+   row.append(label,button);box.prepend(row);
+ }
+ if(id('find')){
+   const term=id('term'),hits=id('hits');
+   function list(){
+      const tokens=term.value.trim().toLowerCase().replace(/^[$/]/,'').split(/\s+/);
+      const items=prompts.filter(p=>tokens.every(t=>(p.text+p.scope+p.kind).toLowerCase().includes(t)));
+      id('count').textContent=new Set(items.map(p=>p.key)).size+' 项技能 · '+items.length+' 条调用示例。选择后定位到对应路线。';
+      hits.replaceChildren();
+      for(const r of items){
+        const link=document.createElement('a'),name=document.createElement('strong'),brief=document.createElement('div');
+        link.href='#'+r.box.id;name.textContent=r.key+'　·　'+r.kind+'　·　'+r.scope;
+        brief.textContent=r.text.split(r.key).pop().trim();
+        link.append(name,brief);hits.append(link);
+        link.onclick=()=>{modals.close();if(r.box.closest('[hidden]'))show(r.box.closest('[data-mode]').dataset.mode);setTimeout(jump,0)};
+      }
+      hits.scrollTop=0;
+   }
+   term.oninput=list;
+   id('find').onclick=()=>{term.value='';list();modals.showModal();term.focus()};
+ }
+ document.documentElement.classList.add('js');
+ addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
+ addEventListener('hashchange',jump);addEventListener('load',jump,{once:true});
+ show(view); jump();track();
+})();
+</script></body></html>
+<!-- 本地阅读稿 7f77c197aeff1b53bf5ec1a348a002be35de3c99fefe0ad0dcee4f142e0896ce -->

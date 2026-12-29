@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 生产发布 · 发布回退"
+  short_description: "发布异常时核实新旧版本兼容性，选择止损或修复方案并按授权验证恢复"
+  default_prompt: "请用 $proj-release-rollback 判断新版已写入数据后能否退回旧版，先给止损建议和恢复验证方法。"

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>调拨事务推演</title>
+<style>
+:root{
+  --ink:#112e43;--green:#006958;--paper:#f1f6f4;--mint:#a9efd7;
+  --muted:#506571;--line:#d8e4e0;--amber:#9d5a03;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.6
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+body{padding:clamp(18px,3.4vw,48px) clamp(16px,4.5vw,68px) 28px}
+main{max-width:1100px;margin:auto}
+button,input{font:inherit;cursor:pointer}
+button{border:0;background:none;color:inherit;padding:0}
+:focus-visible{outline:3px solid #db8b19;outline-offset:4px}
+[hidden]{display:none!important}
+code,.num{font-family:var(--mono);font-size:.94em;font-weight:600}
+.top,.row,.top a,.notice,.product,.actions,.trace-title,.result,.totals,.entry,.entry-head,
+.controls,.note{display:flex;align-items:center;gap:10px}
+.row,.top,.trace-title,.result,.product,.totals,.entry{justify-content:space-between}
+.top{font-size:13px;margin-bottom:24px}
+.top a{color:var(--green);text-decoration:none;font-weight:600;gap:5px}
+.top a:hover{text-decoration:underline}
+.notice{color:var(--muted);gap:12px}
+.notice b{color:var(--amber)}
+.notice b:before{content:"";display:inline-block;background:#d88820;border-radius:50%;margin:0 7px 2px 0;width:7px;height:7px}
+h1{font-size:clamp(28px,3.2vw,40px);line-height:1.3;letter-spacing:.02em}
+.intro{margin:8px 0 26px;color:var(--muted);font-size:16px}
+.controls{gap:0;border-bottom:1px solid #c3d6d0}
+.controls button{padding:10px clamp(12px,2vw,28px) 13px;color:var(--muted);font-size:16px;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+.controls button:hover{background:#e5f0ec}
+.controls button[aria-pressed="true"]{color:var(--green);border-color:currentColor}
+.controls .num{margin-right:10px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(320px,39%) 1fr;align-items:stretch;margin-top:18px;
+  border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white;
+  box-shadow:0 12px 28px #112e4308}
+.console,.sheet{padding:clamp(22px,3vw,36px);min-width:0}
+.console{background:var(--ink);color:white;display:flex;flex-direction:column}
+.trace-title{font-size:13px;color:#c3d7df}
+.trace-title h2{font-size:14px;font-weight:500;color:var(--mint)}
+#track{display:flex;gap:6px;margin:12px 0 26px;list-style:none;padding:0}
+#track li{flex:1;background:#456072;height:4px;border-radius:4px}
+#track .passed{background:var(--mint)}
+#headline{font-size:clamp(20px,1.8vw,24px);line-height:1.45;font-weight:600;margin-bottom:10px}
+#detail{font-size:15px;line-height:1.85;color:#e0ebf0}
+.actions{margin-top:auto;padding-top:22px;gap:16px}
+#next{flex:1;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;
+  color:#083c38;font-weight:600;border-radius:7px;background:var(--mint);font-size:15px}
+#next:hover{background:#c6f8e8}
+#next svg,.top svg{height:18px;width:18px}
+#reset{color:#d5e2e8;font-size:14px;min-height:44px}
+#reset:hover{color:white;text-decoration:underline}
+#reset:only-child{margin-left:auto}
+.note{margin-top:22px;border-left:2px solid var(--mint);padding-left:12px;font-size:14px;color:var(--mint)}
+.note.warn{border-color:#ffce82;color:#ffda9e}
+fieldset{padding:0;border:0;margin:16px 0 0;font-size:14px}
+legend{font-size:13px;color:#c3d7df;padding:0}
+fieldset label{display:inline-flex;gap:6px;align-items:center;margin:6px 12px 0 0;cursor:pointer}
+input{margin:0;accent-color:var(--mint);width:16px;height:16px;color-scheme:dark}
+fieldset[disabled] label:has(input:not(:checked)),fieldset[disabled] input{display:none}
+fieldset[disabled] label{cursor:default;margin:0;color:#e0ebf0}
+.sheet{display:flex;flex-direction:column;gap:22px}
+.sheet h2{font-size:16px;font-weight:600}
+.row{font-size:13px;color:var(--muted)}
+.row h2{color:var(--ink)}
+.result{justify-content:start;align-items:baseline;gap:12px;margin-top:6px;flex-wrap:wrap}
+#status{font-size:24px;font-weight:650;letter-spacing:.02em}
+#code{font-size:14px;color:var(--muted)}
+#version{margin-left:auto;font-size:14px}
+.sheet section{border-top:1px solid var(--line);padding-top:18px}
+.product,.totals{font-size:15px;flex-wrap:wrap;gap:3px 12px}
+.product h3,.totals h3{font-size:inherit;font-weight:600}
+.product span{font-size:13px;color:var(--muted)}
+#cups{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:16px 0 12px}
+[data-kind="0"]{--tone:#1e445e}
+[data-kind="1"]{--tone:var(--green)}
+[data-kind="2"]{--tone:#4c7295}
+[data-kind="3"]{--tone:#af6300}
+[data-kind="4"]{--tone:#9e4638}
+.cup{background:color-mix(in srgb,var(--tone) 10%, white);color:var(--tone);
+  padding:8px 2px;display:grid;place-items:center;border-radius:4px}
+.cup svg{display:block;width:100%;max-width:24px;height:auto}
+#balances{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#balances div{position:relative}
+dt{font-size:13px;color:var(--muted)}
+dt:before{content:"";display:inline-block;border-radius:2px;width:8px;height:8px;background:var(--tone);margin:0 6px 1px 0}
+dd{font:600 24px/1.4 var(--mono);color:var(--tone);margin-top:3px}
+.totals{justify-content:flex-start;gap:20px}
+.totals output{font:600 17px var(--mono);color:var(--green);margin-left:4px}
+#ledger{margin:10px 0 0;padding:0;list-style:none}
+.entry{font-size:14px;padding:8px 0;gap:6px}
+.entry+.entry{border-top:1px dashed var(--line)}
+.entry-head{gap:8px;font-weight:600;flex-wrap:wrap}
+.delta{color:var(--muted);font-size:13px}
+.receipt{color:var(--green);font-size:13px;white-space:nowrap;text-align:right}
+.empty{color:var(--muted);font-size:14px;line-height:1.7;background:#f4f8f6;padding:12px 14px;border-radius:6px}
+footer{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.8}
+footer strong{color:var(--ink);margin-right:8px}
+@media(max-width:880px){
+  body{padding-left:20px;padding-right:20px}
+  .console,.sheet{padding:22px}
+  .controls button{font-size:15px}
+  #balances dt{font-size:12px}
+  dt:before{margin-right:4px}
+  .cup{padding:6px 1px}
+}
+@media(max-width:750px){
+  body{padding:18px 16px}
+  main{max-width:560px}
+  .layout{grid-template-columns:100%;margin-top:14px}
+  .top{margin-bottom:18px;font-size:12px}
+  .notice{gap:6px}
+  .intro{font-size:15px;margin-bottom:14px}
+  .controls{display:grid;grid-template-columns:repeat(3,1fr)}
+  .controls button{font-size:14px;padding:8px 0 10px;line-height:1.55}
+  .controls .num{display:block;margin:0;font-size:12px}
+  .console,.sheet{padding:18px}
+  .sheet{gap:14px}
+  .sheet section{padding-top:12px}
+  #track{margin:8px 0 14px}
+  #headline{margin-bottom:6px}
+  #detail{font-size:14px;line-height:1.7}
+  .actions{padding-top:16px}
+  .note{font-size:13px;margin-top:12px}
+  #next{padding:11px 14px}
+  #status{font-size:20px}
+  .result{gap:8px;margin-top:2px}
+  .result #code,.result #version{font-size:13px}
+  .product span,.row,.receipt{font-size:12px}
+  #cups{gap:3px;margin:12px 0 9px}
+  #balances dd{font-size:21px}
+}
+@media(max-width:385px){
+  body{padding:14px 10px 20px}
+  .top{align-items:flex-start}
+  .notice{flex-direction:column;gap:0;align-items:flex-end}
+  .console,.sheet{padding:14px}
+  .actions{gap:10px}
+  #next{font-size:14px;padding:12px 10px}
+  #balances{gap:0}
+  dt:before{width:5px;height:5px;margin-right:2px}
+  #balances dt{font-size:11px}
+  .controls button{font-size:13px}
+  .delta{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a href="../双店进销存系统技术方案.html#runtime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回技术方案</a>
+    <div class="notice"><b>模拟演示</b><span>仅供评审，未经生产验证</span></div>
+  </div>
+  <h1>调拨事务推演</h1>
+  <p class="intro">东店发出 5 只白瓷杯，西店点收 4 只。选一个情境，逐步查看这笔调拨如何入账。</p>
+  <div class="controls" role="group" aria-label="切换情境并重新开始">
+    <button data-mode="rollback" aria-pressed="true"><span class="num">01</span>提交前故障</button>
+    <button data-mode="lost" aria-pressed="false"><span class="num">02</span>回执丢失</button>
+    <button data-mode="race" aria-pressed="false"><span class="num">03</span>补收与核损</button>
+  </div>
+  <noscript>请启用浏览器的 JavaScript 功能，以便在本地推进演示。</noscript>
+  <div class="layout">
+    <section class="console" aria-label="操作与反馈">
+      <div class="trace-title"><h2 id="topic"></h2><span id="progress"></span></div>
+      <ol id="track" aria-hidden="true"></ol>
+      <div role="status" aria-atomic="true">
+        <h3 id="headline"></h3>
+        <p id="detail"></p>
+        <p id="note" class="note"></p>
+      </div>
+      <fieldset id="choice" hidden>
+        <legend>选择谁先提交</legend>
+        <label><input type="radio" name="winner" value="R2" checked>店员补收</label>
+        <label><input type="radio" name="winner" value="R3">主管核损</label>
+      </fieldset>
+      <div class="actions">
+        <button id="next"><span id="action"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        <button id="reset">重置</button>
+      </div>
+    </section>
+    <article class="sheet" aria-label="服务端已提交的记录" aria-live="polite">
+      <header>
+        <div class="row"><h2>调拨单 <code>TR-017</code></h2><span>服务端已提交</span></div>
+        <div class="result"><span id="status"></span><code id="code"></code><span id="version"></span></div>
+      </header>
+      <section aria-label="库存余额">
+        <div class="product"><h3>白瓷杯 <code>C01</code></h3><span id="sum"></span></div>
+        <div id="cups" aria-hidden="true"></div>
+        <dl id="balances"></dl>
+      </section>
+      <section aria-label="从发货后开始计数">
+        <div class="totals">
+          <h3>流水批次 <output id="batches">0</output></h3>
+          <h3>成功回执 <output id="receipts">0</output></h3>
+        </div>
+        <ol id="ledger"></ol>
+      </section>
+    </article>
+  </div>
+  <footer><strong>核对方法</strong>两店可售、在途、待核差异和累计损耗合计始终为 12 只。演练只统计发货完成后新增的流水与回执，每次成功入账只新增 1 批流水和 1 份成功回执。切换情境或重置会回到发货刚完成时。</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const names = ['东店可售','西店可售','在途','待核差异','累计损耗'];
+const states = {IN_TRANSIT:'待收货', PENDING:'待核差异', DONE:'已完成'};
+const commands = {
+  R1:{title:'西店收货', expected:'IN_TRANSIT', version:2, target:'PENDING', delta:[0,4,-5,1,0]},
+  R2:{title:'补收', expected:'PENDING', version:3, target:'DONE', delta:[0,1,0,-1,0]},
+  R3:{title:'核损', expected:'PENDING', version:3, target:'DONE', delta:[0,0,0,-1,1], reason:'运输破损'}
+};
+const steps = {
+  rollback:['发起收货 R1','模拟提交前故障','用原键 R1 重试'],
+  lost:['发起收货 R1','提交并模拟回执丢失','用原键 R1 重试'],
+  race:['提交收货 R1','两人同时发起处理','提交第一条指令','提交另一条指令']
+};
+const topics = {rollback:'原子写入', lost:'同一指令的重试', race:'并发处理同一笔差异'};
+let mode = 'rollback', step, saved, draft;
+function initial(){
+  return {code:'IN_TRANSIT', version:2, amounts:[7,0,5,0,0], batches:[], receipts:{}};
+}
+// 固定情境中，每个指令键对应唯一一份请求内容。先查成功回执，再核对单据。
+function stage(key){
+  if(saved.receipts[key]) return {replay:saved.receipts[key]};
+  const cmd = commands[key];
+  if(saved.version !== cmd.version || saved.code !== cmd.expected) return {conflict:409};
+  const version = saved.version + 1;
+  const receipt = {key, code:cmd.target, version};
+  return {commit:{
+    code:cmd.target, version, amounts:saved.amounts.map((n,i) => n + cmd.delta[i]),
+    batches:[...saved.batches,key], receipts:{...saved.receipts,[key]:receipt}
+  }};
+}
+function report(title, text, tip, warning=false){
+  $('headline').textContent = title;
+  $('detail').textContent = text;
+  $('note').textContent = tip;
+  $('note').classList.toggle('warn', warning);
+}
+function draw(){
+  $('topic').textContent = topics[mode];
+  $('progress').textContent = step ? '第 '+step+' / '+steps[mode].length+' 步' : '起点 · 共 '+steps[mode].length+' 步';
+  $('track').innerHTML = steps[mode].map((_,i)=>'<li class="'+(i<step?'passed':'')+'"></li>').join('');
+  const done = step === steps[mode].length;
+  $('action').textContent = done ? (mode === 'race'?'换个顺序再试':'再演示一次') : steps[mode][step];
+  $('choice').hidden = mode !== 'race';
+  $('choice').disabled = step >= 3;
+  $('choice').querySelector('legend').textContent = step >= 3?'已先提交':'选择谁先提交';
+  $('status').textContent = states[saved.code];
+  $('code').textContent = saved.code;
+  $('version').textContent = '版本 '+saved.version;
+  $('sum').textContent = '含损耗共 '+saved.amounts.reduce((a,b)=>a+b,0)+' 只';
+  const cup = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h14v7a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 7h1a3.5 3.5 0 0 1 0 7h-1M3 21h14"/></svg>';
+  $('cups').innerHTML = saved.amounts.map((n,i)=>('<div class="cup" data-kind="'+i+'">'+cup+'</div>').repeat(n)).join('');
+  $('balances').innerHTML = names.map((name,i)=>'<div data-kind="'+i+'"><dt>'+name+'</dt><dd>'+saved.amounts[i]+'</dd></div>').join('');
+  $('batches').textContent = saved.batches.length;
+  $('receipts').textContent = Object.keys(saved.receipts).length;
+  $('ledger').innerHTML = saved.batches.map(key => {
+    const cmd = commands[key], receipt = saved.receipts[key];
+    const change = cmd.delta.map((n,i)=> n ? names[i].replace('可售','').replace('待核差异','待核').replace('累计','')+' '+(n>0?'+':'−')+Math.abs(n) : '').filter(Boolean).join('，');
+    return '<li class="entry"><div><div class="entry-head"><code>'+key+'</code>'+cmd.title+(cmd.reason?' · '+cmd.reason:'')+'</div><div class="delta">'+change+'</div></div><div class="receipt">成功 · 版本 '+receipt.version+'<br><code>'+receipt.code+'</code></div></li>';
+  }).join('') || '<li class="empty">发货已完成。西店尚无收货流水，也没有成功回执。</li>';
+}
+function reset(){
+  step = 0; saved = initial(); draft = null;
+  const opening = {
+    rollback:['收货写入中断，会怎样？','东店已发货，账上有 5 只在途。西店店员准备登记实收 4 只，这次收货的指令键是 R1。','观察提交前后的单据、余额、流水和回执。'],
+    lost:['店员没收到确认，能重试吗？','西店将用指令键 R1 登记实收 4 只。这次服务端会成功提交，但确认消息会在返回途中丢失。','留意服务端保存的回执和店员看到的结果。'],
+    race:['同一只杯子，能处理两次吗？','西店先登记实收 4 只。剩下的 1 只，店员要补收，主管要按运输破损核损。','选择提交顺序，观察哪条指令能改变库存。']
+  };
+  report(...opening[mode]); draw();
+}
+function receive(){
+  if(step === 1){
+    draft = stage('R1');
+    report('收货已受理，尚未提交','事务内暂记西店可售增加 4 只，在途减少 5 只，另有 1 只待核。单据、余额、流水和成功回执会一起提交。','其他人读到的仍是版本 2，5 只都在途。');
+  }else if(step === 2){
+    if(mode === 'rollback'){
+      report('写入故障，整笔回滚','提交前发生故障。事务暂记的变动全部撤销，服务端没有留下 R1 的成功回执。','单据仍为版本 2，流水和成功回执均为 0。',true);
+    }else{
+      saved = draft.commit;
+      report('收货已入账，页面提示超时','服务端已保存 R1 的成功回执。返回消息丢失，店员只看到超时，无法据此判断入账是否成功。','版本已升至 3。用原键和相同内容核对结果。',true);
+    }
+    draft = null;
+  }else{
+    const retry = stage('R1');
+    if(retry.replay){
+      report('返回原成功回执','原键 R1 和实收 4 只的内容都没变。服务端直接返回已保存的版本 '+retry.replay.version+' 成功回执，跳过再次写入。','西店仍有 4 只可售，流水仍为 1 批，回执仍为 1 份。');
+    }else{
+      saved = retry.commit;
+      report('重试成功，四项一起写入','原键 R1、实收 4 只。服务端未查到成功回执，单据仍为待收货的版本 2，本次提交生效。','西店可售 4 只，另有 1 只待核。只入账一次。');
+    }
+  }
+}
+function race(){
+  const first = document.querySelector('[name=winner]:checked').value;
+  const other = first === 'R2'?'R3':'R2';
+  if(step === 1){
+    saved = stage('R1').commit;
+    report('实收 4 只，差异 1 只','R1 已提交。5 只全部转出在途，其中 4 只转入西店可售，剩余 1 只记为待核差异。','两人接下来都会读到待核差异的版本 3。');
+  }else if(step === 2){
+    report('两人都基于版本 3 发起处理','店员用 R2 申请补收 1 只，主管用 R3 申请核损 1 只，原因是运输破损。两条指令都要求单据仍在待核状态且版本为 3。','两条指令都已发起。选择先提交的一方。');
+  }else if(step === 3){
+    saved = stage(first).commit;
+    report(first+' '+commands[first].title+'先提交成功',first === 'R2'?
+      '补收把 1 只待核差异转入西店可售。西店现有 5 只，调拨完成。':
+      '主管按运输破损核损 1 只。西店仍有 4 只可售，累计损耗增加 1 只，调拨完成。',
+      '单据已到版本 4。'+other+' 仍然基于版本 3。');
+  }else{
+    const result = stage(other);
+    report(result.conflict+' 冲突，'+other+' '+commands[other].title+'被拒','当前单据已完成，版本为 4。'+other+' 要求待核状态且版本为 3，两个条件均不满足。操作人应重新读取单据。','差异仅处理一次，没有新增流水或成功回执。',true);
+  }
+}
+document.querySelectorAll('[data-mode]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    if(mode === button.dataset.mode) return;
+    mode = button.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    reset();
+  });
+});
+$('reset').addEventListener('click',reset);
+$('next').addEventListener('click',()=>{
+  if(step === steps[mode].length){
+    if(mode === 'race') document.querySelector('[name=winner]:not(:checked)').checked=true;
+    reset();return;
+  }
+  step++;
+  if(mode === 'race') race(); else receive();
+  draw();
+});
+reset();
+</script>
+</body>
+</html>

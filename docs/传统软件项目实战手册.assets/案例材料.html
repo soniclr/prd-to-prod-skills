@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多门店调拨 · 案例材料</title><style>*{box-sizing:border-box}
+:root{--ink:#132d40;--txt:#2e4a5c;--dim:#526b7a;--teal:#056953;--line:#d9e6ea;--blue:#1c5575;--mint:#e3f5ef;--gold:#914716;--bar:64px;--pad:32px;--width:1370px}
+html{scroll-padding-top:calc(var(--bar) + 18px);color-scheme:light}
+body{margin:0;background:white;font:17px/1.76 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--txt);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+input,button{color:inherit;font:inherit}
+button{cursor:pointer;background:transparent;border:none}
+:focus-visible{outline:3px solid #3885b2;outline-offset:3px}
+header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:8}
+.bar,#wrap{margin:auto;max-width:var(--width);padding-inline:var(--pad)}
+.bar,.tools,.brand,#routes,footer,.cp{display:flex;align-items:center}
+.bar{height:var(--bar);justify-content:space-between;gap:18px;font-size:14px}
+.brand{gap:9px;color:var(--ink);font-weight:680;text-decoration:none;font-size:17px}
+.tools{gap:20px}.tools a,.tools button{color:var(--teal);text-decoration:none;font-size:15px;font-weight:560}
+.tools a:hover,.tools button:hover{text-decoration:underline}
+#menu,#routes,#find{display:none}
+.js #routes{display:flex;background:#eaf0f3;border-radius:10px;padding:4px;gap:3px}
+.js #find{display:block;border-radius:6px;padding:4px 11px;border:1px solid #bad5cf}
+#routes button{border-radius:7px;font-size:15px;font-weight:600;min-width:84px;padding:5px 15px}
+#routes button:hover{background:#fff}#routes button[aria-pressed=true]{background:var(--ink);color:white}
+#routes button[aria-pressed=true][data-view=daily]{background:var(--teal)}
+#routes button[aria-pressed=true][data-view=sdd]{background:var(--gold)}
+#wrap{display:grid;grid-template-columns:208px minmax(0,1000px);gap:clamp(30px,4.1vw,63px);justify-content:center;align-items:start}
+#rail{position:sticky;top:calc(var(--bar) + 1px);padding:18px 12px 32px 0;max-height:calc(100vh - var(--bar) - 1px);overflow:auto;scrollbar-width:thin}
+nav a{display:flex;align-items:center;border-radius:7px;text-decoration:none;color:#304d60;font-size:15px;padding:5px 9px;gap:13px;line-height:1.53}
+nav a b{font:520 13px/1.45 ui-monospace,Menlo,monospace;width:18px;color:#648091}
+nav .group{font-size:13px;margin:13px 8px 5px;color:var(--dim);font-weight:690;letter-spacing:.12em}
+nav .group:first-child{margin-top:0}nav a:hover{background:#f1f6f8}
+nav a[aria-current]{background:var(--mint);color:var(--teal);font-weight:650}nav a[aria-current] b{color:var(--teal)}
+main{min-width:0}
+.intro{padding:35px 0 0}.intro .kicker{letter-spacing:.06em;color:var(--teal);font-weight:600;font-size:14px}
+h1,h2,h3,strong{color:var(--ink)}
+h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(30px,3.6vw,45px);letter-spacing:-1px;margin:8px 0 11px}
+h2{font-size:clamp(23px,2.15vw,29px);letter-spacing:-.3px;margin:0 0 17px;display:flex;align-items:baseline;gap:14px}
+h2 .num{display:inline-flex;align-items:center;font:650 .74em/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--teal)}
+h3{font-size:21px;margin:0 0 11px}
+p,ol,ul{margin:13px 0 0}
+li+li{margin-top:7px}
+ol,ul{padding-left:1.4em}li::marker{color:var(--teal)}
+.intro>p{margin:0;line-height:1.68;font-size:clamp(17px,1.42vw,19px)}
+.intro>p strong{color:var(--teal)}
+.shortcuts p{margin-top:15px;font-size:15px;color:#789296;word-spacing:.32em}
+.shortcuts a{white-space:nowrap;word-spacing:normal;font-weight:560}
+.level2{padding:34px 0;border-bottom:1px solid var(--line)}
+#map{padding-top:25px}
+.level3{margin-top:25px}
+figure{margin:20px 0}
+figure img{display:block;border-radius:14px;width:100%;height:auto}
+figcaption{font-size:14px;text-align:center;color:var(--dim);margin-top:9px;line-height:1.45}
+table{table-layout:fixed;border-spacing:0;margin:17px 0 15px;width:100%;font-size:15.5px;line-height:1.66;overflow:hidden;border-radius:9px 9px 0 0}
+th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:630;background:#eaf1f5;color:var(--ink)}
+tr:hover td{background:#f5faf8}
+td:first-child{font-weight:610;color:var(--ink)}
+th:first-child{width:21%}.c2 th:first-child{width:26%}
+#map .lane th:first-child{width:18%}#map .lane th:nth-child(2){width:32%}
+code{font:500 .88em/1.58 ui-monospace,'SFMono-Regular',Menlo,monospace;color:var(--blue);padding:2px 4px;background:#eaf2f6;border-radius:4px;white-space:pre-wrap}
+pre{margin:16px 0;background:#132d40;padding:15px 17px 19px;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{color:#f4fbfc;background:transparent;padding:0}
+.lane{--key:var(--teal);--tint:#e3f5ef;border-left:3px solid var(--key);padding:2px 0 2px 20px}
+.lane[data-mode=sdd]{--key:var(--gold);--tint:#fbebdb}
+.lane h3{font-size:19px;color:var(--key)}
+.lane table th{background:var(--tint)}
+.lane p:last-child{margin-bottom:0}
+blockquote{background:#f3f7f9;border:1px solid #dae7ed;margin:15px 0 16px;padding:15px 18px 17px;border-radius:10px;color:#193e53;font-size:16px;line-height:1.76}
+blockquote p{margin:0}
+blockquote:target{box-shadow:0 0 0 3px #6ac8af}
+blockquote code{font-size:14.5px;color:#115d70;background:white;font-weight:600}
+.cp{justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--dim);font-weight:560;line-height:1.5}
+pre .cp{color:#bed8e5}
+.cp button{background:white;color:var(--teal);padding:4px 11px;border:1px solid #c7ded7;border-radius:6px;font-weight:600}
+.cp button:hover{background:var(--mint)}
+.cp+textarea,textarea{width:100%;font:14px/1.65 inherit}
+.next{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;color:var(--teal);margin-top:21px}
+.next:hover{text-decoration:underline}
+footer{justify-content:space-between;font-size:15px;padding:24px 0 48px}
+#picker{border:1px solid #dbe5ed;border-radius:16px;height:min(700px,88vh);width:min(690px,94vw);box-shadow:0 12px 50px #112e4320;color:var(--txt);padding:23px}
+#picker[open]{display:flex;flex-direction:column}
+#picker::backdrop{background:#0f253e66}
+#picker h2{font-size:21px;margin-bottom:15px}
+#picker form{position:absolute;top:13px;right:15px}
+#picker form button{font-size:23px;line-height:1.5;padding:3px 10px}
+#term{font-size:16px;padding:10px 12px;width:100%;border:1px solid #b2c9ce;border-radius:7px}
+#count{font-size:13px;margin:11px 0 6px}
+#hits{overflow-y:auto;overscroll-behavior:contain}
+#hits a{display:block;padding:12px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;color:var(--txt)}
+#hits a:hover{background:#eff8f6}#hits strong{display:block;color:#075e54;font-weight:570;margin-bottom:4px}
+[hidden]{display:none!important}
+@media(max-width:1170px){
+ :root{--pad:24px}#wrap{grid-template-columns:179px minmax(0,1fr);gap:20px}
+ th,td{padding:10px 11px}
+}
+@media(max-width:1000px){
+ #wrap{display:block} .js #menu{display:block;font-weight:620;color:var(--teal);padding:4px}
+ .js #rail{display:none;position:fixed;inset:var(--bar) auto auto 0;width:264px;padding:17px 22px 28px;z-index:7;background:white;border:1px solid var(--line);box-shadow:0 20px 36px #132d401f;max-height:calc(100dvh - var(--bar) - 1px)}
+ #rail{position:static}.js #rail.open{display:block}
+ .brand span{display:none}#routes button{min-width:64px;padding:6px 12px}.tools{gap:10px}
+ .bar{justify-content:flex-start;gap:12px}.tools{margin-left:auto}
+}
+@media(max-width:725px){
+ :root{--pad:16px;--bar:94px}
+ body{font-size:16px;line-height:1.72}
+ .bar{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:46px 42px;gap:0 10px}
+ .brand svg{width:27px;height:27px}
+ .js #routes{grid-column:1/-1;grid-row:2;width:100%;padding:3px}
+ #routes button{flex:1 1 auto;font-size:14px;padding:4px 6px}
+ .tools{grid-column:3;grid-row:1;gap:13px}.tools a,.tools button{font-size:14px}
+ .tools span{display:none}.js #find{padding:3px 8px}
+ body:not(:has(#routes)){--bar:50px}
+ body:not(:has(#routes)) .bar{grid-template-rows:48px}
+ .intro{padding-top:21px}.intro .kicker{font-size:12px}
+ h1{font-size:31px}h2{font-size:21px;gap:9px}h3,.lane h3{font-size:18px}
+ .level2{padding:23px 0}.level3{margin-top:21px}#map{padding-top:20px}
+ .intro>p{font-size:16px}.shortcuts p{font-size:14px;word-spacing:.1em}
+ .lane{padding-left:11px}
+ .next{font-size:14px}
+ figure img{max-width:420px;margin:auto}figure{margin:15px 0}figcaption{font-size:13px}
+ table,td,tr,tbody{display:block;width:100%}
+ table{font-size:15px}tbody tr+tr{margin-top:14px}tr td:first-child{background:#e9f1f5;border-radius:7px 7px 0 0}
+ td{padding:9px 11px}
+ td+td::before{content:attr(data-label);display:block;font-weight:600;font-size:13px;color:var(--teal);margin-bottom:3px}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ blockquote{padding:11px 12px 14px;font-size:15px}
+ pre{font-size:15px;padding:13px}
+ #picker{padding:18px}
+}
+@media print{
+ header,#rail,.cp,footer,.shortcuts,.next,dialog{display:none!important}#wrap{display:block;padding:0}
+ body{font-size:14px}table{font-size:13px}figure,tr,blockquote,pre{break-inside:avoid}
+ h2,h3{break-after:avoid}*{print-color-adjust:exact}
+}
+</style></head><body id="top">
+<header><div class="bar">
+<a class="brand" href="../%E4%BC%A0%E7%BB%9F%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C.html"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#132d40"/><path d="M8 8h5l5 8h6M8 24h5l5-8" stroke="#d1f3df" fill="none" stroke-width="2.4"/><circle cx="24" cy="16" r="2.4" fill="#e9b15c"/></svg><span>返回实战手册</span></a>
+<button id="menu" aria-controls="rail" aria-expanded="false">目录</button>
+<div class="tools"><a href="%E6%A1%88%E4%BE%8B%E6%9D%90%E6%96%99.md">Markdown<span> 源稿</span></a></div></div></header>
+<div id="wrap"><aside id="rail"><nav aria-label="章节"><a href="#voice"><b>01</b>原始访谈 M01–M04</a><a href="#baseline"><b>02</b>人工登记与基线</a><a href="#decision"><b>03</b>第一次确认 D01 · 先做足额签收</a><a href="#revision"><b>04</b>第二次确认 D02 · 允许少收后待核</a><a href="#release"><b>05</b>发布与异常推演</a><a href="#ops"><b>06</b>首个完整月的统计口径</a></nav></aside>
+<main><div class="intro"><div class="kicker">配套材料　/　虚构案例</div><h1>多门店调拨 · 案例材料</h1><p>这是一个虚构的传统软件项目。按时间顺序逐段取用。做第 01 步时只复制原始访谈，先保留分歧。后面的确认材料、发布观察和月报用于分阶段推演。</p>
+</div>
+<section id="voice" class="level2">
+<h2>原始访谈 M01–M04</h2>
+<p><strong>M01　周一上午 · 东店发货员</strong>　“我点了 5 件交出去，拍了张照片发群里。忙起来就等关店再补表。店里原来有 12 件，现在货架上还剩 7 件。”</p>
+<p><strong>M02　周一下午 · 西店收货员</strong>　“我们这边原先有 3 件，今天箱里只有 4 件。表里写着 5 件，要是整单点了签收，可售就成了 8 件。可我手里只有 7 件。”</p>
+<p><strong>M03　周一傍晚 · 区域主管</strong>　“两个店都在改表，我第二天看不出谁动了哪一笔。少了的那件得有人跟，有时第二天就补来了。有同事提议直接报损，这个我还没同意。”</p>
+<p><strong>M04　周二上午 · 运营负责人</strong>　“我想知道哪些店真的在用，多少人实际办过调拨，还有多少单过了约定时间没人接。账号开好了不能算已经用过。”</p>
+<p><a href="../传统软件项目实战手册.html#intake">拿这四段开始第 01 步</a></p>
+</section>
+<section id="baseline" class="level2">
+<h2>人工登记与基线</h2>
+<table class="c3">
+<thead>
+<tr>
+<th>原始材料</th>
+<th>记录</th>
+<th>还不能据此判断什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="原始材料">东店出库照片及交接表</td>
+<td data-label="记录">TR-017，同一商品，发出 5</td>
+<td data-label="还不能据此判断什么">西店有没有足额收到</td>
+</tr>
+<tr>
+<td data-label="原始材料">西店实物清点便签</td>
+<td data-label="记录">到货 4，原有可售 3</td>
+<td data-label="还不能据此判断什么">余下 1 件在路上、遗失还是漏点</td>
+</tr>
+<tr>
+<td data-label="原始材料">人工月度抽样</td>
+<td data-label="记录">同类门店 100 张到期单，按期结清 82 张</td>
+<td data-label="还不能据此判断什么">其余 18 张中晚结与未结各有多少</td>
+</tr>
+<tr>
+<td data-label="原始材料">查证记录</td>
+<td data-label="记录">100 张中 8 张需人工查证，3 张缺责任记录</td>
+<td data-label="还不能据此判断什么">这 8 张与未按期的 18 张是否重叠</td>
+</tr>
+</tbody>
+</table>
+<p><strong>原流程</strong>　发货方拍照 → 群内通知 → 接收方清点 → 各自更新表格 → 主管按周追差异。每单有唯一编号和约定结清时刻。以上数据没有覆盖岗位耗时、店间距离和季节差异。</p>
+<p><a href="../传统软件项目实战手册.html#scope">回到范围分析</a></p>
+</section>
+<section id="decision" class="level2">
+<h2>第一次确认 D01 · 先做足额签收</h2>
+<p><strong>业务负责人确认</strong>　首期做单商品、整件、两店间调拨。发货时扣减发出店可售并增加在途。接收店足额签收时一次转入可售并结清。少收保留在途，记录异常交主管查证，补齐实物后再足额签收。未查清前不得虚填数量。</p>
+<p><strong>操作边界</strong>　发货员只能发本店的货。接收店收货员只能签本店接收的在途单。区域主管查看辖区并跟进，运营只看获准汇总。每笔业务保留单号、个人、门店、时间、数量和操作号。重复请求不得重复计数。库存、单据和成功流水一起提交。</p>
+<p><strong>技术条件</strong>　拟使用现有身份与门店分配信息、只读商品资料。调拨系统是本例库存变化的唯一写入方。正式项目必须核对实际接口与负责人。此处没有真实账号、服务地址或密钥。</p>
+<p><strong>验收样例</strong>　初始东 12、西 3。发出 5 后东 7、西 3、在途 5。超出库存拒绝。足额签收后东 7、西 8、在途 0。少收到 4 时系统仍保持在途 5。拒绝时可记录尝试，不生成成功业务流水。</p>
+<p><a href="../传统软件项目实战手册.html#define">按第一版编制产品稿</a></p>
+</section>
+<section id="revision" class="level2">
+<h2>第二次确认 D02 · 允许少收后待核</h2>
+<p><strong>第一次演示后</strong>　西店反馈“明明到店的 4 件要等查完才能卖，赶上周末会耽误几天”。业务负责人采纳修改，目标修订为 S2，保留 S1 的历史记录。</p>
+<table class="c2">
+<thead>
+<tr>
+<th>新决定</th>
+<th>应能验证的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="新决定">实收为 1 至发货量减 1 的整数时，收货员须明确确认</td>
+<td data-label="应能验证的事">发 5 收 4，未确认保持在途。确认后西店可售为 7，待核 1，在途 0</td>
+</tr>
+<tr>
+<td data-label="新决定">实收等于发货量走原足额路径</td>
+<td data-label="应能验证的事">发 5 收 5，西店可售为 8，直接结清，无待核</td>
+</tr>
+<tr>
+<td data-label="新决定">0、负数、小数、超过在途数量均拒绝</td>
+<td data-label="应能验证的事">数量、状态和成功流水不变</td>
+</tr>
+<tr>
+<td data-label="新决定">剩余实物补到，由接收店收货员一次补齐</td>
+<td data-label="应能验证的事">结清，不可再核损</td>
+</tr>
+<tr>
+<td data-label="新决定">确认损失，仅具备接收店核损权限的主管可说明原因后核损</td>
+<td data-label="应能验证的事">不增加可售，保留损失、责任人和原因，不可再补收</td>
+</tr>
+<tr>
+<td data-label="新决定">已结清的旧单保持原状，旧在途单升级后可按新规处理</td>
+<td data-label="应能验证的事">升级、重复执行和重开不能改坏原账。防止新旧客户端混用时把少收当足额</td>
+</tr>
+<tr>
+<td data-label="新决定">待核不得当作可售或继续算在途</td>
+<td data-label="应能验证的事">门店明细、汇总和下载逐项一致。按单据当前状态统计，不能按请求次数累加</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不在本轮</strong>　多次分批补收、自动核损、跨商品抵扣、采购与财务调整。区域主管的查看权不会自动获得西店核损权。</p>
+<p><a href="../传统软件项目实战手册.html#change">先看两种方式如何处理变更</a> · <a href="调拨演练.html">打开演练</a></p>
+</section>
+<section id="release" class="level2">
+<h2>发布与异常推演</h2>
+<p>以下均为虚构记录。B17、B18 是教学情景的构建代号。真实应用上线必须使用项目本身的制品、授权和证据。本机练习的 stock-s2 不能代替它们。</p>
+<section id="第一轮-现在能否开放" class="level3">
+<h3>第一轮 · 现在能否开放</h3>
+<p>假定项目组已经完成真实身份与门店权限、页面到数据库、目标引擎迁移及容量验证。拟发布 B17，先加兼容字段，确认所有读写端理解待核，再分批打开短收。全量 20 店按固定的 10 对调拨，第一批只向 1 对开放。现有材料包含备份任务成功记录和告警规则草案。缺少还原实测和告警接收证明。</p>
+</section>
+<section id="第二轮-得到补证" class="level3">
+<h3>第二轮 · 得到补证</h3>
+<p>演练目标为 30 分钟内恢复，最多回退 5 分钟。隔离演练从启动到业务验证完成共 22 分钟。备份可恢复至故障前 2 分钟，演练人员将缺口时段流水逐单核齐，重放原操作没有新增库存。人工制造的测试偏差已触发告警并由值班人员确认。值守、停止条件和兼容查询均已演示。能否试点由发布负责人另行批准。</p>
+</section>
+<section id="第三轮-获准试点后" class="level3">
+<h3>第三轮 · 获准试点后</h3>
+<p>第一对首日有效签收 19 张，次日累计 23 张，含一张可从短收追到补收结清的样本。经另行批准扩大到累计 3 对。报表与交易明细按同一截止时间对齐，允许最长 5 分钟刷新延迟。</p>
+<table class="c2">
+<thead>
+<tr>
+<th>第二批演练时间</th>
+<th>现场发现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="第二批演练时间">09 时 54 分</td>
+<td data-label="现场发现">一张单发 5 收 4，西店原有 3。交易明细显示可售 7、待核 1</td>
+</tr>
+<tr>
+<td data-label="第二批演练时间">10 时整</td>
+<td data-label="现场发现">超过刷新容差，报表与下载仍显示可售 8、待核 1。暂停扩店，暂停错误报表分发</td>
+</tr>
+<tr>
+<td data-label="第二批演练时间">10 时 15 分</td>
+<td data-label="现场发现">核查受影响门店原账、成功流水和重复请求，未发现重复写入。复现报表将待核加进可售的问题</td>
+</tr>
+<tr>
+<td data-label="第二批演练时间">修复验证后</td>
+<td data-label="现场发现">B18 重新走测试、验收、上线评审和授权发布，逐店对账、下载和连续两个刷新周期均无偏差。核查旧导出的使用范围并确认已处置</td>
+</tr>
+<tr>
+<td data-label="第二批演练时间">后续批次</td>
+<td data-label="现场发现">上一批重新满足观察要求后，经批准扩大至 10 对。18 店有真实操作，2 店仅完成培训。两店首单仍待核实</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../传统软件项目实战手册.html#prepare">回到上线准备</a> · <a href="../传统软件项目实战手册.html#incident">处理现场异常</a></p>
+</section>
+</section>
+<section id="ops" class="level2">
+<h2>首个完整月的统计口径</h2>
+<p><a href="运营练习.csv">运营练习 CSV</a>为模拟汇总，按月末截点统计。人工抽样与系统首月为两个不同时间段，样本构成可能变化。</p>
+<ul>
+<li><strong>有实际操作的门店和员工</strong>　当月完成至少一笔有效发货、签收、补收或核损。门店按操作归属去重，员工按个人去重。排除重复请求、纯查看和培训。分母为已开放门店与具备操作资格的员工。</li>
+<li><strong>结清</strong>　按约定结清时刻落在该月的唯一单据分组，结清时刻小于或等于约定时刻即按期。晚结指月末已结但超过约定时间。未结指月末仍未结清。三类互斥。</li>
+<li><strong>短收</strong>　当月到期的 200 张单中有 16 张曾进入待核。月末补收、核损和未结三类互斥。4 张未结均属短收，3 张归同一接收店。不能把 16 张再加到 200 张里。</li>
+<li><strong>待验证的解释</strong>　没有班次明细，不能认定未结一定是交接问题。下月再采样查找耗时、交班记录和可见范围。</li>
+</ul>
+<p><a href="../传统软件项目实战手册.html#operate">回到首月复盘</a></p>
+</section>
+
+<footer><a href="#top">回到开头 ↑</a><a href="%E6%A1%88%E4%BE%8B%E6%9D%90%E6%96%99.md">Markdown 源稿</a></footer></main></div>
+<dialog id="picker" aria-labelledby="pick-title"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="pick-title">按技能查找示例</h2>
+<input type="search" id="term" aria-label="技能或任务" placeholder="输入技能名或任务，如「短收」「回退」"><p id="count" role="status"></p><div id="hits"></div></dialog>
+<script>(()=>{
+ const id=n=>document.getElementById(n), q=s=>Array.from(document.querySelectorAll(s));
+ const rail=id('rail'), menu=id('menu'), nav=q('nav a'), secs=nav.map(a=>id(decodeURIComponent(a.hash.slice(1))));
+ const lanes=q('[data-mode]'),routes=q('[data-view]'), modals=id('picker');
+ let active, view='all';
+ const header=document.querySelector('header');
+ function opened(on){rail.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))}
+ function track(){
+   let current=secs[0];
+   for(const sec of secs)if(sec.getBoundingClientRect().top<=header.offsetHeight+45)current=sec;
+   if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=secs[secs.length-1];
+   if(active===current)return;
+   active=current;
+   nav.forEach((a,i)=>{if(secs[i]===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+   const a=nav[secs.indexOf(current)],y=a.offsetTop;
+   if(y<rail.scrollTop||y+a.offsetHeight>rail.scrollTop+rail.clientHeight)rail.scrollTop=y-rail.clientHeight*.5;
+ }
+ function show(mode,keep=false){
+   const prev=active,top=prev?.getBoundingClientRect().top;
+   const lane=lanes.find(l=>!l.hidden&&l.getBoundingClientRect().top<=header.offsetHeight+80&&l.getBoundingClientRect().bottom>header.offsetHeight);
+   view=mode;
+   for(const b of routes)b.setAttribute('aria-pressed',String(b.dataset.view===mode));
+   lanes.forEach(l=>l.hidden=mode!=='all'&&l.dataset.mode!==mode);
+   if(keep&&prev) {
+     const target=lane&&lane.hidden?prev.querySelector('[data-mode="'+mode+'"]'):null;
+     if(target)target.scrollIntoView();else scrollBy(0,prev.getBoundingClientRect().top-top);
+   }
+   track();
+ }
+ routes.forEach(b=>b.onclick=()=>show(b.dataset.view,true));
+ menu.onclick=()=>{opened(!rail.classList.contains('open'));if(rail.classList.contains('open')){active=null;track()}};
+ document.addEventListener('click',e=>{
+   if(!e.target.closest('#menu')&&(!rail.contains(e.target)||e.target.closest('a')))opened(false);
+   const link=e.target.closest('a');
+   if(link&&link.hash&&link.hash===location.hash&&link.pathname===location.pathname)setTimeout(jump,0);
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')opened(false)});
+ function jump(){
+    let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return}
+    const target=id(h);if(!target)return;
+    const l=target.closest('[data-mode]');
+    if(l&&(l.hidden||h==='daily'||h==='sdd'))show(l.dataset.mode);
+    requestAnimationFrame(()=>{target.scrollIntoView();track()});
+ }
+ const prompts=[];
+ for(const box of q('blockquote,pre')){
+   const text=box.textContent.trim(),isCommand=box.tagName==='PRE'&&box.classList.contains('sh'),key=box.dataset.key;
+   const row=document.createElement('div'),label=document.createElement('span'),button=document.createElement('button');
+   const lane=box.closest('[data-mode]')?.dataset.mode;
+   const kind=lane==='daily'?'日常开发':lane==='sdd'?'SDD':'两条路线通用';
+   if(key)prompts.push({box,key,text,kind,scope:box.closest('.level2').querySelector('h2').innerText});
+   row.className='cp';
+   label.textContent=isCommand?'本机命令':key?kind+'　·　调用示例':'可复用请求';
+   const initial=isCommand?'复制命令':'复制请求';
+   button.textContent=initial;
+   button.setAttribute('aria-label',initial+(key?' '+key:''));
+   button.onclick=async()=>{
+     let ok=false;
+     try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+     if(!ok){
+       let edit=box.querySelector('textarea');
+       if(!edit){edit=document.createElement('textarea');edit.value=text;edit.readOnly=true;edit.rows=5;edit.setAttribute('aria-label','手工复制');box.append(edit)}
+       edit.focus();edit.select();try{ok=document.execCommand('copy')}catch(e){}
+       if(ok)edit.remove();
+     }
+     button.textContent=ok?'已复制':'请手动复制';
+     setTimeout(()=>button.textContent=initial,2200);
+   };
+   row.append(label,button);box.prepend(row);
+ }
+ if(id('find')){
+   const term=id('term'),hits=id('hits');
+   function list(){
+      const tokens=term.value.trim().toLowerCase().replace(/^[$/]/,'').split(/\s+/);
+      const items=prompts.filter(p=>tokens.every(t=>(p.text+p.scope+p.kind).toLowerCase().includes(t)));
+      id('count').textContent=new Set(items.map(p=>p.key)).size+' 项技能 · '+items.length+' 条调用示例。选择后定位到对应路线。';
+      hits.replaceChildren();
+      for(const r of items){
+        const link=document.createElement('a'),name=document.createElement('strong'),brief=document.createElement('div');
+        link.href='#'+r.box.id;name.textContent=r.key+'　·　'+r.kind+'　·　'+r.scope;
+        brief.textContent=r.text.split(r.key).pop().trim();
+        link.append(name,brief);hits.append(link);
+        link.onclick=()=>{modals.close();if(r.box.closest('[hidden]'))show(r.box.closest('[data-mode]').dataset.mode);setTimeout(jump,0)};
+      }
+      hits.scrollTop=0;
+   }
+   term.oninput=list;
+   id('find').onclick=()=>{term.value='';list();modals.showModal();term.focus()};
+ }
+ document.documentElement.classList.add('js');
+ addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
+ addEventListener('hashchange',jump);addEventListener('load',jump,{once:true});
+ show(view); jump();track();
+})();
+</script></body></html>
+<!-- 本地阅读稿 0e8a017692e0785633e5c03d5dc5f8a2822f40644a168c57b97c1158f1fca03c -->

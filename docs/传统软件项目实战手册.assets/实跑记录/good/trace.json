@@ -1,0 +1,373 @@
+{
+  "environment": "local-lab",
+  "build": "stock-s2",
+  "revision": "S2",
+  "run_at": "2026-12-29T09:15:29.099238+00:00",
+  "source_sha256": {
+    "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+    "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+  },
+  "cases": [
+    {
+      "id": "AC-01",
+      "requirement": "R-01",
+      "test": "ship_five",
+      "expected": "东店发 5，东 7 西 3 在途 5",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-02",
+      "requirement": "R-01",
+      "test": "insufficient",
+      "expected": "超库存发 13 被拒，余额与流水不变",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-03",
+      "requirement": "R-02",
+      "test": "receive_all",
+      "expected": "西店足额收 5，东 7 西 8，单据结清",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-04",
+      "requirement": "R-02",
+      "test": "wrong_receiver",
+      "expected": "错店和无权签收均被拒，账不变",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-05",
+      "requirement": "R-03",
+      "test": "unconfirmed",
+      "expected": "未确认收 4 被拒，仍在途 5，账不变",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-06",
+      "requirement": "R-03",
+      "test": "short_receipt",
+      "expected": "确认收 4，东 7 西 7 在途 0 待核 1",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-07",
+      "requirement": "R-03",
+      "test": "replay",
+      "expected": "足额收 5 同键重试仅入账一次，改量复用同键被拒",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-08",
+      "requirement": "R-03",
+      "test": "rollback",
+      "expected": "足额收 5 流水失败整体回滚，解除故障后原键重试成功",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-09",
+      "requirement": "R-04",
+      "test": "supplement",
+      "expected": "补收 1 结清，东 7 西 8，不能重复结清",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-10",
+      "requirement": "R-04",
+      "test": "write_off",
+      "expected": "非主管或空原因核损被拒，主管填原因核损 1 后不可补收",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-11",
+      "requirement": "R-05",
+      "test": "migrate_open",
+      "expected": "S1 在途单升级两次并重开，原账不变，可确认短收",
+      "mode": "isolated"
+    },
+    {
+      "id": "AC-12",
+      "requirement": "R-05",
+      "test": "migrate_closed",
+      "expected": "S1 已结清单升级两次并重开，原账不变，不可再签收",
+      "mode": "isolated"
+    }
+  ],
+  "results": [
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-01",
+      "requirement": "R-01",
+      "test": "ship_five",
+      "expected": "东店发 5，东 7 西 3 在途 5",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账。在途，东 7 西 3 在途 5 待核 0 累计损耗 0，合计 15，流水 1 条",
+      "evidence": "evidence/AC-01.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-02",
+      "requirement": "R-01",
+      "test": "insufficient",
+      "expected": "超库存发 13 被拒，余额与流水不变",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "库存不足。待发货，东 12 西 3 在途 0 待核 0 累计损耗 0，合计 15，流水 0 条",
+      "evidence": "evidence/AC-02.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-03",
+      "requirement": "R-02",
+      "test": "receive_all",
+      "expected": "西店足额收 5，东 7 西 8，单据结清",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，入账。已结清，东 7 西 8 在途 0 待核 0 累计损耗 0，合计 15，流水 2 条",
+      "evidence": "evidence/AC-03.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-04",
+      "requirement": "R-02",
+      "test": "wrong_receiver",
+      "expected": "错店和无权签收均被拒，账不变",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，无操作权限，无操作权限。在途，东 7 西 3 在途 5 待核 0 累计损耗 0，合计 15，流水 1 条",
+      "evidence": "evidence/AC-04.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-05",
+      "requirement": "R-03",
+      "test": "unconfirmed",
+      "expected": "未确认收 4 被拒，仍在途 5，账不变",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，短收需确认。在途，东 7 西 3 在途 5 待核 0 累计损耗 0，合计 15，流水 1 条",
+      "evidence": "evidence/AC-05.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-06",
+      "requirement": "R-03",
+      "test": "short_receipt",
+      "expected": "确认收 4，东 7 西 7 在途 0 待核 1",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，入账。待核，东 7 西 7 在途 0 待核 1 累计损耗 0，合计 15，流水 2 条",
+      "evidence": "evidence/AC-06.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-07",
+      "requirement": "R-03",
+      "test": "replay",
+      "expected": "足额收 5 同键重试仅入账一次，改量复用同键被拒",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，入账，重放原结果，同键载荷冲突。已结清，东 7 西 8 在途 0 待核 0 累计损耗 0，合计 15，流水 2 条",
+      "evidence": "evidence/AC-07.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-08",
+      "requirement": "R-03",
+      "test": "rollback",
+      "expected": "足额收 5 流水失败整体回滚，解除故障后原键重试成功",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，模拟流水写入失败，入账。已结清，东 7 西 8 在途 0 待核 0 累计损耗 0，合计 15，流水 2 条",
+      "evidence": "evidence/AC-08.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-09",
+      "requirement": "R-04",
+      "test": "supplement",
+      "expected": "补收 1 结清，东 7 西 8，不能重复结清",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，入账，入账，无匹配的待核余量，无匹配的待核余量。已结清，东 7 西 8 在途 0 待核 0 累计损耗 0，合计 15，流水 3 条",
+      "evidence": "evidence/AC-09.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-10",
+      "requirement": "R-04",
+      "test": "write_off",
+      "expected": "非主管或空原因核损被拒，主管填原因核损 1 后不可补收",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，入账，无操作权限，必须填写核损原因，入账，无匹配的待核余量。已结清，东 7 西 7 在途 0 待核 0 累计损耗 1，合计 15，流水 3 条",
+      "evidence": "evidence/AC-10.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-11",
+      "requirement": "R-05",
+      "test": "migrate_open",
+      "expected": "S1 在途单升级两次并重开，原账不变，可确认短收",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，升级到 S2，已是 S2，已重开，入账。待核，东 7 西 7 在途 0 待核 1 累计损耗 0，合计 15，流水 2 条",
+      "evidence": "evidence/AC-11.json"
+    },
+    {
+      "environment": "local-lab",
+      "build": "stock-s2",
+      "revision": "S2",
+      "run_at": "2026-12-29T09:15:29.099238+00:00",
+      "source_sha256": {
+        "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+        "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+      },
+      "id": "AC-12",
+      "requirement": "R-05",
+      "test": "migrate_closed",
+      "expected": "S1 已结清单升级两次并重开，原账不变，不可再签收",
+      "mode": "isolated",
+      "status": "passed",
+      "observed": "入账，入账，升级到 S2，已是 S2，已重开，不可签收。已结清，东 7 西 8 在途 0 待核 0 累计损耗 0，合计 15，流水 2 条",
+      "evidence": "evidence/AC-12.json"
+    }
+  ],
+  "requirements": [
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04",
+    "R-05"
+  ],
+  "tasks": [
+    {
+      "id": "T-01",
+      "depends": [],
+      "cases": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "T-02",
+      "depends": [
+        "T-01"
+      ],
+      "cases": [
+        "AC-03",
+        "AC-04"
+      ]
+    },
+    {
+      "id": "T-03",
+      "depends": [
+        "T-02"
+      ],
+      "cases": [
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08"
+      ]
+    },
+    {
+      "id": "T-04",
+      "depends": [
+        "T-03"
+      ],
+      "cases": [
+        "AC-09",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "T-05",
+      "depends": [
+        "T-02"
+      ],
+      "cases": [
+        "AC-11",
+        "AC-12"
+      ]
+    }
+  ]
+}

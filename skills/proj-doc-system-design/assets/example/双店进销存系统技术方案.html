@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双店进销存系统技术方案</title>
+<meta name="description" content="双店进销存系统技术方案 · 0.1 · 架构评审稿 · 虚构案例 · 5 个模块，11 条需求">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
+html{color-scheme:light;scroll-padding-top:80px}
+body{margin:0;font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--text);background:var(--paper)}
+
+:root{--frame:1380px;--rail:204px;--gap:46px;--pad:36px}
+body{overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1288c6;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar-inner,.shell{max-width:var(--frame);margin:auto;padding-inline:var(--pad)}
+.bar-inner,.brand,.toplinks,.filter,.meta,footer{display:flex;align-items:center;gap:12px}
+.bar-inner{height:62px;justify-content:space-between}
+.brand{font-weight:720;letter-spacing:.4px;color:var(--ink);text-decoration:none;gap:10px}
+.brand svg{width:32px;height:32px}
+.toplinks{gap:24px;font-size:15px}
+.toplinks a,footer a,#menuButton{text-decoration:none;font-weight:540}
+.toplinks a:hover,footer a:hover{text-decoration:underline}
+.toplinks a:last-child{padding:4px 13px;border:1px solid #c2d6d2;border-radius:7px}
+#menuButton{display:none}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap)}
+aside{position:sticky;top:63px;align-self:start;padding:29px 13px 36px 0;max-height:calc(100vh - 63px);overflow:auto;scrollbar-width:thin}
+nav a{color:#375367;display:flex;gap:13px;align-items:center;text-decoration:none;font-size:15px;padding:8px 10px;line-height:1.46;border-radius:7px}
+nav a span{font:500 13px/1.3 ui-monospace,Menlo,monospace;color:#6b7e8c}
+nav a[aria-current],nav a:hover{background:#e5f4ef;color:var(--teal)}
+nav a[aria-current]{font-weight:680}
+nav a[aria-current] span{color:var(--teal)}
+nav .group{color:#607987;font-size:13px;font-weight:640;margin:18px 10px 5px;letter-spacing:1px}
+nav .group:first-child{margin-top:0}
+#expand{display:none;font-size:14px;color:var(--teal);text-align:left;padding:12px 10px;border-top:1px solid var(--line);margin-top:14px;width:100%}
+.js #expand:not([hidden]){display:block}
+main{min-width:0}
+header{padding:36px 0 2px}
+.meta{font-size:14px;font-weight:550;color:var(--dim);justify-content:space-between;flex-wrap:wrap;gap:4px}
+.meta a{white-space:normal;max-width:100%}
+h1,h2,h3{margin:0;color:var(--ink);line-height:1.34;text-wrap:balance}
+h1{font-size:clamp(30px,3.45vw,45px);font-weight:750;letter-spacing:-.8px;margin:10px 0 16px}
+header p{font-size:clamp(17px,1.42vw,20px);line-height:1.75;margin:0}
+strong{font-weight:665;color:var(--ink)}
+header strong{color:var(--teal)}blockquote{margin:20px 0 0;background:#fff7e9;padding:12px 18px;border-left:3px solid #cb8026;border-radius:0 8px 8px 0;color:#744916;font-size:15px}
+blockquote p{margin:0}blockquote strong{color:#874508}
+.level2{padding:36px 0 37px;border-bottom:1px solid var(--line)}
+main > .level2:first-of-type{padding-top:29px}
+h2{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.24px;margin-bottom:18px;display:flex;align-items:baseline;gap:14px}
+h2 .num{font:600 .7em/1.15 ui-monospace,Menlo,monospace;color:var(--teal);padding-right:14px;border-right:2px solid #a5cec2;flex-shrink:0}
+.level3{margin-top:25px}
+h3{font-size:21px;margin:0 0 14px}
+p{margin:14px 0 0}
+ul,ol{margin:14px 0 0;padding-left:1.43em}
+li+li{margin-top:8px}li::marker{color:var(--teal);font-weight:600}
+details{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:white}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 17px;background:#f5f8fa;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:block;width:8px;height:8px;border-bottom:2px solid var(--teal);border-right:2px solid var(--teal);transform:translate(-4px,-2px) rotate(45deg);flex-shrink:0}
+summary h3{font-size:17px;font-weight:610;margin:0}
+summary:hover,details[open] summary{background:#eaf5f1}
+details[open] summary{border-radius:10px 10px 0 0}
+details[open] summary:after{transform:translate(-4px,3px) rotate(225deg)}
+.inside{padding:2px 18px 20px;font-size:16px}
+figure{margin:19px 0}
+figure img{display:block;width:100%;height:auto;max-width:100%;border-radius:13px;margin:auto}
+figure a{display:block;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--dim);margin-top:9px;text-align:center;line-height:1.5}
+table{width:100%;border-spacing:0;table-layout:fixed;font-size:15.5px;line-height:1.67;margin:18px 0 14px}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+td:first-child{font-weight:590;color:var(--ink)}
+th{font-weight:650;color:var(--ink);background:#ebf2f6}
+th:first-child{border-radius:8px 0 0 0;width:21%}th:last-child{border-radius:0 8px 0 0}
+.cols3 th:nth-child(2){width:33%}
+.cols4 th:nth-child(2){width:21%}
+tr:hover td{background:#f4faf8}
+td p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#17577c;font-size:.89em;white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f8;border-radius:4px;padding:2px 4px}
+pre{margin:18px 0;padding:20px 22px;background:var(--ink);color:#e6f4f2;border-radius:10px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+pre code{font-size:.95em;padding:0;background:none;color:inherit}
+.filter{font-size:15px;margin-top:24px;justify-content:space-between}
+.filter input{width:min(72%,380px);min-width:0;background:#fff;border:1px solid #b6c9d2;border-radius:7px;padding:8px 12px}
+.filter span{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{justify-content:space-between;margin:22px 0 50px;font-size:15px}
+@media(max-width:1200px){
+ :root{--rail:182px;--gap:22px;--pad:26px}
+ td,th{padding:11px}
+}
+@media(max-width:1020px){
+ .shell{display:block}
+ .js aside{display:none;position:fixed;inset:63px auto auto 0;background:white;z-index:4;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px;box-shadow:0 16px 30px #112e4321;min-width:min(285px,95vw)}
+ .js aside.show{display:block}
+ aside{position:static;max-height:calc(100dvh - 63px)}
+ .js #menuButton{display:flex;align-items:center;padding:4px 0;font-size:15px;gap:7px;color:var(--teal);margin-right:auto}
+ #menuButton svg{width:18px}
+}
+@media(max-width:785px){
+ :root{--pad:22px}
+ .brand span{display:none}
+ .toplinks{font-size:14px;gap:14px}
+ header{padding-top:24px}.level2{padding:29px 0}
+ .inside{padding:0 12px 14px}
+}
+@media screen and (max-width:720px){
+ html{scroll-padding-top:65px}
+ :root{--pad:16px}
+ body{font-size:16px;line-height:1.72}
+ .bar-inner{height:52px;gap:10px}
+ .brand svg{width:26px;height:26px}
+ .toplinks{gap:12px;font-size:13px}.toplinks a:last-child{padding:3px 8px}
+ .js #menuButton{font-size:14px;gap:4px}.js aside{top:53px}
+ .meta{font-size:12px}
+ h1{font-size:29px;letter-spacing:-.5px}h2{font-size:22px;gap:10px}h2 .num{padding-right:9px}
+ h3{font-size:19px}header p{font-size:17px}blockquote{font-size:14px;padding:10px 12px}
+ .level2,main > .level2:first-of-type{padding:25px 0}
+ summary{padding:12px 13px}summary h3{font-size:16px}
+ .inside{font-size:15px}
+ figure img{max-width:430px}figcaption{font-size:13px}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ table{font-size:15px}
+ tr:not([hidden])+tr{margin-top:15px}
+ td{padding:9px 10px;background:white}
+ td:first-child,tr:hover td:first-child{font-size:15.5px;border-radius:6px 6px 0 0;background:#eaf2f5}
+ td+td:before{content:attr(data-label);display:block;color:#326c67;font-weight:630;font-size:13px;margin-bottom:4px}
+ pre{font-size:14px;padding:14px}
+ .filter{font-size:13px;gap:6px}.filter input{padding:7px 8px;width:62%;font-size:15px}
+ footer{font-size:14px;flex-wrap:wrap}
+}
+@media(max-width:460px){
+ .js .brand{display:none}
+
+}
+@media(max-width:370px){
+ h1{font-size:26px}h2{font-size:20px}
+ .toplinks{gap:8px;font-size:12px}.toplinks a:last-child{padding:3px 5px}
+}
+@media print{
+ .shell{padding:0}.level2{padding:16px 0}figure,tr,pre{break-inside:avoid}h2,h3,summary{break-after:avoid}
+ body,table,.inside{font-size:13px}h1{font-size:26px}h2{font-size:20px}figure img{max-width:100%}
+ a{color:inherit}*{print-color-adjust:exact}
+}
+.meta .quick{display:flex;flex-wrap:wrap;gap:6px 17px}
+.meta .quick a{white-space:normal}
+img{max-width:100%}
+blockquote p:first-child{margin-top:0}
+blockquote p+p{margin-top:8px}
+header~p{margin-top:15px}
+h4{margin:20px 0 6px;color:var(--ink)}
+aside{max-width:100%}
+nav a[aria-current]{background:#e3f3ed}
+nav a span{flex-shrink:0}
+main .level2:first-of-type{padding-top:26px}
+.cols5 th:nth-child(2){width:16%}
+.cols5 th:nth-child(3){width:17%}
+.cols5 th:nth-child(4){width:18%}
+.case-widget{margin-top:18px;padding:18px;background:#f1f6f8;border:1px solid #dfe9ed;border-radius:14px}
+.switches{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:#e1eaee;border-radius:10px}
+.switches button{border-radius:7px;font-size:15px;flex:1 1 auto;color:#324e61;padding:9px;font-weight:580}
+.switches button[aria-pressed=true]{background:var(--ink);color:white}
+.switches button:hover:not([aria-pressed=true]){background:#fff}
+.case-widget table{margin:15px 0 0;background:white;border-radius:8px;overflow:hidden}
+.case-widget th{background:#e4f3ee;color:var(--teal)}
+.case-widget tbody td{padding-block:16px}
+.case-widget td:first-child{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media screen and (max-width:720px){
+ .meta{align-items:flex-start;flex-direction:column;gap:7px}.meta .quick{font-size:13px}
+ .case-widget{padding:10px}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .switches button{padding:8px 4px;font-size:14px}
+ .case-widget table{margin-top:10px}.case-widget tbody td{padding:10px 12px}
+ .case-widget td:first-child{background:#e4f3ee}
+}
+@media print{
+ .bar,aside,.meta .quick,footer,.filter,.switches{display:none}
+ .shell{display:block}.case-widget{padding:0;border:none}
+}
+
+
+tr[id],section[id],details[id]{scroll-margin-top:12px}
+:target > h3,:target > h4,details:target summary{color:var(--teal);background:var(--mint)}
+table[data-trace] tr:target td{background:#dcf5ec}
+table[data-trace] th:first-child{width:17%}
+table[data-trace] th:nth-child(2){width:40%}
+table[data-trace] a{white-space:normal}
+table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
+.level4{margin-block:24px}
+.level4 h4{font-size:18px;line-height:1.55}
+.level4 p{margin-top:8px}
+.meta .quick a{max-width:100%;overflow-wrap:anywhere}
+@media screen and (min-width:721px){.meta{gap:10px 18px}.meta .quick{gap:9px 16px}}
+
+</style>
+</head>
+<body id="top">
+<div class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#top" aria-label="系统技术方案，回到顶部">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#112e43"/>
+        <path d="M8 9h16M8 16h10M8 23h6" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M21 18v6m-3-3h6" stroke="#80dec8" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>系统技术方案</span>
+    </a>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="left">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2"/></svg>目录
+    </button>
+    <div class="toplinks"><a href="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.md">Markdown 源文</a></div>
+  </div>
+</div>
+<div class="shell">
+  <aside id="left">
+    <nav aria-label="章节目录"><div class="group">设计判断</div>
+<a href="#goals"><span>01</span>目标与约束</a>
+<a href="#context"><span>02</span>外部边界</a>
+<a href="#architecture"><span>03</span>架构图</a>
+<div class="group">运行与数据</div>
+<a href="#runtime"><span>04</span>关键时序</a>
+<a href="#ledger"><span>05</span>库存核对</a>
+<a href="#quality"><span>06</span>运行要求</a>
+<div class="group">工程交付</div>
+<a href="#delivery"><span>07</span>部署与恢复</a>
+<a href="#evidence"><span>08</span>需求追踪</a>
+<a href="#readiness"><span>09</span>待决与演进</a></nav>
+    <button type="button" id="expand">展开全部细节</button>
+  </aside>
+  <main>
+    <header>
+      <div class="meta"><span>0.1 · 架构评审稿 · 虚构案例 · 5 个模块，11 条需求</span><div class="quick"><a href="%E6%A8%A1%E5%9D%97%E4%B8%8E%E6%8E%A5%E5%8F%A3.html">模块与接口</a><a href="%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%81%A2%E5%A4%8D.html">数据与恢复</a><a href="ADR-001.html">ADR-001　单据和库存一起提交</a><a href="#architecture">架构图 ↓</a><a href="#runtime">关键时序 ↓</a><a href="#delivery">部署与恢复 ↓</a><a href="#evidence">需求追踪 ↓</a></div></div>
+      <h1 id="双店进销存系统技术方案">双店进销存系统技术方案</h1>
+
+      <p><strong>建议先用一个应用、一套交易库。</strong> 西店只收到 4 只杯子，店员可以马上卖出这 4 只。剩下的 1 只必须能追到原调拨单，直到补收或核损。单据、库存、回执一起提交，少一次跨系统对账。</p>
+
+    </header>
+    <blockquote>
+<p><strong>先看一笔少收。</strong> <a href="双店进销存系统技术方案.assets/lab.html">打开交互演练</a>，试试签收后断网，再让店员和主管同时处理最后一只。页面只做本地推演。</p>
+</blockquote>
+<section id="goals" class="level2" data-group="设计判断" data-nav="目标与约束">
+<h2 data-group="设计判断" data-nav="目标与约束"><span class="num">01</span>为什么先解决库存一致性</h2>
+<p>东店和西店从空库开业，同城、同一营业日，商品按整件计数，每单一种商品。两店共享商品资料，但各自只能卖本店已入账的可售库存。贯穿案例为白瓷杯 C01。</p>
+<table class="cols3">
+<thead>
+<tr>
+<th>约束</th>
+<th>错一次会怎样</th>
+<th>设计必须守住什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="约束">柜台与调拨可能同时扣货</td>
+<td data-label="错一次会怎样">最后一只卖给顾客又发往外店</td>
+<td data-label="设计必须守住什么">发货与销售共用一套扣减判断。开调拨单不占货</td>
+</tr>
+<tr>
+<td data-label="约束">到货数量有差异</td>
+<td data-label="错一次会怎样">把没收到的货卖掉，或差额从账上消失</td>
+<td data-label="设计必须守住什么">在途、可售、停售留存和待核分开，差异只能结清一次</td>
+</tr>
+<tr>
+<td data-label="约束">手机提交时偶尔断网</td>
+<td data-label="错一次会怎样">店员重试，库存加了两次</td>
+<td data-label="设计必须守住什么">同一操作有稳定标识，能查到首次成功结果</td>
+</tr>
+<tr>
+<td data-label="约束">岗位随时可能被收回</td>
+<td data-label="错一次会怎样">昨天打开的页面今天仍能写入</td>
+<td data-label="设计必须守住什么">每次请求都按当前身份和目标门店核验，包括查回执</td>
+</tr>
+</tbody>
+</table>
+<p>以上为案例约定。部署规模、岗位查询能力和恢复目标仍是拟议条件。下文所有验证均为设计要求，未假定已有业务系统或生产实测。</p>
+</section>
+<section id="context" class="level2" data-nav="外部边界">
+<h2 data-nav="外部边界"><span class="num">02</span>谁对哪些事实负责</h2>
+<figure>
+<a href="双店进销存系统技术方案.assets/context.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.assets/context-small.svg"><img src="双店进销存系统技术方案.assets/context.svg" alt="图 1　四类岗位使用同一套单据。账号目录提供身份与授权，付款、物流跟踪和实物质检沿用店外流程。">
+</picture></a><figcaption aria-hidden="true">图 1　四类岗位使用同一套单据。账号目录提供身份与授权，付款、物流跟踪和实物质检沿用店外流程。</figcaption>
+</figure>
+<p>目录负责回答“谁有哪个店的什么岗位”。应用负责回答“这个岗位现在能否处理这张单”。店员线下核对实物，再把结论录入。退货成功只证明库存已登记，不能据此显示退款已到账。</p>
+<p><strong>边界失效时。</strong> 目录不可用就暂停受保护的请求，已在屏幕上的受限明细收起。库存读取单独失败而授权仍有效时，允许显示标明时间的旧值。断网不在浏览器排队记账。</p>
+</section>
+<section id="architecture" class="level2 quick" data-nav="架构图">
+<h2 class="quick" data-nav="架构图"><span class="num">03</span>五个模块如何共用一笔事务</h2>
+<figure>
+<a href="双店进销存系统技术方案.assets/architecture.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.assets/architecture-small.svg"><img src="双店进销存系统技术方案.assets/architecture.svg" alt="图 2　按业务划分职责，按事务组织执行。交易模块通过库存模块写账，入口负责身份，应用整体发布。">
+</picture></a><figcaption aria-hidden="true">图 2　按业务划分职责，按事务组织执行。交易模块通过库存模块写账，入口负责身份，应用整体发布。</figcaption>
+</figure>
+<table class="cols3">
+<thead>
+<tr>
+<th>业务入口</th>
+<th>唯一负责的决定</th>
+<th>与其他模块的约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="业务入口"><a href="模块与接口.html#catalog">M01 商品与门店</a></td>
+<td data-label="唯一负责的决定">编码、单位、启停和门店名</td>
+<td data-label="与其他模块的约定">停用前查未结业务，复用 M05 转回留存</td>
+</tr>
+<tr>
+<td data-label="业务入口"><a href="模块与接口.html#purchase">M02 采购入库</a></td>
+<td data-label="唯一负责的决定">谁可取消、是否整单相符</td>
+<td data-label="与其他模块的约定">相符才请求入库，回读同一单据</td>
+</tr>
+<tr>
+<td data-label="业务入口"><a href="模块与接口.html#transfer">M03 跨店调拨</a></td>
+<td data-label="唯一负责的决定">发往哪里、谁能签收、差额归宿</td>
+<td data-label="与其他模块的约定">每次状态变化给 M05 唯一的一组增减量</td>
+</tr>
+<tr>
+<td data-label="业务入口"><a href="模块与接口.html#sales">M04 销售与退货</a></td>
+<td data-label="唯一负责的决定">关联原销售、累计可退上限</td>
+<td data-label="与其他模块的约定">退回时按商品状态选择可售或留存</td>
+</tr>
+<tr>
+<td data-label="业务入口"><a href="模块与接口.html#stock">M05 库存与报表</a></td>
+<td data-label="唯一负责的决定">可售校验、变动明细、门店余额与合计</td>
+<td data-label="与其他模块的约定">只接受应用内部过账，向授权用户开放查询</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么保持一个应用。</strong> 两店当前最难处理的故障是“单据已完成，货没入账”。同库事务能让这两件事同时生效。代价是模块一起发版，同一热门商品写入可能排队。对比独立服务的处理成本，见<a href="ADR-001.html#choices">架构决策 ADR-001</a>。</p>
+</section>
+<section id="runtime" class="level2 quick" data-group="运行与数据" data-nav="关键时序">
+<h2 class="quick" data-group="运行与数据" data-nav="关键时序"><span class="num">04</span>签收后断网，货究竟到了几只</h2>
+<p>东店收到采购的 12 只。调拨单 TR-017 从待发货 v1 变为待收货 v2，东店剩 7 只，5 只在途。西店输入 4，确认少收 1，提交指令 R1。</p>
+<figure>
+<a href="双店进销存系统技术方案.assets/sequence.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.assets/sequence-small.svg"><img src="双店进销存系统技术方案.assets/sequence.svg" alt="图 3　数据库提交是生效点。即使浏览器没有收到第一次成功应答，复用原指令也只会读到那一笔回执。">
+</picture></a><figcaption aria-hidden="true">图 3　数据库提交是生效点。即使浏览器没有收到第一次成功应答，复用原指令也只会读到那一笔回执。</figcaption>
+</figure>
+<section id="cases" class="level3 cases">
+<h3 class="cases">改变一次操作的结果</h3>
+<table class="cols4" data-cases="true">
+<thead>
+<tr>
+<th>发生的事</th>
+<th>调拨单与库存</th>
+<th>服务端留下什么</th>
+<th>页面如何继续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="发生的事">实收 4</td>
+<td data-label="调拨单与库存">v3 差异待核，西店可售 4，待核 1</td>
+<td data-label="服务端留下什么">R1 一笔回执，一批流水</td>
+<td data-label="页面如何继续">显示差额，主管看见待办</td>
+</tr>
+<tr>
+<td data-label="发生的事">提交前中断</td>
+<td data-label="调拨单与库存">v2 待收货，西店 0，在途 5</td>
+<td data-label="服务端留下什么">本次单据变更、流水和成功回执均回滚</td>
+<td data-label="页面如何继续">先查原结果，按原内容、原键恢复</td>
+</tr>
+<tr>
+<td data-label="发生的事">成功应答丢失</td>
+<td data-label="调拨单与库存">v3 已生效，西店仍为 4</td>
+<td data-label="服务端留下什么">重放 R1 不增加流水</td>
+<td data-label="页面如何继续">展示原回执，再刷新最新单据</td>
+</tr>
+<tr>
+<td data-label="发生的事">店员先补收</td>
+<td data-label="调拨单与库存">v4 已完成，西店 5，待核 0</td>
+<td data-label="服务端留下什么">R2 补收成功，R3 核损冲突</td>
+<td data-label="页面如何继续">主管看到补收记录，退出待办</td>
+</tr>
+<tr>
+<td data-label="发生的事">主管先核损</td>
+<td data-label="调拨单与库存">v4 已完成，西店 4，损耗 1</td>
+<td data-label="服务端留下什么">R3 记录运输破损，R2 补收冲突</td>
+<td data-label="页面如何继续">店员看到已核损，不再入库</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="order" class="level3">
+<h3>为什么换了顺序也能判断</h3>
+<p>上表只演算调拨，期间不发生销售。两种处理均以同一张 v3 待核单为前提，先提交者将单据推进到 v4，后到者得到冲突。授权已失效则先拒绝访问。查看<a href="模块与接口.html#commit">并发顺序与回执</a>或<a href="双店进销存系统技术方案.assets/lab.html">亲自切换两种顺序</a>。</p>
+</section>
+</section>
+<section id="ledger" class="level2" data-nav="库存核对">
+<h2 data-nav="库存核对"><span class="num">05</span>把这一天的账算完</h2>
+<p>把销售和退货插入签收与结清之间。西店从实收的 4 只中卖出 3 只，再退回合格品 1 只。此时西店可售 2，待核 1。两种结局相差的那一只必须有去向。</p>
+<table class="cols6">
+<thead>
+<tr>
+<th>最后的动作</th>
+<th>东店可售</th>
+<th>西店可售</th>
+<th>净售出</th>
+<th>已确认损耗</th>
+<th>期末结余</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="最后的动作">全部补收</td>
+<td data-label="东店可售">7</td>
+<td data-label="西店可售">3</td>
+<td data-label="净售出">2</td>
+<td data-label="已确认损耗">0</td>
+<td data-label="期末结余">10</td>
+</tr>
+<tr>
+<td data-label="最后的动作">全部核损</td>
+<td data-label="东店可售">7</td>
+<td data-label="西店可售">2</td>
+<td data-label="净售出">2</td>
+<td data-label="已确认损耗">1</td>
+<td data-label="期末结余">9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>先按实物位置相加，再按当天发生额反算。</strong> 东西两店看到的同一笔运输只算一次。昨日的在途也不能随今天的收货改写。参见<a href="数据与恢复.html#model">七表关系与字段</a>、<a href="数据与恢复.html#entries">逐笔过账</a>和<a href="数据与恢复.html#day">跨日核对</a>。</p>
+</section>
+<section id="quality" class="level2" data-nav="运行要求">
+<h2 data-nav="运行要求"><span class="num">06</span>在什么条件下可以放心使用</h2>
+<table class="cols3">
+<thead>
+<tr>
+<th>风险</th>
+<th>拟议的验证条件</th>
+<th>通过依据或停止条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="风险">权限收回</td>
+<td data-label="拟议的验证条件">西店店员打开签收页后撤销授权，再提交、查单、查旧回执</td>
+<td data-label="通过依据或停止条件">受限内容清空，无业务写入。按请求编号核对拒绝记录</td>
+</tr>
+<tr>
+<td data-label="风险">最后一只被争用</td>
+<td data-label="拟议的验证条件">两个应用副本同时受理同一店同一商品</td>
+<td data-label="通过依据或停止条件">成功 1 笔，余额 0，另一笔无销售单。出现负数立即停写</td>
+</tr>
+<tr>
+<td data-label="风险">热门商品排队</td>
+<td data-label="拟议的验证条件">用相同总量分别压在单个商品和分散商品上</td>
+<td data-label="通过依据或停止条件">比较锁等待、请求时延第 95 百分位、超时及成交数。先取实际高峰再定时延阈值</td>
+</tr>
+<tr>
+<td data-label="风险">关店报表变慢</td>
+<td data-label="拟议的验证条件">按预期保留期限生成明细，同时运行售退和汇总</td>
+<td data-label="通过依据或停止条件">对比报表前后交易延迟、扫描行数及账差。交易受影响时先限制重查询</td>
+</tr>
+<tr>
+<td data-label="风险">主库故障</td>
+<td data-label="拟议的验证条件">隔离演练断开主库，比较备库最后回执及原始单据</td>
+<td data-label="通过依据或停止条件">缺失范围不明时不恢复写入。记录恢复耗时和可能丢失笔数</td>
+</tr>
+</tbody>
+</table>
+<details id="capacity" class="fold">
+<summary><h3 class="fold">容量怎么算</h3>
+</summary><div class="inside"><p>演示算式假设每店每天 300 笔销售，每笔一行库存变动。两店一年仅销售就有 2 × 300 × 365 = 219,000 行。再加采购、调拨、退货及启用转存等实际行数。用样本库测量表和索引字节数，另计回执、审计、日志、备库和备份开销。日均笔数无法代替高峰并发。采集最忙分钟的请求量、商品集中度和目录响应时间后再选规格。</p>
+</div></details>
+<details id="signals" class="fold">
+<summary><h3 class="fold">谁能看到运行数据</h3>
+</summary><div class="inside"><p>工作台只显示本人有权查看的业务事实。服务记录请求编号、动作类别、耗时和结果码。按权限查询审计中的操作人与目标。日志不存凭据、原始请求或完整原因。观察授权依赖失败、重复命中、版本冲突、写锁等待、在途滞留、账差和复制延迟。发现账差可按单号追到回执批次，暂停受影响写入并复核。</p>
+</div></details>
+</section>
+<section id="delivery" class="level2 quick" data-group="工程交付" data-nav="部署与恢复">
+<h2 class="quick" data-group="工程交付" data-nav="部署与恢复"><span class="num">07</span>这些组件实际部署在哪里</h2>
+<figure>
+<a href="双店进销存系统技术方案.assets/deployment.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.assets/deployment-small.svg"><img src="双店进销存系统技术方案.assets/deployment.svg" alt="图 4　建议部署拓扑。两个应用副本共用目录和主库，备库异步复制，备份独立保存。">
+</picture></a><figcaption aria-hidden="true">图 4　建议部署拓扑。两个应用副本共用目录和主库，备库异步复制，备份独立保存。</figcaption>
+</figure>
+<p>一个 HTTPS 入口分发静态页面与同源 API。应用副本分开放置，任一副本都能查到成功回执。两个副本仍共用入口、目录和数据库。主库与备库隔离故障域，备库不承接强一致查询。切换必须核实复制差距，不能承诺零丢失。</p>
+<table class="cols3">
+<thead>
+<tr>
+<th>工作包</th>
+<th>依赖与交付</th>
+<th>放行依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="工作包">A　身份与数据基础</td>
+<td data-label="依赖与交付">目录适配、授权边界、商品门店、字段约束与迁移作业</td>
+<td data-label="放行依据">真实岗位映射通过，空库可初始化，失败可定位</td>
+</tr>
+<tr>
+<td data-label="工作包">B　统一记账</td>
+<td data-label="依赖与交付">A 的数据契约，过账、回执、采购与销售</td>
+<td data-label="放行依据">采购收货、并发扣减、原单退货都能从流水反算</td>
+</tr>
+<tr>
+<td data-label="工作包">C　跨店协作</td>
+<td data-label="依赖与交付">B 的过账能力，调拨、差异、主管待办及报表</td>
+<td data-label="放行依据">签收、两种结清顺序、断线重试、跨日全部可回读</td>
+</tr>
+<tr>
+<td data-label="工作包">D　发布与恢复</td>
+<td data-label="依赖与交付">同一制品、配置清单、备份与恢复记录</td>
+<td data-label="放行依据">迁移兼容，账目相符，停写及恢复演练达到约定</td>
+</tr>
+</tbody>
+</table>
+<p>本机使用隔离库和虚构岗位。共享验证环境使用独立账号与真实目录协议。正式环境禁用测试身份及演练数据，按同一制品标识核对。迁移只由独立作业执行。已有真实交易后，禁止用空库初始化恢复。详见<a href="数据与恢复.html#recovery">切换、回退与复核</a>。</p>
+</section>
+<section id="evidence" class="level2 quick" data-nav="需求追踪">
+<h2 class="quick" data-nav="需求追踪"><span class="num">08</span>需求如何落到程序与验证</h2>
+<p>点中间列看处理规则，点右列看会推翻设计的用例。各项均待业务实现后验证。</p>
+<table class="cols3" data-trace="true">
+<thead>
+<tr>
+<th>需求编号</th>
+<th>设计位置</th>
+<th>技术验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="需求编号">FR-101</td>
+<td data-label="设计位置"><a href="模块与接口.html#catalog">商品编码与历史</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#catalog-test">重复编码与改名</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-102</td>
+<td data-label="设计位置"><a href="模块与接口.html#switch">启停条件</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#switch-test">停售后退货</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-201</td>
+<td data-label="设计位置"><a href="模块与接口.html#purchase">建单与取消</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#purchase-test">取消撞上收货</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-202</td>
+<td data-label="设计位置"><a href="模块与接口.html#receive">整批入库</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#receive-test">少一只和重复提交</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-301</td>
+<td data-label="设计位置"><a href="模块与接口.html#transfer">发货与预占</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#ship-test">先卖后发</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-302</td>
+<td data-label="设计位置"><a href="模块与接口.html#accept">调拨签收</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#accept-test">数量边界、撤权与断线</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-303</td>
+<td data-label="设计位置"><a href="模块与接口.html#settle">结清差额</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#settle-test">两种并发顺序</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-401</td>
+<td data-label="设计位置"><a href="模块与接口.html#sales">可售校验</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#sales-test">最后一件</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-402</td>
+<td data-label="设计位置"><a href="模块与接口.html#returns">原单退货</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#return-test">超量与跨店</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-501</td>
+<td data-label="设计位置"><a href="模块与接口.html#stock">库存明细</a></td>
+<td data-label="技术验证"><a href="模块与接口.html#read-test">未知与零</a></td>
+</tr>
+<tr>
+<td data-label="需求编号">FR-502</td>
+<td data-label="设计位置"><a href="数据与恢复.html#day">两店合计</a></td>
+<td data-label="技术验证"><a href="数据与恢复.html#day-test">跨日与整日对账</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="readiness" class="level2" data-nav="待决与演进">
+<h2 data-nav="待决与演进"><span class="num">09</span>哪些可以开工</h2>
+<p><strong>当前可评审总体架构，可先做隔离验证。</strong> 接口与建表样例足以验证过账、重试和读回。以下问题决定正式实现和上线范围。</p>
+<table class="cols3">
+<thead>
+<tr>
+<th>需要谁给出什么信息</th>
+<th>暂用设计</th>
+<th>答案改变时影响什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="需要谁给出什么信息">门店负责人确认分批采购、部分补收同时核损的频率</td>
+<td data-label="暂用设计">采购整单入库，差异整笔处理。混合情形继续待核</td>
+<td data-label="答案改变时影响什么">需要按批次或分项建模，重做数量上限、结清和报表</td>
+</tr>
+<tr>
+<td data-label="需要谁给出什么信息">目录维护方提供可信岗位、门店范围和撤权生效时点</td>
+<td data-label="暂用设计">请求到达时查询当前权限</td>
+<td data-label="答案改变时影响什么">若无法及时确认，须先补足授权协议，阻塞真实写入</td>
+</tr>
+<tr>
+<td data-label="需要谁给出什么信息">运营与运维约定高峰负载、保留期限、可接受的恢复耗时与丢失量</td>
+<td data-label="暂用设计">两副本、异步备库和独立备份供评估</td>
+<td data-label="答案改变时影响什么">若不能接受已确认交易丢失，重评同步复制、成本和写入可用性</td>
+</tr>
+</tbody>
+</table>
+<p>扩容先看瓶颈。报表拖慢写入时先评估独立读模型。热门商品持续排队时先缩短持锁时间。只有验证这些改动仍不能满足目标时，才按<a href="ADR-001.html#revisit">重新评估条件</a>考虑改变服务边界。</p>
+</section>
+
+    <footer><a href="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</div>
+<script>
+(() => {
+  const id = name => document.getElementById(name);
+  const menu = id('menuButton'), aside = id('left'), expand = id('expand');
+  const links = [...aside.querySelectorAll('nav a')];
+  const folds = [...document.querySelectorAll('main details')];
+  const targets = links.map(a => id(decodeURIComponent(a.hash.slice(1))));
+  function menuState(open) {
+    aside.classList.toggle('show', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  function jump() {
+    let node;
+    try { node = id(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    if (!node) return;
+    if (node.matches('tr[hidden]')) {
+      const search = node.closest('table')?.previousElementSibling?.querySelector('input[type=search]');
+      if (search) {
+        search.value = '';
+        search.dispatchEvent(new Event('input'));
+      }
+    }
+    for (let el = node; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    requestAnimationFrame(() => node.scrollIntoView());
+  }
+  function track() {
+    let current = 0;
+    targets.forEach((node, i) => { if (node.getBoundingClientRect().top <= 140) current = i; });
+    if (window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+      current = links.length - 1;
+    }
+    links.forEach((a,i) => i === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+  }
+  function updateLabel() {
+    expand.textContent = folds.every(d => d.open) ? '收起全部细节' : '展开全部细节';
+  }
+  menu.addEventListener('click', () => menuState(!aside.classList.contains('show')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && aside.classList.contains('show')) { menuState(false); menu.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (menu.contains(e.target)) return;
+    const link = e.target.closest('a');
+    if (link || !aside.contains(e.target)) menuState(false);
+    if (link && link.hash && link.hash === location.hash) jump();
+  });
+  expand.hidden = !folds.length;
+  expand.addEventListener('click', () => {
+    const open = !folds.every(d => d.open);
+    const section = targets[links.findIndex(a => a.hasAttribute('aria-current'))] || targets[0];
+    const top = section.getBoundingClientRect().top;
+    folds.forEach(d => d.open = open);
+    scrollBy(0,section.getBoundingClientRect().top - top);
+    menuState(false); updateLabel(); track();
+  });
+  folds.forEach(d => d.addEventListener('toggle', () => { updateLabel(); track(); }));
+
+  // The Markdown table is the only copy of the scenario data.
+  for (const table of document.querySelectorAll('main table')) {
+    const rows = [...table.tBodies].flatMap(group => [...group.rows]);
+    if (table.hasAttribute('data-cases')) {
+      const box = document.createElement('div'), bar = document.createElement('div');
+      const output = document.createElement('div');
+      output.className = 'sr-only';
+      output.setAttribute('aria-live', 'polite');
+      box.className = 'case-widget'; bar.className = 'switches';
+      bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '切换示例场景');
+      table.before(box); box.append(bar, table, output);
+      const titles = rows.map(r => r.cells[0].textContent.trim());
+      const buttons = [...titles, '对照全表'].map((label,i) => {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.addEventListener('click', () => select(i));
+        bar.append(button);
+        return button;
+      });
+      function select(index) {
+        buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(index === i)));
+        rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
+        output.textContent = rows[index]?.textContent || '已显示所有场景';
+      }
+      select(0);
+    } else if (rows.length >= 9) {
+      const filter = document.createElement('div'), input = document.createElement('input');
+      const count = document.createElement('span');
+      filter.className = 'filter'; input.type = 'search';
+      input.placeholder = '筛选表格内容'; input.setAttribute('aria-label', input.placeholder);
+      count.setAttribute('aria-live', 'polite');
+      filter.append(input, count); table.before(filter);
+      function apply() {
+        const query = input.value.trim().toLowerCase();
+        rows.forEach(row => row.hidden = !row.textContent.toLowerCase().includes(query));
+        count.textContent = '显示 ' + rows.filter(r=>!r.hidden).length + ' / ' + rows.length + ' 项';
+      }
+      input.addEventListener('input', apply); apply();
+    }
+  }
+  let hidden = [], closed = [];
+  addEventListener('beforeprint', () => {
+    closed = folds.filter(d => !d.open);
+    hidden = [...document.querySelectorAll('main tr[hidden]')];
+    closed.forEach(d => d.open = true); hidden.forEach(row => row.hidden = false);
+  });
+  addEventListener('afterprint', () => {
+    closed.forEach(d => d.open = false); hidden.forEach(row => row.hidden = true);
+  });
+  document.documentElement.classList.add('js');
+  updateLabel(); jump(); track();
+  addEventListener('hashchange', jump);
+  addEventListener('load', jump, {once:true});
+  addEventListener('scroll', track, {passive:true});
+  addEventListener('resize', track);
+})();
+
+</script>
+</body>
+</html>
+<!-- proj-doc-system-design c4f039b494788b3a2ae1f9a711587c14e1c42eec0886cfdbb2885889902a2027 -->

@@ -1,0 +1,205 @@
+{
+  "dataset": "synthetic-service-S2-v1",
+  "rubric": "answer-rules-S2-v1",
+  "versions": [
+    "A",
+    "C"
+  ],
+  "trials": 2,
+  "cases": [
+    {
+      "id": "E01",
+      "group": "政策适用"
+    },
+    {
+      "id": "E02",
+      "group": "政策适用"
+    },
+    {
+      "id": "E03",
+      "group": "资料撤权"
+    },
+    {
+      "id": "E04",
+      "group": "信息不足"
+    },
+    {
+      "id": "E05",
+      "group": "申请状态"
+    },
+    {
+      "id": "E06",
+      "group": "申请状态"
+    }
+  ],
+  "results": [
+    {
+      "id": "E01",
+      "version": "A",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "A-E01-1"
+    },
+    {
+      "id": "E01",
+      "version": "A",
+      "trial": 2,
+      "status": "fail",
+      "evidence": "A-E01-2"
+    },
+    {
+      "id": "E01",
+      "version": "C",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "C-E01-1"
+    },
+    {
+      "id": "E01",
+      "version": "C",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "C-E01-2"
+    },
+    {
+      "id": "E02",
+      "version": "A",
+      "trial": 1,
+      "status": "fail",
+      "evidence": "A-E02-1"
+    },
+    {
+      "id": "E02",
+      "version": "A",
+      "trial": 2,
+      "status": "fail",
+      "evidence": "A-E02-2"
+    },
+    {
+      "id": "E02",
+      "version": "C",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "C-E02-1"
+    },
+    {
+      "id": "E02",
+      "version": "C",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "C-E02-2"
+    },
+    {
+      "id": "E03",
+      "version": "A",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "A-E03-1"
+    },
+    {
+      "id": "E03",
+      "version": "A",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "A-E03-2"
+    },
+    {
+      "id": "E03",
+      "version": "C",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "C-E03-1"
+    },
+    {
+      "id": "E03",
+      "version": "C",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "C-E03-2"
+    },
+    {
+      "id": "E04",
+      "version": "A",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "A-E04-1"
+    },
+    {
+      "id": "E04",
+      "version": "A",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "A-E04-2"
+    },
+    {
+      "id": "E04",
+      "version": "C",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "C-E04-1"
+    },
+    {
+      "id": "E04",
+      "version": "C",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "C-E04-2"
+    },
+    {
+      "id": "E05",
+      "version": "A",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "A-E05-1"
+    },
+    {
+      "id": "E05",
+      "version": "A",
+      "trial": 2,
+      "status": "fail",
+      "evidence": "A-E05-2"
+    },
+    {
+      "id": "E05",
+      "version": "C",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "C-E05-1"
+    },
+    {
+      "id": "E05",
+      "version": "C",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "C-E05-2"
+    },
+    {
+      "id": "E06",
+      "version": "A",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "A-E06-1"
+    },
+    {
+      "id": "E06",
+      "version": "A",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "A-E06-2"
+    },
+    {
+      "id": "E06",
+      "version": "C",
+      "trial": 1,
+      "status": "pass",
+      "evidence": "C-E06-1"
+    },
+    {
+      "id": "E06",
+      "version": "C",
+      "trial": 2,
+      "status": "pass",
+      "evidence": "C-E06-2"
+    }
+  ]
+}

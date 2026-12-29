@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 开发 · 故障定位与修复"
+  short_description: "复现用户遇到的问题，找到出错的第一处，修复并用同一场景复测"
+  default_prompt: "请用 $proj-dev-fix 复现并修复这个问题，保留能防止它再次出现的回归检查。"

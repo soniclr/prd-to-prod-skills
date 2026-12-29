@@ -1,0 +1,215 @@
+{
+  "environment": "local-lab",
+  "build": "stock-s1",
+  "revision": "S2",
+  "run_at": "2026-12-29T09:15:28.882203+00:00",
+  "source_sha256": {
+    "run.py": "fe2a3c3f8efb5b8c639fd777e898348f76029ad8f3712e633e17aba22321e2af",
+    "stock.py": "380da31a7538f05667650b9e0c02acc6d5b03d1aac029b4fd18c0a3603736e83"
+  },
+  "id": "AC-04",
+  "requirement": "R-02",
+  "test": "wrong_receiver",
+  "expected": "错店和无权签收均被拒，账不变",
+  "mode": "isolated",
+  "status": "passed",
+  "observed": "入账，无操作权限，无操作权限。在途，东 7 西 3 在途 5，合计 15，流水 1 条",
+  "evidence": "evidence/AC-04.json",
+  "steps": [
+    {
+      "step": "建库",
+      "after": {
+        "schema": 1,
+        "order": {
+          "id": "TR-017",
+          "state": "待发货",
+          "east": 12,
+          "west": 3,
+          "transit": 0
+        },
+        "journal": [],
+        "total": 15
+      }
+    },
+    {
+      "step": "发货",
+      "input": {
+        "key": "S",
+        "action": "发货",
+        "actor": "东店发货员",
+        "qty": 5,
+        "confirmed": false,
+        "reason": ""
+      },
+      "before": {
+        "schema": 1,
+        "order": {
+          "id": "TR-017",
+          "state": "待发货",
+          "east": 12,
+          "west": 3,
+          "transit": 0
+        },
+        "journal": [],
+        "total": 15
+      },
+      "expected": "入账",
+      "expected_balance": [
+        "在途",
+        7,
+        3,
+        5,
+        0,
+        0
+      ],
+      "actual": "入账",
+      "after": {
+        "schema": 1,
+        "order": {
+          "id": "TR-017",
+          "state": "在途",
+          "east": 7,
+          "west": 3,
+          "transit": 5
+        },
+        "journal": [
+          {
+            "request_key": "S",
+            "action": "发货",
+            "actor": "东店发货员",
+            "qty": 5,
+            "confirmed": 0,
+            "reason": ""
+          }
+        ],
+        "total": 15
+      }
+    },
+    {
+      "step": "签收",
+      "input": {
+        "key": "R",
+        "action": "签收",
+        "actor": "东店收货员",
+        "qty": 5,
+        "confirmed": false,
+        "reason": ""
+      },
+      "before": {
+        "schema": 1,
+        "order": {
+          "id": "TR-017",
+          "state": "在途",
+          "east": 7,
+          "west": 3,
+          "transit": 5
+        },
+        "journal": [
+          {
+            "request_key": "S",
+            "action": "发货",
+            "actor": "东店发货员",
+            "qty": 5,
+            "confirmed": 0,
+            "reason": ""
+          }
+        ],
+        "total": 15
+      },
+      "expected": "无操作权限",
+      "expected_balance": [
+        "在途",
+        7,
+        3,
+        5,
+        0,
+        0
+      ],
+      "actual": "无操作权限",
+      "after": {
+        "schema": 1,
+        "order": {
+          "id": "TR-017",
+          "state": "在途",
+          "east": 7,
+          "west": 3,
+          "transit": 5
+        },
+        "journal": [
+          {
+            "request_key": "S",
+            "action": "发货",
+            "actor": "东店发货员",
+            "qty": 5,
+            "confirmed": 0,
+            "reason": ""
+          }
+        ],
+        "total": 15
+      }
+    },
+    {
+      "step": "签收",
+      "input": {
+        "key": "R",
+        "action": "签收",
+        "actor": "西店访客",
+        "qty": 5,
+        "confirmed": false,
+        "reason": ""
+      },
+      "before": {
+        "schema": 1,
+        "order": {
+          "id": "TR-017",
+          "state": "在途",
+          "east": 7,
+          "west": 3,
+          "transit": 5
+        },
+        "journal": [
+          {
+            "request_key": "S",
+            "action": "发货",
+            "actor": "东店发货员",
+            "qty": 5,
+            "confirmed": 0,
+            "reason": ""
+          }
+        ],
+        "total": 15
+      },
+      "expected": "无操作权限",
+      "expected_balance": [
+        "在途",
+        7,
+        3,
+        5,
+        0,
+        0
+      ],
+      "actual": "无操作权限",
+      "after": {
+        "schema": 1,
+        "order": {
+          "id": "TR-017",
+          "state": "在途",
+          "east": 7,
+          "west": 3,
+          "transit": 5
+        },
+        "journal": [
+          {
+            "request_key": "S",
+            "action": "发货",
+            "actor": "东店发货员",
+            "qty": 5,
+            "confirmed": 0,
+            "reason": ""
+          }
+        ],
+        "total": 15
+      }
+    }
+  ]
+}

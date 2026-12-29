@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 测试 · 功能测试"
+  short_description: "从用户入口验证一项功能，检查正常操作、拒绝条件和最终可见结果"
+  default_prompt: "请用 $proj-test-feature 实测这项功能，从用户入口核对正常场景和关键反例，说明实际结果。"

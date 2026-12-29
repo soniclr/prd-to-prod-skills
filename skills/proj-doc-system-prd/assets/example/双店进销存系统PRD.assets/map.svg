@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">双店进销存功能全景</title>
+  <desc id="desc">资料员维护商品和门店资料，供采购入库、跨店调拨、销售与退货使用。三类业务都更新库存，可按门店核对数量并追溯单据。</desc>
+  <style>
+    text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:19px;fill:#284659}
+    .id{font-size:18px;font-weight:600;fill:#006958}
+    .name{font-size:23px;font-weight:600;fill:#112e43}
+    .head text{fill:white}
+    .head .id{fill:#a2e7d4}
+    .icon,.arrows{stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:2;stroke:#006958}
+  </style>
+  <rect x=".5" y=".5" width="999" height="399" rx="13" fill="#f5f8fa" stroke="#d9e3e8"/>
+  <g class="arrows">
+    <path d="M172 90v30m-6-6 6 6 6-6 M500 90v30m-6-6 6 6 6-6 M828 90v30m-6-6 6 6 6-6"/>
+    <path d="M172 270v30m-6-6 6 6 6-6 M500 270v30m-6-6 6 6 6-6 M828 270v30m-6-6 6 6 6-6"/>
+  </g>
+  <g class="head">
+    <rect x="18" y="18" width="964" height="72" rx="9" fill="#112e43"/>
+    <g class="icon" transform="translate(42,39)" style="stroke:#a2e7d4">
+      <path d="M2 11 5 3h20l3 8a4.33 4.33 0 0 1-8.66 0 4.34 4.34 0 0 1-8.68 0A4.33 4.33 0 0 1 2 11Z M5 16v11h20V16 M12 27v-8h6v8"/>
+    </g>
+    <text class="id" x="88" y="61">M01</text>
+    <text class="name" x="146" y="62">商品与门店</text>
+    <path d="M300 39v30" stroke="#617c8e"/>
+    <text x="340" y="61">资料员维护商品和门店资料</text>
+  </g>
+  <g>
+    <rect x="18" y="126" width="308" height="144" rx="9" fill="#fff" stroke="#c6d8dd"/>
+    <text class="id" x="42" y="168">M02</text>
+    <text class="name" x="100" y="169">采购入库</text>
+    <g class="icon" transform="translate(272,143)">
+      <path d="M15 2v14m-6-6 6 6 6-6 M7 10l-4 9v8h24v-8l-4-9 M3 19h7l2 3h6l2-3h7"/>
+    </g>
+    <text x="42" y="208">采购员开采购单</text>
+    <text x="42" y="240">店员收货入库</text>
+  </g>
+  <g>
+    <rect x="346" y="126" width="308" height="144" rx="9" fill="#fff" stroke="#c6d8dd"/>
+    <text class="id" x="370" y="168">M03</text>
+    <text class="name" x="428" y="169">跨店调拨</text>
+    <g class="icon" transform="translate(600,143)">
+      <path d="M3 9h24m-6-6 6 6-6 6 M27 21H3m6-6-6 6 6 6"/>
+    </g>
+    <text x="370" y="208">店员发货、签收</text>
+    <text x="370" y="240">运营主管核损</text>
+  </g>
+  <g>
+    <rect x="674" y="126" width="308" height="144" rx="9" fill="#fff" stroke="#c6d8dd"/>
+    <text class="id" x="698" y="168">M04</text>
+    <text class="name" x="756" y="169">销售与退货</text>
+    <g class="icon" transform="translate(928,143)">
+      <path d="M5 3h20v24l-5-3-5 3-5-3-5 3Z M10 10h10 M10 16h7"/>
+    </g>
+    <text x="698" y="208">店员开销售单</text>
+    <text x="698" y="240">按原销售单办理退货</text>
+  </g>
+  <g>
+    <rect x="18" y="306" width="964" height="76" rx="9" fill="#e2f4ee" stroke="#b1d7cb"/>
+    <g class="icon" transform="translate(42,329)">
+      <path d="M3 4v23h24 M10 21v-6 M17 21V4 M24 21V9"/>
+    </g>
+    <text class="id" x="88" y="351">M05</text>
+    <text class="name" x="146" y="352">库存与报表</text>
+    <path d="M300 329v30" stroke="#9ec9bd"/>
+    <text x="340" y="351">按门店核对可售库存、在途库存和待核差异，追溯关联单据</text>
+  </g>
+</svg>

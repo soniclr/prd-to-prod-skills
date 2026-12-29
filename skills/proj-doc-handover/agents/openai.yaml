@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 交付与移交"
+  short_description: "核对版本、交付材料与接收证据，明确未决风险、遗留责任和支持安排"
+  default_prompt: "请用 $proj-doc-handover 按当前版本和证据整理交付移交清单，标出缺件、接收状态和待办责任。"

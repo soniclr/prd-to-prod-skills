@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 开发 · 模块开发"
+  short_description: "按业务职责实现一组能力，接通上下游并验证规则与兼容性"
+  default_prompt: "请用 $proj-dev-module 实现这个业务模块，接入现有调用方，验证核心规则和上下游协作。"

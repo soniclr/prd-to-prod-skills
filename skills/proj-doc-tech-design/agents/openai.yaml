@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 专项技术方案"
+  short_description: "围绕实际系统设计组件、接口、数据与迁移，评审关键技术决策和验证方法"
+  default_prompt: "请用 $proj-doc-tech-design 根据现有需求和工程依据写一份图文技术方案，说明实现选择、异常恢复、技术验证和回退条件。"

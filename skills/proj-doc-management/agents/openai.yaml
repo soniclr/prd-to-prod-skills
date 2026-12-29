@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 项目管理"
+  short_description: "把目标和进展整理为里程碑、依赖、风险或周报，保留计划与实际的差异"
+  default_prompt: "请用 $proj-doc-management 基于现有计划和会议记录更新项目进度，突出变化、风险、依赖以及需要决定的事项。"

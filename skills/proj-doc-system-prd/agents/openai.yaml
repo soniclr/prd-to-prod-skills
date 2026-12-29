@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 文档 · 系统级 PRD"
+  short_description: "为完整产品梳理业务全景、模块边界、角色权限和跨模块验收标准"
+  default_prompt: "请用 $proj-doc-system-prd 根据所给材料编写整个系统的图文 PRD，明确模块边界、角色协作、状态流转与跨模块验收。"

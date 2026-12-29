@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="914" viewBox="0 0 320 914" role="img" aria-labelledby="title desc" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <title id="title">调拨单 TR-017 的收货与超时重试</title>
+  <desc id="desc">东店发出 5 只白瓷杯。西店店员用指令键 R1、版本 2 提交实收 4 只。统一入口向外部账号目录核验本人岗位和门店。应用在同一事务内锁定本人指令键，首次执行时锁定商品、调拨单和余额。M03 和 M05 更新单据和库存，写入流水、审计与成功回执后提交。应答丢失后，店员用原键和相同内容重试。入口重新鉴权，应用读出原回执，返回版本 3，无需再次过账。</desc>
+  <defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.5 5Z" fill="#006958"/></marker>
+  <marker id="return" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.5 5Z" fill="#39566a"/></marker>
+  </defs>
+  <rect width="320" height="914" rx="14" fill="#f2f7f8"/>
+  <g id="legend">
+  <text x="160" y="30" font-size="18" font-weight="650" fill="#112e43" text-anchor="middle">TR-017  ·  调拨收货与重试</text>
+  <text x="160" y="57" font-size="16" font-weight="500" fill="#39566a" text-anchor="middle">东店发出 5 只，西店实收 4 只</text>
+  <path d="M19 82H49" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="59" y="87" font-size="15" font-weight="550" fill="#006958" text-anchor="start">请求或写入</text>
+  <path d="M180 82H210" fill="none" stroke="#39566a" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#return)"/>
+  <text x="219" y="87" font-size="15" font-weight="550" fill="#39566a" text-anchor="start">返回结果</text>
+  </g>
+  <g id="participants">
+  <rect x="8.0" y="105" width="66" height="41" rx="8" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="41" y="131" font-size="15.5" font-weight="650" fill="#112e43" text-anchor="middle">浏览器</text>
+  <path d="M41 147V888" fill="none" stroke="#a0b9c3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <rect x="103.0" y="105" width="92" height="41" rx="8" fill="#112e43"/>
+  <text x="149" y="131" font-size="15.5" font-weight="650" fill="#fff" text-anchor="middle">模块化应用</text>
+  <path d="M149 147V888" fill="none" stroke="#a0b9c3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <rect x="216.0" y="105" width="96" height="41" rx="8" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="264" y="131" font-size="15.5" font-weight="650" fill="#112e43" text-anchor="middle">PostgreSQL</text>
+  <path d="M264 147V888" fill="none" stroke="#a0b9c3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  </g>
+  <g id="authorize">
+  <text x="95" y="171" font-size="15" font-weight="600" fill="#006958" text-anchor="middle">R1 · 版本 2</text>
+  <path d="M41 202H149" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="95.0" y="192" font-size="15" font-weight="550" fill="#006958" text-anchor="middle">实收 4 只</text>
+  <rect x="57" y="216" width="254" height="66" rx="9" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="184" y="242" font-size="15" font-weight="600" fill="#112e43" text-anchor="middle">统一入口向外部账号目录核验</text>
+  <text x="184" y="266" font-size="15" font-weight="500" fill="#39566a" text-anchor="middle">确认本人有西店收货权限</text>
+  </g>
+  <g id="transaction">
+  <rect x="57" y="295" width="254" height="254" rx="10" fill="#e2f4ee" stroke="#9ecfbf" stroke-width="1.4"/>
+  <text x="184" y="321" font-size="16" font-weight="650" fill="#006958" text-anchor="middle">M03 与 M05 共用一个事务</text>
+  <path d="M72 336H296" fill="none" stroke="#9ecfbf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="184" y="360" font-size="15" font-weight="550" fill="#112e43" text-anchor="middle">锁定本人指令键 R1，未查到回执</text>
+  <text x="184" y="386" font-size="15" font-weight="550" fill="#112e43" text-anchor="middle">锁定商品、调拨单和余额</text>
+  <text x="184" y="412" font-size="15" font-weight="550" fill="#112e43" text-anchor="middle">核对版本 2，更新为 PENDING v3</text>
+  <text x="184" y="438" font-size="15" font-weight="550" fill="#112e43" text-anchor="middle">在途归零，西店可售 +4，待核 1</text>
+  <text x="184" y="464" font-size="15" font-weight="550" fill="#112e43" text-anchor="middle">写入流水、审计与成功回执</text>
+  <path d="M149 474V548" fill="none" stroke="#a0b9c3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <path d="M264 474V548" fill="none" stroke="#a0b9c3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <path d="M149 502H264" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="206.5" y="492" font-size="15" font-weight="550" fill="#006958" text-anchor="middle">提交</text>
+  <path d="M264 536H149" fill="none" stroke="#39566a" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#return)"/>
+  <text x="206.5" y="526" font-size="15" font-weight="550" fill="#39566a" text-anchor="middle">提交成功</text>
+  </g>
+  <g id="timeout">
+  <path d="M149 587H70" fill="none" stroke="#97500b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M56 581l12 12M56 593l12 -12" fill="none" stroke="#97500b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="102" y="576" font-size="15" font-weight="650" fill="#97500b" text-anchor="middle">应答丢失</text>
+  <text x="162" y="589" font-size="15" font-weight="550" fill="#97500b" text-anchor="start">店员看到超时</text>
+  <path d="M9 605H311" fill="none" stroke="#cbdbdf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="retry">
+  <text x="95" y="631" font-size="15" font-weight="600" fill="#006958" text-anchor="middle">原键 R1</text>
+  <path d="M41 664H149" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="95.0" y="654" font-size="15" font-weight="550" fill="#006958" text-anchor="middle">原内容重试</text>
+  <rect x="57" y="678" width="254" height="66" rx="9" fill="#fff" stroke="#cbdbdf" stroke-width="1.4"/>
+  <text x="184" y="704" font-size="15" font-weight="600" fill="#112e43" text-anchor="middle">统一入口再次查询外部账号目录</text>
+  <text x="184" y="728" font-size="15" font-weight="500" fill="#39566a" text-anchor="middle">确认本人仍有西店收货权限</text>
+  <path d="M149 784H264" fill="none" stroke="#006958" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="206.5" y="774" font-size="15" font-weight="550" fill="#006958" text-anchor="middle">锁定键查回执</text>
+  <path d="M264 824H149" fill="none" stroke="#39566a" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#return)"/>
+  <text x="206.5" y="814" font-size="15" font-weight="550" fill="#39566a" text-anchor="middle">返回原回执</text>
+  <text x="95" y="854" font-size="15" font-weight="600" fill="#39566a" text-anchor="middle">版本 3 · 成功</text>
+  <path d="M149 886H41" fill="none" stroke="#39566a" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#return)"/>
+  <text x="95.0" y="876" font-size="15" font-weight="550" fill="#39566a" text-anchor="middle">不重复过账</text>
+  </g>
+</svg>

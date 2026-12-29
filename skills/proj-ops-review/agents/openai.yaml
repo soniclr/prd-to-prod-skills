@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 持续运营 · 运营回顾"
+  short_description: "分析真实使用、用户反馈、服务质量及成本容量，决定优先改什么和何时复查"
+  default_prompt: "请用 $proj-ops-review 回顾本期使用和反馈，结合服务质量与单位成本，指出最值得改的一件事和复查方法。"

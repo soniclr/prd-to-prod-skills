@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目 · 持续运营 · 线上事故响应"
+  short_description: "快速判断线上影响与处置顺序，记录动作、验证服务恢复并草拟状态更新"
+  default_prompt: "请用 $proj-ops-incident 根据现有告警和日志判断哪些用户受影响，列出最先做的止损检查并起草通报。"
