@@ -510,7 +510,7 @@ table[data-trace] th:nth-child(4){width:19%}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -546,4 +546,4 @@ table[data-trace] th:nth-child(4){width:19%}
 </script>
 </body>
 </html>
-<!-- proj-doc-feature-prd 729750358a52a05f0bfae3f104b5209f3d3419ae444a487bb20c48f1b3fbe0db -->
+<!-- proj-doc-feature-prd 7ba0d615ccb6219898341c18f4b9ee8ef6fa41bf46cf946747adb362026447de -->

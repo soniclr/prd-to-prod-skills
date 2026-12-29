@@ -216,7 +216,7 @@ main .level2:first-of-type{padding-top:26px}
       <div class="meta"><span>V0.1 · 计划待评审 · 虚构示例</span><div class="quick"><a href="#checks">测试用例 ↓</a><a href="#cases">场景对照 ↓</a></div></div>
       <h1 id="会议室预约冲突测试方案">会议室预约冲突测试方案</h1>
 
-      <p><strong>两个人预约同一间会议室的同一时段，只能一人成功。</strong> 测试要核对两人的反馈与房间日历的最终归属。</p>
+      <p><strong>小林和小雨同时点了预约，上午 10 点的青松会议室到底归谁？</strong> 两人只能有一人成功。刷新双方页面后，还要核对房间日历，确认它只留下一条预约，且归属成功者。</p>
 
     </header>
     <blockquote>
@@ -224,7 +224,7 @@ main .level2:first-of-type{padding-top:26px}
 </blockquote>
 <section id="scope" class="level2" data-group="验证设计" data-nav="风险与范围">
 <h2 data-group="验证设计" data-nav="风险与范围"><span class="num">01</span>先排除重复预约</h2>
-<p>同事小林和小雨同时看到青松会议室空闲。两人都收到成功提示，或日历留下两条记录，都会让他们以为房间归自己。<strong>优先核对并发结果，其次看连续时段能否正常使用。</strong></p>
+<p>两人提交前都看到了「空闲」。如果两边都提示成功，或日历留下两条记录，他们很可能会带着各自的同事准时到场。<strong>优先核对并发结果，其次看连续时段能否正常使用。</strong></p>
 <figure>
 <a href="示例.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E7%A4%BA%E4%BE%8B.assets/flow-small.svg"><img src="示例.assets/flow.svg" alt="图 1　先核对受控响应下的页面反馈，集成环境再核对并发和最终归属。">
 </picture></a><figcaption aria-hidden="true">图 1　先核对受控响应下的页面反馈，集成环境再核对并发和最终归属。</figcaption>
@@ -263,7 +263,7 @@ main .level2:first-of-type{padding-top:26px}
 <h2 class="quick" data-nav="测试用例"><span class="num">03</span>核心用例</h2>
 <section id="cases" class="level3 cases quick" data-nav="场景对照">
 <h3 class="cases quick" data-nav="场景对照">改变第二笔预约的开始时间</h3>
-<p>假设小林已订 10:00 至 11:00，小雨均预约至 11:45。</p>
+<p>假设小林已订 10:00 至 11:00。下面三次，小雨都打算用到 11:45，只改开始时间。前两种情形用来验证 R1 和 R2。第三种多留出 15 分钟，是建议补测的回归场景，预期待确认。</p>
 <table class="cols4" data-cases="true">
 <thead>
 <tr>
@@ -289,15 +289,15 @@ main .level2:first-of-type{padding-top:26px}
 <tr>
 <td data-label="场景">间隔一格</td>
 <td data-label="小雨开始时间">11:15</td>
-<td data-label="小雨看到的结果">预约成功</td>
-<td data-label="房间日历">两笔预约间空 15 分钟</td>
+<td data-label="小雨看到的结果">预计预约成功，待业务确认</td>
+<td data-label="房间日历">预计两笔预约间空 15 分钟</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="order" class="level3">
 <h3>执行顺序</h3>
-<p>以下优先级为测试建议。TC-02 优先级最高，等待构建时可先执行 TC-01。表中每行独立准备。</p>
+<p>先测两人同时抢同一时段（TC-02），看会不会出现两笔成功预约。等待集成构建时可先检查成功和冲突两种页面提示（TC-01）。请为每条用例单独准备数据。</p>
 <table class="cols5">
 <thead>
 <tr>
@@ -338,10 +338,10 @@ main .level2:first-of-type{padding-top:26px}
 <td data-label="拟留证据">两笔记录及时间</td>
 </tr>
 <tr>
-<td data-label="用例与依据">TC-05 · R2</td>
+<td data-label="用例与依据">TC-05 · 补充回归</td>
 <td data-label="环境">集成</td>
 <td data-label="前提与操作">小林已订，按「间隔一格」执行</td>
-<td data-label="预期结果">两笔均有效，保留 15 分钟空档</td>
+<td data-label="预期结果">拟议预期为两笔均有效，保留 15 分钟空档</td>
 <td data-label="拟留证据">刷新后的日历</td>
 </tr>
 </tbody>
@@ -350,12 +350,12 @@ main .level2:first-of-type{padding-top:26px}
 </section>
 <section id="run" class="level2" data-group="核验" data-nav="证据与复测">
 <h2 data-group="核验" data-nav="证据与复测"><span class="num">04</span>证据与复测</h2>
-<p><strong>如何排除假通过</strong>　TC-02 要核实第二次请求到达时，第一次仍在处理。若实际串行，记录为并发条件未满足，重新准备空闲时段再测。只看到一人成功仍不足以认定并发验证通过。</p>
+<p><strong>两次点击真的同时到达了吗？</strong> 验证同时预约（TC-02）时，对照两条请求的处理起止时间。第二条请求开始时，第一条应仍在处理。若实际串行，记录为并发条件未满足，重新准备空闲时段再测。只看到一人成功仍不足以认定并发验证通过。</p>
 <p>每次执行记录用例、构建、环境、时间、脱敏观察结果和证据位置。失败保留原记录，在修复版本重测失败路径。并发处理发生变化时，补测 TC-03 至 TC-05，防止误拒相邻预约。</p>
 </section>
 <section id="exit" class="level2" data-nav="结束条件">
 <h2 data-nav="结束条件"><span class="num">05</span>何时可以结束</h2>
-<p><strong>拟议条件</strong>　五项用例在对应环境符合预期，TC-02 有真实并发与最终归属证据。双重成功、重复记录或覆盖原预约均阻止本轮通过。缺少集成构建时只报告已验证的页面行为，由环境负责人补齐构建后恢复联调。</p>
+<p><strong>拟议条件</strong>　先请业务确认 TC-05 的预期。五项用例都应在对应环境符合约定，TC-02 还要有真实并发和最终归属的证据。双重成功、重复记录或覆盖原预约均阻止本轮通过。缺少集成构建时只报告已验证的页面行为，由环境负责人补齐构建后恢复联调。</p>
 </section>
 
     <footer><a href="%E7%A4%BA%E4%BE%8B.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
@@ -437,7 +437,7 @@ main .level2:first-of-type{padding-top:26px}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -473,4 +473,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- proj-doc-test-plan 4cc34870e186e4b0695d9130386b4bd2ee2044028a9860eb2e5d68844fb32bb4 -->
+<!-- proj-doc-test-plan 7755d41abedf1513c55af1a3a794d19dbcc3259a6b5fb5361270a11a122d04e5 -->

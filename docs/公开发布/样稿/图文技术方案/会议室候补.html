@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>会议室预约候补方案</title>
-<meta name="description" content="会议室预约候补方案 · V0.1 · 产品与研发评审稿">
+<meta name="description" content="会议室预约候补方案 · V0.1 · 产品与研发评审稿 · 虚构示例">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
@@ -209,18 +209,18 @@ main .level2:first-of-type{padding-top:26px}
   </aside>
   <main>
     <header>
-      <div class="meta"><span>V0.1 · 产品与研发评审稿</span><div class="quick"><a href="#cases">切换场景 ↓</a><a href="#checks">技术验证 ↓</a></div></div>
+      <div class="meta"><span>V0.1 · 产品与研发评审稿 · 虚构示例</span><div class="quick"><a href="#cases">切换场景 ↓</a><a href="#checks">技术验证 ↓</a></div></div>
       <h1 id="会议室预约候补方案">会议室预约候补方案</h1>
 
-      <p><strong>会议室已满时，点「加入候补」就可以离开页面。</strong> 时段空出后，系统按申请顺序只通知第一人。给他留足 5 分钟，未确认才轮到下一位。大家无需反复刷新。</p>
+      <p><strong>小林加入候补后，就不用守着页面等别人取消预约了。</strong> 建议按申请顺序递补。时段空出来时，先通知排在第一位的小林，给他 5 分钟确认。窗口到期仍未确认，才轮到下一位。</p>
 
     </header>
     <blockquote>
-<p><strong>建议从站内通知可见时开始计时。</strong> 在这 5 分钟里，即使其他人刷到空位也不能直接预约。产品需在开发前确认计时起点和临近开会的处理方式。</p>
+<p><strong>这 5 分钟从什么时候算起？</strong> 可以从原预约取消时算，也可以从站内通知可见时算。建议选后者，免得发送延迟挤占确认时间。计时起点和临近开会时的处理方式，仍需产品在开发前确认。</p>
 </blockquote>
 <section id="journey" class="level2" data-nav="候补顺序">
 <h2 data-nav="候补顺序"><span class="num">01</span>谁能订到这间会议室</h2>
-<p>虚构示例中，小林和小周先后申请 A 室 14:00–15:00。13:00 原预约取消，小林收到通知，页面显示「请在 13:05 前确认」。</p>
+<p>小林和小周先后申请 A 室 14:00–15:00。假设原预约在 13:00 取消，小林的站内通知也恰好在 13:00 可见。页面显示「请在 13:05 前确认」。这段时间，其他人即使看到空位，也不能直接预约。</p>
 <figure>
 <a href="会议室候补.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E4%BC%9A%E8%AE%AE%E5%AE%A4%E5%80%99%E8%A1%A5.assets/flow-small.svg"><img src="会议室候补.assets/flow.svg" alt="图 1　同一时段只给一人确认，错过截止时间后由下一位接手">
 </picture></a><figcaption aria-hidden="true">图 1　同一时段只给一人确认，错过截止时间后由下一位接手</figcaption>
@@ -244,7 +244,7 @@ main .level2:first-of-type{padding-top:26px}
 <tr>
 <td data-label="服务端判定时间">13:05:00</td>
 <td data-label="小林看到什么">本次候补已过期，无法确认</td>
-<td data-label="小周的候补状态">收到通知，获得自己的 5 分钟</td>
+<td data-label="小周的候补状态">等系统完成递补。小周的 5 分钟从他的通知可见时算起</td>
 </tr>
 </tbody>
 </table>
@@ -252,7 +252,7 @@ main .level2:first-of-type{padding-top:26px}
 </section>
 <section id="guard" class="level2" data-nav="预约保护">
 <h2 data-nav="预约保护"><span class="num">02</span>怎样防止重复预约</h2>
-<p>建议先支持固定时段。预约服务释放时段时一并为队首保留名额、写入站内通知和截止时间。队列为空时，恢复普通预约。若发出新通知前距开会已不足 5 分钟，建议结束候补、通知余下人员，并开放普通预约。</p>
+<p>建议先支持固定时段。预约服务在释放时段时一并为队首保留名额、写入站内通知和截止时间，前提是这几项能同时生效。队列为空时，恢复普通预约。若发出新通知前距开会已不足 5 分钟，建议结束候补、通知余下人员，并开放普通预约。</p>
 <details id="rules" class="fold">
 <summary><h3 class="fold">2.1 排队、确认和超时处理</h3>
 </summary><div class="inside"><ul>
@@ -265,7 +265,7 @@ main .level2:first-of-type{padding-top:26px}
 <section id="checks" class="level2 quick" data-nav="技术验证">
 <h2 class="quick" data-nav="技术验证"><span class="num">03</span>如何验证时段锁与超时处理</h2>
 <p><strong>联调前</strong>　研发先核对时段划分及站内通知能否与保留记录同步生效。若做不到，需另定计时和通知失败方案。</p>
-<p><strong>并发验证</strong>　分别复现上表两种时间，同时让第三人直接预约、让小林重复确认。检查至多一笔预约生效，过期链接不能抢回名额，小周最多收到一次有效通知。</p>
+<p><strong>并发验证</strong>　分别复现上表两种时间，同时让第三人直接预约、让小林重复确认。检查至多一笔预约生效，过期链接不能抢回名额，小周最多收到一次有效通知。另让后台晚 10 秒完成递补。按建议规则，若小周的通知到 13:05:10 才可见，他应能在 13:10:10 前确认。</p>
 <p><strong>切换与回退</strong>　先开放一间会议室。出现插队或重复预约时暂停新增候补，保留已有确认机会并核对预约记录。本文仅为设计，尚未接入真实系统。</p>
 </section>
 
@@ -348,7 +348,7 @@ main .level2:first-of-type{padding-top:26px}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -384,4 +384,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- proj-doc-tech-design fa27724a922c6fdc8ae971e96fcb50587c2c53b0ec2f321f4df4d943e944041e -->
+<!-- proj-doc-tech-design ba76450069f2e492e33b990cc9d2582e856d4cbd58eaca16555e77a514ed9e3c -->

@@ -241,10 +241,10 @@ table[data-trace] th:nth-child(4){width:19%}
       <div class="meta"><span>V1.0 · 首期产品评审稿 · 虚构案例</span><div class="quick"><a href="#map">功能全景 ↓</a><a href="#journey">调拨流程 ↓</a><a href="#balance">数量核对 ↓</a><a href="#acceptance">验收标准 ↓</a></div></div>
       <h1 id="双店进销存系统-prd">双店进销存系统 PRD</h1>
 
-      <p><strong>东店发出 5 只杯子，西店只收到 4 只。第 5 只现在在哪儿？</strong> 店员要知道今天还能卖多少，运营主管要知道哪一笔差异尚未查清。两人都应能从同一张单据找到答案。</p>
+      <p><strong>东店发出 5 只杯子，西店只收到 4 只。今天能卖几只，少的那只谁来跟进？</strong> 西店确认实际收到的 4 只后，这 4 只就能卖。少的 1 只留在主管待办里，等补收或核损。</p>
 
     </header>
-    <p><a href="双店进销存系统PRD.assets/demo.html">动手试一笔调拨 →</a>　切换三种身份，观察签收和核损怎样改变库存。</p>
+    <p><a href="双店进销存系统PRD.assets/demo.html">动手试一笔调拨 →</a>　切换三种身份，观察签收和核损怎样改变库存。评审时可接着看<a href="#balance">一天的账怎么算</a>和<a href="#overall">跨店验收</a>。差额既有找回又有损耗时怎么办，还请看<a href="#handoff">待决事项</a>。</p>
 <section id="scope" class="level2" data-group="产品全景" data-nav="目标与边界">
 <h2 data-group="产品全景" data-nav="目标与边界"><span class="num">01</span>为什么先解决库存对不上的问题</h2>
 <p>两家日用品店分别用表格记录进货和销售。东店一发货就减库存，西店等到收货才加库存。主管中途看两张表，无法分辨货在路上、确实丢了，还是漏填了一行。若西店按发货数直接上架，又可能卖出手里没有的杯子。</p>
@@ -374,7 +374,7 @@ table[data-trace] th:nth-child(4){width:19%}
 </section>
 <section id="cases" class="level3 cases" data-nav="场景对照">
 <h3 class="cases" data-nav="场景对照">换个签收结果看库存</h3>
-<p>以下各行均从同一张待收货单开始，期间没有销售或退货。</p>
+<p>这张表只看调拨，期间没有销售或退货。前两行都从东店已发 5 只、西店原有 0 只开始。后两行都从西店已收 4 只、待核 1 只开始，分别试一种结清方式。</p>
 <table class="cols4" data-cases="true">
 <thead>
 <tr>
@@ -393,9 +393,9 @@ table[data-trace] th:nth-child(4){width:19%}
 </tr>
 <tr>
 <td data-label="场景">只收 4 只</td>
-<td data-label="谁做了什么">西店确认实际数量 4</td>
+<td data-label="谁做了什么">西店确认实收 4 只</td>
 <td data-label="两店可售">东 7，西 4</td>
-<td data-label="其余数量和单据状态">在途归零，待核差异 1，差异待核。</td>
+<td data-label="其余数量和单据状态">在途归零，剩余 1 只待核，单据显示「差异待核」。</td>
 </tr>
 <tr>
 <td data-label="场景">后续补齐</td>
@@ -449,11 +449,11 @@ table[data-trace] th:nth-child(4){width:19%}
 <p class="trace">关联验收　<a href="#ac-001">AC-001</a>、<a href="#ac-003">AC-003</a>、<a href="#ac-009">AC-009</a>、<a href="#ac-010">AC-010</a></p></section>
 <section id="fr-302" class="level4">
 <h4>FR-302 按实收签收</h4>
-<p>只有调入店店员能在待收货状态提交。实际数量可为 0 到发出数之间的整数。超收、负数和小数拒绝且不改账。少收时明确展示「实收 4，另有 1 待核」，要求再次确认。确认后整笔在途归零，实收部分立即可售。未收数量进入差异待核，出现在主管待办。足额则直接完成。</p>
+<p>只有调入店店员能在待收货状态提交。实际数量可为 0 到发出数之间的整数。超收、负数和小数拒绝且不改账。少收时显示实收数和剩余待核数，要求再次确认。例如发 5 只、收 4 只时显示「实收 4，另有 1 待核」。确认后整笔在途归零，实收部分立即可售。未收数量进入差异待核，出现在主管待办。足额则直接完成。</p>
 <p class="trace">关联验收　<a href="#ac-001">AC-001</a>、<a href="#ac-002">AC-002</a>、<a href="#ac-003">AC-003</a>、<a href="#ac-010">AC-010</a>、<a href="#ac-011">AC-011</a>、<a href="#ac-012">AC-012</a>、<a href="#ac-018">AC-018</a>、<a href="#ac-020">AC-020</a>、<a href="#ac-023">AC-023</a></p></section>
 <section id="fr-303" class="level4">
 <h4>FR-303 补收或核损</h4>
-<p>调入店店员找到剩余货物后可一次性补收全部待核数。运营主管确认遗失或损坏时必须填写非空原因，再确认全部剩余量计损。首期不混合处理同一笔差额。二者均结清待核，单据已完成，只有补收增加可售。两人同时提交时先成功的结果保留，另一人看到最新记录，不能重复结清。</p>
+<p>调入店店员找到剩余货物后可一次性补收全部待核数。运营主管确认遗失或损坏时必须填写非空原因，再确认全部剩余量计损。首期建议整笔处理。如果一部分找回、一部分损坏，先保持待核并请主管复核，处理方式见<a href="#handoff">待决事项</a>。二者均结清待核，单据已完成，只有补收增加可售。两人同时提交时先成功的结果保留，另一人看到最新记录，不能重复结清。</p>
 <p class="trace">关联验收　<a href="#ac-001">AC-001</a>、<a href="#ac-002">AC-002</a>、<a href="#ac-011">AC-011</a>、<a href="#ac-012">AC-012</a>、<a href="#ac-023">AC-023</a></p></section>
 </section>
 <section id="m04" class="level3">
@@ -709,7 +709,7 @@ table[data-trace] th:nth-child(4){width:19%}
 </tr>
 <tr id="ac-002">
 <td data-label="验收编号">AC-002</td>
-<td data-label="关联需求"><a href="#fr-302">FR-302</a>、<a href="#fr-303">FR-303</a>、<a href="#fr-401">FR-401</a>、<a href="#fr-402">FR-402</a>、<a href="#fr-502">FR-502</a></td><td data-label="前置条件">与 AC-001 相同，已完成退货，待核 1</td>
+<td data-label="关联需求"><a href="#fr-302">FR-302</a>、<a href="#fr-303">FR-303</a>、<a href="#fr-401">FR-401</a>、<a href="#fr-402">FR-402</a>、<a href="#fr-502">FR-502</a></td><td data-label="前置条件">按 AC-001 做到退货为止，尚未补收，待核 1</td>
 <td data-label="操作">主管填写运输破损并核损</td>
 <td data-label="预期结果">东 7 西 2，净售 2，损耗 1，结余 9。调拨单完成且主管待办移除。</td>
 </tr>
@@ -751,7 +751,7 @@ table[data-trace] th:nth-child(4){width:19%}
 <td data-label="验收编号">AC-006</td>
 <td data-label="关联需求"><a href="#fr-102">FR-102</a>、<a href="#fr-402">FR-402</a></td><td data-label="前置条件">库存为零且无未结业务，有一笔可退销售</td>
 <td data-label="操作">停用后按原单退 1，尝试销售再重新启用</td>
-<td data-label="预期结果">停用成功，停售留存 1，可售 0。重新启用后转为可售 1。</td>
+<td data-label="预期结果">停用成功，退货后停售留存 1，可售 0，销售被拒。重新启用后转为可售 1。</td>
 </tr>
 <tr id="ac-007">
 <td data-label="验收编号">AC-007</td>
@@ -888,7 +888,7 @@ table[data-trace] th:nth-child(4){width:19%}
 </tr>
 </tbody>
 </table>
-<p><strong>交接建议。</strong> 设计先核对三种角色在同一张调拨单上的操作差异。研发和测试可先用数量表对齐共同规则。上述待决项确认后，同步修订受影响的功能、图和验收编号。</p>
+<p><strong>交接建议。</strong> 设计先核对东店店员、西店店员和运营主管在同一张调拨单上的操作差异。研发和测试可先用数量表对齐共同规则。上述待决项确认后，同步修订受影响的功能、图和验收编号。</p>
 </section>
 
     <footer><a href="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9FPRD.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
@@ -977,7 +977,7 @@ table[data-trace] th:nth-child(4){width:19%}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -1013,4 +1013,4 @@ table[data-trace] th:nth-child(4){width:19%}
 </script>
 </body>
 </html>
-<!-- proj-doc-system-prd f38ca2cb95cd41545d36ee81b5fcdcdae47626d62a821cbb97603e4c9e540847 -->
+<!-- proj-doc-system-prd 9bb94b1737e36ed43aa637d67b79b8dc7bbf6d98d38896a509dfc38c29c583ae -->

@@ -220,13 +220,14 @@ main .level2:first-of-type{padding-top:26px}
     <blockquote>
 <p><strong>文件生成后仍要检查权限。</strong> 如果陈工在等待期间失去这份月报的访问权，系统保留任务记录，拒绝发送文件。</p>
 </blockquote>
+<p>评审时先看<a href="#journey">陈工关页后会怎样</a>。准备接入时，再核对<a href="#api">提交和下载接口</a>、<a href="#recovery">断线重试</a>与<a href="#cutover">回退办法</a>。</p>
 <section id="journey" class="level2" data-group="使用体验" data-nav="提交与下载">
 <h2 data-group="使用体验" data-nav="提交与下载"><span class="num">01</span>什么时候可以关页</h2>
 <figure>
 <a href="后台导出.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BA.assets/flow-small.svg"><img src="后台导出.assets/flow.svg" alt="图 1　服务登记任务后接手处理，下载时重新检查权限">
 </picture></a><figcaption aria-hidden="true">图 1　服务登记任务后接手处理，下载时重新检查权限</figcaption>
 </figure>
-<p>以任务 <code>E-017</code> 为例。服务保存任务后才返回编号。陈工如果没看到编号，可以在「我的导出」查找，或在原页面重试同一次提交。</p>
+<p>以任务 <code>E-017</code> 为例。服务保存任务后才返回编号。如果网络中断，陈工没看到编号，先去「我的导出」核对。结果仍不确定时，原页面可以用同一个请求标识重试，避免又建一条任务。</p>
 <section id="cases" class="level3 quick cases" data-nav="切换场景">
 <h3 class="quick cases" data-nav="切换场景">1.1 同一份月报，换个条件试试</h3>
 <table class="cols3" data-cases="true">
@@ -312,7 +313,7 @@ main .level2:first-of-type{padding-top:26px}
 <tr>
 <td data-label="调用"><code>POST /exports</code></td>
 <td data-label="允许时">校验月份和导出范围。事务提交后返回 202 和编号</td>
-<td data-label="其他结果">同一请求标识、相同参数返回原编号。复用标识却改变月份时返回 409</td>
+<td data-label="其他结果">本人同一请求标识、相同参数返回原编号。复用标识却改变月份时返回 409</td>
 </tr>
 <tr>
 <td data-label="调用"><code>GET /exports/{id}</code></td>
@@ -334,7 +335,7 @@ main .level2:first-of-type{padding-top:26px}
 </div></details>
 <details id="recovery" class="fold">
 <summary><h3 class="fold">2.2 关页、断线与重复处理</h3>
-</summary><div class="inside"><p><strong>重复提交</strong>　页面为一次导出生成一个请求标识，重复点击或响应丢失时复用。数据库以用户和请求标识联合去重。用户主动重新生成时才使用新标识。</p>
+</summary><div class="inside"><p><strong>重复提交</strong>　页面为一次导出生成一个请求标识。重复点击或响应丢失后重试，沿用原标识和原参数。数据库以用户和请求标识联合去重。用户主动重新生成时才使用新标识。</p>
 <p><strong>中断恢复</strong>　后台进程领取任务时记录领取期限和执行版本。进程中断后，其他进程可以重新领取已到期任务。只有最新执行版本能登记最终文件，过期进程丢弃自己的临时结果。</p>
 <p><strong>权限变化</strong>　任务保留提交时选定的报表范围。开始生成和下载时均按当前权限核对完整范围。失去部分范围也要拒绝。文件保存在私有目录，页面不持有长期有效的下载地址。</p>
 </div></details>
@@ -345,7 +346,7 @@ main .level2:first-of-type{padding-top:26px}
 </section>
 <section id="checks" class="level2 quick" data-nav="技术验证">
 <h2 class="quick" data-nav="技术验证"><span class="num">03</span>怎样验证设计成立</h2>
-<p>先在测试环境核对陈工的一次真实操作，再针对重复、失权和中断分别验证。下表是预期结果，尚未执行。</p>
+<p>先用测试账号走一遍陈工从提交到下载的操作，再分别模拟重复点击、权限撤销和中断。下表是预期结果，尚未执行。</p>
 <table class="cols3">
 <thead>
 <tr>
@@ -460,7 +461,7 @@ main .level2:first-of-type{padding-top:26px}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -496,4 +497,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- proj-doc-tech-design fab13894f6db63bdfa67f2e2f48d45270fc87576d6ed152189a31d91f8c3876b -->
+<!-- proj-doc-tech-design 48db5b39ef96758b0e5351bb67a0edd04b458e8bcda6b15a6ae98cabca0ba042 -->

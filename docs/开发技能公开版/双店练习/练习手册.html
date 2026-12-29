@@ -517,7 +517,7 @@ python3 -B transfer.py --db practice.db show --after-version 3</code></pre>
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -610,4 +610,4 @@ python3 -B transfer.py --db practice.db show --after-version 3</code></pre>
 </script>
 </body>
 </html>
-<!-- project-skills-guide 57444caa11451aa620be07d231baf94508ab4c0cf0fdae28d8da7049ea2340ff -->
+<!-- project-skills-guide 6e7ab8b01a4ca6340af57a28836787c878270eabbc9c5ba27dd61f1b83a8a4d1 -->

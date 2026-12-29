@@ -216,11 +216,11 @@ main .level2:first-of-type{padding-top:26px}
       <div class="meta"><span>V0.1 · 交接复核 · 虚构示例</span><div class="quick"><a href="#items">交付清单 ↓</a><a href="#cases">场景对照 ↓</a></div></div>
       <h1 id="门店日结报表交付与移交">门店日结报表交付与移交</h1>
 
-      <p><strong>日结报表 2.3.0 的材料已送达，业务已确认试点门店的两项结果。</strong> 支持人员依照旧手册找不到新的补算入口，暂时不能独立处理夜间异常。</p>
+      <p><strong>今晚如果日结金额对不上，仍由原值守组处理。</strong> 南街店已经收到 2.3.0 版报表的操作说明，并确认了汇总金额和差额明细。支持人员按旧手册找不到新版的补算入口，还不能独立接手。</p>
 
     </header>
     <blockquote>
-<p><strong>下一步</strong>　维护人员更新手册，支持组在演练环境独立复演。接管确认前，夜间异常仍由原值守组处理。</p>
+<p><strong>建议下一步</strong>　请维护人员在下次演练前更新手册，再让支持人员独立补算一次。演练通过后，还要由双方确认接管范围和生效时间。</p>
 </blockquote>
 <section id="scope" class="level2" data-group="核对版本" data-nav="交付范围">
 <h2 data-group="核对版本" data-nav="交付范围"><span class="num">01</span>本次交付范围</h2>
@@ -267,7 +267,7 @@ main .level2:first-of-type{padding-top:26px}
 </tr>
 </tbody>
 </table>
-<p><strong>版本差异</strong>　2.3.0 新增「异常批次」页。旧手册要求从汇总页发起补算，现有页面已无此操作。接收人能够打开文件，仍无法完成任务。</p>
+<p><strong>版本差异</strong>　2.3.0 新增「异常批次」页。旧手册仍让人从汇总页发起补算。支持人员可以打开手册，但照着做时，在汇总页已经找不到这个按钮。</p>
 </section>
 <section id="acceptance" class="level2" data-group="判断接收" data-nav="接收依据">
 <h2 data-group="判断接收" data-nav="接收依据"><span class="num">03</span>已经确认的范围</h2>
@@ -310,12 +310,12 @@ main .level2:first-of-type{padding-top:26px}
 <section id="issues" class="level2" data-nav="遗留问题">
 <h2 data-nav="遗留问题"><span class="num">04</span>一个阻塞项如何关闭</h2>
 <p><strong>H-01 旧手册导致补算中断</strong>　影响夜间异常接管。拟由维护人员在下次演练前更新 D-03，注明适用构建和新入口，并将旧版标为历史资料。若届时仍未完成，建议保留原值守安排，向服务负责人说明影响并重新约定演练时间。</p>
-<p><strong>关闭依据</strong>　支持人员使用修订手册，在隔离环境中独立找到预置的异常批次、发起一次补算，核对结果且确认没有重复记录。复核人记录手册版本、演练结果及证据位置。该记录解决操作缺口，责任转移另由双方确认。</p>
+<p><strong>怎样确认 H-01 已解决</strong>　请支持人员使用修订手册，在隔离环境中独立找到预置的异常批次、发起一次补算，核对结果且确认没有重复记录。复核人记录手册版本、演练结果及证据位置。该记录解决操作缺口，责任转移另由双方确认。</p>
 </section>
 <section id="support" class="level2" data-nav="支持与退出">
 <h2 data-nav="支持与退出"><span class="num">05</span>支持与退出安排</h2>
 <p><strong>接管前</strong>　门店从现有服务台的「日结异常」入口提交问题，由原值守组负责。金额仍不一致时交报表维护人员核查。</p>
-<p><strong>建议接管条件</strong>　H-01 关闭，支持组能访问约定入口，双方明确接管范围与生效时点。接管后由支持组首接，超出手册范围的异常仍按既有渠道升级。</p>
+<p><strong>建议接管条件</strong>　H-01 关闭，支持组能访问约定入口，双方明确接管范围与生效时点。接管后由支持组先接单，超出手册范围的异常仍按既有渠道升级。</p>
 <p><strong>建议退出条件</strong>　原值守组逐项移交未结事件，接收人确认归属后再结束临时值守。具体时点尚未约定。</p>
 </section>
 
@@ -398,7 +398,7 @@ main .level2:first-of-type{padding-top:26px}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -434,4 +434,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- proj-doc-handover 68adeaaea4b34f7ff50fdeec8001e62c669f6d37805bf24fb6f8142ab204804e -->
+<!-- proj-doc-handover 5c91bcacfd22a64b5e3a925106b1255ff496d77efb5c8d053a9ac43b644ab65a -->

@@ -235,13 +235,14 @@ table[data-trace] th:nth-child(4){width:19%}
       <div class="meta"><span>V0.1 · 虚构分册示例 · 评审稿</span><div class="quick"><a href="%E5%B1%85%E6%B0%91%E5%80%9F%E8%BF%98.html">社区工具借还 · 居民借还</a><a href="%E7%AE%A1%E7%90%86%E5%91%98%E6%9F%A5%E9%AA%8C.html">社区工具借还 · 管理员查验</a><a href="#map">业务流程 ↓</a><a href="#acceptance">跨模块验收 ↓</a></div></div>
       <h1 id="社区工具借还系统-prd">社区工具借还系统 PRD</h1>
 
-      <p><strong>居民交回工具，管理员查验通过，下一位居民才能借走。</strong> 用一把编号为 T07 的手钻核对两个模块的交接。</p>
+      <p><strong>手钻刚交回来，下一位居民能马上借走吗？</strong> 要等管理员查验通过。用编号为 T07 的手钻走一遍<a href="#map">借还与查验</a>，再看<a href="#acceptance">少了夹头时谁能看到原因</a>。</p>
 
     </header>
     <section id="scope" class="level2" data-nav="目标与范围">
 <h2 data-nav="目标与范围"><span class="num">01</span>谁在什么时候接手</h2>
 <p>居民甲借走 T07，用完后到服务点交回。甲看到「待查验」即可离开，管理员接手核对实物。查验通过，甲看到「已归还」，乙才可借走 T07。甲、乙均只能查看本人借单。</p>
-<p><strong>已确认</strong>　居民借还、管理员查验后才能再次出借。<strong>评审假设</strong>　按单件编号现场交接，身份和工具清单由社区提供。首期建议新增以下两个模块，暂不处理预约、收费和维修派工。</p>
+<p><strong>案例已确认的规则</strong>　居民交回实物后，管理员查验通过才恢复出借。</p>
+<p><strong>评审假设</strong>　按单件编号现场交接，身份和工具清单由社区提供。首期建议新增以下两个模块，暂不处理预约、收费和维修派工。</p>
 </section>
 <section id="map" class="level2 quick" data-nav="业务流程">
 <h2 class="quick" data-nav="业务流程"><span class="num">02</span>分册与交接</h2>
@@ -341,7 +342,7 @@ table[data-trace] th:nth-child(4){width:19%}
 </section>
 <section id="acceptance" class="level2 quick" data-nav="跨模块验收">
 <h2 class="quick" data-nav="跨模块验收"><span class="num">04</span>跨模块验收</h2>
-<p>以下为预期结果。各例独立从 T07 可借开始。</p>
+<p>以下为预期结果。每条用例都从 T07 可借开始，先让甲借走并交回，再分别准备表里的查验条件。</p>
 <table data-trace="true" class="cols5">
 <thead>
 <tr>
@@ -376,7 +377,7 @@ table[data-trace] th:nth-child(4){width:19%}
 </section>
 <section id="review" class="level2" data-nav="待决事项">
 <h2 data-nav="待决事项"><span class="num">05</span>本次评审</h2>
-<p>可评审正常借还链路，并据此设计工具清单与查验入口。建议未通过时由管理员保管实物，补齐后由管理员复查。社区须确认谁负责补齐配件，才能定稿异常提示和线下交接。</p>
+<p>可评审正常借还链路，并据此设计工具清单与查验入口。如果少了夹头，建议管理员先保管手钻，避免配件不全时再次出借。配件由借用人补齐，还是由服务点处理？建议先让服务点核对借出记录，再按社区的现有约定处理。责任归属仍需社区确认，确认后才能定稿页面提示和线下交接方式。</p>
 </section>
 
     <footer><a href="%E6%80%BB%E7%BA%B2.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
@@ -465,7 +466,7 @@ table[data-trace] th:nth-child(4){width:19%}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -501,4 +502,4 @@ table[data-trace] th:nth-child(4){width:19%}
 </script>
 </body>
 </html>
-<!-- proj-doc-system-prd a639a3ede3c0fc67277956a437905021aba1018abd911b3ebe27f1045d765e3e -->
+<!-- proj-doc-system-prd d70489cc0dceca669d47379f71f13dbf7d054008347ee2114e2a904be18bca68 -->

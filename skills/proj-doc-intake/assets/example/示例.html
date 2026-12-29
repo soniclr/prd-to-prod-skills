@@ -213,12 +213,12 @@ main .level2:first-of-type{padding-top:26px}
       <div class="meta"><span>V0.1 · 口径核对稿 · 虚构示例</span><div class="quick"><a href="#items">原始记录 ↓</a><a href="#cases">场景对照 ↓</a></div></div>
       <h1 id="交班提醒原始需求记录">交班提醒原始需求记录</h1>
 
-      <p><strong>首期只用站内消息，短信暂缓。</strong> 值班主管在 S02 中明确了这一点。夜班组随后问能否例外，现有材料没有答复。</p>
+      <p><strong>首期交班提醒只用站内消息。夜班能否加发短信，还没有答复。</strong> 值班主管在 S02 中明确短信暂缓。夜班组随后在 S03 中追问能否例外，现有材料里没有新的决定。</p>
 
     </header>
     <section id="summary" class="level2" data-nav="诉求概览">
 <h2 data-nav="诉求概览"><span class="num">01</span>交班提醒的口径变化</h2>
-<p>排班员转述了有人漏看提醒的反馈，建议再发短信。已有材料只能确认有人反馈漏看，无法判定通知是否发出或送达。</p>
+<p>排班员转述说有人没看到提醒，建议再发短信。有人没看到，并不能说明系统没有发出通知。要查有没有发出、有没有送达，还得核对当时的通知记录。</p>
 <figure>
 <a href="示例.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E7%A4%BA%E4%BE%8B.assets/flow-small.svg"><img src="示例.assets/flow.svg" alt="图 1　交班提醒的口径变化。S01 是建议，S02 是首期决定，S03 是尚未得到答复的追问。">
 </picture></a><figcaption aria-hidden="true">图 1　交班提醒的口径变化。S01 是建议，S02 是首期决定，S03 是尚未得到答复的追问。</figcaption>
@@ -295,7 +295,7 @@ main .level2:first-of-type{padding-top:26px}
 <tr>
 <td data-label="事项">R04</td>
 <td data-label="原话摘录">「夜班也能发短信吗？」</td>
-<td data-label="性质">例外请求</td>
+<td data-label="性质">询问夜班能否例外</td>
 <td data-label="当前状态">未见答复</td>
 <td data-label="来源">S03 消息 2</td>
 </tr>
@@ -336,7 +336,7 @@ main .level2:first-of-type{padding-top:26px}
 </tr>
 </tbody>
 </table>
-<p><strong>优先核实</strong>　S03 的追问后有没有明确答复？如果有，需要核对适用班次、起始时间和批准范围。如果没有，保留 R03 当前结论和 R04 待核状态。</p>
+<p><strong>先核对夜班组的追问。</strong> S03 之后，主管有没有明确答复？如果有，请核对原话、适用班次和生效时间。查不到答复时，仍按 R03 记录首期决定，把 R04 保留为待核问题。</p>
 </section>
 </section>
 
@@ -419,7 +419,7 @@ main .level2:first-of-type{padding-top:26px}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -455,4 +455,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- proj-doc-intake 44d9a5a32ced06d8233b41f3242713d6dae8cf1c4ebfc0c05d5ebe1cacc9fb1b -->
+<!-- proj-doc-intake c92765aa6811a99456c497adafa6b984b1c7f6525ac0e2605fb51be63274731f -->

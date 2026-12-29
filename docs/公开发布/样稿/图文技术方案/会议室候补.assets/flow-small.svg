@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="326" viewBox="0 0 360 326" role="img" aria-labelledby="title desc" font-family="PingFang SC, sans-serif" text-anchor="middle" fill="#112e43">
 <title id="title">A 室的五分钟候补</title>
-<desc id="desc">13:00 通知小林，13:05 前确认则归小林。届时仍未确认，通知小周。</desc>
+<desc id="desc">13:00 通知小林，13:05 前确认则归小林。到时仍未确认，小林的机会过期。系统完成递补后通知小周。</desc>
 <rect width="360" height="326" rx="16" fill="#f2f6f8"/>
 <text x="180" y="35" font-weight="600" font-size="20">13:00 原预约取消，A 室空出</text>
 <path d="M180 48V75m-6-7 6 7 6-7M180 166V190H95V213m-6-7 6 7 6-7M180 190H265V213m-6-7 6 7 6-7" fill="none" stroke="#506b79" stroke-width="2.5"/>
@@ -10,4 +10,4 @@
 <rect x="14" y="220" width="162" height="92" rx="10" fill="#d9f3e9"/>
 <rect x="184" y="220" width="162" height="92" rx="10" fill="#fff1de"/>
 <g font-size="18" font-weight="600"><text x="95" y="256" fill="#006958">13:05 前确认</text><text x="265" y="256" fill="#97500b">13:05 仍未确认</text></g>
-<g font-size="17"><text x="95" y="288">小林预约成功</text><text x="265" y="288">改为通知小周</text></g></svg>
+<g font-size="17"><text x="95" y="288">小林预约成功</text><text x="265" y="288">递补后通知小周</text></g></svg>

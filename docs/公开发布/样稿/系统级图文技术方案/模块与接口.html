@@ -231,10 +231,11 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
       <div class="meta"><span>0.1 · 双店进销存 · 接口设计分册</span><div class="quick"><a href="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.html">返回总纲</a><a href="#commit">事务顺序 ↓</a><a href="#transfer">调拨与差异 ↓</a></div></div>
       <h1 id="模块与接口">模块与接口</h1>
 
-      <p>以下是拟议的 Web 接口与模块分工。开发者可以从一条命令找到授权条件、允许的状态变化、成功结果和反例。所有路径均相对 <code>/api/v1</code>。</p>
+      <p><strong>西店点了签收，屏幕却一直没显示成功。还能再点吗？</strong> 先查原回执，结果仍不明时，沿用同一指令键和原内容重试。下面是拟议的 Web 接口，路径均相对 <code>/api/v1</code>。</p>
 
     </header>
-    <section id="protocol" class="level2" data-group="公共约定" data-nav="协议与授权">
+    <p>先看<a href="#commit">事务顺序</a>，再用<a href="#accept">西店签收示例</a>核对请求和返回。想验证两个岗位同时处理剩余数量时会发生什么，可直接看<a href="#settle-test">两种结清顺序</a>。</p>
+<section id="protocol" class="level2" data-group="公共约定" data-nav="协议与授权">
 <h2 data-group="公共约定" data-nav="协议与授权"><span class="num">01</span>所有接口遵守什么约定</h2>
 <p>手机与桌面共用同源 HTTPS。入口校验服务端会话、请求来源与写入防伪标记，通过受信任的账号目录取得当前人员、岗位与门店范围。忽略客户端自报的身份。操作岗位必须属于该人且覆盖目标门店。请求内以本次目录结果为准，下一次请求重新判断。目录若要求提交前再次确认，需重新设计授权有效期和提交时序。</p>
 <table class="cols3">
@@ -268,7 +269,8 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </tr>
 </tbody>
 </table>
-<p><strong>协议。</strong> 写入采用 POST 与 JSON。每次确认生成随机且不复用的 <code>Idempotency-Key</code>，示例简写 R1。更新携带正整数 <code>version</code>，创建时约定为 0。标识均为非空字符串。数量用整件整数，默认必须大于零，实收允许为零。布尔值不接受字符串。名称、供应方和原因去首尾空白后校验。缺少必填、未知字段和超出存储范围的数值返回 422。</p>
+<p><strong>协议。</strong> 写入采用 POST 与 JSON。每笔新操作生成一个新的随机指令键 <code>Idempotency-Key</code>，示例简写 R1。同一操作双击、超时或断线重试，沿用原键和原参数。更新携带正整数 <code>version</code>，创建时约定为 0。</p>
+<p><strong>输入校验。</strong> 标识均为非空字符串。数量用整件整数，默认必须大于零，实收允许为零。布尔值不接受字符串。名称、供应方和原因去首尾空白后校验。缺少必填、未知字段和超出存储范围的数值返回 422。</p>
 <p><strong>响应。</strong> 成功返回 200、资源标识、状态、版本、回执编号和本次生效结果。时间使用带时区的 ISO 8601。列表按更新时间和唯一标识倒序，使用与过滤条件绑定的游标 <code>cursor</code>，每页默认 20，最多 100，末页 <code>next_cursor</code> 为空。每页独立授权。清单用于浏览，关店对账由服务端同一快照计算。</p>
 <table class="cols3">
 <thead>
@@ -312,7 +314,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 <li>入口验证格式及当前权限，按目标对象判断可见范围。查询和重试照做。此时先不以旧版本拒绝已成功的重试。</li>
 <li>在读已提交隔离级别下开启事务。对本人标识与指令键的稳定映射调用 <code>pg_advisory_xact_lock</code>。随后用独立语句查询该二元组的成功回执。比较规范化的动作、目标、版本和业务参数。相同即返回原结果，内容改变返回 409。锁映射碰撞只会增加等待。</li>
 <li>首次执行时按商品编码、单号、门店与商品的顺序锁定对应记录。多行按键排序。首次建档用唯一约束裁决。再次核对目标归属与授权范围，检查版本、状态、数量和可售。退货先锁原销售单，再查询已退合计。</li>
-<li>业务模块生成单据变更，M05 在同一事务更新余额。回执先于引用它的明细和成功审计写入，全部完成后提交。返回前不得宣告成功。任一环节失败则回滚，拒绝记录可在独立审计通道最小化记录。</li>
+<li>业务模块生成单据变更，M05 在同一事务更新余额。回执先于引用它的明细和成功审计写入，全部完成后提交。只有数据库提交成功后，才能向调用方返回成功。任一环节失败则回滚，拒绝记录可在独立审计通道最小化记录。</li>
 <li>若提交结果未知，界面保留本人本次指令键和目标，先查 <code>GET /receipts/{key}</code>。仍查不到时不能据此认定失败。按原键和原内容重试可等待已有事务结束。若原内容无法恢复，先按原单人工核实。查到历史成功后另读最新单据，避免以旧回执覆盖新版本。</li>
 </ol>
 <p>创建类请求以发起时分配的稳定业务标识为目标，首次插入校验唯一性。标识不产生权限。保留回执期间始终比较同一份规范化输入。未确定可重试期限与历史键的拒绝策略前，不自动清除回执。</p>
@@ -374,7 +376,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </section>
 <details id="purchase-test" class="fold">
 <summary><h3 class="fold">验证取消和收货</h3>
-</summary><div class="inside"><p>同一 v1 采购单分别由采购员取消、店员收货。各先执行一次。前者胜时无入库，后者胜时仅入库一次。后到者均看到 409，刷新后两端待办一致。</p>
+</summary><div class="inside"><p>从同一张 v1 待收货采购单分别演练两次。第一次让采购员先取消，店员收货时应收到 409，库存不变。第二次让店员先收货，采购员取消时应收到 409，只入库一次。每次刷新后，两端待办应一致。</p>
 </div></details>
 <details id="receive-test" class="fold">
 <summary><h3 class="fold">验证差额和重试</h3>
@@ -433,7 +435,7 @@ Idempotency-Key: R1
 </section>
 <section id="settle" class="level3">
 <h3>两个岗位都想处理最后一只</h3>
-<p>补收和核损均带 <code>version=3</code>、<code>confirmed=true</code>。后台锁单后计算全部剩余量，不允许输入部分数量。先成功者写入结论并移除待办。混合处理需求保留待核并交主管复核。后到者仅在仍有权限时得到下列 409 示例。</p>
+<p>补收和核损均带 <code>version=3</code>、<code>confirmed=true</code>。后台锁单后计算全部剩余量，不允许输入部分数量。先成功者写入结论并移除待办。如果部分货物找回、其余损坏，先保持待核并交主管复核，不能把整笔差额报成其中一种结果。后到者仅在仍有权限时得到下列 409 示例。</p>
 <pre class="json"><code>{"code":"CONFLICT","reason":"ALREADY_SETTLED","id":"TR-017","version":4}</code></pre>
 </section>
 <details id="ship-test" class="fold">
@@ -446,7 +448,7 @@ Idempotency-Key: R1
 </div></details>
 <details id="settle-test" class="fold">
 <summary><h3 class="fold">验证两种结清顺序</h3>
-</summary><div class="inside"><p>短收 1。先试空白核损原因，必须保留待核。分别让补收与核损先持锁，检查每次只有一笔结清回执、一行结清变动、一条成功审计。冲突方不增加库存或损耗。对照<a href="双店进销存系统技术方案.assets/lab.html">演练</a>。</p>
+</summary><div class="inside"><p>发出 5 只、实收 4 只。主管先提交空白核损原因，剩下 1 只必须保持待核。分别让补收与核损先持锁，检查每次只有一笔结清回执、一行结清变动、一条成功审计。冲突方不增加库存或损耗。对照<a href="双店进销存系统技术方案.assets/lab.html">演练</a>。</p>
 </div></details>
 </section>
 <section id="sales" class="level2" data-nav="销售退货">
@@ -596,7 +598,7 @@ Idempotency-Key: R1
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -632,4 +634,4 @@ Idempotency-Key: R1
 </script>
 </body>
 </html>
-<!-- proj-doc-system-design ed3d0cea0a8178d807e86d0c3083d7e6c8d6d79ea6c119bf15ba996142caf91b -->
+<!-- proj-doc-system-design 6ae319d4ba84b2bafcd47a9c1fa859964d73c97cc578c6c5b1650ae2c31aa42d -->

@@ -557,7 +557,7 @@ main .level2:first-of-type{padding-top:26px}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -593,4 +593,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- document-guide 3239242712ee135a60cb1989de83d5cf16f8d683a2e01c3188bf781a507f1b61 -->
+<!-- document-guide 10f38dd6d367a55e74ff880d2cc3bbbbc0e3f94c30b298f56615e2c9c0007065 -->

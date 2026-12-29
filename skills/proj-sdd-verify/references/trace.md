@@ -7,7 +7,7 @@ python3 scripts/check_trace.py assets/trace.json --plan
 python3 scripts/check_trace.py assets/trace.json
 ```
 
-示例是虚构的一次演示。规划检查相符，完整核验会报告 AC-2 仍缺记录。换为实际数据时按每个版本、环境及修订单独维护一份，沿用原项目编号。
+示例是虚构的一次演示。两项场景都有对应的任务，但只有“本人改名后重开”有记录。还需由无编辑权的用户尝试改名，确认操作被拒绝且原标题不变（AC-2）。计划检查返回 0，完整核验返回 1。换为实际数据时按每个版本、环境及修订单独维护一份，沿用原项目编号。
 
 - `revision` 表示本轮目标规格，`requirements` 是本轮涉及的需求编号数组。每项要有至少一个场景。
 - `cases` 每行有唯一 id、对应的 requirement、可观察的 expected、约定的 mode 和可复查的 test 名称或手工检查入口。每个场景只代表一个能独立判断的检查。可选方式为 live、isolated、mock、offline。

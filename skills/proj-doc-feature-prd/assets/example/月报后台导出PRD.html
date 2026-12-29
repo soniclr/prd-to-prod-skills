@@ -234,11 +234,11 @@ table[data-trace] th:nth-child(4){width:19%}
 
     </header>
     <blockquote>
-<p><strong>需要评审</strong>　文件生成后保留多久？这会影响领取期限和过期提示。下文的下载场景均假设文件还在保留期内。</p>
+<p><strong>需要评审</strong>　文件生成后保留多久？这会影响领取期限和过期提示。下文假设文件仍在保留期内。先看<a href="#journey">陈工怎样取回月报</a>，再对照<a href="#acceptance">领取前权限变化的验收场景</a>。</p>
 </blockquote>
 <section id="experience" class="level2" data-group="产品概览" data-nav="背景与目标">
 <h2 data-group="产品概览" data-nav="背景与目标"><span class="num">01</span>需求背景与目标</h2>
-<p>在这个示例中，陈工月底要连续导出几个月的报表。现有页面要求他一直等到下载开始。关掉页面后，他无从确认文件是否还在生成，只好再点一次。</p>
+<p>月底，陈工要连续导出几个月的报表。现有页面要求他一直等到下载开始。关掉页面后，他无从确认文件是否还在生成，只好再点一次。</p>
 <p><strong>目标</strong>　陈工能放心离开导出页，回来仍能找到本人发起的任务并领取有权访问的月报。</p>
 <details id="goals" class="fold">
 <summary><h3 class="fold">试点时怎样衡量</h3>
@@ -273,23 +273,23 @@ table[data-trace] th:nth-child(4){width:19%}
 </tr>
 </tbody>
 </table>
-<p>每次主动重新提交单独计一项。各项排除测试任务，重复下载同一任务只算一次成功。分母为零时展示「暂无样本」。缺少离页记录时标注数据不完整，不能据此推断用户一直在等。</p>
+<p>排除测试任务。计算领取率时，每次主动重新提交算一项新任务，同一任务下载多次只算一次成功。越权交付按实际发放次数逐次记录。统计期内没有符合条件的任务时，展示「暂无样本」。缺少离页记录时标注数据不完整，不能据此推断用户一直在等。</p>
 </div></details>
 </section>
 <section id="scope" class="level2" data-nav="角色与范围">
 <h2 data-nav="角色与范围"><span class="num">02</span>用户角色与需求范围</h2>
 <p><strong>谁能用</strong>　员工登录后能看本人的任务状态。提交、重新提交和领取还要有对应月份及数据范围的导出权限。其他员工即使有相同的报表权限，也不能领取陈工的文件。</p>
-<p><strong>首期建议</strong>　FR-001 至 FR-004 均为 P0。提交后可离页、回来看状态、领取文件和失败后重新提交，缺少任意一项都会让这条旅程中断。</p>
+<p><strong>首期建议</strong>　首期必须支持提交后离页、回来看状态、领取文件和失败后重新提交（FR-001 至 FR-004，优先级 P0）。少了任何一步，陈工都可能拿不到月报。</p>
 <p><strong>本期排除</strong>　保留原有月份选择和文件格式。先验证员工能在站内找回文件，暂缓邮件通知。团队共享会扩大领取范围，本期不提供。仅改造月报，其他报表维持现状。</p>
 </section>
 <section id="journey" class="level2" data-nav="旅程与原型">
 <h2 data-nav="旅程与原型"><span class="num">03</span>用户旅程与产品原型</h2>
-<p>陈工选中 10 月，点击「导出月报」。系统提示任务 E-018 已提交。他可以先去做别的工作，回来时还能看见前一次导出的 11 月月报。</p>
+<p>陈工已经提交了 11 月月报，又选中 10 月，点击「导出月报」。看到「任务 E-018 已提交」后，他关掉了页面。回来时，两个月的任务都在「我的导出」里。</p>
 <figure>
 <a href="月报后台导出PRD.assets/exports.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E6%9C%88%E6%8A%A5%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BAPRD.assets/exports-small.svg"><img src="月报后台导出PRD.assets/exports.svg" alt="图 1　陈工的「我的导出」按报表月份倒序展示。已生成的可下载，失败的可重新提交。">
 </picture></a><figcaption aria-hidden="true">图 1　陈工的「我的导出」按报表月份倒序展示。已生成的可下载，失败的可重新提交。</figcaption>
 </figure>
-<p>回看图 1 中已完成的 E-017。陈工提交 11 月月报，得到编号后离开。文件排队、生成。陈工回来领取时，系统还需确认他现在能否拿到这份文件。</p>
+<p>图 1 里，11 月的任务 E-017 已经生成文件。如果陈工离开期间，能看的数据范围缩小了，他还能下载原来的整份月报吗？图 2 展示领取时的判断。</p>
 <figure>
 <a href="月报后台导出PRD.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E6%9C%88%E6%8A%A5%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BAPRD.assets/flow-small.svg"><img src="月报后台导出PRD.assets/flow.svg" alt="图 2　E-017 从提交到领取。文件已经生成时，权限变化仍会改变领取结果。">
 </picture></a><figcaption aria-hidden="true">图 2　E-017 从提交到领取。文件已经生成时，权限变化仍会改变领取结果。</figcaption>
@@ -354,7 +354,7 @@ table[data-trace] th:nth-child(4){width:19%}
 <section id="fr-004" class="level3">
 <h3>FR-004 从失败记录重新提交</h3>
 <p><strong>员工希望失败后直接再试一次。</strong> 本人点击「重新提交」后，系统按原月份和原范围再次核对权限。允许时登记新任务并展示新编号，原记录保持失败。对同一轮重新提交的重复点击只产生一个新任务。</p>
-<p>如果已失权，提示「当前无权导出，请联系报表负责人」，不创建任务。登记异常沿用 FR-001 的反馈。</p>
+<p>如果已失权，提示「当前无权导出，请联系报表负责人」，不创建任务。如果登记失败，沿用首次提交时的提示（FR-001）。</p>
 <p class="trace">关联验收　<a href="#ac-009">AC-009</a>、<a href="#ac-010">AC-010</a></p></section>
 </section>
 <section id="rules" class="level2" data-nav="业务约束">
@@ -458,7 +458,7 @@ table[data-trace] th:nth-child(4){width:19%}
 <section id="handoff" class="level2" data-nav="交付说明">
 <h2 data-nav="交付说明"><span class="num">07</span>交付说明</h2>
 <p><strong>交接建议</strong>　评审时一起看图 1、图 2 与 AC-007、AC-008，核对本人失权和他人访问时可见信息的区别。其他报表及旧流程中已开始的任务保持原有行为。</p>
-<p><strong>仍需决定</strong>　产品负责人和数据负责人需在确定文件生命周期前选定保留时长。建议按实际月报领取周期设固定期限，并从生成成功算起。结论会影响 FR-002 的过期状态、FR-003 的领取限制、对应验收及统计窗口。</p>
+<p><strong>仍需决定</strong>　产品负责人和数据负责人需在确定文件生命周期前选定保留时长。建议按实际领取周期设固定期限，从生成成功算起，避免排队时间挤占领取时间。结论会影响 FR-002 的过期状态、FR-003 的领取限制、对应验收及统计窗口。</p>
 </section>
 
     <footer><a href="%E6%9C%88%E6%8A%A5%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BAPRD.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
@@ -547,7 +547,7 @@ table[data-trace] th:nth-child(4){width:19%}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -583,4 +583,4 @@ table[data-trace] th:nth-child(4){width:19%}
 </script>
 </body>
 </html>
-<!-- proj-doc-feature-prd 86f08290cbd5929d306f93c80448bc1f5631f07c222462003d1e6e833fbf0a75 -->
+<!-- proj-doc-feature-prd e4cccf5b7d52aba712554d26b502b9a0e0594175bd6a55c9eb4f6d11eec01433 -->

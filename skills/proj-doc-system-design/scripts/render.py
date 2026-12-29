@@ -33,11 +33,30 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def heading_attributes(markdown):
+    """只把模板标题末尾的锚点和阅读选项还原成 Pandoc 属性，保留代码示例和旧稿。"""
+    heading = re.compile(
+        r'^(#{1,6} .+?) <a id="([A-Za-z0-9_-]+)"></a>'
+        r'(?:<!--((?: (?:\.(?:quick|fold|cases)|data-(?:nav|group)="[^"<>]*"))+) -->)?[ \t]*$'
+    )
+    lines = markdown.splitlines(keepends=True)
+    fence = None
+    for i, line in enumerate(lines):
+        if fence:
+            if fence.fullmatch(line.rstrip()):
+                fence = None
+        elif marker := re.match(r"^ {0,3}(`{3,}|~{3,})", line):
+            fence = re.compile(r" {0,3}%s{%d,}" % (marker[1][0], len(marker[1])))
+        elif line.startswith("#"):
+            lines[i] = heading.sub(r"\1 {#\2\3}", line)
+    return "".join(lines)
+
+
 def convert(src, markdown):
     require(shutil.which("pandoc"), "需要 Pandoc 3，请检查 PATH。")
     cmd = ["pandoc", "-f", "markdown-smart-raw_html-raw_tex", "-t", "html5",
            "--section-divs", "--wrap=none", "--syntax-highlighting=none"]
-    result = subprocess.run(cmd, input=markdown, capture_output=True,
+    result = subprocess.run(cmd, input=heading_attributes(markdown), capture_output=True,
                             encoding="utf-8")
     require(result.returncode == 0, result.stderr)
     if result.stderr:

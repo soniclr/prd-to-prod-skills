@@ -1,4 +1,4 @@
-"""从技能与文档原件重建可独立使用的 ZIP。用 --check 只读验证。"""
+"""从技能与文档原件同步公开样稿，重建可独立使用的 ZIP。用 --check 只读验证。"""
 import argparse
 from io import BytesIO
 from pathlib import Path
@@ -15,6 +15,11 @@ SKILLS = ROOT / "skills"
 MIT = ("LICENSE",)
 MIXED = MIT + ("LICENSE-CC-BY-4.0.txt", "ATTRIBUTION.md")
 BOOKS = ("AI项目实战手册", "传统软件项目实战手册")
+GALLERY = {
+    "analysis": "需求分析", "feature-prd": "图文 PRD 协作", "handover": "交付与移交",
+    "intake": "原始需求整理", "management": "项目管理", "system-design": "系统级图文技术方案",
+    "system-prd": "系统级图文 PRD", "tech-design": "图文技术方案", "test-plan": "测试方案",
+}
 
 
 def require(ok, message):
@@ -66,6 +71,33 @@ def skill_trees(build):
             require(dest.is_file() and dest.read_bytes() == data, f"许可文件缺失或不一致　{dest}")
         trees[name] = files(skill)
     return trees
+
+
+def check_gallery(trees, build):
+    """公开样稿与安装后的示例和模板共用同一份来源。"""
+    folder = DOCUMENTS / "样稿"
+    actual = files(folder)
+    expected = {}
+    for slug, title in GALLERY.items():
+        tree = trees["proj-doc-" + slug]
+        templates = {"template.md": "模板.md"}
+        if slug == "system-prd":
+            templates["module.md"] = "分册模板.md"
+        if slug == "system-design":
+            templates.update({"module.md": "模块模板.md", "adr.md": "决策模板.md"})
+        for source, name in templates.items():
+            expected[f"{title}/{name}"] = tree["assets/" + source]
+        for name, source in tree.items():
+            if name.startswith("assets/example/"):
+                expected[title + "/" + name.removeprefix("assets/example/")] = source
+    extra = actual.keys() - expected.keys()
+    require(not extra, f"请核对样稿目录里的额外文件　{sorted(extra)}")
+    for name, source in expected.items():
+        path = folder / name
+        data = source.read_bytes()
+        if build:
+            write_if_changed(path, data)
+        require(path.is_file() and path.read_bytes() == data, f"公开样稿与技能原件不同　{name}")
 
 
 def prefixed(prefix, tree):
@@ -163,6 +195,7 @@ def archive_bytes(contents):
 
 def package(build=False):
     trees = skill_trees(build)
+    check_gallery(trees, build)
     packages = set()
     for path, expected in archives(trees):
         require(path not in packages and expected, path)

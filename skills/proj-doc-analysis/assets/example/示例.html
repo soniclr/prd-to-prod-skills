@@ -213,15 +213,15 @@ main .level2:first-of-type{padding-top:26px}
       <div class="meta"><span>V0.1 · 讨论稿 · 虚构示例</span><div class="quick"><a href="#cases">场景对照 ↓</a><a href="#choices">方案比较 ↓</a></div></div>
       <h1 id="仓库补扫需求分析">仓库补扫需求分析</h1>
 
-      <p><strong>建议先验证操作员能否判断上一扫的登记结果。</strong> 现场提出「同一箱不允许再扫」，但补扫既可能重复登记，也可能挽回一次漏登。现有证据不足以支持统一拦截。</p>
+      <p><strong>扫完没看到结果，收货员该不该再扫一次？</strong> 箱 A 补扫后多了一条记录，箱 B 却靠第二次扫码补上了漏登。建议先验证收货员能否看懂登记结果，暂缓现场提出的「同一箱不允许再扫」。</p>
 
     </header>
     <blockquote>
-<p><strong>最影响判断的问题</strong>　能否可靠核对该箱在本次入库中的实际登记结果？如果无法核对，明确提示待核比误报成功更重要。</p>
+<p><strong>最影响判断的问题</strong>　能否可靠核对该箱在本次入库中的实际登记结果？如果无法核对，就明确提示「登记结果待核」，避免让收货员以为已经成功。</p>
 </blockquote>
 <section id="question" class="level2" data-nav="问题与目标">
-<h2 data-nav="问题与目标"><span class="num">01</span>操作员为什么再扫一次</h2>
-<p>收货员扫描一箱物料后，没有看到明确的登记回执。为避免遗漏，他又扫了一次。班组希望账面数量与实际到货一致。减少扫码次数只在账实仍然相符时才有价值。</p>
+<h2 data-nav="问题与目标"><span class="num">01</span>收货员为什么再扫一次</h2>
+<p>收货员扫描一箱物料后，屏幕上没显示是否登记成功。为避免遗漏，他又扫了一次。班组希望账面数量与实际到货一致。减少扫码次数只在账实仍然相符时才有价值。</p>
 <figure>
 <a href="示例.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E7%A4%BA%E4%BE%8B.assets/flow-small.svg"><img src="示例.assets/flow.svg" alt="图 1　补扫前，先看最初的一次。相同动作背后有两种可能的登记结果，图中验证建议尚未实施。">
 </picture></a><figcaption aria-hidden="true">图 1　补扫前，先看最初的一次。相同动作背后有两种可能的登记结果，图中验证建议尚未实施。</figcaption>
@@ -243,7 +243,7 @@ main .level2:first-of-type{padding-top:26px}
 <td data-label="示例材料">跟班笔记，第 1 次观察</td>
 <td data-label="记录内容">收货员称没看到结果，随后补扫</td>
 <td data-label="能支持的判断">有人因结果不明而重复操作</td>
-<td data-label="还不能断定">设备是否发出回执，实际发生频率</td>
+<td data-label="还不能断定">设备是否发出过提示，实际发生频率</td>
 </tr>
 <tr>
 <td data-label="示例材料">复核记录，箱 A</td>
@@ -266,7 +266,7 @@ main .level2:first-of-type{padding-top:26px}
 <thead>
 <tr>
 <th>场景</th>
-<th>操作员看到什么</th>
+<th>收货员看到什么</th>
 <th>统一拦截补扫的后果</th>
 <th>需要验证的反馈</th>
 </tr>
@@ -274,19 +274,19 @@ main .level2:first-of-type{padding-top:26px}
 <tbody>
 <tr>
 <td data-label="场景">首次已登记</td>
-<td data-label="操作员看到什么">没看到回执</td>
+<td data-label="收货员看到什么">没看到结果</td>
 <td data-label="统一拦截补扫的后果">可能避免再次登记</td>
 <td data-label="需要验证的反馈">能否认出本次入库的箱号及已登记状态</td>
 </tr>
 <tr>
 <td data-label="场景">首次未登记</td>
-<td data-label="操作员看到什么">没看到回执</td>
-<td data-label="统一拦截补扫的后果">唯一补救动作可能被挡住</td>
+<td data-label="收货员看到什么">没看到结果</td>
+<td data-label="统一拦截补扫的后果">收货员可能没法靠补扫补上这次登记</td>
 <td data-label="需要验证的反馈">能否识别失败并完成一次有效重试</td>
 </tr>
 <tr>
 <td data-label="场景">结果暂不可查</td>
-<td data-label="操作员看到什么">没看到回执</td>
+<td data-label="收货员看到什么">没看到结果</td>
 <td data-label="统一拦截补扫的后果">不知道该继续还是等待</td>
 <td data-label="需要验证的反馈">能否先核对再操作，避免把未知当作成功</td>
 </tr>
@@ -307,7 +307,7 @@ main .level2:first-of-type{padding-top:26px}
 </thead>
 <tbody>
 <tr>
-<td data-label="做法">维持现状，改为人工查账</td>
+<td data-label="做法">保留现有扫码方式，另请人查账</td>
 <td data-label="可能收益">无需先改设备</td>
 <td data-label="代价或风险">增加等待与核对工作</td>
 <td data-label="适用条件">业务量小且有人能及时查账</td>
@@ -326,7 +326,7 @@ main .level2:first-of-type{padding-top:26px}
 </tr>
 </tbody>
 </table>
-<p><strong>建议范围</strong>　先在一个收货岗位用模拟记录验证第三种做法，保留人工核对作为对照。暂缓全仓禁扫和跨批次限制，现有记录只涉及同一次入库。</p>
+<p><strong>建议范围</strong>　先在一个收货岗位试用第三种做法。它既让收货员知道何时该停手，也给漏登的箱子留了补救机会。用模拟记录比较新提示和原界面，两边都保留人工核对。暂缓全仓禁扫和跨批次限制，现有记录只涉及同一次入库。</p>
 </section>
 <section id="validate" class="level2" data-nav="最小验证">
 <h2 data-nav="最小验证"><span class="num">04</span>什么结果值得继续</h2>
@@ -415,7 +415,7 @@ main .level2:first-of-type{padding-top:26px}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -451,4 +451,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- proj-doc-analysis 480186fb586dcea2177bf3549bb73466511e00a000293787aee6b6d5fd1ae785 -->
+<!-- proj-doc-analysis e7afbb233100ff968c423dbb1bd37d3cb7db0f61c0cb1d00e289a281fa2cd7d8 -->

@@ -235,12 +235,13 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
       <div class="meta"><span>0.1 · 架构评审稿 · 虚构案例 · 5 个模块，11 条需求</span><div class="quick"><a href="%E6%A8%A1%E5%9D%97%E4%B8%8E%E6%8E%A5%E5%8F%A3.html">模块与接口</a><a href="%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%81%A2%E5%A4%8D.html">数据与恢复</a><a href="ADR-001.html">ADR-001　单据和库存一起提交</a><a href="#architecture">架构图 ↓</a><a href="#runtime">关键时序 ↓</a><a href="#delivery">部署与恢复 ↓</a><a href="#evidence">需求追踪 ↓</a></div></div>
       <h1 id="双店进销存系统技术方案">双店进销存系统技术方案</h1>
 
-      <p><strong>建议先用一个应用、一套交易库。</strong> 西店只收到 4 只杯子，店员可以马上卖出这 4 只。剩下的 1 只必须能追到原调拨单，直到补收或核损。单据、库存、回执一起提交，少一次跨系统对账。</p>
+      <p><strong>东店发出 5 只杯子，西店收到 4 只。店员确认少收后，这 4 只就要能卖。</strong> 剩下的 1 只记在原调拨单上，等补收或核损。建议先用一个应用、一套交易库，让单据、库存和本次操作的结果记录（回执）一起生效。代价是模块要一起发布，热门商品的写入可能需要排队。</p>
 
     </header>
     <blockquote>
 <p><strong>先看一笔少收。</strong> <a href="双店进销存系统技术方案.assets/lab.html">打开交互演练</a>，试试签收后断网，再让店员和主管同时处理最后一只。页面只做本地推演。</p>
 </blockquote>
+<p>评审架构先看<a href="#architecture">五个模块怎么分工</a>。接入时可直接查<a href="模块与接口.html#accept">西店签收请求</a>，准备切换时核对<a href="数据与恢复.html#recovery">故障后的恢复顺序</a>。<a href="#readiness">最后一节</a>列出正式开工前要确认的条件。</p>
 <section id="goals" class="level2" data-group="设计判断" data-nav="目标与约束">
 <h2 data-group="设计判断" data-nav="目标与约束"><span class="num">01</span>为什么先解决库存一致性</h2>
 <p>东店和西店从空库开业，同城、同一营业日，商品按整件计数，每单一种商品。两店共享商品资料，但各自只能卖本店已入账的可售库存。贯穿案例为白瓷杯 C01。</p>
@@ -356,7 +357,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 <td data-label="页面如何继续">显示差额，主管看见待办</td>
 </tr>
 <tr>
-<td data-label="发生的事">提交前中断</td>
+<td data-label="发生的事">数据库提交前写入失败</td>
 <td data-label="调拨单与库存">v2 待收货，西店 0，在途 5</td>
 <td data-label="服务端留下什么">本次单据变更、流水和成功回执均回滚</td>
 <td data-label="页面如何继续">先查原结果，按原内容、原键恢复</td>
@@ -384,7 +385,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </section>
 <section id="order" class="level3">
 <h3>为什么换了顺序也能判断</h3>
-<p>上表只演算调拨，期间不发生销售。两种处理均以同一张 v3 待核单为前提，先提交者将单据推进到 v4，后到者得到冲突。授权已失效则先拒绝访问。查看<a href="模块与接口.html#commit">并发顺序与回执</a>或<a href="双店进销存系统技术方案.assets/lab.html">亲自切换两种顺序</a>。</p>
+<p>上表只演算调拨，期间不发生销售。补收和核损都从同一张 v3 待核单开始。先成功提交的一方把单据推进到 v4，另一方收到冲突提示。授权已失效则先拒绝访问。查看<a href="模块与接口.html#commit">并发顺序与回执</a>或<a href="双店进销存系统技术方案.assets/lab.html">亲自切换两种顺序</a>。</p>
 </section>
 </section>
 <section id="ledger" class="level2" data-nav="库存核对">
@@ -543,7 +544,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </tr>
 <tr>
 <td data-label="需求编号">FR-301</td>
-<td data-label="设计位置"><a href="模块与接口.html#transfer">发货与预占</a></td>
+<td data-label="设计位置"><a href="模块与接口.html#transfer">建单不占货，发货才扣减</a></td>
 <td data-label="技术验证"><a href="模块与接口.html#ship-test">先卖后发</a></td>
 </tr>
 <tr>
@@ -581,7 +582,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </section>
 <section id="readiness" class="level2" data-nav="待决与演进">
 <h2 data-nav="待决与演进"><span class="num">09</span>哪些可以开工</h2>
-<p><strong>当前可评审总体架构，可先做隔离验证。</strong> 接口与建表样例足以验证过账、重试和读回。以下问题决定正式实现和上线范围。</p>
+<p><strong>当前可评审总体架构，可先做隔离验证。</strong> 研发可以按接口约定和建表样例搭建隔离环境，验证过账、重试和读回。以下问题决定正式实现和上线范围。</p>
 <table class="cols3">
 <thead>
 <tr>
@@ -697,7 +698,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -733,4 +734,4 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </script>
 </body>
 </html>
-<!-- proj-doc-system-design c4f039b494788b3a2ae1f9a711587c14e1c42eec0886cfdbb2885889902a2027 -->
+<!-- proj-doc-system-design 007ffea830f3cb62de5b336e59b7304a70293bcb71636a4d4d3d6c7c44978cbb -->

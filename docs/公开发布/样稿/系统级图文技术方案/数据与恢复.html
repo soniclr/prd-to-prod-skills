@@ -229,10 +229,11 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
       <div class="meta"><span>0.1 · 双店进销存 · 数据设计分册</span><div class="quick"><a href="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.html">返回总纲</a><a href="#model">七表关系 ↓</a><a href="#entries">逐笔记账 ↓</a><a href="#recovery">切换与恢复 ↓</a></div></div>
       <h1 id="数据与恢复">数据与恢复</h1>
 
-      <p><strong>账要能从两个方向核实。</strong> 看当前余额可以判断此刻还能卖几只。看逐笔变动可以解释昨晚为什么结余 10 只。两边算出的数必须能对上。</p>
+      <p><strong>如果一笔调拨昨天发出、今天才收到，昨晚的结余会变吗？</strong> 昨晚的结余按当时的变动明细计算。今天收到昨天在途的货，只改变今天的库存分布。</p>
 
     </header>
-    <section id="model" class="level2 quick" data-group="数据设计" data-nav="七表关系">
+    <p>要查当天的账，先看<a href="#entries">每笔变动记在哪里</a>，再看<a href="#day">跨日汇总</a>。要处理故障，直接核对<a href="#recovery">切换与恢复条件</a>。</p>
+<section id="model" class="level2 quick" data-group="数据设计" data-nav="七表关系">
 <h2 class="quick" data-group="数据设计" data-nav="七表关系"><span class="num">01</span>哪张表对哪件事负责</h2>
 <figure>
 <a href="双店进销存系统技术方案.assets/data.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E5%8F%8C%E5%BA%97%E8%BF%9B%E9%94%80%E5%AD%98%E7%B3%BB%E7%BB%9F%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.assets/data-small.svg"><img src="双店进销存系统技术方案.assets/data.svg" alt="图 5　门店与商品确定余额，每次成功指令有唯一回执。流水按批次和行号排列，业务单据与操作审计可独立追溯。">
@@ -287,8 +288,9 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </table>
 <details id="doc" class="fold">
 <summary><h3 class="fold">单据字段如何解释</h3>
-</summary><div class="inside"><p>主门店 store_id 代表采购到货店、调出店、销售或退货店。仅调拨设置 dest_id，不能等于主门店。仅退货设置 parent_id 指向同店同商品原销售单。qty 是本单整件数量。received 表示已经收到的采购或调拨数量。退货以独立单据的 qty 表达。</p>
-<p>调拨在 IN_TRANSIT 时在途为 qty，在 PENDING 时待核为 qty 减 received，其余状态两个数均为 0。补收后 received 等于 qty。核损后保留原 received，用 resolution 和 reason 记录结论。订单快照保存当时的商品名称、单位和相关门店名。处理人和处理时间按回执及审计回看。</p>
+</summary><div class="inside"><p><code>store_id</code> 标出这张单的主门店，可以是采购到货店、调出店、销售店或退货店。调拨还需填写 <code>dest_id</code>，调入店不能与调出店相同。只有退货单填写 <code>parent_id</code>，指向同店同商品的原销售单。</p>
+<p><code>qty</code> 是单据上的整件数量，<code>received</code> 是采购或调拨已收到的数量。每笔退货另开一张单，退回数量记在该单的 <code>qty</code>。</p>
+<p>以发出 5 只为例。在途时（<code>IN_TRANSIT</code>），在途数等于 <code>qty</code>，即 5。确认实收 4 只后（<code>PENDING</code>），在途归零，待核数等于 <code>qty − received</code>，即 1。其他状态下，在途和待核均为 0。补收后 <code>received</code> 等于 <code>qty</code>。核损后保留原 <code>received</code>，用 <code>resolution</code> 和 <code>reason</code> 记录结论。订单快照保存当时的商品名称、单位和相关门店名。处理人和处理时间按回执及审计回看。</p>
 </div></details>
 <details id="indexes" class="fold">
 <summary><h3 class="fold">查找路径与数据寿命</h3>
@@ -439,7 +441,8 @@ RETURNING available;</code></pre>
 </table>
 <details id="resume" class="fold">
 <summary><h3 class="fold">谁来决定恢复营业</h3>
-</summary><div class="inside"><p>运维证明只有一个可写节点，记录恢复耗时、恢复点和潜在缺失。研发核对单据、余额、明细、成功回执、可用权限与审计。门店负责人核实停写期间的实物去向和已确认交易。恢复后先小范围读回再开放写入。旧主库隔离后重新构建。异步备库和独立备份都不提供已确认交易零丢失保证。</p>
+</summary><div class="inside"><p>运维先确认只有一个可写节点，记录恢复耗时、恢复点和可能缺失的交易。研发核对单据、余额、明细、成功回执、可用权限与审计。门店负责人核实停写期间的实物去向和已确认交易。</p>
+<p><strong>重新开放写入前</strong>，先小范围读回核对。若还无法证明记录完整，继续停写。旧主库隔离后重新构建。异步备库和独立备份都不提供已确认交易零丢失保证。</p>
 </div></details>
 </section>
 
@@ -529,7 +532,7 @@ RETURNING available;</code></pre>
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -565,4 +568,4 @@ RETURNING available;</code></pre>
 </script>
 </body>
 </html>
-<!-- proj-doc-system-design 59d3a4f6d1bfc2f358eab66b275454467f98d017482cca6b1e66cb75065ca350 -->
+<!-- proj-doc-system-design 3acccddd86f9345889d63b498ab4059134b9e9289cbaef46f7c59419a33e882c -->

@@ -985,7 +985,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
         rows.forEach((r,i) => r.hidden = index < rows.length && index !== i);
         output.textContent = rows[index]?.textContent || '已显示所有场景';
       }
-      select(0);
+      select(rows.length);
     } else if (rows.length >= 9) {
       const filter = document.createElement('div'), input = document.createElement('input');
       const count = document.createElement('span');
@@ -1096,4 +1096,4 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </script>
 </body>
 </html>
-<!-- project-skills-guide 503bd7f3e8191a34641d7706cb33dca3c805af0807da57a15c0ffd4619431267 -->
+<!-- project-skills-guide 88cfe4254a4c4d2e9709383cc4f3077f6a7d23171c3fe43b0b7eca84dea58750 -->

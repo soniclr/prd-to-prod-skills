@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="218" viewBox="0 0 1100 218" aria-labelledby="name desc" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
 <title id="name">补扫前，先看最初的一次</title>
-<desc id="desc">01    现场动作，扫描一箱物料，未看到回执，观察。02    结果不确定，首次可能已登记，也可能未登记，两种解释。03    验证建议，呈现登记结果，核对补扫与漏登，查证。</desc>
+<desc id="desc">01    现场动作，扫描一箱物料，没看到结果，观察。02    结果不确定，首次可能已登记，也可能未登记，两种解释。03    验证建议，呈现登记结果，核对补扫与漏登，查证。</desc>
 <rect x="0" y="0" width="1100" height="218" rx="16" fill="#eff5f8" stroke="none"/>
 <g transform="translate(22.0 22)">
 <rect x="0" y="0" width="328.0" height="174" rx="12" fill="white" stroke="#d7e4eb"/>
@@ -8,7 +8,7 @@
 <path transform="translate(25 25)" d="M3 8V3H8 M16 3H21V8 M3 16V21H8 M16 21H21V16 M7 8V16 M10 8V16 M14 8V16 M17 8V16" stroke="#245f87" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <text x="19" y="85" text-anchor="start" font-size="16.5" font-weight="610" fill="#245f87">01    现场动作</text>
 <text x="19" y="121" text-anchor="start" font-size="23" font-weight="720" fill="#102f44">扫描一箱物料</text>
-<text x="19" y="151" text-anchor="start" font-size="17" font-weight="450" fill="#466172">未看到回执</text>
+<text x="19" y="151" text-anchor="start" font-size="17" font-weight="450" fill="#466172">没看到结果</text>
 <rect x="262.0" y="23" width="52" height="26" rx="13" fill="#e8f2fd" stroke="none"/>
 <text x="288.0" y="42" text-anchor="middle" font-size="15" font-weight="640" fill="#245f87">观察</text>
 <path d="M335.0 87h21 m-6 -6l6 6l-6 6" fill="none" stroke="#527182" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
