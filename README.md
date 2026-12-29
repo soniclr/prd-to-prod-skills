@@ -8,6 +8,8 @@
 
 让 Claude Code 和 Codex 帮你把一句需求写成产品规则，落到代码和测试，再用真实记录判断能否上线。适用于传统软件和 AI 应用，覆盖 **7 类任务**，支持日常开发和规格驱动开发（SDD）。每项技能都能独立使用。
 
+[![MIT](assets/license-mit.svg)](LICENSE) 技能与代码　[![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) 手册与插图　[授权范围](ATTRIBUTION.md)
+
 ## 一句话安装
 
 复制这一句发给能访问代码仓库、操作本机文件的 Claude Code 或 Codex。
@@ -60,14 +62,26 @@
 
 [图文文档样稿](docs/公开发布/图文技能选用指南.md) · [研发与测试指南](docs/开发技能公开版/开发技能选用指南.md) · [评测、发布与运营指南](docs/评测发布与运营指南.md)
 
+## 授权与署名
+
+两种许可按内容分别适用。第三方材料遵循各自的许可。
+
+- **[MIT](LICENSE)** 适用于技能指令、代码、脚本和可复用工程模板，包括教学示例中的代码。允许商用和修改。复制或分发这些材料的副本或实质性部分时，请保留版权声明和许可声明。
+- **[CC BY 4.0](LICENSE-CC-BY-4.0.txt)** 适用于原创手册、教学案例正文和插图，包括技能内 `assets/example/` 的示例内容及《好PRD怎么写》教程。允许商用和改编。分享时请适当署名、附上来源和许可链接，注明修改并保留已有的修改说明。
+
+[署名指南](ATTRIBUTION.md)提供完整范围。将手册节选改编为培训讲义时，可以这样写。
+
+> 改编自 [PRD to PROD Skills](https://github.com/soniclr/prd-to-prod-skills)《传统软件项目实战手册》，© 2026 soniclr，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本讲义节选并重排了库存调拨案例。
+
 ## 在本地维护
 
 [skills/](skills/) 保存独立技能源码，[docs/](docs/) 保存手册、模板、示例和分发包。安装和核对脚本使用 Python 3.10+ 标准库。修改首页或安装说明后，使用 Pandoc 3 重新生成中英文阅读稿。
 
 ```sh
 python3 scripts/render.py
+python3 scripts/package.py
 python3 scripts/check.py
 python3 -B tests/test_install.py
 ```
 
-修改技能后同步对应的独立包、分类包、完整包和离线工具箱。提交示例时请使用脱敏材料。欢迎在 [Issues](https://github.com/soniclr/prd-to-prod-skills/issues) 中附上示例请求、预期行为与实际结果。
+打包脚本会同步各技能的授权文件，重建独立包、分类包、完整包、练习包和离线工具箱。提交示例时请使用脱敏材料。欢迎在 [Issues](https://github.com/soniclr/prd-to-prod-skills/issues) 中附上示例请求、预期行为与实际结果。

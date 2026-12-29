@@ -24,6 +24,7 @@ td:first-child{width:22%;font-weight:600}
 td,th{overflow-wrap:anywhere}
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
+img[src^="assets/license-"]{display:inline-block;vertical-align:middle;height:22px}
 footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
 pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}
@@ -60,7 +61,8 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><strong>Preview, install and verify.</strong> Review the installer and run it from the repository root with Python 3.10 or later. Keep the same target and scope throughout. Run with <code>--dry-run</code> first. If the preview succeeds, run without that flag, then run with <code>--check</code>. Stop on errors. The installer works offline and never runs scripts bundled with individual skills.</li>
 <li><strong>Report the outcome.</strong> Give the destination paths, the number of skills selected, what was added or already present, any conflicts and what remains unverified. A full installation for both clients typically has 78 directory entries for 39 distinct skills. After checking files, confirm that the client lists the selected names if possible. If you cannot write files or list skills, report how far you got.</li>
 </ol>
-<p><strong>Conflict handling</strong> The installer reuses identical copies. Different contents, broken links, links into the source repository or a separate same-name entry in the legacy Codex directory block the entire batch before any writes. Do not delete or overwrite existing files or switch destinations automatically. After a disk or permissions error during installation, preserve the files and use <code>--check</code> to inspect the partial result.</p>
+<p><strong>Upgrading an older copy.</strong> If the only difference is missing license or attribution files, the installer adds just those files. <code>--dry-run</code> previews the additions. <code>--check</code> returns a nonzero exit code until the missing files are in place. Neither mode writes files.</p>
+<p><strong>Conflict handling.</strong> The installer reuses identical copies. Any other content differences (including edits to existing license files), broken links, links into the source repository or a separate same-name entry in the legacy Codex directory block the entire batch before any writes. Do not delete or overwrite existing files or switch destinations automatically. After a disk or permissions error during installation, preserve the files and use <code>--check</code> to inspect the partial result.</p>
 <h2 id="choose-a-client">Choose a client</h2>
 <table>
 <thead>
@@ -151,9 +153,10 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--check</span></span></code></pre></div>
 <h2 id="verify-the-installation">Verify the installation</h2>
-<p><strong>Check the files.</strong> The installer prints messages in Chinese. Exit code 0 means the requested step succeeded. A preview writes nothing. Verification compares each selected skill’s entry file, references, templates and scripts. A nonzero exit code means you should review the output for errors or missing files.</p>
+<p><strong>Check the files.</strong> The installer prints messages in Chinese. Exit code 0 means the requested step succeeded. A preview writes nothing. Verification compares each selected skill’s entry file, references, templates, scripts, and license files. A nonzero exit code means you should review the output for errors or missing files.</p>
 <p><strong>Check the client.</strong> Open a new session and look for a skill you installed. If you installed the intake skill, type <code>/proj-doc-intake</code> in Claude Code or <code>$proj-doc-intake</code> in Codex and check whether it appears in the selector. If it is missing, check that the installer and client used the same computer, account and container. Restart the client if needed.</p>
-<p><strong>If you only have a ZIP file.</strong> Individual skill archives and the full 39-skill bundle contain skill directories. Extract the archive and place each selected <code>proj-…</code> directory in the appropriate location above. Keep all supporting files together. The automated installer ships with the full repository.</p>
+<p><strong>Installing from a ZIP file.</strong> Extract the archive and place each selected <code>proj-…</code> directory in the appropriate location above. Keep all supporting files together. The automated installer ships with the full repository.</p>
+<p><strong>Bundled licenses.</strong> Every skill directory includes the MIT <code>LICENSE</code>. Skills containing CC BY 4.0 teaching materials also include <code>LICENSE-CC-BY-4.0.txt</code> and <code>ATTRIBUTION.md</code>. Keep these files with the skill when installing or redistributing it. See <a href="ATTRIBUTION.html">license scope and attribution</a>.</p>
 <p><a href="README.en.html">Back to the project</a> · <a href="docs/项目技能总览.html">Skill catalog in Chinese</a> · <a href="docs/项目技能总览.html">Offline catalog in Chinese</a></p>
 <footer><a href="#top">Back to top ↑</a><a href="INSTALL.en.md">Markdown source</a></footer>
 </main>

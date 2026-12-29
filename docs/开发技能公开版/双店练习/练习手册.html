@@ -418,6 +418,11 @@ python3 -B transfer.py --db practice.db show --after-version 3</code></pre>
 <p>S1 保护默认输出，S2 检查严格大于，S3 覆盖当前和未来版本，S4 覆盖非法输入及账本不变。索引中的 T-01 至 T-03 对应正文实施顺序。构建标识取程序与测试文件依次拼接后的 SHA-256，便于复核快照。原版在 start 中，新增测试放回旧版会按预期失败。</p>
 <p>若之后决定“允许从指定版本本身开始”，先保留原判断。S2 的输入 3 将返回两条事件，S3 在输入 4 时将返回一条事件，99 仍为空。原版默认输出和非法输入仍需回归。这个假设没有合入随附代码。</p>
 <p><strong>练习的完成标准</strong>　人能看懂为什么要变、哪条测试会抓到错误、用哪个版本可以重做。只看索引四行通过不足以证明业务行为。</p>
+<section id="attribution" class="level3">
+<h3>署名与许可</h3>
+<p>© 2026 soniclr · <a href="https://github.com/soniclr/prd-to-prod-skills">PRD to PROD Skills</a></p>
+<p>本文原创讲解、案例文字与配图采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。分享原作或发布改编版时，请保留署名、来源和许可链接，并注明所做的修改。代码与工程模板采用 <a href="https://github.com/soniclr/prd-to-prod-skills/blob/master/LICENSE">MIT</a>。<a href="https://github.com/soniclr/prd-to-prod-skills/blob/master/ATTRIBUTION.md">查看授权范围与署名示例</a>。</p>
+</section>
 </section>
 
     <footer><a href="%E7%BB%83%E4%B9%A0%E6%89%8B%E5%86%8C.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
@@ -599,4 +604,4 @@ python3 -B transfer.py --db practice.db show --after-version 3</code></pre>
 </script>
 </body>
 </html>
-<!-- project-skills-guide 768221c0fe55b072b9b9f2c86674f202ce9ac06d06772ac7c4a66d562d7ef35b -->
+<!-- project-skills-guide 00298109892b64a37e0c7c102d0e0353ca06bac2702682eb483ed901e71d01c1 -->

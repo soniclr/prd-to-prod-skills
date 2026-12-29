@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "skills"
 GROUPS = ("doc", "dev", "test", "sdd", "ai", "release", "ops")
+NOTICES = {Path("LICENSE"), Path("LICENSE-CC-BY-4.0.txt"), Path("ATTRIBUTION.md")}
 
 
 def arguments():
@@ -70,6 +71,37 @@ def source_files(name):
     return files
 
 
+def writable_location(dest, actual):
+    """只接受指定的个人目录及同名共享入口，拒绝重定向到其他位置。"""
+    home = Path.home()
+    if dest.is_relative_to(home):
+        direct = home.resolve() / dest.relative_to(home)
+    else:
+        # 外部配置目录可以是规范化前的绝对路径。
+        direct = dest.parent.parent.resolve() / "skills" / dest.name
+    shared = home.resolve() / ".agents" / "skills" / dest.name
+    return actual in (direct, shared)
+
+
+def missing_notices(dest, files):
+    """返回旧版可安全补齐的顶层许可文件。任何其他内容差异都阻止整批安装。"""
+    actual = dest.resolve(strict=True)
+    if actual.is_relative_to(ROOT):
+        raise ValueError("指向源仓库")
+    current = snapshot(actual)
+    if current == files:
+        return []
+    missing = files.keys() - current.keys()
+    if not missing <= NOTICES or any(files.get(path) != data for path, data in current.items()):
+        raise ValueError("内容不同")
+
+    if not writable_location(dest, actual):
+        raise ValueError("链接目标不允许补写许可")
+    if any(os.path.lexists(actual / rel) for rel in missing):
+        raise ValueError("许可文件路径已被占用")
+    return [(actual / rel, files[rel]) for rel in sorted(missing)]
+
+
 def plan(target, names):
     codex = Path.home() / ".agents" / "skills"
     claude = config_path("CLAUDE_CONFIG_DIR", ".claude") if target != "codex" else None
@@ -89,12 +121,13 @@ def plan(target, names):
             state = "待安装"
             if os.path.lexists(dest):
                 try:
-                    if dest.resolve().is_relative_to(ROOT):
-                        state = "冲突（指向源仓库）"
-                    else:
-                        state = "已一致" if snapshot(dest) == files else "冲突（内容不同）"
-                except (ValueError, OSError, RuntimeError):
+                    state = "待补许可" if missing_notices(dest, files) else "已一致"
+                except ValueError as error:
+                    state = f"冲突（{error}）"
+                except (OSError, RuntimeError):
                     state = "冲突（无效或不可读）"
+            elif not writable_location(dest, dest.resolve()):
+                state = "冲突（安装目录指向未知位置）"
             if root == codex and os.path.lexists(legacy / name):
                 try:
                     if not dest.samefile(legacy / name):
@@ -138,19 +171,28 @@ def main():
         return 1
     counts = Counter()
     for dest, state, files, link in jobs:
-        if state == "待安装" and not (args.dry_run or args.check):
-            state = create(dest, files, link)
+        if state != "已一致" and not (args.dry_run or args.check):
+            if state == "待补许可":
+                # 另一个客户端可能已补齐同一共享目录，落盘前再次核对。
+                additions = missing_notices(dest, files)
+                for path, data in additions:
+                    with path.open("xb") as stream:
+                        stream.write(data)
+                state = "已补许可" if additions else "已一致"
+            else:
+                state = create(dest, files, link)
             if snapshot(dest) != files:
                 raise ValueError(f"写入后核验失败 {dest}")
         if state != "已一致":
             print(f"{state}　{dest}")
         counts[state] += 1
     print("　".join(f"{state} {count}" for state, count in counts.items()))
+    pending = counts["待安装"] + counts["待补许可"]
     if args.dry_run:
         print("仅预览，未写入。")
-    elif not counts["待安装"]:
+    elif not pending:
         print("所选技能文件核验通过。请在客户端确认技能可见性。")
-    return int(args.check and counts["待安装"] > 0)
+    return int(args.check and pending > 0)
 
 
 if __name__ == "__main__":

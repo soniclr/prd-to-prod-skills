@@ -10,6 +10,8 @@ Use Claude Code or Codex to turn a request into a product requirements document 
 
 This overview and the installation guide are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.
 
+[![MIT](assets/license-mit.svg)](LICENSE) Skills and code · [![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) Handbooks and illustrations · [License scope](ATTRIBUTION.md)
+
 ## Install with one prompt
 
 Send this to a Claude Code or Codex session that can access the repository and work with local files.
@@ -62,14 +64,26 @@ Choose the outcome you need today. Each link opens the corresponding `SKILL.md`.
 
 [Document examples](docs/公开发布/图文技能选用指南.md) · [Development and testing](docs/开发技能公开版/开发技能选用指南.md) · [Evaluation, releases, and operations](docs/评测发布与运营指南.md)
 
+## Licensing and attribution
+
+Each license applies to specific materials. Third-party materials retain their own terms.
+
+- **[MIT](LICENSE)** covers skill instructions, code, scripts, and reusable engineering templates, including code in examples. Commercial use and modification are permitted. Keep the copyright and permission notices in all copies or substantial portions.
+- **[CC BY 4.0](LICENSE-CC-BY-4.0.txt)** covers original handbooks, case studies, and illustrations, including the teaching material in `assets/example/` and the “好PRD怎么写” tutorial. Commercial use and adaptation are permitted. When sharing, credit the author, link to the source and license, indicate any changes, and retain prior change notices.
+
+See the [attribution guide](ATTRIBUTION.md) for the full scope. Here is a sample credit for a workshop handout.
+
+> Adapted from the inventory handbook (《传统软件项目实战手册》) in [PRD to PROD Skills](https://github.com/soniclr/prd-to-prod-skills), © 2026 soniclr, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This handout excerpts and rearranges the inventory transfer case study.
+
 ## Local maintenance
 
 [skills/](skills/) contains the standalone skill sources. [docs/](docs/) holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Rebuild both languages of the overview and installation guide with Pandoc 3 after editing them.
 
 ```sh
 python3 scripts/render.py
+python3 scripts/package.py
 python3 scripts/check.py
 python3 -B tests/test_install.py
 ```
 
-After editing a skill, update its individual, category, and full archives, then refresh the offline toolkit. Use sanitized examples. To report a problem, include the request, expected behavior, and observed result in an [issue](https://github.com/soniclr/prd-to-prod-skills/issues).
+The packaging script syncs license files for each skill and rebuilds individual, category, full, and exercise archives as well as the offline toolkit. Use sanitized examples. To report a problem, include the request, expected behavior, and observed result in an [issue](https://github.com/soniclr/prd-to-prod-skills/issues).

@@ -577,3 +577,9 @@ python3 核对工具/compare.py evals/scores-recheck.json
 **SDD 项目里的小改动**　沿用生效的规格约定，只维护受影响部分。若要改变团队的协作方式，先明确现行规则及历史记录由谁维护，不静默丢失条款或删除历史。
 
 [回到路线图](#map) · [查看完整案例材料](AI项目实战手册.assets/案例材料.html) · [打开项目卡阅读稿](AI项目实战手册.assets/项目卡.html)
+
+### 署名与许可 {#attribution}
+
+© 2026 soniclr · [PRD to PROD Skills](https://github.com/soniclr/prd-to-prod-skills)
+
+本文原创讲解、案例文字与配图采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。分享原作或发布改编版时，请保留署名、来源和许可链接，并注明所做的修改。代码与工程模板采用 [MIT](https://github.com/soniclr/prd-to-prod-skills/blob/master/LICENSE)。[查看授权范围与署名示例](https://github.com/soniclr/prd-to-prod-skills/blob/master/ATTRIBUTION.md)。

@@ -28,6 +28,7 @@ table:nth-of-type(2) td:nth-child(2){width:10%}
 $endif$
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
+img[src^="assets/license-"]{display:inline-block;vertical-align:middle;height:22px}
 footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
 pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}

@@ -24,6 +24,7 @@ td:first-child{width:22%;font-weight:600}
 td,th{overflow-wrap:anywhere}
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
+img[src^="assets/license-"]{display:inline-block;vertical-align:middle;height:22px}
 footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
 pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}
@@ -60,7 +61,8 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><strong>预览再安装。</strong> 检查脚本后，从仓库根目录调用 Python 3.10+。使用同一组目标和范围参数，先加 <code>--dry-run</code>，无冲突再执行安装，最后加 <code>--check</code>。三次分开执行，前一步失败时先处理原因。脚本只读本库技能文件，不联网，不执行技能中的脚本。</li>
 <li><strong>交代结果。</strong> 报告安装位置、所选技能数、新增、已存在、冲突和未验证项。双端全量安装通常有 78 个目录入口，对应 39 项技能。文件通过后，若客户端可列出技能，再核对所选名称是否可见。无权写入或无法列举时说明实际验证到哪一步。</li>
 </ol>
-<p><strong>冲突保护</strong>　同名且内容一致时复用。内容不同、链接失效、链接指向源码仓库或旧 Codex 目录中另有独立的同名项，都会阻止本批写入。不要删除、强制覆盖或自动改用其他目录。若写入中途发生磁盘或权限错误，保留现场，用 <code>--check</code> 核对已写入的部分。</p>
+<p><strong>旧版升级</strong>　如果已装技能只缺少本版附带的授权文件，其余内容完全一致，重新安装只补齐缺失文件。<code>--dry-run</code> 仅预览，<code>--check</code> 在文件补齐前返回非零退出码。两者都不会写入。</p>
+<p><strong>冲突保护</strong>　同名且内容一致时复用。其他内容差异（含已有授权文件被修改）、链接失效、链接指向源码仓库或旧 Codex 目录中另有独立的同名项，都会阻止本批写入。不要删除、强制覆盖或自动改用其他目录。若写入中途发生磁盘或权限错误，保留现场，用 <code>--check</code> 核对已写入的部分。</p>
 <h2 id="选择目标">选择目标</h2>
 <table>
 <thead>
@@ -151,9 +153,10 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--check</span></span></code></pre></div>
 <h2 id="如何知道安装成功">如何知道安装成功</h2>
-<p><strong>检查文件</strong>　脚本输出为中文。退出码 0 表示本次预览、安装或核验成功。预览不会写入文件。核验会比对所选目录的入口、参考资料、模板和脚本。非零退出时查看提示，不把成功的部分算成全部通过。</p>
+<p><strong>检查文件</strong>　脚本输出为中文。退出码 0 表示本次预览、安装或核验成功。预览不会写入文件。核验会比对所选目录的入口、参考资料、模板、脚本和授权文件。非零退出时查看提示，不把成功的部分算成全部通过。</p>
 <p><strong>检查客户端</strong>　新开会话，选择一项实际装过的技能。以原始需求整理为例，在 Claude Code 输入 <code>/proj-doc-intake</code>，或在 Codex 输入 <code>$proj-doc-intake</code>，观察名称能否被选中。没有出现时检查客户端与脚本是否在同一台机器、同一账号或容器中，必要时重启客户端。</p>
-<p><strong>只有 ZIP 文件时</strong>　独立技能包和 39 项安装包里是技能目录。完整解压后，按上表将所需的 <code>proj-…</code> 目录放入目标位置，保留每个目录中的所有配套文件。自动安装脚本随完整仓库提供。</p>
+<p><strong>使用 ZIP 安装</strong>　完整解压后，按上表将所需的 <code>proj-…</code> 目录连同全部配套文件放入目标位置。自动安装脚本随完整仓库提供。</p>
+<p><strong>随包授权</strong>　每个技能目录都有 MIT 许可文件 <code>LICENSE</code>。含 CC BY 4.0 教学材料的目录还附有 <code>LICENSE-CC-BY-4.0.txt</code> 和 <code>ATTRIBUTION.md</code>。安装或转发时请一并保留，详见<a href="ATTRIBUTION.html">授权范围与署名</a>。</p>
 <p><a href="README.html">回到首页</a> · <a href="docs/项目技能总览.html">查看技能总览</a> · <a href="docs/项目技能总览.html">打开离线阅读稿</a></p>
 <footer><a href="#top">回到开头 ↑</a><a href="INSTALL.md">Markdown 源稿</a></footer>
 </main>

@@ -26,6 +26,7 @@ table:first-of-type td:last-child{width:24%}
 table:nth-of-type(2) td:nth-child(2){width:10%}
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
+img[src^="assets/license-"]{display:inline-block;vertical-align:middle;height:22px}
 footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
 pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}
@@ -61,6 +62,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><a href="#从一句需求开始" id="toc-从一句需求开始">从一句需求开始</a></li>
 <li><a href="#选择一套实战手册" id="toc-选择一套实战手册">选择一套实战手册</a></li>
 <li><a href="#39-项技能速查" id="toc-39-项技能速查">39 项技能速查</a></li>
+<li><a href="#授权与署名" id="toc-授权与署名">授权与署名</a></li>
 <li><a href="#在本地维护" id="toc-在本地维护">在本地维护</a></li>
 </ul></li>
 </ul></nav></header>
@@ -69,6 +71,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p><img src="assets/brand.svg" alt="PRD 到 PROD，走完从需求到生产的交付过程" /></p>
 <p><strong>从 PRD 到 PROD，只差一个 O，中间有 39 个 Skills。</strong></p>
 <p>让 Claude Code 和 Codex 帮你把一句需求写成产品规则，落到代码和测试，再用真实记录判断能否上线。适用于传统软件和 AI 应用，覆盖 <strong>7 类任务</strong>，支持日常开发和规格驱动开发（SDD）。每项技能都能独立使用。</p>
+<p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> 技能与代码　<a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> 手册与插图　<a href="ATTRIBUTION.html">授权范围</a></p>
 <h2 id="一句话安装">一句话安装</h2>
 <p>复制这一句发给能访问代码仓库、操作本机文件的 Claude Code 或 Codex。</p>
 <pre class="text"><code>请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。</code></pre>
@@ -158,12 +161,23 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tbody>
 </table>
 <p><a href="docs/公开发布/图文技能选用指南.html">图文文档样稿</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">研发与测试指南</a> · <a href="docs/评测发布与运营指南.html">评测、发布与运营指南</a></p>
+<h2 id="授权与署名">授权与署名</h2>
+<p>两种许可按内容分别适用。第三方材料遵循各自的许可。</p>
+<ul>
+<li><strong><a href="LICENSE">MIT</a></strong> 适用于技能指令、代码、脚本和可复用工程模板，包括教学示例中的代码。允许商用和修改。复制或分发这些材料的副本或实质性部分时，请保留版权声明和许可声明。</li>
+<li><strong><a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a></strong> 适用于原创手册、教学案例正文和插图，包括技能内 <code>assets/example/</code> 的示例内容及《好PRD怎么写》教程。允许商用和改编。分享时请适当署名、附上来源和许可链接，注明修改并保留已有的修改说明。</li>
+</ul>
+<p><a href="ATTRIBUTION.html">署名指南</a>提供完整范围。将手册节选改编为培训讲义时，可以这样写。</p>
+<blockquote>
+<p>改编自 <a href="https://github.com/soniclr/prd-to-prod-skills">PRD to PROD Skills</a>《传统软件项目实战手册》，© 2026 soniclr，采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本讲义节选并重排了库存调拨案例。</p>
+</blockquote>
 <h2 id="在本地维护">在本地维护</h2>
 <p><a href="skills/">skills/</a> 保存独立技能源码，<a href="docs/">docs/</a> 保存手册、模板、示例和分发包。安装和核对脚本使用 Python 3.10+ 标准库。修改首页或安装说明后，使用 Pandoc 3 重新生成中英文阅读稿。</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
-<p>修改技能后同步对应的独立包、分类包、完整包和离线工具箱。提交示例时请使用脱敏材料。欢迎在 <a href="https://github.com/soniclr/prd-to-prod-skills/issues">Issues</a> 中附上示例请求、预期行为与实际结果。</p>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
+<p>打包脚本会同步各技能的授权文件，重建独立包、分类包、完整包、练习包和离线工具箱。提交示例时请使用脱敏材料。欢迎在 <a href="https://github.com/soniclr/prd-to-prod-skills/issues">Issues</a> 中附上示例请求、预期行为与实际结果。</p>
 <footer><a href="#top">回到开头 ↑</a><a href="README.md">Markdown 源稿</a></footer>
 </main>
 <section id="picker" hidden aria-label="生成安装指令">

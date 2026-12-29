@@ -26,6 +26,7 @@ table:first-of-type td:last-child{width:24%}
 table:nth-of-type(2) td:nth-child(2){width:10%}
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
+img[src^="assets/license-"]{display:inline-block;vertical-align:middle;height:22px}
 footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c9dce0;padding-top:20px;margin-top:36px}
 pre,blockquote{margin:18px 0;padding:12px 18px;background:#eff7f5;border-left:4px solid #238575}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none}blockquote p{margin:0}li{margin:.35em 0}
@@ -61,6 +62,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><a href="#start-with-one-decision" id="toc-start-with-one-decision">Start with one decision</a></li>
 <li><a href="#two-hands-on-projects" id="toc-two-hands-on-projects">Two hands-on projects</a></li>
 <li><a href="#all-39-skills" id="toc-all-39-skills">All 39 skills</a></li>
+<li><a href="#licensing-and-attribution" id="toc-licensing-and-attribution">Licensing and attribution</a></li>
 <li><a href="#local-maintenance" id="toc-local-maintenance">Local maintenance</a></li>
 </ul></li>
 </ul></nav></header>
@@ -70,6 +72,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p><strong>One letter separates PRD from PROD. These 39 agent skills cover the work in between.</strong></p>
 <p>Use Claude Code or Codex to turn a request into a product requirements document (PRD), implement the behavior, test it, and decide whether the evidence supports a release. Pick any skill independently across <strong>seven categories</strong>. Both software and AI projects can follow everyday development or spec-driven development (SDD).</p>
 <p>This overview and the installation guide are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.</p>
+<p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> Skills and code · <a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> Handbooks and illustrations · <a href="ATTRIBUTION.html">License scope</a></p>
 <h2 id="install-with-one-prompt">Install with one prompt</h2>
 <p>Send this to a Claude Code or Codex session that can access the repository and work with local files.</p>
 <pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
@@ -159,12 +162,23 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tbody>
 </table>
 <p><a href="docs/公开发布/图文技能选用指南.html">Document examples</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">Development and testing</a> · <a href="docs/评测发布与运营指南.html">Evaluation, releases, and operations</a></p>
+<h2 id="licensing-and-attribution">Licensing and attribution</h2>
+<p>Each license applies to specific materials. Third-party materials retain their own terms.</p>
+<ul>
+<li><strong><a href="LICENSE">MIT</a></strong> covers skill instructions, code, scripts, and reusable engineering templates, including code in examples. Commercial use and modification are permitted. Keep the copyright and permission notices in all copies or substantial portions.</li>
+<li><strong><a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a></strong> covers original handbooks, case studies, and illustrations, including the teaching material in <code>assets/example/</code> and the “好PRD怎么写” tutorial. Commercial use and adaptation are permitted. When sharing, credit the author, link to the source and license, indicate any changes, and retain prior change notices.</li>
+</ul>
+<p>See the <a href="ATTRIBUTION.html">attribution guide</a> for the full scope. Here is a sample credit for a workshop handout.</p>
+<blockquote>
+<p>Adapted from the inventory handbook (《传统软件项目实战手册》) in <a href="https://github.com/soniclr/prd-to-prod-skills">PRD to PROD Skills</a>, © 2026 soniclr, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This handout excerpts and rearranges the inventory transfer case study.</p>
+</blockquote>
 <h2 id="local-maintenance">Local maintenance</h2>
 <p><a href="skills/">skills/</a> contains the standalone skill sources. <a href="docs/">docs/</a> holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Rebuild both languages of the overview and installation guide with Pandoc 3 after editing them.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
-<p>After editing a skill, update its individual, category, and full archives, then refresh the offline toolkit. Use sanitized examples. To report a problem, include the request, expected behavior, and observed result in an <a href="https://github.com/soniclr/prd-to-prod-skills/issues">issue</a>.</p>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
+<p>The packaging script syncs license files for each skill and rebuilds individual, category, full, and exercise archives as well as the offline toolkit. Use sanitized examples. To report a problem, include the request, expected behavior, and observed result in an <a href="https://github.com/soniclr/prd-to-prod-skills/issues">issue</a>.</p>
 <footer><a href="#top">Back to top ↑</a><a href="README.en.md">Markdown source</a></footer>
 </main>
 <section id="picker" hidden aria-label="Installation prompt">

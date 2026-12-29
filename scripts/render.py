@@ -1,4 +1,4 @@
-"""用 Pandoc 3 重建中英文首页和安装指南。加 --check 可只读核对。"""
+"""用 Pandoc 3 重建中英文首页、安装指南和署名说明。加 --check 可只读核对。"""
 import argparse
 from html import escape
 from pathlib import Path
@@ -7,7 +7,7 @@ import subprocess
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("README", "README.en", "INSTALL", "INSTALL.en")
+PAGES = ("README", "README.en", "INSTALL", "INSTALL.en", "ATTRIBUTION")
 REPO = "https://github.com/soniclr/prd-to-prod-skills"
 
 

@@ -9,6 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 ONE = "proj-doc-intake"
+NOTICES = ("LICENSE", "LICENSE-CC-BY-4.0.txt", "ATTRIBUTION.md")
 
 
 def files(folder):
@@ -59,6 +60,70 @@ class InstallTests(unittest.TestCase):
             if link.is_symlink():
                 self.assertEqual(link.resolve(), (self.codex / link.name).resolve())
 
+    def test_legacy_upgrade_only_adds_notices(self):
+        # 模拟旧版两个客户端共享完整安装，Windows 无链接权限时同样覆盖独立副本。
+        self.install("both")
+        for root in (self.codex, self.claude):
+            for skill in root.glob("proj-*"):
+                if not skill.is_symlink():
+                    for name in NOTICES:
+                        (skill / name).unlink(missing_ok=True)
+        before = {p: p.stat().st_mtime_ns for p in self.home.rglob("*") if p.is_file()}
+        self.install("both", "--dry-run")
+        self.install("both", "--check", ok=False)
+        self.assertFalse(list(self.home.rglob("LICENSE")))
+        self.install("both")
+        self.install("both", "--check")
+        for root in (self.codex, self.claude):
+            for source in (self.repo / "skills").glob("proj-*"):
+                self.assertTrue((root / source.name / "LICENSE").is_file())
+                self.assertEqual(files(root / source.name), files(source))
+        self.assertEqual(before, {p: p.stat().st_mtime_ns for p in before})
+        complete = {p: p.lstat().st_mtime_ns for p in self.home.rglob("*")}
+        self.install("both")
+        self.assertEqual(complete, {p: p.lstat().st_mtime_ns for p in self.home.rglob("*")})
+
+    def test_partial_backfill_and_conflicts(self):
+        self.install("both", "--skill", ONE)
+        installed = self.codex / ONE
+        license_file = installed / "LICENSE"
+        attribution = installed / "ATTRIBUTION.md"
+        attribution.unlink()
+        license_file.write_text("已修改的许可", encoding="utf-8")
+        before = files(self.home)
+        self.install("both", ok=False)
+        self.assertEqual(files(self.home), before)
+        shutil.copyfile(self.repo / "skills" / ONE / "LICENSE", license_file)
+        if (self.claude / ONE).is_symlink():
+            self.install("claude", "--skill", ONE)
+        else:
+            self.install("codex", "--skill", ONE)
+        self.assertEqual(files(installed), files(self.repo / "skills" / ONE))
+
+    def test_do_not_patch_external_link(self):
+        other = self.home / "unrelated" / ONE
+        shutil.copytree(self.repo / "skills" / ONE, other, ignore=shutil.ignore_patterns(*NOTICES))
+        self.claude.mkdir(parents=True)
+        try:
+            (self.claude / ONE).symlink_to(other, target_is_directory=True)
+        except (NotImplementedError, OSError):
+            self.skipTest("当前环境无法创建目录符号链接")
+        self.install("both", "--skill", ONE, ok=False)
+        self.assertFalse(self.codex.exists())
+        self.assertFalse((other / "LICENSE").exists())
+
+    def test_untrusted_parent_link_blocks_batch(self):
+        other = self.home / "unrelated"
+        other.mkdir()
+        self.claude.parent.mkdir(parents=True)
+        try:
+            self.claude.symlink_to(other, target_is_directory=True)
+        except (NotImplementedError, OSError):
+            self.skipTest("当前环境无法创建目录符号链接")
+        self.install("both", "--skill", ONE, ok=False)
+        self.assertFalse(self.codex.exists())
+        self.assertEqual(list(other.iterdir()), [])
+
     def test_group_and_single_client(self):
         self.install("codex", "--group", "doc")
         self.assertEqual(len(list(self.codex.glob("proj-doc-*"))), 9)
@@ -83,9 +148,11 @@ class InstallTests(unittest.TestCase):
         self.install("codex", "--skill", ONE)
         edited = self.codex / ONE / "SKILL.md"
         edited.write_text("本机自定义版本", encoding="utf-8")
+        (edited.parent / "LICENSE").unlink()
         self.install("codex", "--skill", ONE, "--check", ok=False)
         self.install("codex", "--skill", ONE, ok=False)
         self.assertEqual(edited.read_text(encoding="utf-8"), "本机自定义版本")
+        self.assertFalse((edited.parent / "LICENSE").exists())
 
     def test_broken_link_preserved(self):
         self.claude.mkdir(parents=True)
