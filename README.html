@@ -22,8 +22,15 @@ td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #d
 th{background:#e9f4f2;color:#114f46}
 td:first-child{width:22%;font-weight:600}
 td,th{overflow-wrap:anywhere}
-table:first-of-type td:last-child{width:24%}
-table:nth-of-type(2) td:nth-child(2){width:10%}
+table:first-of-type td:last-child{width:46%}
+table:nth-of-type(2) td:last-child{width:24%}
+table:nth-of-type(3) td:nth-child(2){width:10%}
+@media(max-width:680px){
+table:first-of-type td:nth-child(2)::before{content:"容易踩的坑";color:#8f4816;font-weight:600;margin-right:.6em}
+table:first-of-type td:last-child::before{content:"重点看";color:#006856;font-weight:600;margin-right:.6em}
+table:nth-of-type(2) thead{display:none}table:nth-of-type(2) tr{display:block;margin:.9em 0;background:#f1f7f6;padding:10px 12px}
+table:nth-of-type(2) td{display:block;border:none;padding:4px 0;width:100%!important}
+}
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
 img[src^="assets/license-"]{display:inline-block;vertical-align:middle;height:22px}
@@ -58,68 +65,113 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <header><nav aria-label="章节"><a href="https://github.com/soniclr/prd-to-prod-skills">GitHub ↗</a><ul>
 <li><a href="#prd-to-prod-skills" id="toc-prd-to-prod-skills">PRD to PROD Skills</a>
 <ul>
-<li><a href="#一句话安装" id="toc-一句话安装">一句话安装</a></li>
-<li><a href="#从一句需求开始" id="toc-从一句需求开始">从一句需求开始</a></li>
-<li><a href="#选择一套实战手册" id="toc-选择一套实战手册">选择一套实战手册</a></li>
-<li><a href="#39-项技能速查" id="toc-39-项技能速查">39 项技能速查</a></li>
+<li><a href="#第一次来先看这四个场景" id="toc-第一次来先看这四个场景">第一次来？先看这四个场景</a></li>
+<li><a href="#第一步-用一句话安装" id="toc-第一步-用一句话安装">第一步　用一句话安装</a></li>
+<li><a href="#第二步-拿一张调拨单试试" id="toc-第二步-拿一张调拨单试试">第二步　拿一张调拨单试试</a></li>
+<li><a href="#第三步-挑一本实战手册从需求走到上线运营" id="toc-第三步-挑一本实战手册从需求走到上线运营">第三步　挑一本实战手册，从需求走到上线运营</a></li>
+<li><a href="#39-项技能完整目录" id="toc-39-项技能完整目录">39 项技能完整目录</a></li>
 <li><a href="#授权与署名" id="toc-授权与署名">授权与署名</a></li>
-<li><a href="#在本地维护" id="toc-在本地维护">在本地维护</a></li>
+<li><a href="#在本地维护仓库" id="toc-在本地维护仓库">在本地维护仓库</a></li>
 </ul></li>
 </ul></nav></header>
 <h1 id="prd-to-prod-skills">PRD to PROD Skills</h1>
-<p><strong>简体中文</strong> · <a href="README.en.html">English</a> · <a href="INSTALL.html">安装指南</a> · <a href="CHANGELOG.html">发布说明</a> · <a href="docs/项目技能总览.html">技能总览</a> · <a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a></p>
+<p><strong>简体中文</strong> · <a href="README.en.html">English</a> · <a href="INSTALL.html">安装指南</a> · <a href="CHANGELOG.html">发布说明</a> · <a href="docs/项目技能总览.html">39 项技能总览</a> · <a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a></p>
 <p><img src="assets/brand.svg" alt="PRD 到 PROD，走完从需求到生产的交付过程" /></p>
-<p><strong>从 PRD 到 PROD，只差一个 O，中间有 39 个 Skills。</strong></p>
-<p>让 Claude Code 和 Codex 帮你把一句需求写成产品规则，落到代码和测试，再用真实记录判断能否上线。适用于传统软件和 AI 应用，覆盖 <strong>7 类任务</strong>，支持日常开发和规格驱动开发（SDD）。每项技能都能独立使用。</p>
+<p><strong>从 PRD 到 PROD，只差一个 O，中间有 39 个可独立使用的项目 Skills。</strong></p>
+<p>你让 Claude Code 或 Codex “帮我写个 PRD”，最怕它把客户随口一提的想法写成定论。让它“看看能不能上线”，又怕它只测了最顺的那条路，漏掉失败时怎么回退。</p>
+<p>这套技能把每一步该问的问题、该做的检查和该交给下一位同事的材料写清楚了。传统软件和 AI 应用都能用。<strong>不用一次学完 39 项，今天卡在哪一步，就挑哪一项。</strong></p>
 <p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> 技能与代码　<a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> 手册与插图　<a href="ATTRIBUTION.html">授权范围</a></p>
-<h2 id="一句话安装">一句话安装</h2>
-<p>复制这一句发给能访问代码仓库、操作本机文件的 Claude Code 或 Codex。</p>
-<pre class="text"><code>请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。</code></pre>
-<p>默认装到当前客户端的个人技能目录。也可以把“全部技能”换成“测试类技能”或 <code>proj-doc-system-prd</code>，需要双端共享时加上“同时安装到 Claude Code 和 Codex”。脚本会先检查同名项，保留已有改动。</p>
-<p><a href="INSTALL.html">按步骤安装</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip">下载 v0.1.0 完整安装包</a> · <a href="docs/开发技能公开版/完整项目39项.zip">手动安装包</a> · <a href="https://antigravity.google/docs/skills/">在 Antigravity 中手动安装</a></p>
-<h2 id="从一句需求开始">从一句需求开始</h2>
-<p><strong>东店发了 5 件，西店只收到 4 件。能不能先卖收到的 4 件？</strong></p>
-<p>先试 <a href="skills/proj-doc-intake/SKILL.md">原始需求整理</a>。在 Claude Code 输入 <code>/proj-doc-intake</code>，或在 Codex 输入 <code>$proj-doc-intake</code>，再给出这段材料。</p>
-<blockquote>
-<p>东店说已发 5 件，西店只收到 4 件。店员希望先入库，主管担心剩下 1 件没人跟。请保留原话，列出已知事实、分歧和需要谁确认的问题。</p>
-</blockquote>
-<p>一个值得追问的问题是，谁有权把少到的那件货记作损失？确认后，再选适合本轮工作的方式。</p>
-<ul>
-<li><strong>日常开发</strong>　规则已经确认时，直接实现短收确认。用一次重试验证实收只增加 4 件，待核仍为 1 件。</li>
-<li><strong>规格驱动开发（SDD）</strong>　多团队一起改规则时，给“少收须确认”编号，关联实现任务、反例和实测记录。下次改规则时能追到哪些测试需要重跑。</li>
-</ul>
-<h2 id="选择一套实战手册">选择一套实战手册</h2>
-<p>两套手册都用 15 个阶段走完从原始需求到上线运营的过程。每一步提供输入材料、可复制的请求、输出示例和交接条件。</p>
+<h2 id="第一次来先看这四个场景">第一次来？先看这四个场景</h2>
 <table>
 <thead>
 <tr>
-<th>项目</th>
-<th>可以亲手验证什么</th>
-<th>配套材料</th>
+<th>你手头想干的事</th>
+<th>容易踩的坑</th>
+<th>用哪项技能，重点看什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="docs/传统软件项目实战手册.html">多门店库存调拨</a></td>
-<td>切换收货员和主管，分别走补收、核损，检查并发请求和旧单升级</td>
-<td><a href="docs/传统软件项目实战手册.assets/阶段交接表.csv">阶段交接表</a> · <a href="docs/传统软件项目实战手册与练习.zip">练习包</a></td>
+<td><strong>整理零散需求</strong></td>
+<td>把客户随口提的建议直接当成拍板需求</td>
+<td>保留原话、出处与分歧，拆清“已确认”和“待谁拍板”（<code>proj-doc-intake</code>）</td>
 </tr>
 <tr>
-<td><a href="docs/AI项目实战手册.html">AI 售后助手</a></td>
-<td>顾客要求改期，助手能否区分“已提交申请”和“预约已更改”？再比较两个版本的回答和实际写入</td>
-<td><a href="docs/AI项目实战手册.assets/阶段交接表.csv">阶段交接表</a> · <a href="docs/AI项目实战手册与练习.zip">练习包</a></td>
+<td><strong>写需求文档（PRD）</strong></td>
+<td>堆砌“简洁智能”空话，研发看了没法开工</td>
+<td>写清范围边界、角色权限、异常拒绝提示和可验收标准（<code>proj-doc-system-prd</code>）</td>
+</tr>
+<tr>
+<td><strong>修 Bug</strong></td>
+<td>修好一处，老功能却坏了</td>
+<td>先复现，再修复。复测原场景和受影响的老功能，标出还没测的部分（<code>proj-dev-fix</code>）</td>
+</tr>
+<tr>
+<td><strong>评估 AI 回答，判断能否上线</strong></td>
+<td>平均分涨了，却漏看了编造答案或越权操作</td>
+<td>同题逐轮对照，单列严重错误和未测项，说明还缺哪些上线依据（<code>proj-ai-eval</code> / <code>proj-release-readiness</code>）</td>
 </tr>
 </tbody>
 </table>
-<p><strong>离线阅读</strong>　完整解压<a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a>，用浏览器打开 <code>项目技能总览.html</code>。进入手册后可以切换路线、搜索技能、复制请求。练习使用虚构数据，生产发布与故障处置为教学推演。</p>
-<h2 id="39-项技能速查">39 项技能速查</h2>
-<p>点名称查看对应的 <code>SKILL.md</code>。按今天需要交付的结果选用即可。</p>
+<h2 id="第一步-用一句话安装">第一步　用一句话安装</h2>
+<p>把下面这句话发给能访问代码仓库并操作本机文件的 Claude Code 或 Codex。自动安装需要 Python 3.10 或更高版本。</p>
+<pre class="text"><code>请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。</code></pre>
+<ul>
+<li>默认装到你当前客户端的个人技能目录，供当前用户跨项目使用。</li>
+<li>只想先装一小部分？把“全部技能”换成“测试类技能”或具体名称（如 <code>proj-doc-system-prd</code>）。</li>
+<li>同时用两个客户端？在末尾加上“同时安装到 Claude Code 和 Codex”。脚本会先查同名项，遇到内容冲突就停下来，保留你的本地修改。</li>
+</ul>
+<p><a href="INSTALL.html">查看新手安装指南</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip">下载 v0.1.0 完整安装包</a> · <a href="docs/开发技能公开版/完整项目39项.zip">手动 ZIP 包</a> · <a href="https://antigravity.google/docs/skills/">Antigravity 手动导入说明</a></p>
+<h2 id="第二步-拿一张调拨单试试">第二步　拿一张调拨单试试</h2>
+<p>装完后新开一个对话，试试这个门店常见的问题。<strong>东店发了 5 件货，西店拆箱只收到 4 件，今天能不能先把收到的 4 件卖出去？</strong></p>
+<p>在 Claude Code 里输入 <code>/proj-doc-intake</code>，或在 Codex 里输入 <code>$proj-doc-intake</code>，选中<a href="skills/proj-doc-intake/SKILL.md">原始需求整理</a>，再发下面这段话。</p>
+<blockquote>
+<p>东店发货员说已经发出 5 件，西店收货员拆箱只收到 4 件。西店收货员想先把 4 件入库开卖，区域主管担心少了的那 1 件没人跟进。请保留各方说法，列出分歧、还需要核实的事实，以及要找谁拍板的问题。先不要设计功能。</p>
+</blockquote>
+<p><strong>先看它有没有分清“听到的说法”和“已经核实的事实”。</strong> 下面是一段示例。</p>
+<pre class="text"><code>【各方说法】东店发货员说发了 5 件，西店收货员说只收到 4 件。
+【还要核实】请两店核对发货单和收货记录。相差的 1 件还在路上，还是确实丢失了？
+【各方分歧】西店收货员希望先将 4 件入库开卖；区域主管担心先入库会导致少的 1 件无人跟进。
+【待找谁拍板】
+1. 业务负责人：少收货时，能否先按实收 4 件入可售、另 1 件单独挂账追踪？
+2. 业务负责人：若最终确认货已丢损，谁有权执行核损？</code></pre>
+<p>等业务方确认允许先收 4 件，再挑一条适合团队的路线。</p>
+<ul>
+<li><strong>日常开发</strong>　规则清楚就直接写用例、改代码。比如，未确认时库存不能变，确认后西店可售库存增加 4 件，另有 1 件待核。重复提交也只能记一次账。</li>
+<li><strong>规格驱动开发（SDD）</strong>　多人协作或规则常变时，给“少收必须显式确认”编个固定号，关联开发任务、反例和实测记录。以后规则改了，就能顺着编号查到受影响的代码和测试。</li>
+</ul>
+<h2 id="第三步-挑一本实战手册从需求走到上线运营">第三步　挑一本实战手册，从需求走到上线运营</h2>
+<p>第一次用，<strong>挑一本跟着做就够了</strong>。两本手册各有 15 个阶段，每一步都写了要带什么材料、怎么向 AI 提问、拿到什么结果才能往下走。想直接动手，就下载对应的离线练习包。</p>
+<table>
+<thead>
+<tr>
+<th>实战手册（挑一本读即可）</th>
+<th>你能在里面亲手验证什么</th>
+<th>配套练习材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="docs/传统软件项目实战手册.html">传统软件项目实战手册</a></strong>（多门店库存调拨）</td>
+<td>在浏览器里切换东店、西店和主管，试试少收、补收与核损。用本机脚本另测并发抢单和老单升级</td>
+<td><a href="docs/传统软件项目实战手册.assets/阶段交接表.csv">阶段交接表</a> · <a href="docs/传统软件项目实战手册与练习.zip">离线练习包</a></td>
+</tr>
+<tr>
+<td><strong><a href="docs/AI项目实战手册.html">AI 项目实战手册</a></strong>（AI 售后助手）</td>
+<td>客户要求改期时，AI 售后助手怎样区分“已提交申请”和“预约已更改”？在本机验证确认卡满 5 分钟后能否新建申请，再给三组模拟回答打分</td>
+<td><a href="docs/AI项目实战手册.assets/阶段交接表.csv">阶段交接表</a> · <a href="docs/AI项目实战手册与练习.zip">离线练习包</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>想要更好的交互式离线阅读体验？</strong> 下载并完整解压 <a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a>，直接用浏览器打开里面的 <code>项目技能总览.html</code>，搜索 39 项技能、复制请求。再打开对应的手册，就能切换日常开发、SDD 和对照阅读。</p>
+<h2 id="39-项技能完整目录">39 项技能完整目录</h2>
+<p>点下方名称可直接查看对应 <code>SKILL.md</code>。如果想看大白话说明、直接复制模板和术语速查表，先看 <a href="docs/项目技能总览.html">39 项技能总览</a>。</p>
 <table>
 <thead>
 <tr>
 <th>分类</th>
 <th>数量</th>
-<th>技能</th>
+<th>技能清单</th>
 </tr>
 </thead>
 <tbody>
@@ -139,7 +191,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <td><a href="skills/proj-test-unit/SKILL.md">单元</a> · <a href="skills/proj-test-feature/SKILL.md">功能</a> · <a href="skills/proj-test-integration/SKILL.md">集成</a> · <a href="skills/proj-test-system/SKILL.md">系统</a> · <a href="skills/proj-test-regression/SKILL.md">回归</a> · <a href="skills/proj-test-performance/SKILL.md">性能</a> · <a href="skills/proj-test-release/SKILL.md">版本验收</a></td>
 </tr>
 <tr>
-<td>规格驱动</td>
+<td>规格驱动（SDD）</td>
 <td>5</td>
 <td><a href="skills/proj-sdd-specify/SKILL.md">规格定义</a> · <a href="skills/proj-sdd-plan/SKILL.md">任务拆解</a> · <a href="skills/proj-sdd-implement/SKILL.md">按规格实施</a> · <a href="skills/proj-sdd-verify/SKILL.md">规格核验</a> · <a href="skills/proj-sdd-change/SKILL.md">变更归档</a></td>
 </tr>
@@ -160,24 +212,25 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tr>
 </tbody>
 </table>
-<p><a href="docs/公开发布/图文技能选用指南.html">图文文档样稿</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">研发与测试指南</a> · <a href="docs/评测发布与运营指南.html">评测、发布与运营指南</a></p>
+<p><strong>按需查阅</strong>　<a href="docs/公开发布/图文技能选用指南.html">图文文档样稿库</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">研发、测试与 SDD 深读</a> · <a href="docs/评测发布与运营指南.html">评测、发布与运营练习</a></p>
 <h2 id="授权与署名">授权与署名</h2>
-<p>两种许可按内容分别适用。第三方材料遵循各自的许可。</p>
+<p>两种许可按内容分别适用，第三方材料遵循各自许可。</p>
 <ul>
-<li><strong><a href="LICENSE">MIT</a></strong> 适用于技能指令、代码、脚本和可复用工程模板，包括教学示例中的代码。允许商用和修改。复制或分发这些材料的副本或实质性部分时，请保留版权声明和许可声明。</li>
-<li><strong><a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a></strong> 适用于原创手册、教学案例正文和插图，包括技能内 <code>assets/example/</code> 的示例内容及《好PRD怎么写》教程。允许商用和改编。分享时请适当署名、附上来源和许可链接，注明修改并保留已有的修改说明。</li>
+<li><strong><a href="LICENSE">MIT</a></strong> 适用于技能指令、代码、脚本和可复用工程模板（含示例中的代码）。允许商用与修改，分发副本或实质部分时请保留版权与许可声明。</li>
+<li><strong><a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a></strong> 适用于原创手册、案例正文与插图（含技能内 <code>assets/example/</code> 示例与《好PRD怎么写》教程）。允许商用与改编，分享时请署名、附来源与许可链接并注明所做修改。</li>
 </ul>
-<p><a href="ATTRIBUTION.html">署名指南</a>提供完整范围。将手册节选改编为培训讲义时，可以这样写。</p>
+<p>完整范围见 <a href="ATTRIBUTION.html">署名指南</a>。下面是一份培训讲义的署名示例。</p>
 <blockquote>
 <p>改编自 <a href="https://github.com/soniclr/prd-to-prod-skills">PRD to PROD Skills</a>《传统软件项目实战手册》，© 2026 soniclr，采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本讲义节选并重排了库存调拨案例。</p>
 </blockquote>
-<h2 id="在本地维护">在本地维护</h2>
-<p><a href="skills/">skills/</a> 保存独立技能源码，<a href="docs/">docs/</a> 保存手册、模板、示例和分发包。安装和核对脚本使用 Python 3.10+ 标准库。修改首页或安装说明后，使用 Pandoc 3 重新生成中英文阅读稿。</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
-<p>打包脚本会同步各技能的授权文件，重建独立包、分类包、完整包、练习包和离线工具箱。提交示例时请使用脱敏材料。欢迎在 <a href="https://github.com/soniclr/prd-to-prod-skills/issues">Issues</a> 中附上示例请求、预期行为与实际结果。</p>
+<h2 id="在本地维护仓库">在本地维护仓库</h2>
+<p><a href="skills/">skills/</a> 保存 39 项独立技能源码，<a href="docs/">docs/</a> 保存实战手册、样稿、模板与分发包。安装与校验脚本只用 Python 3.10+ 标准库。修改首页或安装说明后，可用 Pandoc 3 重建阅读稿，再打包并运行检查。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
+<p>准备发布时，再运行 <code>python3 scripts/release.py</code>，在 <code>dist/v&lt;版本号&gt;/</code> 中生成完整安装包、两套手册和 SHA-256 校验清单。脚本只在本地打包。</p>
+<p>提交示例或反馈问题时请务必脱敏，欢迎在 <a href="https://github.com/soniclr/prd-to-prod-skills/issues">Issues</a> 里附上原始请求、预期行为与实际结果。</p>
 <footer><a href="#top">回到开头 ↑</a><a href="README.md">Markdown 源稿</a></footer>
 </main>
 <section id="picker" hidden aria-label="生成安装指令">

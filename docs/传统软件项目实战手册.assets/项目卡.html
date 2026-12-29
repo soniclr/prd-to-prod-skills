@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>传统软件项目卡</title><style>*{box-sizing:border-box}
+<title>传统软件项目交接卡（可复制复用）</title><style>*{box-sizing:border-box}
 :root{--ink:#132d40;--txt:#2e4a5c;--dim:#526b7a;--teal:#056953;--line:#d9e6ea;--blue:#1c5575;--mint:#e3f5ef;--gold:#914716;--bar:64px;--pad:32px;--width:1370px}
 html{scroll-padding-top:calc(var(--bar) + 18px);color-scheme:light}
 body{margin:0;background:white;font:17px/1.76 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--txt);overflow-wrap:anywhere}
@@ -138,118 +138,118 @@ footer{justify-content:space-between;font-size:15px;padding:24px 0 48px}
 <a class="brand" href="../%E4%BC%A0%E7%BB%9F%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98%E6%89%8B%E5%86%8C.html"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#132d40"/><path d="M8 8h5l5 8h6M8 24h5l5-8" stroke="#d1f3df" fill="none" stroke-width="2.4"/><circle cx="24" cy="16" r="2.4" fill="#e9b15c"/></svg><span>返回实战手册</span></a>
 <button id="menu" aria-controls="rail" aria-expanded="false">目录</button>
 <div class="tools"><a href="%E9%A1%B9%E7%9B%AE%E5%8D%A1.md">Markdown<span> 源稿</span></a></div></div></header>
-<div id="wrap"><aside id="rail"><nav aria-label="章节"><a href="#start"><b>01</b>第一次开始</a><a href="#sample"><b>02</b>一张验收样例</a><a href="#handoff"><b>03</b>每次交接</a><a href="#live"><b>04</b>发布与回顾</a></nav></aside>
-<main><div class="intro"><div class="kicker">配套材料　/　复用模板</div><h1>传统软件项目卡</h1><p>复制到自己的项目中再填写。只写当前已知信息，未确认的地方标注待定和需要谁确认。可以只填前三行开始。示例演示填写深度，请用真实项目内容替换。</p>
+<div id="wrap"><aside id="rail"><nav aria-label="章节"><a href="#start"><b>01</b>一、开工前对齐卡</a><a href="#sample"><b>02</b>二、一张能直接拿去测的验收样例</a><a href="#handoff"><b>03</b>三、每推进完一步留一张交接卡</a><a href="#live"><b>04</b>四、上线与首月复盘核对表</a></nav></aside>
+<main><div class="intro"><div class="kicker">配套材料　/　复用模板</div><h1>传统软件项目交接卡（可复制复用）</h1><p>把这份模板复制到你自己的项目目录里填写。<strong>不用等所有事情都想清楚才填</strong>——已知的照实写，还没敲定的直接写“待确认（需找谁拍板）”，开工第一天填完前 3 行就能用。</p>
 </div>
 <section id="start" class="level2">
-<h2>第一次开始</h2>
+<h2>一、开工前对齐卡</h2>
 <table class="c3">
 <thead>
 <tr>
-<th>要填的内容</th>
-<th>你的项目</th>
-<th>调拨案例示范</th>
+<th>要写清的事</th>
+<th>换成你自己的项目</th>
+<th>多门店调拨案例填写示范</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="要填的内容">谁遇到什么问题</td>
-<td data-label="你的项目">角色、动作、损失</td>
-<td data-label="调拨案例示范">西店只到 4 件，填 5 会多记 1 件</td>
+<td data-label="要写清的事"><strong>谁遇到什么真问题</strong></td>
+<td data-label="换成你自己的项目">哪个岗位、做什么动作、造成什么损失</td>
+<td data-label="多门店调拨案例填写示范">西店收货员只收到 4 件货，按表强填 5 件会导致账上多出 1 件虚库存</td>
 </tr>
 <tr>
-<td data-label="要填的内容">本轮需要验证的结果</td>
-<td data-label="你的项目">用一句能观察的话写</td>
-<td data-label="调拨案例示范">明确确认后西店可售从 3 到 7，待核 1</td>
+<td data-label="要写清的事"><strong>本轮必须做成的结果</strong></td>
+<td data-label="换成你自己的项目">用一句肉眼能验的话写出来</td>
+<td data-label="多门店调拨案例填写示范">勾选少收确认后，西店可售库存从 3 变成 7，待核差异库存挂 1 件</td>
 </tr>
 <tr>
-<td data-label="要填的内容">保持不变的旧行为</td>
-<td data-label="你的项目">用一条反例写</td>
-<td data-label="调拨案例示范">足额签收仍一次结清，重试不重复增加</td>
+<td data-label="要写清的事"><strong>绝对不能弄坏的老行为</strong></td>
+<td data-label="换成你自己的项目">写 1 条最怕退化的反例</td>
+<td data-label="多门店调拨案例填写示范">原来的足额签收依然一次结清，网络卡顿重复点击绝不重复加库存</td>
 </tr>
 <tr>
-<td data-label="要填的内容">当前范围</td>
-<td data-label="你的项目">负责到哪一步，排除什么</td>
-<td data-label="调拨案例示范">差异处理模块，先不允许分批补收</td>
+<td data-label="要写清的事"><strong>本期做哪些、不做哪些</strong></td>
+<td data-label="换成你自己的项目">划清边界，防需求无限膨胀</td>
+<td data-label="多门店调拨案例填写示范">只做少收确认、待核查询、补收和主管核损；本期不做分批补收和财务调账</td>
 </tr>
 <tr>
-<td data-label="要填的内容">项目模式</td>
-<td data-label="你的项目">日常开发或 SDD</td>
-<td data-label="调拨案例示范">跨团队追踪规则时选 SDD</td>
+<td data-label="要写清的事"><strong>干活路线</strong></td>
+<td data-label="换成你自己的项目">选「日常开发」或「规格驱动（SDD）」</td>
+<td data-label="多门店调拨案例填写示范">跨团队追踪规则变动时选 SDD，小团队直接选日常开发</td>
 </tr>
 <tr>
-<td data-label="要填的内容">可读材料</td>
-<td data-label="你的项目">需求、现状、版本、入口</td>
-<td data-label="调拨案例示范">决定 D02、S1 基线、差异 CR-01</td>
+<td data-label="要写清的事"><strong>手头可读材料</strong></td>
+<td data-label="换成你自己的项目">需求文档、历史记录、代码路径</td>
+<td data-label="多门店调拨案例填写示范">第 2 版业务决定、第 1 版老规格基线、差异变更单</td>
 </tr>
 <tr>
-<td data-label="要填的内容">授权边界</td>
-<td data-label="你的项目">可读、可写、可执行、不可做</td>
-<td data-label="调拨案例示范">在本机隔离库开发验证，不部署</td>
+<td data-label="要写清的事"><strong>允许 AI 动手的边界</strong></td>
+<td data-label="换成你自己的项目">能读什么、能改什么、禁止碰什么</td>
+<td data-label="多门店调拨案例填写示范">仅在本机隔离测试库开发和验证，严禁连生产库或直接部署</td>
 </tr>
 <tr>
-<td data-label="要填的内容">人员</td>
-<td data-label="你的项目">业务确认、研发、验收、发布、值班</td>
-<td data-label="调拨案例示范">写角色或内部引用，公开稿不放私人信息</td>
+<td data-label="要写清的事"><strong>关键协作角色</strong></td>
+<td data-label="换成你自己的项目">业务拍板人、研发、测试、发布、运维</td>
+<td data-label="多门店调拨案例填写示范">只写岗位或内部引用，对外公开稿不留个人手机号或真实账号</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="sample" class="level2">
-<h2>一张验收样例</h2>
-<pre class="text"><code>编号与来源　［哪条决定或原话］
-前置状态　［角色、权限、记录与初值］
-操作　［入口、业务动作、数量或输入］
-预期变化　［用户反馈、最终状态和实际写入］
-必须不变　［无权、重试、取消、失败后再查］
-判定办法　［由谁从哪里独立核实］
-依据版本　［产品稿或规格、目标构建、环境］
-实测结果　［待验 / 通过 / 失败 / 阻塞，附原始记录位置］</code></pre>
-<p><strong>例</strong>　接收店操作员有权限，5 件在途。明确确认实收 4 件，重放原操作号，西店可售 7、待核 1，签收成功流水只有一条。若新旧版本的判断不同，分别写验收依据和结果。</p>
+<h2>二、一张能直接拿去测的验收样例</h2>
+<pre class="text"><code>来源依据　［哪条业务决定或哪位同事的原话］
+初始状态　［操作岗位、权限、单据状态与初始数字］
+具体操作　［从哪个入口点什么、填什么数量或输入］
+预期变化　［页面给什么提示、最终状态和数据库里的真数字］
+必须不变　［无权操作、重复点击、点取消、写入报错后再查账］
+怎么独立核实　［由谁从哪个页面或数据库查询确认］
+对应版本　［产品稿或规格版本、程序构建号、运行环境］
+实测结果　［待验 / 通过 / 失败 / 阻塞，附截图或日志文件路径］</code></pre>
+<p><strong>填写示例</strong>　西店原有可售 3 件，东店已发 5 件，单据在途。西店收货员具备本店签收权限，按第 2 版规则输入实收 4 件，勾选确认并提交，再用同一操作号、同样内容重放一次。西店可售最终为 7 件，待核 1 件。签收成功流水只有 1 条，连同发货共 2 条，重放后仍是 2 条。</p>
 </section>
 <section id="handoff" class="level2">
-<h2>每次交接</h2>
-<pre class="text"><code>本步完成的事　［产物与可读位置］
-依据与变化　［最新决定、失效的旧预期］
-证据范围　［版本、环境、时间、测试记录］
-已验证 / 未测 / 被阻塞　［分开写］
-接手角色与第一步　［动作和判断标准］
-继续前要解决的事　［负责人、时间、授权范围］</code></pre>
-<p><a href="阶段交接表.csv">另存阶段交接表</a> · <a href="../传统软件项目实战手册.html#reuse">查看已填样张</a></p>
+<h2>三、每推进完一步留一张交接卡</h2>
+<pre class="text"><code>本步做完了什么　［交付物名称与存放文件路径］
+最新依据与变化　［刚拍板的新决定、哪些旧测试已作废］
+证据有效范围　［程序版本号、运行环境、测试时间、记录位置］
+实测状态拆分　［已通过 / 未测到 / 被阻塞 分别列出来］
+接手岗位与第一步　［谁来接、第一件该检查或执行的动作］
+继续前待拍板事项　［负责人、截止时间、授权范围］</code></pre>
+<p><a href="阶段交接表.csv">另存阶段交接表</a> · <a href="../传统软件项目实战手册.html#reuse">查看填好的完整示范</a></p>
 </section>
 <section id="live" class="level2">
-<h2>发布与回顾</h2>
+<h2>四、上线与首月复盘核对表</h2>
 <table class="c2">
 <thead>
 <tr>
-<th>确认事项</th>
-<th>需要具体到什么程度</th>
+<th>核对维度</th>
+<th>必须落到什么具体程度才算数</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="确认事项">目标版本与范围</td>
-<td data-label="需要具体到什么程度">制品、配置、数据库、用户群和时间窗</td>
+<td data-label="核对维度"><strong>目标版本与开放范围</strong></td>
+<td data-label="必须落到什么具体程度才算数">具体程序包号、配置文件、数据库升级脚本、首批门店名单与发布窗口</td>
 </tr>
 <tr>
-<td data-label="确认事项">恢复与限制</td>
-<td data-label="需要具体到什么程度">哪些操作可回退，已经写入的新数据如何处理</td>
+<td data-label="核对维度"><strong>出错怎么止损和回退</strong></td>
+<td data-label="必须落到什么具体程度才算数">哪些改动可以直接退回旧版、已经写入的新状态数据怎么兼容处理</td>
 </tr>
 <tr>
-<td data-label="确认事项">每批判断</td>
-<td data-label="需要具体到什么程度">样本、观察时长、停止条件、首查动作和授权角色</td>
+<td data-label="核对维度"><strong>每一批扩量条件</strong></td>
+<td data-label="必须落到什么具体程度才算数">最少跑够多少真实单、观察几天、见什么异常立刻停、谁有权拍板</td>
 </tr>
 <tr>
-<td data-label="确认事项">接手</td>
-<td data-label="需要具体到什么程度">谁能独立查证，谁认可哪些范围，未完成的谁跟</td>
+<td data-label="核对维度"><strong>交接与撤场门槛</strong></td>
+<td data-label="必须落到什么具体程度才算数">值班人能否不问开发者独立查账，业务认可哪部分范围，没跑完的谁接着跟</td>
 </tr>
 <tr>
-<td data-label="确认事项">月度复盘</td>
-<td data-label="需要具体到什么程度">唯一业务对象、分子、分母、排除项、时间窗和下次行动</td>
+<td data-label="核对维度"><strong>首月复盘口径</strong></td>
+<td data-label="必须落到什么具体程度才算数">按哪个唯一业务对象去重、分子分母各是什么、排除了哪些非真实流量、下月先验哪一件事</td>
 </tr>
 </tbody>
 </table>
-<p>把密钥、真实账号、内网地址和敏感业务数据留在各自的受控位置。共享练习用脱敏样例即可。</p>
+<p><strong>安全提醒</strong>：真实密钥、员工账号、内网地址和真实客户数据请留在各自受控的项目环境里，对外分享示例时先做脱敏替换。</p>
 </section>
 
 <footer><a href="#top">回到开头 ↑</a><a href="%E9%A1%B9%E7%9B%AE%E5%8D%A1.md">Markdown 源稿</a></footer></main></div>
@@ -350,4 +350,4 @@ footer{justify-content:space-between;font-size:15px;padding:24px 0 48px}
  show(view); jump();track();
 })();
 </script></body></html>
-<!-- 本地阅读稿 02b65d60ff9a8ebd137ba5bb4284e889ca11202f4ca80e0d2c19cefd001a5d4c -->
+<!-- 本地阅读稿 14be0b31258ae5914832fb72633ac67ecc40e7de3fcce251478edaa39fb1b0c3 -->

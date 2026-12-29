@@ -9,8 +9,18 @@ D=Path(__file__).resolve().parent
 A=D.parent
 M=A.parent/'传统软件项目实战手册.md'
 files=[M,A/'案例材料.md',A/'项目卡.md']
-navtitles=['使用方法与路线','原始需求','分析与取舍','产品稿与规格','架构与任务','用例与测试账本','第一版开发','规则变更','软件测试','数据升级与对账','核验与验收','上线准备','分批发布','交付与接管','异常与复盘','周期运营','按规模换技能','离线练习','换成我的项目']
+navtitles=['使用方法与路线','原始需求','分析与取舍','产品稿与规格','架构与任务','用例与测试账本','第一版开发','规则变更','软件测试','数据升级与对账','核验与验收','上线准备','分批开放试点','异常止损与复盘','全量放量与交接','首月运营复盘','按规模换技能','亲手试一试','换成我的项目']
 groups={0:'开始',1:'需求与方案',6:'开发与验证',11:'发布与运营',16:'随手查'}
+def rewrite_md_links(root, p):
+    for a in root.iter('a'):
+        href = a.get('href', '')
+        if not href or href.startswith(('http://', 'https://', '#', 'mailto:', 'tel:')):
+            continue
+        path_part, sep, frag = href.partition('#')
+        if path_part.endswith('.md'):
+            target = (p.parent / unquote(path_part)).resolve()
+            if target.with_suffix('.html').exists() or target in files:
+                a.set('href', path_part[:-3] + '.html' + (sep + frag if sep else ''))
 def imgdata(p):
     return 'data:image/svg+xml;base64,'+base64.b64encode(p.read_bytes()).decode()
 def txt(e):
@@ -19,8 +29,12 @@ def html(e):
     return ET.tostring(e,encoding='unicode',method='html').replace('</source>','')
 def make(p):
     main=p==M
-    body=subprocess.check_output(['pandoc','-f','markdown-smart-raw_html-raw_tex','--section-divs','--wrap=none','--syntax-highlighting=none','-t','html5',str(p)],text=True)
+    # GitHub 以 HTML 锚点跳转。离线版将同一标识交给 Pandoc 生成章节目录。
+    markdown = re.sub(r'^(#+ .+?) <a id="([a-zA-Z0-9_-]+)"></a>$',
+                      r'\1 {#\2}', p.read_text(encoding="utf-8"), flags=re.M)
+    body=subprocess.check_output(['pandoc','-f','markdown-smart-raw_html-raw_tex','--section-divs','--wrap=none','--syntax-highlighting=none','-t','html5'],input=markdown,text=True)
     root=ET.fromstring('<main>'+body+'</main>')[0]
+    rewrite_md_links(root, p)
     head=txt(root[0]);lead=html(root[1]); nav=[];links='';parts=[]
     if main:
         assert root[2].tag=='p'

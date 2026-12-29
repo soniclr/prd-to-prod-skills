@@ -11,8 +11,8 @@
 <text x="88" y="197" font-size="19" fill="#d4e4eb" font-weight="570" text-anchor="middle">首期范围</text>
 <rect x="833" y="62" width="190" height="199" rx="12" fill="#132d40"/>
 <text x="928" y="111" font-size="23" fill="#fff" font-weight="660" text-anchor="middle">受控发布</text>
-<text x="928" y="145" font-size="19" fill="#d4e4eb" font-weight="570" text-anchor="middle">交付与接管</text>
-<text x="928" y="177" font-size="19" fill="#d4e4eb" font-weight="570" text-anchor="middle">事故处置</text>
+<text x="928" y="145" font-size="19" fill="#d4e4eb" font-weight="570" text-anchor="middle">事故处置</text>
+<text x="928" y="177" font-size="19" fill="#d4e4eb" font-weight="570" text-anchor="middle">交付与接管</text>
 <text x="928" y="209" font-size="19" fill="#d4e4eb" font-weight="570" text-anchor="middle">运营回顾</text>
 <path d="M159 161h17V104h20M176 161v54h20M794 104h19v111h-19M813 161h20" fill="none" stroke="#8aa4ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="196" y="51" width="598" height="103" rx="12" fill="#d6f1e7"/>

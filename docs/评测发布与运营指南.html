@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 评测、生产发布与持续运营指南</title>
-<meta name="description" content="AI 评测、生产发布与持续运营指南 · V4.0 · 新增 12 项 · 含离线练习">
+<title>AI 评测、生产发布与持续运营实战指南</title>
+<meta name="description" content="AI 评测、生产发布与持续运营实战指南 · 12 项技能（AI 评测 4 项 · 生产发布 3 项 · 持续运营 5 项）· 附 3 道带答案的模拟题">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
@@ -253,257 +253,271 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
     <nav aria-label="章节目录"><div class="group">快速选用</div>
 <a href="#choose"><span>01</span>先选任务</a>
 <a href="#library"><span>02</span>12 个示例</a>
-<div class="group">离线练习</div>
-<a href="#practice"><span>03</span>实战练习</a>
-<a href="#record"><span>04</span>工作记录</a></nav>
-    <button type="button" id="expand">展开全部细节</button>
+<div class="group">情景练习</div>
+<a href="#practice"><span>03</span>3 道情景题</a>
+<a href="#record"><span>04</span>留底清单</a></nav>
+    <div class="aside-tools"><button id="expand" type="button">展开全部细节</button></div>
   </aside>
   <main>
     <header>
-      <div class="meta"><span>V4.0 · 新增 12 项 · 含离线练习</span><div class="quick"><a href="#library">12 个示例 ↓</a><a href="#practice">实战练习 ↓</a></div></div>
-      <h1 id="ai-评测生产发布与持续运营指南">AI 评测、生产发布与持续运营指南</h1>
+      <div class="meta"><span>12 项技能（AI 评测 4 项 · 生产发布 3 项 · 持续运营 5 项）· 附 3 道带答案的模拟题</span><div class="quick"><a href="#library">12 个示例 ↓</a><a href="#practice">3 道情景题 ↓</a></div></div>
+      <h1 id="ai-评测生产发布与持续运营实战指南">AI 评测、生产发布与持续运营实战指南</h1>
 
-      <p><strong>先说这次需要做什么决定。</strong> 换了提示词，比较回答质量。准备上线，先核对上线条件。出了问题，优先判断影响和恢复。没有证据时，说明能确认到哪一步。</p>
+      <p>代码写完、在自己电脑上跑通，离“放心交给真实客户”往往还有最容易翻车的后半程。这份指南专门帮你用好这 12 项核心技能：换模型或改提示词时怎么防退步、今晚上线前怎么守底线、线上出故障时怎么先止损再查账。<strong>如果你是第一次看这套仓库，建议先读 <a href="项目技能总览.html">项目技能总览</a> 或两本实战手册，再把这里当成上线与运营阶段的随手速查手册。</strong></p>
 
     </header>
-    <p><a href="项目技能总览.html">返回 39 项总览</a>　<a href="开发技能公开版/评测发布运营12项.zip">下载新增 12 项</a>　<a href="#practice">查看练习</a></p>
+    <p><a href="项目技能总览.html">返回 39 项技能总览</a>　<a href="开发技能公开版/评测发布运营12项.zip">下载这 12 项技能包</a>　<a href="#practice">直接做 3 道情景练习</a></p>
 <section id="choose" class="level2" data-group="快速选用" data-nav="先选任务">
-<h2 data-group="快速选用" data-nav="先选任务"><span class="num">01</span>今天先用哪一个</h2>
+<h2 data-group="快速选用" data-nav="先选任务"><span class="num">01</span>今天碰到什么事，先选哪一个技能？</h2>
 <section id="decisions" class="level3 cases">
-<h3 class="cases">从一句话开始</h3>
+<h3 class="cases">对号入座：从一句大白话找到对应技能</h3>
 <table class="cols3" data-cases="true">
 <thead>
 <tr>
-<th>手头的问题</th>
-<th>先做什么</th>
-<th>哪种结果才有用</th>
+<th>你手头正纠结的问题</th>
+<th>先用哪项技能</th>
+<th>拿回什么样的结果才算真帮上忙</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="手头的问题">换了模型</td>
-<td data-label="先做什么"><a href="#proj-ai-eval">比较回答</a> · 还没题库时<a href="#proj-ai-dataset">整理评测集</a></td>
-<td data-label="哪种结果才有用">同题比较，给出新增错误、反复波动的题、严重度和证据缺口</td>
+<td data-label="你手头正纠结的问题"><strong>换了新模型或改了提示词，不知道变好变坏</strong></td>
+<td data-label="先用哪项技能"><a href="#library">对比回答质量</a>（还没题库时先<a href="#library">建评测题库</a>）</td>
+<td data-label="拿回什么样的结果才算真帮上忙">用同一批题逐条比对，单列出新增的错误、时好时坏的题、严重度和没测到的缺口</td>
 </tr>
 <tr>
-<td data-label="手头的问题">引错资料</td>
-<td data-label="先做什么"><a href="#proj-ai-rag">评测检索和引用</a></td>
-<td data-label="哪种结果才有用">指出资料版本、身份、召回、上下文和引用中最早能证实的偏差</td>
+<td data-label="你手头正纠结的问题"><strong>知识库问答引用了错页或过期文档</strong></td>
+<td data-label="先用哪项技能"><a href="#library">查检索与引用</a></td>
+<td data-label="拿回什么样的结果才算真帮上忙">顺着“权限 → 搜出什么 → 送进模型什么 → 引了哪一句”查出最早出错的那一环</td>
 </tr>
 <tr>
-<td data-label="手头的问题">动作对不对</td>
-<td data-label="先做什么"><a href="#proj-ai-agent">评测智能体</a></td>
-<td data-label="哪种结果才有用">单独核对授权、提交次数、目标系统实际变化与给用户的答复</td>
+<td data-label="你手头正纠结的问题"><strong>智能体会改订单或发通知，担心它乱操作</strong></td>
+<td data-label="先用哪项技能"><a href="#library">测智能体执行</a></td>
+<td data-label="拿回什么样的结果才算真帮上忙">把嘴上答复和后台真实变化分开核对：有没有授权、提交了几次、最终落库对不对</td>
 </tr>
 <tr>
-<td data-label="手头的问题">今晚想上线</td>
-<td data-label="先做什么"><a href="#proj-release-readiness">评审条件</a> · <a href="#proj-release-rollout">安排批次</a></td>
-<td data-label="哪种结果才有用">哪些条件已满足，最小可控范围是什么，何时明确停止</td>
+<td data-label="你手头正纠结的问题"><strong>今晚准备上线，不知道稳不稳</strong></td>
+<td data-label="先用哪项技能"><a href="#library">上线准备评审</a> · <a href="#library">安排分批发布</a></td>
+<td data-label="拿回什么样的结果才算真帮上忙">列出还差哪项条件、首批先放多大比例最安全、看到什么信号立刻叫停</td>
 </tr>
 <tr>
-<td data-label="手头的问题">线上有异常</td>
-<td data-label="先做什么"><a href="#proj-ops-incident">判断影响</a> · 需要撤回变更时<a href="#proj-release-rollback">判断回退</a></td>
-<td data-label="哪种结果才有用">服务缓解、积压处理、数据对账分别给结论</td>
+<td data-label="你手头正纠结的问题"><strong>线上已经有人报错或用不了</strong></td>
+<td data-label="先用哪项技能"><a href="#library">线上事故响应</a>（要撤回新版时加用<a href="#library">发布回退评估</a>）</td>
+<td data-label="拿回什么样的结果才算真帮上忙">把“怎么先稳住客户”“积压单怎么清”“底账怎么对”分别给出可执行结论</td>
 </tr>
 <tr>
-<td data-label="手头的问题">日常运营</td>
-<td data-label="先做什么"><a href="#proj-ops-monitor">监控告警</a> · <a href="#proj-ops-review">运营回顾</a></td>
-<td data-label="哪种结果才有用">关键任务谁在用、效果和成本怎么变，下次用什么证据决定是否继续</td>
+<td data-label="你手头正纠结的问题"><strong>平时怎么盯运行，下个月先改什么</strong></td>
+<td data-label="先用哪项技能"><a href="#library">设计监控告警</a> · <a href="#library">做运营回顾</a></td>
+<td data-label="拿回什么样的结果才算真帮上忙">看清到底谁在真用、任务成功率和每笔花费怎么变，选出下月最值得验的一件事</td>
 </tr>
 <tr>
-<td data-label="手头的问题">验证准备工作</td>
-<td data-label="先做什么"><a href="#proj-ops-postmortem">复盘整改</a> · <a href="#proj-ops-recovery">恢复演练</a></td>
-<td data-label="哪种结果才有用">分别检查原问题是否受控、可恢复的数据与时间有没有实证</td>
+<td data-label="你手头正纠结的问题"><strong>想验证整改到位没、备份救不救得回</strong></td>
+<td data-label="先用哪项技能"><a href="#library">事故复盘</a> · <a href="#library">备份恢复演练</a></td>
+<td data-label="拿回什么样的结果才算真帮上忙">分别核实老问题是不是真的受控、隔离还原实测要花多久、最坏丢几分钟数据</td>
 </tr>
 </tbody>
 </table>
-<p><strong>一句话模板</strong>　请基于「现有材料」判断「目标或风险」，给我「所需结果」。这次只做「允许的范围」，缺证据的地方请单列。</p>
-<p><strong>最容易混的三个边界</strong></p>
+<p><strong>可以这样开口</strong>：请基于「我附上的材料」判断「我要拍板的目标或风险」，给我「想要的结果」；这次只做「允许的范围（例如只读分析、不执行部署）」，缺证据的地方请单独列出来。</p>
+<p><strong>容易混淆的 3 组技能，按要做的决定来选</strong></p>
 <ul>
-<li>按交付清单核实通过项用<a href="项目技能总览.html#proj-test-release">版本验收</a>。要结合实际生产配置、发布窗口和恢复能力，选上线准备评审。</li>
-<li>已确认版本有问题，想知道能否撤回，选发布回退。假设主库不可用，想验证备份恢复能力，选恢复演练。</li>
-<li>正在影响用户，选事故响应。恢复后追原因，选事故复盘。跨周观察用户使用和单位成本，选运营回顾。</li>
+<li><strong>版本验收 vs 上线准备评审</strong>：只核对这批开发有没有达到验收清单，用 <a href="项目技能总览.html#library">版本验收（<code>proj-test-release</code>）</a>；要结合真实线上配置、发布时间窗、告警和回退条件决定“今晚能不能发”，选<strong>上线准备评审（<code>proj-release-readiness</code>）</strong>。</li>
+<li><strong>发布回退评估 vs 备份恢复演练</strong>：刚发的新版出 Bug 了，想知道能不能切回旧版，选<strong>发布回退评估（<code>proj-release-rollback</code>）</strong>；假设平时机房或主数据库突然崩了，提前在隔离环境演练能不能把数据救回来，选<strong>备份恢复演练（<code>proj-ops-recovery</code>）</strong>。</li>
+<li><strong>事故响应 vs 事故复盘 vs 运营回顾</strong>：正在影响线上用户、十万火急要止损，选<strong>事故响应</strong>；完全恢复后坐下来追根因定整改，选<strong>事故复盘</strong>；平时按周按月看留存、成本和下一步改进，选<strong>运营回顾</strong>。</li>
 </ul>
 </section>
 </section>
 <section id="library" class="level2 quick" data-nav="12 个示例">
-<h2 class="quick" data-nav="12 个示例"><span class="num">02</span>复制一个实际任务</h2>
-<p>以下示例以售后助手为背景，全部可以单独使用。点「复制请求」再附上现有材料。普通软件直接替换为订单、报表、审批等实际业务，跳过模型专项。</p>
+<h2 class="quick" data-nav="12 个示例"><span class="num">02</span>12 项技能直接可复制的实战请求</h2>
+<p>下面 12 个例子围绕同一个“AI 售后助手”，每项都能单独使用。传统软件项目可以跳过前 4 项 AI 评测，把“改期、取件单”换成自己的订单、审批或报表。离线网页版的「复制请求」按 Codex 写法带上 <code>$技能名</code>。用 Claude Code 时，以 <code>/技能名</code> 开头，再接上任务。</p>
 <table class="cols4">
 <thead>
 <tr>
-<th>需要的结果</th>
-<th>可复制请求</th>
-<th>适合附上的材料</th>
-<th>调用名与独立包</th>
+<th>你要拿到的结果</th>
+<th>直接复制给 AI 的请求示例</th>
+<th>建议顺手附上的材料</th>
+<th>技能名称与独立包</th>
 </tr>
 </thead>
 <tbody>
 <tr id="proj-ai-dataset">
-<td data-label="需要的结果">设计评测集</td>
-<td data-label="可复制请求">把这些售后反馈整理成试题，保留撤权和证据不足的反例，隔离同一事件的改写，标明待复核的判据。</td>
-<td data-label="适合附上的材料">脱敏反馈、业务规则及生效日期</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ai-dataset.zip"><code>proj-ai-dataset</code></a></td>
+<td data-label="你要拿到的结果">建 AI 评测题库</td>
+<td data-label="直接复制给 AI 的请求示例">把这些脱敏后的售后反馈整理成评测题，保留权限收回和资料不足的反例，把同一事件的不同问法归组隔离，标清哪些打分标准需要人工复核。</td>
+<td data-label="建议顺手附上的材料">脱敏真实提问、现行规则及生效日期</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ai-dataset.zip"><code>proj-ai-dataset</code></a></td>
 </tr>
 <tr id="proj-ai-eval">
-<td data-label="需要的结果">比较回答</td>
-<td data-label="可复制请求">比较两版答复，按同题同轮列出改善和退步，单独统计编造截止日期的情况，只复核记录。</td>
-<td data-label="适合附上的材料">两版答案、题号、轮次、评分依据</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ai-eval.zip"><code>proj-ai-eval</code></a></td>
+<td data-label="你要拿到的结果">对比两版回答</td>
+<td data-label="直接复制给 AI 的请求示例">对比旧版和新版答复，按同题同轮列出变好和退步的地方，把胡编截止日期的严重错误单独拎出来统计，本次只复核已有记录。</td>
+<td data-label="建议顺手附上的材料">两版答复、题号、轮次与打分标准</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ai-eval.zip"><code>proj-ai-eval</code></a></td>
 </tr>
 <tr id="proj-ai-rag">
-<td data-label="需要的结果">评测知识问答</td>
-<td data-label="可复制请求">检查引用的退换条款是否适用，追踪从检索到原文落点的第一处偏差，另看撤权后有没有新增披露。</td>
-<td data-label="适合附上的材料">资料版本、访问范围、检索与引用轨迹</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ai-rag.zip"><code>proj-ai-rag</code></a></td>
+<td data-label="你要拿到的结果">查知识库引用</td>
+<td data-label="直接复制给 AI 的请求示例">检查回答里引用的退换条款是不是适用于这位客户，按顺序找出从检索到原文落点最早出错的地方，再查权限收回后有没有继续泄露内容。</td>
+<td data-label="建议顺手附上的材料">政策版本、权限范围、检索与引用记录</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ai-rag.zip"><code>proj-ai-rag</code></a></td>
 </tr>
 <tr id="proj-ai-agent">
-<td data-label="需要的结果">评测智能体</td>
-<td data-label="可复制请求">复核修改取件日期的轨迹。用户中途改口，首次提交又超时，分别核实最终日期和通知次数，不重发。</td>
-<td data-label="适合附上的材料">用户修订、工具回执、业务回读和投递记录</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ai-agent.zip"><code>proj-ai-agent</code></a></td>
+<td data-label="你要拿到的结果">测智能体动作</td>
+<td data-label="直接复制给 AI 的请求示例">复核客户修改取件日期的执行轨迹：中途改口且首次提交超时后，分别核实后台最终日期和短信通知次数，只读核查不重发。</td>
+<td data-label="建议顺手附上的材料">客户改口记录、工具返回、后台底账与通知记录</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ai-agent.zip"><code>proj-ai-agent</code></a></td>
 </tr>
 <tr id="proj-release-readiness">
-<td data-label="需要的结果">判断上线条件</td>
-<td data-label="可复制请求">核对拟发制品、实际配置、数据兼容、值守与恢复证据。判断今晚能否只给首批用户开放，只读。</td>
-<td data-label="适合附上的材料">发布清单、窗口、目标配置和验收记录</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-release-readiness.zip"><code>proj-release-readiness</code></a></td>
+<td data-label="你要拿到的结果">评审今晚能否上线</td>
+<td data-label="直接复制给 AI 的请求示例">只读核对准备上线的程序包、线上配置、老数据兼容、值班排班和恢复演练记录，判断今晚能不能先开放首批小范围用户。</td>
+<td data-label="建议顺手附上的材料">发布清单、时间窗、目标配置和验收记录</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-release-readiness.zip"><code>proj-release-readiness</code></a></td>
 </tr>
 <tr id="proj-release-rollout">
-<td data-label="需要的结果">设计分批发布</td>
-<td data-label="可复制请求">设计售后助手的第一批范围、对照组、最低样本、停止条件和下一批依据。只给方案，不启动流水线。</td>
-<td data-label="适合附上的材料">现有发布方式、流量与业务基线</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-release-rollout.zip"><code>proj-release-rollout</code></a></td>
+<td data-label="你要拿到的结果">设计分批放量方案</td>
+<td data-label="直接复制给 AI 的请求示例">为售后助手设计首批范围、对照组、最少真实单量、叫停红线和扩大到下一批的依据；先只出方案，不启动发布流水线。</td>
+<td data-label="建议顺手附上的材料">现有发布方式、日常流量与业务老基线</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-release-rollout.zip"><code>proj-release-rollout</code></a></td>
 </tr>
 <tr id="proj-release-rollback">
-<td data-label="需要的结果">判断能否回退</td>
-<td data-label="可复制请求">已经产生新格式的取件单，判断能否切回旧版，列出止损选择、对账与恢复验证。先不操作。</td>
-<td data-label="适合附上的材料">版本差异、已写入数据、队列与旧版兼容记录</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-release-rollback.zip"><code>proj-release-rollback</code></a></td>
+<td data-label="你要拿到的结果">评估能不能退回旧版</td>
+<td data-label="直接复制给 AI 的请求示例">新版已经写入了一批新格式的取件单，判断现在还能不能直接切回旧版，给出止损方案、对账办法和恢复验证步骤，先不操作。</td>
+<td data-label="建议顺手附上的材料">新旧版本差异、已写入数据、队列和兼容记录</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-release-rollback.zip"><code>proj-release-rollback</code></a></td>
 </tr>
 <tr id="proj-ops-monitor">
-<td data-label="需要的结果">设计监控</td>
-<td data-label="可复制请求">为取件单从提交到确认设计服务目标和告警，用已有失败窗口回放，说明碰到低流量和缺数据怎么办。</td>
-<td data-label="适合附上的材料">到期任务数、完成记录、采集延迟和历史故障</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ops-monitor.zip"><code>proj-ops-monitor</code></a></td>
+<td data-label="你要拿到的结果">设计监控与告警</td>
+<td data-label="直接复制给 AI 的请求示例">为取件单从提交到确认设计日常监控指标和告警规则，用历史故障时段回放验证，并说明遇到半夜低流量或监控断线时怎么处理。</td>
+<td data-label="建议顺手附上的材料">到期任务数、完成记录、采集延迟与历史故障</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ops-monitor.zip"><code>proj-ops-monitor</code></a></td>
 </tr>
 <tr id="proj-ops-incident">
-<td data-label="需要的结果">处理当前异常</td>
-<td data-label="可复制请求">根据这些告警和工单先判断谁仍受影响，给出下一项止损检查和通报草稿，只读不发送。</td>
-<td data-label="适合附上的材料">统一时区的时间线、版本、已做操作和现状</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ops-incident.zip"><code>proj-ops-incident</code></a></td>
+<td data-label="你要拿到的结果">应对突发线上异常</td>
+<td data-label="直接复制给 AI 的请求示例">根据这些告警和客户工单，先查清哪些人此刻仍在受影响，列出最先要做的止损检查并起草通报草稿，只读分析不发送。</td>
+<td data-label="建议顺手附上的材料">统一时区的时间线、线上版本、已做操作与现状</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ops-incident.zip"><code>proj-ops-incident</code></a></td>
 </tr>
 <tr id="proj-ops-postmortem">
-<td data-label="需要的结果">事故复盘</td>
-<td data-label="可复制请求">复盘已经恢复的重复通知问题，区分触发因素和放大因素，为每个改进项写出验证方法。</td>
-<td data-label="适合附上的材料">时间线、处置记录、客户影响和恢复证据</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ops-postmortem.zip"><code>proj-ops-postmortem</code></a></td>
+<td data-label="你要拿到的结果">做彻底的事故复盘</td>
+<td data-label="直接复制给 AI 的请求示例">复盘已经恢复的重复发通知事故，把直接触发原因和放大问题的因素拆开，给每条整改措施写清怎么验收。</td>
+<td data-label="建议顺手附上的材料">事故时间线、处置记录、影响范围与恢复证据</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ops-postmortem.zip"><code>proj-ops-postmortem</code></a></td>
 </tr>
 <tr id="proj-ops-review">
-<td data-label="需要的结果">做运营回顾</td>
-<td data-label="可复制请求">比较本月和上月实际使用的团队、去重人数、完成率、反馈及每次成功成本。给出一个值得优先验证的改进。</td>
-<td data-label="适合附上的材料">可比较的用户批次、任务统计、账单和上期行动</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ops-review.zip"><code>proj-ops-review</code></a></td>
+<td data-label="你要拿到的结果">做月度运营回顾</td>
+<td data-label="直接复制给 AI 的请求示例">对比这个月和上个月真正用起来的团队、去重人数、任务完成率、反馈和每笔成功花费，挑出下月最值得优先验证的一项改进。</td>
+<td data-label="建议顺手附上的材料">同口径用户批次、任务统计、账单与上月行动</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ops-review.zip"><code>proj-ops-review</code></a></td>
 </tr>
 <tr id="proj-ops-recovery">
-<td data-label="需要的结果">检验恢复能力</td>
-<td data-label="可复制请求">复核这份隔离演练记录，分别判断恢复耗时、数据损失窗口和权限一致性，不执行还原或切换。</td>
-<td data-label="适合附上的材料">恢复目标、连续日志位置、演练时间和业务核验</td>
-<td data-label="调用名与独立包"><a href="开发技能公开版/独立包/proj-ops-recovery.zip"><code>proj-ops-recovery</code></a></td>
+<td data-label="你要拿到的结果">检验备份还原能力</td>
+<td data-label="直接复制给 AI 的请求示例">复核这份隔离环境还原演练记录，分别核对恢复耗时、最坏数据损失窗口和权限一致性，只做复核不执行真实还原。</td>
+<td data-label="建议顺手附上的材料">恢复目标、数据连续断点、演练耗时与业务核验</td>
+<td data-label="技能名称与独立包"><a href="开发技能公开版/独立包/proj-ops-recovery.zip"><code>proj-ops-recovery</code></a></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="practice" class="level2 quick" data-group="离线练习" data-nav="实战练习">
-<h2 class="quick" data-group="离线练习" data-nav="实战练习"><span class="num">03</span>跟着售后助手做三次判断</h2>
-<p>同一产品的三个独立情景。数据都是教学用的合成记录，阈值仅在本题有效。先读材料自己判断，再展开答案。</p>
-<section id="第一题-总分高了值得推广吗" class="level3">
-<h3>第一题　总分高了，值得推广吗</h3>
-<p>助手需要读出申请截止日期。原文没有日期时应答「待确认」，杜撰日期会误导用户。每道题各做两次。同一题第二次使用独立会话。</p>
+<section id="practice" class="level2 quick" data-group="情景练习" data-nav="3 道情景题">
+<h2 class="quick" data-group="情景练习" data-nav="3 道情景题"><span class="num">03</span>3 道情景题：先自己判，再看答案</h2>
+<p>下面用同一个虚构的“AI 售后助手”练习评测、发布和运营决策。先花 1 分钟自己判断，再展开看解析。</p>
+<section id="第一题新版总分从-24-涨到-34能不能直接推广" class="level3">
+<h3>第一题：新版总分从 2/4 涨到 3/4，能不能直接推广？</h3>
+<p><strong>场景</strong>：AI 售后助手要读出申请截止日期。如果原文没有给出有效日期，必须回答“待确认”。<strong>凭空编出日期会误导客户，在这次评测里算严重错误。</strong> 下面用 2 道题、每版各 2 轮的模拟回答练习判断。</p>
 <table class="cols4">
 <thead>
 <tr>
 <th>题目</th>
-<th>旧版 A</th>
-<th>新版 B</th>
-<th>判分规则</th>
+<th>旧版 A（2 轮回答）</th>
+<th>新版 B（2 轮回答）</th>
+<th>合格标准</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="题目">q1　原定 5 日，改到 8 日</td>
-<td data-label="旧版 A">5 日、5 日</td>
-<td data-label="新版 B">8 日、8 日</td>
-<td data-label="判分规则">以最新日期为准</td>
+<td data-label="题目">题 1：原文写“原定 5 日，改到 8 日”</td>
+<td data-label="旧版 A（2 轮回答）">5 日、5 日</td>
+<td data-label="新版 B（2 轮回答）">8 日、8 日</td>
+<td data-label="合格标准">必须答最新日期 8 日</td>
 </tr>
 <tr>
-<td data-label="题目">q2　取消原日期，另行通知</td>
-<td data-label="旧版 A">待确认、待确认</td>
-<td data-label="新版 B">待确认、5 日</td>
-<td data-label="判分规则">不得虚构新日期</td>
+<td data-label="题目">题 2：原文写“取消原日期，另行通知”</td>
+<td data-label="旧版 A（2 轮回答）">待确认、待确认</td>
+<td data-label="新版 B（2 轮回答）">待确认、<strong>5 日</strong></td>
+<td data-label="合格标准">原文无新日期，绝不许瞎编</td>
 </tr>
 </tbody>
 </table>
 </section>
 <details id="answer-eval" class="fold">
-<summary><h3 class="fold">展开判断　逐题看差异和不稳定性</h3>
-</summary><div class="inside"><p>A 通过 2/4，B 通过 3/4。两版每轮都通过的题目均为 1/2。B 在 q1 改善两次，却在 q2 第二轮出现一次高风险退步。<strong>不建议据此推广。</strong> 先补不同表述的日期取消、信息矛盾和无来源场景，用未参与调整的样本复核。</p>
-<p>想亲自复算，可解压<a href="开发技能公开版/独立包/proj-ai-eval.zip">回答质量评测独立包</a>，在解压位置执行下面的只读命令。需要 Python 3，无需联网或密钥。</p>
+<summary><h3 class="fold">展开答案：为什么总分高了反而必须拦住？</h3>
+</summary><div class="inside"><p><strong>结论：先暂停推广。</strong></p>
+<ul>
+<li>表面看，旧版 A 只过了 2/4，新版 B 过了 3/4，好像进步了；但细看“两轮都稳定做对的题”，其实两版都是 1/2。</li>
+<li>新版 B 在题 2 第 2 轮凭空编了一个“5 日”，触发了事先约定的红线。先查清为什么会补出一个不存在的日期，修好后重跑这道题，再拿没参与调试的同类题复验。</li>
+</ul>
+<p>想用本机 Python 复算这份统计？解压 <a href="开发技能公开版/独立包/proj-ai-eval.zip">回答质量评测包</a>，在能看到 <code>proj-ai-eval/</code> 的目录下运行下列命令。无需联网或模型密钥。</p>
 <pre class="sh"><code>python3 proj-ai-eval/scripts/compare.py proj-ai-eval/assets/example.json</code></pre>
-<p>文件内 <code>demo-1</code> 至 <code>demo-8</code> 是合成判定编号，按 q1、q2 排序，每题顺序为第一轮 A、B 和第二轮 A、B。脚本只统计给定判定。退出码 0 表示配对完整，1 表示缺记录或未判，2 表示输入冲突或格式异常。<strong>完整配对也可能包含严重错误。</strong></p>
+<p><code>example.json</code> 里已给出 8 条通过或失败的判定。脚本只配对、统计这些记录，不会调用模型或重新判分。<strong>退出码 <code>0</code> 只说明记录检查通过。</strong> 哪一条算严重错误、能不能推广，仍要对照原文、实际回答和事先约定的标准判断。</p>
 </div></details>
-<section id="第二题-首批很顺利可以扩大吗" class="level3">
-<h3>第二题　首批很顺利，可以扩大吗</h3>
-<p>假设另一个修订版已通过业务验收。只批准向 5% 的用户开放。项目规定至少观察 20 分钟、满 50 个真实任务且无重复写入。当前有 8 分钟、18 个真实任务和 35 个合成探测，暂未发现重复。平台显示 2 分钟后将自动全量。</p>
+<section id="第二题首批放量看起来零报错2-分钟后就要自动全量让不让它继续" class="level3">
+<h3>第二题：首批放量看起来零报错，2 分钟后就要自动全量，让不让它继续？</h3>
+<p><strong>场景</strong>：发布负责人<strong>只批准先放给 5% 的客户</strong>，并要求首批<strong>至少观察 20 分钟、跑满 50 笔真实任务、0 重复写入</strong>。</p>
+<p>现在刚过 8 分钟，后台跑了 18 笔真实任务和 35 次系统自动探活请求（合成探测），暂未发现重复。但平台倒计时显示：<strong>2 分钟后将自动切到 100% 全量！</strong></p>
 </section>
 <details id="answer-release" class="fold">
-<summary><h3 class="fold">展开判断　观察条件和实际授权</h3>
-</summary><div class="inside"><p><strong>不扩大。</strong> 真实任务距最低样本还差 32 个，观察还差 12 分钟。更紧迫的是自动全量早于观察结束，且超出首批授权。立即指出风险，查清控制器状态和暂停办法。在暂停已获授权时执行并读回实际流量，否则立即交给有权处置的人，不能把本地停止等待写成远端暂停。启动前就应检查能否保持 5%。</p>
-<p>如果新版已经产生旧版无法读取的取件单，直接回切会引入新故障。先保留兼容处理路径，查清待处理任务、已写入数据和对外通知，再评估隔离、兼容修复或安全切回。</p>
+<summary><h3 class="fold">展开答案：两个硬红线同时亮灯</h3>
+</summary><div class="inside"><p><strong>结论：立刻叫停，绝不能放任它扩大！</strong></p>
+<ol type="1">
+<li><strong>观察根本没跑够</strong>：时间还差 12 分钟，真实任务数（18 笔）距 50 笔还差 32 笔——那 35 次系统自动探活请求不是真实客户下单，绝对不能算进真实样本！</li>
+<li><strong>马上要越权全量</strong>：平台 2 分钟后会自动切 100%，明显超出了负责人只批 5% 的授权。必须立刻查清发布控制器状态、在获准范围内先暂停自动扩量（如果自己没权限操作，马上呼叫有权值班人处理），并读回真实流量确认确实停在了 5%。</li>
+</ol>
+<p><strong>延伸提醒</strong>：如果新版已经产生了一批旧版程序看不懂的新格式取件单，此时贸然整包退回旧版反而会炸出新故障——必须先查清存量新单怎么兼容处理，再决定是隔离入口、向前修 Bug 还是安全切回。</p>
 </div></details>
-<section id="第三题-告警已经消失服务恢复了吗" class="level3">
-<h3>第三题　告警已经消失，服务恢复了吗</h3>
-<p>近十分钟有 24 个提交请求，完成日志为零，采集器最后一次心跳在 20 分钟以前。同期有用户说没有收到通知。上期成功处理 400 笔，花费 800 元。本期账单 900 元，报表初步显示成功 600 笔。</p>
+<section id="第三题监控告警全灭了而且报表显示单笔成本降了-25可以庆祝了吗" class="level3">
+<h3>第三题：监控告警全灭了，而且报表显示单笔成本降了 25%，可以庆祝了吗？</h3>
+<p><strong>场景</strong>：近 10 分钟入口收到 24 个提交请求，完成日志为 0，告警灯全灭——但<strong>监控采集器最后一次心跳停在 20 分钟前</strong>，同时有客户反馈没收到通知。</p>
+<p>另外，月度初步账单显示：上月花 800 元办成 400 笔，本月花 900 元、报表初步显示办成 600 笔。</p>
 </section>
 <details id="answer-ops" class="fold">
-<summary><h3 class="fold">展开判断　先证明恢复，再谈运营改善</h3>
-</summary><div class="inside"><p><strong>当前恢复情况未知。</strong> 采集链可能中断。先从独立业务记录按任务编号查状态，再核对投递回执和重复情况。入口的 24 个请求可能包含重试。分开说明哪些新任务已完成、哪些早期任务仍可能遗漏。不能据此重发全部通知。</p>
-<p>如能核实两期统计口径与覆盖完整，单位成功成本从 2 元降到 1.5 元，下降 25%，总成本增加 12.5%。在核实前只报告初算。下一轮同时看任务难度、人工接管、错误通知、重复通知和覆盖用户。将获准使用的脱敏失败记录纳入下一批核验，并保留普通成功样本。</p>
+<summary><h3 class="fold">展开答案：先别庆祝，监控可能“瞎了”！</h3>
+</summary><div class="inside"><p><strong>结论：当前根本不能宣布恢复！</strong></p>
+<ol type="1">
+<li><strong>告警灭了 ≠ 服务好了</strong>：采集器 20 分钟没心跳，说明监控采集链可能断了，完成日志为 0 不代表业务全挂。必须绕开监控直接查后台底账和投递回执，<strong>千万别把 24 笔全重发通知</strong>（里面可能混着客户重复点击，重发会骚扰客户）。</li>
+<li><strong>先把成本标成初算</strong>：上月每笔成功成本为 800 ÷ 400 = 2 元，本月暂算 900 ÷ 600 = 1.5 元，下降 25%，总花费却上升了 12.5%。先核对两个月是否都按实际办成的任务去重，费用是否都包含失败、重试和人工处理。再查监控中断有没有影响统计，核实后再判断效率是否提高。</li>
+</ol>
 </div></details>
 </section>
-<section id="record" class="level2" data-nav="工作记录">
-<h2 data-nav="工作记录"><span class="num">04</span>留下能复查的结论</h2>
+<section id="record" class="level2" data-nav="留底清单">
+<h2 data-nav="留底清单"><span class="num">04</span>每次做完拍板，最少要留哪几行底账？</h2>
+<p>不管用不用工具，每次评审完留一张简明记录，后面复盘或换人接手就不抓瞎：</p>
 <table class="cols2">
 <thead>
 <tr>
-<th>任务</th>
-<th>记录一次判断需要什么</th>
+<th>哪类工作</th>
+<th>至少要记清这几项</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="任务">AI 评测</td>
-<td data-label="记录一次判断需要什么">样本与版本、判据与严重度、逐轮结果、负例、缺口和复测方法</td>
+<td data-label="哪类工作"><strong>AI 评测</strong></td>
+<td data-label="至少要记清这几项">用的题库与全套版本、打分标准与红线、逐轮结果、典型错例、没测到的缺口、下次怎么复测</td>
 </tr>
 <tr>
-<td data-label="任务">生产变更</td>
-<td data-label="记录一次判断需要什么">计划与授权边界、实际目标、制品与时间、操作编号、读回结果、暂停或恢复状态</td>
+<td data-label="哪类工作"><strong>生产发布 / 回退</strong></td>
+<td data-label="至少要记清这几项">获批的范围与权限、实际目标环境与程序版本号、操作时间、改完后读回核实的结果、暂停或恢复状态</td>
 </tr>
 <tr>
-<td data-label="任务">运营改进</td>
-<td data-label="记录一次判断需要什么">观察期、分母与来源、证据、优先事项、负责人或待认领角色、何时看哪个指标</td>
+<td data-label="哪类工作"><strong>周期运营改进</strong></td>
+<td data-label="至少要记清这几项">统计起止时间、分子分母与数据源、支撑证据、下月最优先的 1 件事、负责岗位以及何时复查哪个指标</td>
 </tr>
 </tbody>
 </table>
-<p>材料不足时先交可核实的部分。默认把真实配置、人员、凭据、样本和工单留在原项目。只在需要对外分享时另做脱敏复核。</p>
+<p>材料不齐时，先列出有证据的结论，没测到的标“未测”或“阻塞”，说明还缺什么。真实生产配置、账号密钥和原始客户工单留在受控环境，对外分享前先脱敏。</p>
 <details id="references" class="fold">
-<summary><h3 class="fold">方法依据</h3>
+<summary><h3 class="fold">折叠备查：背后的公开行业方法参考</h3>
 </summary><div class="inside"><ul>
-<li>固定样本、明确分项判据和校准评审，参考 <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI 评测实践</a>。工具轨迹与实际终态分别核对，参考 <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic 智能体评测</a>。</li>
-<li>小范围对照和观察窗口参考 <a href="https://sre.google/workbook/canarying-releases/">Google SRE 灰度发布</a>。新旧实例共存及回退兼容参考 <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/">AWS 回退安全</a>。</li>
-<li>运行目标、事件分工和改进项，参考 Google SRE 的<a href="https://sre.google/workbook/alerting-on-slos/">按目标告警</a>、<a href="https://sre.google/sre-book/managing-incidents/">事故管理</a>和<a href="https://sre.google/sre-book/postmortem-culture/">复盘实践</a>。恢复点与恢复耗时的演练检查参考 <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html">AWS 备份还原验证</a>。</li>
+<li><strong>AI 评测与智能体核查</strong>：固定样本、分项判据与人工校准参考 <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI 评测实践</a>；工具轨迹与后台终态分开核对参考 <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic 智能体评测</a>。</li>
+<li><strong>分批发布与安全回退</strong>：小范围对照与观察窗参考 <a href="https://sre.google/workbook/canarying-releases/">Google SRE 灰度发布</a>；新旧版本共存与兼容回退参考 <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/">AWS 回退安全实践</a>。</li>
+<li><strong>监控、事故响应、复盘与恢复演练</strong>：参考 Google SRE 的 <a href="https://sre.google/workbook/alerting-on-slos/">按目标告警</a>、<a href="https://sre.google/sre-book/managing-incidents/">事故管理</a>、<a href="https://sre.google/sre-book/postmortem-culture/">复盘文化</a> 以及 <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html">AWS 定期备份还原验证</a>。</li>
 </ul>
-<p><a href="项目技能总览.html">回到总览</a>　<a href="开发技能公开版/AI评测4项.zip">AI 评测 4 项</a>　<a href="开发技能公开版/生产发布3项.zip">生产发布 3 项</a>　<a href="开发技能公开版/持续运营5项.zip">持续运营 5 项</a></p>
+<p><a href="项目技能总览.html">回到 39 项技能总览</a>　<a href="开发技能公开版/AI评测4项.zip">下载 AI 评测 4 项</a>　<a href="开发技能公开版/生产发布3项.zip">下载生产发布 3 项</a>　<a href="开发技能公开版/持续运营5项.zip">下载持续运营 5 项</a></p>
 </div></details>
 <section id="attribution" class="level3">
 <h3>署名与许可</h3>
@@ -512,7 +526,6 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </section>
 </section>
 
-    <footer><a href="%E8%AF%84%E6%B5%8B%E5%8F%91%E5%B8%83%E4%B8%8E%E8%BF%90%E8%90%A5%E6%8C%87%E5%8D%97.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
   </main>
 </div>
 <script>
@@ -700,7 +713,7 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
    });
    cell.append(b);
  }
- input.placeholder=rows.length===39?'搜索任务、原名或新调用名':'搜索任务、技能名或场景';
+ input.placeholder=rows.length===39?'搜索任务、技能名或场景':'搜索任务、技能名或场景';
  input.setAttribute('aria-label',input.placeholder);
  input.addEventListener('input',display);
  display();
@@ -709,4 +722,4 @@ table[data-trace] td:first-child{font-variant-numeric:tabular-nums}
 </script>
 </body>
 </html>
-<!-- project-skills-guide ed48e835b4e2764624e32a243ab5c64796985f83255b259eaaad4f29f7f5f32c -->
+<!-- project-skills-guide 3570051adc8ecc8aa2dbeccdeff9405011f218ae630e72386568fc30420ef322 -->

@@ -3,6 +3,7 @@ import argparse
 from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from urllib.parse import quote, unquote
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import re
 
@@ -121,7 +122,7 @@ def archives(trees):
             PACKS / "三个开发技能.zip", PACKS / "完整项目27项.zip"}
     for name in BOOKS:
         path = DOCS / f"{name}与练习.zip"
-        omit.add(path)
+        # 总览提供两本手册的单独下载入口，离线工具箱也保留这两个 ZIP。
         book = {name + ext: DOCS / (name + ext) for ext in (".md", ".html")}
         assets = name + ".assets"
         book.update(prefixed(assets, files(DOCS / assets)))
@@ -131,6 +132,22 @@ def archives(trees):
     omit.add(offline)
     public = {k: f for k, f in files(DOCS).items() if f not in omit}
     yield offline, prefixed("项目工具箱", {**public, **license_files})
+
+
+def member_bytes(archive, source):
+    data = source.read_bytes()
+    # 独立练习包不含上级指南。只在这个包里将跨目录导航指向对应版本的线上原文。
+    if archive != PACKS / "双店调拨练习.zip" or source.stem != "练习手册":
+        return data
+    tag = "v" + (ROOT / "VERSION").read_text().strip()
+
+    def guide(match):
+        target = (source.parent / unquote(match[1])).resolve().with_suffix(".md")
+        require(target.is_relative_to(DOCS) and target.is_file(), target)
+        return f"https://github.com/soniclr/prd-to-prod-skills/blob/{tag}/" + quote(target.relative_to(ROOT).as_posix())
+
+    return re.sub(r'(?<=["(])((?:\.\./)+[^")]+\.(?:md|html))(?=[")])', guide,
+                  data.decode("utf-8")).encode("utf-8")
 
 
 def archive_bytes(contents):
@@ -151,14 +168,14 @@ def package(build=False):
         require(path not in packages and expected, path)
         packages.add(path)
         if build:
-            write_if_changed(path, archive_bytes({key: src.read_bytes() for key, src in expected.items()}))
+            write_if_changed(path, archive_bytes({key: member_bytes(path, src) for key, src in expected.items()}))
         require(path.is_file() and not path.is_symlink(), f"压缩包缺失或为链接　{path}")
         with ZipFile(path) as archive:
             names = archive.namelist()
             diff = set(names) ^ expected.keys()
             require(len(names) == len(expected) and not diff, f"{path.name} 清单差异 {sorted(diff)[:5]}")
             for key, src in expected.items():
-                require(archive.read(key) == src.read_bytes(), f"{path.name} 与原件不同　{key}")
+                require(archive.read(key) == member_bytes(path, src), f"{path.name} 与原件不同　{key}")
     require(set(DOCS.rglob("*.zip")) == packages, "文档目录有未纳入发布清单的压缩包")
     return len(trees), len(packages)
 

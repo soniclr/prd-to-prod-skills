@@ -22,8 +22,15 @@ td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #d
 th{background:#e9f4f2;color:#114f46}
 td:first-child{width:22%;font-weight:600}
 td,th{overflow-wrap:anywhere}
-table:first-of-type td:last-child{width:24%}
-table:nth-of-type(2) td:nth-child(2){width:10%}
+table:first-of-type td:last-child{width:46%}
+table:nth-of-type(2) td:last-child{width:24%}
+table:nth-of-type(3) td:nth-child(2){width:10%}
+@media(max-width:680px){
+table:first-of-type td:nth-child(2)::before{content:"Pitfall";color:#8f4816;font-weight:600;margin-right:.6em}
+table:first-of-type td:last-child::before{content:"Check";color:#006856;font-weight:600;margin-right:.6em}
+table:nth-of-type(2) thead{display:none}table:nth-of-type(2) tr{display:block;margin:.9em 0;background:#f1f7f6;padding:10px 12px}
+table:nth-of-type(2) td{display:block;border:none;padding:4px 0;width:100%!important}
+}
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
 img[src^="assets/license-"]{display:inline-block;vertical-align:middle;height:22px}
@@ -58,9 +65,10 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <header><nav aria-label="Contents"><a href="https://github.com/soniclr/prd-to-prod-skills">GitHub ↗</a><ul>
 <li><a href="#prd-to-prod-skills" id="toc-prd-to-prod-skills">PRD to PROD Skills</a>
 <ul>
-<li><a href="#install-with-one-prompt" id="toc-install-with-one-prompt">Install with one prompt</a></li>
-<li><a href="#start-with-one-decision" id="toc-start-with-one-decision">Start with one decision</a></li>
-<li><a href="#two-hands-on-projects" id="toc-two-hands-on-projects">Two hands-on projects</a></li>
+<li><a href="#which-skill-fits-your-task" id="toc-which-skill-fits-your-task">Which skill fits your task?</a></li>
+<li><a href="#step-1-install-with-one-prompt" id="toc-step-1-install-with-one-prompt">Step 1. Install with one prompt</a></li>
+<li><a href="#step-2-try-a-stock-transfer" id="toc-step-2-try-a-stock-transfer">Step 2. Try a stock transfer</a></li>
+<li><a href="#step-3-pick-a-handbook-simplified-chinese" id="toc-step-3-pick-a-handbook-simplified-chinese">Step 3. Pick a handbook (Simplified Chinese)</a></li>
 <li><a href="#all-39-skills" id="toc-all-39-skills">All 39 skills</a></li>
 <li><a href="#licensing-and-attribution" id="toc-licensing-and-attribution">Licensing and attribution</a></li>
 <li><a href="#local-maintenance" id="toc-local-maintenance">Local maintenance</a></li>
@@ -69,52 +77,92 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <h1 id="prd-to-prod-skills">PRD to PROD Skills</h1>
 <p><a href="README.html">简体中文</a> · <strong>English</strong> · <a href="INSTALL.en.html">Installation guide</a> · <a href="CHANGELOG.en.html">Release notes</a> · <a href="#all-39-skills">Skill catalog</a> · <a href="docs/开发技能公开版/离线使用包.zip">Offline toolkit</a></p>
 <p><img src="assets/brand.svg" alt="PRD to PROD, from product requirements to production" /></p>
-<p><strong>One letter separates PRD from PROD. These 39 agent skills cover the work in between.</strong></p>
-<p>Use Claude Code or Codex to turn a request into a product requirements document (PRD), implement the behavior, test it, and decide whether the evidence supports a release. Pick any skill independently across <strong>seven categories</strong>. Both software and AI projects can follow everyday development or spec-driven development (SDD).</p>
+<p><strong>One letter separates PRD from PROD. These 39 standalone skills cover the work in between.</strong></p>
+<p>Ask Claude Code or Codex to write a product requirements document (PRD), and a passing suggestion can become a firm requirement. Ask whether a build is ready to ship, and it’s easy to overlook how to roll it back.</p>
+<p>These skills guide the questions, checks, and handoffs at each stage of a software or AI project. <strong>Start with the one that fits today’s task.</strong></p>
 <p>This overview and the installation guide are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.</p>
 <p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> Skills and code · <a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> Handbooks and illustrations · <a href="ATTRIBUTION.html">License scope</a></p>
-<h2 id="install-with-one-prompt">Install with one prompt</h2>
-<p>Send this to a Claude Code or Codex session that can access the repository and work with local files.</p>
-<pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
-<p>By default, installation targets the client you ask, across projects for your user account. Replace “all skills” with “the testing skills” or <code>proj-doc-system-prd</code> to narrow the scope. To share the skills, ask for both Claude Code and Codex. The installer reuses identical files and stops on conflicts to preserve local changes.</p>
-<p><a href="INSTALL.en.html">Installation steps</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip">Full installer v0.1.0</a> · <a href="docs/开发技能公开版/完整项目39项.zip">Manual ZIP</a> · <a href="https://antigravity.google/docs/skills/">Manual setup for Antigravity</a></p>
-<h2 id="start-with-one-decision">Start with one decision</h2>
-<p><strong>One store ships five items. The other gets four. Can it sell those four today?</strong></p>
-<p>Try <a href="skills/proj-doc-intake/SKILL.md">Intake</a>. Type <code>/proj-doc-intake</code> in Claude Code or <code>$proj-doc-intake</code> in Codex, then give it this request.</p>
-<blockquote>
-<p>The sending store says it shipped five units. The receiving store got four. The clerk wants to book those four now. The manager is worried nobody will follow up on the missing unit. Keep each account intact, flag disagreements, and identify who can resolve each open question.</p>
-</blockquote>
-<p>Who can write off the missing item? Once the business owner confirms the rule, choose how to carry the decision into the software.</p>
-<ul>
-<li><strong>Everyday development</strong> works well when the rule is clear. Implement confirmation for a partial receipt. Submit it again and check that sellable stock increased by exactly four and one unit still awaits resolution.</li>
-<li><strong>Spec-driven development (SDD)</strong> helps several teams change the same rule. Give the confirmation requirement an ID and connect it to a task, a counterexample, and a test result. When the rule changes, you can see which tests to rerun.</li>
-</ul>
-<h2 id="two-hands-on-projects">Two hands-on projects</h2>
-<p>Both handbooks cover 15 stages from the first interview to a post-launch review. Each step gives you inputs, a prompt, a sample deliverable, and criteria for handing off the work.</p>
+<h2 id="which-skill-fits-your-task">Which skill fits your task?</h2>
 <table>
 <thead>
 <tr>
-<th>Project</th>
-<th>What you can verify</th>
-<th>Practice materials</th>
+<th>Task in front of you</th>
+<th>Common pitfall</th>
+<th>Which skill to use and what to check</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="docs/传统软件项目实战手册.html">Inventory transfers</a></td>
-<td>Switch roles to receive the missing unit or write it off. Test competing requests and migrate existing transfers.</td>
+<td><strong>Organize raw feedback</strong></td>
+<td>Turns casual wishes into confirmed requirements</td>
+<td>Preserves exact quotes, sources, conflicts, and open decisions (<code>proj-doc-intake</code>)</td>
+</tr>
+<tr>
+<td><strong>Write a PRD</strong></td>
+<td>Produces vague prose developers cannot test</td>
+<td>Defines clear scope, role permissions, rejection behavior, and acceptance checks (<code>proj-doc-system-prd</code>)</td>
+</tr>
+<tr>
+<td><strong>Fix a bug</strong></td>
+<td>Breaks old flows or claims “fixed” without proof</td>
+<td>Reproduces failures first, verifies fixes with tests, and guards existing behavior (<code>proj-dev-fix</code>)</td>
+</tr>
+<tr>
+<td><strong>Evaluate AI or ship</strong></td>
+<td>Approves a release from one average score</td>
+<td>Compares matched runs, flags critical regressions separately, and lists missing evidence (<code>proj-ai-eval</code> / <code>proj-release-readiness</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-install-with-one-prompt">Step 1. Install with one prompt</h2>
+<p>Send this prompt to a Claude Code or Codex session that can access the repository and local files. The installer requires Python 3.10 or later.</p>
+<pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
+<p>By default, skills install into your personal user directory for the client you ask. Replace “all skills” with “the testing skills” or a single name such as <code>proj-doc-system-prd</code> to install a subset, or add “for both Claude Code and Codex” to share across both clients. The installer preserves local changes and stops on conflicts.</p>
+<p><a href="INSTALL.en.html">Beginner installation guide</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip">Full installer v0.1.0</a> · <a href="docs/开发技能公开版/完整项目39项.zip">Manual ZIP</a> · <a href="https://antigravity.google/docs/skills/">Manual setup for Antigravity</a></p>
+<h2 id="step-2-try-a-stock-transfer">Step 2. Try a stock transfer</h2>
+<p>Open a fresh session and consider this question. <strong>East Store shipped five items, but West Store received only four. Can West Store sell those four today?</strong></p>
+<p>Type <code>/proj-doc-intake</code> in Claude Code or <code>$proj-doc-intake</code> in Codex (see <a href="skills/proj-doc-intake/SKILL.md">Intake skill</a>), then send the following request.</p>
+<blockquote>
+<p>The East Store shipping clerk says five units were shipped. The West Store receiving clerk counted only four. The receiving clerk wants to book those four as sellable stock right away, while the regional manager worries nobody will track the missing unit. Preserve each account, identify disagreements, and list what still needs checking and who needs to decide. Leave feature design for later.</p>
+</blockquote>
+<p><strong>Check whether the summary separates reported claims from verified facts.</strong> Here is a sample.</p>
+<pre class="text"><code>[Reported] East Store reports shipping 5 units. West Store reports receiving 4.
+[To verify] Ask both stores to compare dispatch and receipt records. Is the missing unit still in transit or lost?
+[Disagreement] West Store wants to book 4 sellable units immediately; the manager fears the missing unit will be forgotten.
+[Open decisions]
+1. Business owner: May West Store book 4 sellable units now while tracking the missing 1 separately?
+2. Business owner: Who is authorized to write off the missing unit if it is confirmed lost?</code></pre>
+<p>Once the business owner approves partial receipts, choose a workflow that fits your team.</p>
+<ul>
+<li><strong>Everyday development.</strong> Write tests and implement the rule. Without confirmation, stock stays unchanged. After confirmation, sellable stock increases by four and one item stays pending. A retry must never count twice.</li>
+<li><strong>Spec-driven development (SDD).</strong> When teams share requirements or rules change often, give each rule a stable ID. Link it to tasks, counterexamples, and test records so you can trace a change to the code and tests it affects.</li>
+</ul>
+<h2 id="step-3-pick-a-handbook-simplified-chinese">Step 3. Pick a handbook (Simplified Chinese)</h2>
+<p>First-time readers only need <strong>one</strong> of the two handbooks below. Each covers 15 stages with inputs, prompts, and handoff criteria. Download the exercises to try the examples offline.</p>
+<table>
+<thead>
+<tr>
+<th>Hands-on handbook (pick one)</th>
+<th>What you can verify yourself</th>
+<th>Companion files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="docs/传统软件项目实战手册.html">Traditional software handbook</a></strong> (multi-store inventory transfers)</td>
+<td>Switch roles in the browser to test partial receipts, follow-up receipts, and write-offs. Use the local scripts to test concurrent requests and legacy data upgrades</td>
 <td><a href="docs/传统软件项目实战手册.assets/阶段交接表.csv">Handoff sheet</a> · <a href="docs/传统软件项目实战手册与练习.zip">Lab ZIP</a></td>
 </tr>
 <tr>
-<td><a href="docs/AI项目实战手册.html">AI support assistant</a></td>
-<td>Can the assistant distinguish “request submitted” from “appointment changed”? Compare responses and actual writes across versions.</td>
+<td><strong><a href="docs/AI项目实战手册.html">AI project handbook</a></strong> (AI support assistant)</td>
+<td>Distinguish “request submitted” from “appointment changed.” Test the five-minute cutoff and score three sets of simulated responses offline</td>
 <td><a href="docs/AI项目实战手册.assets/阶段交接表.csv">Handoff sheet</a> · <a href="docs/AI项目实战手册与练习.zip">Lab ZIP</a></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Read offline.</strong> Extract the <a href="docs/开发技能公开版/离线使用包.zip">offline toolkit</a> and open <code>项目技能总览.html</code> in a browser. Inside each handbook you can switch development modes, search for a skill, and copy prompts. Exercises use fictional data. Production rollouts and incident responses are simulations.</p>
+<p><strong>Prefer an interactive offline reader?</strong> Extract the <a href="docs/开发技能公开版/离线使用包.zip">offline toolkit</a> and open <code>项目技能总览.html</code> in a browser to search all 39 skills and copy prompts. Open either handbook to switch between everyday development, SDD, and comparison views.</p>
 <h2 id="all-39-skills">All 39 skills</h2>
-<p>Choose the outcome you need today. Each link opens the corresponding <code>SKILL.md</code>.</p>
+<p>Pick the outcome you need today. Each link opens its <code>SKILL.md</code> (for plain-language guidance and copyable templates in Chinese, see <a href="docs/项目技能总览.html">the 39-skill overview</a>).</p>
 <table>
 <thead>
 <tr>
@@ -161,7 +209,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tr>
 </tbody>
 </table>
-<p><a href="docs/公开发布/图文技能选用指南.html">Document examples</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">Development and testing</a> · <a href="docs/评测发布与运营指南.html">Evaluation, releases, and operations</a></p>
+<p><strong>Optional guides</strong> · <a href="docs/公开发布/图文技能选用指南.html">Document sample gallery</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">Development, testing, and SDD guide</a> · <a href="docs/评测发布与运营指南.html">Evaluation, release, and operations exercises</a></p>
 <h2 id="licensing-and-attribution">Licensing and attribution</h2>
 <p>Each license applies to specific materials. Third-party materials retain their own terms.</p>
 <ul>
@@ -174,11 +222,12 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </blockquote>
 <h2 id="local-maintenance">Local maintenance</h2>
 <p><a href="skills/">skills/</a> contains the standalone skill sources. <a href="docs/">docs/</a> holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Rebuild both languages of the overview and installation guide with Pandoc 3 after editing them.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
-<p>The packaging script syncs license files for each skill and rebuilds individual, category, full, and exercise archives as well as the offline toolkit. Use sanitized examples. To report a problem, include the request, expected behavior, and observed result in an <a href="https://github.com/soniclr/prd-to-prod-skills/issues">issue</a>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
+<p>To prepare a release, run <code>python3 scripts/release.py</code>. It builds the full installer, both handbook ZIPs, and SHA-256 checksums locally in <code>dist/v&lt;version&gt;/</code>.</p>
+<p>Use sanitized examples when contributing. To report a problem, include the request, expected behavior, and observed result in an <a href="https://github.com/soniclr/prd-to-prod-skills/issues">issue</a>.</p>
 <footer><a href="#top">Back to top ↑</a><a href="README.en.md">Markdown source</a></footer>
 </main>
 <section id="picker" hidden aria-label="Installation prompt">

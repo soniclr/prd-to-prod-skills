@@ -3,6 +3,7 @@ import hashlib
 import re
 from urllib.parse import quote
 
+from check import check_archives
 from package import DOCS, ROOT, MIXED, archive_bytes, package, prefixed, require, skill_trees, write_if_changed
 
 REPO = "https://github.com/soniclr/prd-to-prod-skills"
@@ -41,6 +42,7 @@ def build():
     assets["SHA256SUMS.txt"] = sums.encode("ascii")
     for name, data in assets.items():
         write_if_changed(dest / name, data)
+    check_archives(dest)
     print(f"{count} 项技能，{len(assets)} 个发布附件　{dest}")
 
 

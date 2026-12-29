@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>图文文档技能选用指南</title>
-<meta name="description" content="图文文档技能选用指南 · V3.0 · 公开版 · 九个独立工具">
+<title>图文文档技能选用指南与成品样稿库</title>
+<meta name="description" content="图文文档技能选用指南与成品样稿库 · 9 项项目文档技能 · 每项自带成品图文样稿、正文模板与离线阅读工具">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#112e43;--text:#284659;--dim:#506b79;--teal:#006958;--mint:#e2f4ee;--line:#d9e3e8;--paper:#fff;--warm:#97500b}
@@ -203,262 +203,275 @@ main .level2:first-of-type{padding-top:26px}
 <div class="shell">
   <aside id="left">
     <nav aria-label="章节目录"><div class="group">按需选用</div>
-<a href="#choose"><span>01</span>技能与样稿</a>
-<a href="#example"><span>02</span>虚构场景示范</a>
+<a href="#choose"><span>01</span>9 项样稿与模板</a>
+<a href="#example"><span>02</span>一例看懂分工</a>
 <a href="#prompts"><span>03</span>常用说法</a>
-<div class="group">参考与维护</div>
+<div class="group">参考与安装</div>
 <a href="#sources"><span>04</span>公开方法</a>
-<a href="#maintain"><span>05</span>安装与维护</a></nav>
-    <button type="button" id="expand">展开全部细节</button>
+<a href="#maintain"><span>05</span>安装与使用</a></nav>
+    <div class="aside-tools"><button id="expand" type="button">展开全部细节</button></div>
   </aside>
   <main>
     <header>
-      <div class="meta"><span>V3.0 · 公开版 · 九个独立工具</span><div class="quick"><a href="#scope">两种 PRD ↓</a><a href="#architecture">两种技术方案 ↓</a><a href="#example">虚构场景示范 ↓</a><a href="#cases">场景对照 ↓</a><a href="#prompts">常用说法 ↓</a></div></div>
-      <h1 id="图文文档技能选用指南">图文文档技能选用指南</h1>
+      <div class="meta"><span>9 项项目文档技能 · 每项自带成品图文样稿、正文模板与离线阅读工具</span><div class="quick"><a href="#scope">两种 PRD ↓</a><a href="#architecture">两种技术方案 ↓</a><a href="#example">一例看懂分工 ↓</a><a href="#cases">场景对照 ↓</a><a href="#prompts">常用说法 ↓</a></div></div>
+      <h1 id="图文文档技能选用指南与成品样稿库">图文文档技能选用指南与成品样稿库</h1>
 
-      <p><strong>每次选你要的结果，直接给手头的材料。</strong> 九个技能均可独立起稿、评审、讨论和修改。没有固定先后顺序。只需一句判断时，可以明确说「先和我讨论，不改文件」。</p>
+      <p>这份指南专门帮你看懂并选对 <strong>9 项项目文档技能</strong>（从整理原始访谈、写 PRD、写技术方案到测试方案、周报和交付移交）。9 项技能没有强制先后顺序，今天需要交哪份稿子就单挑哪一个；如果只想先跟 AI 聊清楚思路、不想立刻改文件，开口时加一句「先和我讨论，先不落盘」即可。</p>
 
     </header>
-    <section id="choose" class="level2" data-group="按需选用" data-nav="技能与样稿">
-<h2 data-group="按需选用" data-nav="技能与样稿"><span class="num">01</span>选一个合适的起点</h2>
-<p>文档技能统一以 <code>proj-doc-</code> 开头。可在<a href="../项目技能总览.html#library">项目总览</a>按原名查找。点击样稿查看成品。点击最右列的名称获取单个独立包。也可以<a href="九个独立技能.zip">一次下载全部九个包</a>。每个包均包含模板、虚构样稿和离线阅读工具。</p>
+    <blockquote>
+<p><strong>第一次看本仓库？</strong> 建议先读 <a href="../项目技能总览.html">39 项技能总览</a> 或两本实战手册，把本页当成<strong>直接看成品样稿、拿文档模板的陈列柜</strong>。</p>
+</blockquote>
+<section id="choose" class="level2" data-group="按需选用" data-nav="9 项样稿与模板">
+<h2 data-group="按需选用" data-nav="9 项样稿与模板"><span class="num">01</span>先看成品样稿，再挑合适的技能</h2>
+<p>全部文档技能统一以 <code>proj-doc-</code> 开头。先点中列的<strong>成品阅读稿</strong>看看最终能生成多专业（注：本地下载或解压离线包后用浏览器打开 <code>.html</code> 可体验交互与图文排版），右侧可单独下载对应技能包，也可以 <a href="九个独立技能.zip">一次下载全部 9 项文档技能</a>。</p>
 <table class="cols4">
 <thead>
 <tr>
-<th>当前需要</th>
-<th>用途</th>
-<th>阅读稿与正文模板</th>
+<th>你今天要交什么材料</th>
+<th>对应技能</th>
+<th>成品样稿与模板（点开直接看）</th>
 <th>独立安装包</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="当前需要">想追溯客户原话</td>
-<td data-label="用途"><strong>原始需求整理</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/原始需求整理/示例.html">交班提醒</a> · <a href="样稿/原始需求整理/模板.md">模板</a></td>
+<td data-label="你今天要交什么材料">想把零散聊天、访谈整理成能核对的原话台账</td>
+<td data-label="对应技能"><strong>原始需求整理</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/原始需求整理/示例.html">交班提醒样稿</a> · <a href="样稿/原始需求整理/模板.md">模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-intake.zip"><code>proj-doc-intake</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">在比较几种做法</td>
-<td data-label="用途"><strong>需求分析</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/需求分析/示例.html">仓库补扫</a> · <a href="样稿/需求分析/模板.md">模板</a></td>
+<td data-label="你今天要交什么材料">还在纠结值不值得做、对比几种不同方案</td>
+<td data-label="对应技能"><strong>需求分析</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/需求分析/示例.html">仓库补扫样稿</a> · <a href="样稿/需求分析/模板.md">模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-analysis.zip"><code>proj-doc-analysis</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">要写一个功能或模块</td>
-<td data-label="用途"><strong>功能级图文 PRD</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/图文%20PRD%20协作/月报后台导出PRD.html">月报导出</a> · <a href="样稿/图文%20PRD%20协作/模板.md">模板</a></td>
+<td data-label="你今天要交什么材料">要写一个具体功能或单个业务模块的需求</td>
+<td data-label="对应技能"><strong>功能级图文 PRD</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/图文%20PRD%20协作/月报后台导出PRD.html">月报后台导出 PRD</a> · <a href="样稿/图文%20PRD%20协作/模板.md">模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-feature-prd.zip"><code>proj-doc-feature-prd</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">要定义一套完整产品</td>
-<td data-label="用途"><strong>系统级图文 PRD</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">双店进销存</a> · <a href="样稿/系统级图文%20PRD/模板.md">系统模板</a> · <a href="样稿/系统级图文%20PRD/分册模板.md">模块分册模板</a></td>
+<td data-label="你今天要交什么材料">要从零定义一整套包含多模块的完整系统</td>
+<td data-label="对应技能"><strong>系统级图文 PRD</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">双店进销存系统 PRD</a> · <a href="样稿/系统级图文%20PRD/模板.md">总纲模板</a> · <a href="样稿/系统级图文%20PRD/分册模板.md">分册模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-system-prd.zip"><code>proj-doc-system-prd</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">要改功能或解决专项问题</td>
-<td data-label="用途"><strong>专项图文技术方案</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/图文技术方案/后台导出.html">后台导出</a> · <a href="样稿/图文技术方案/模板.md">模板</a></td>
+<td data-label="你今天要交什么材料">要给现有系统加功能或解决一个专项技术难题</td>
+<td data-label="对应技能"><strong>专项图文技术方案</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/图文技术方案/后台导出.html">后台导出技术方案</a> · <a href="样稿/图文技术方案/模板.md">模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-tech-design.zip"><code>proj-doc-tech-design</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">要设计整套系统</td>
-<td data-label="用途"><strong>系统级图文技术方案</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/系统级图文技术方案/双店进销存系统技术方案.html">双店系统设计</a> · <a href="样稿/系统级图文技术方案/模板.md">总纲模板</a> · <a href="样稿/系统级图文技术方案/模块模板.md">模块模板</a> · <a href="样稿/系统级图文技术方案/决策模板.md">决策模板</a></td>
+<td data-label="你今天要交什么材料">要设计整套系统的技术架构、数据与部署</td>
+<td data-label="对应技能"><strong>系统级图文技术方案</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/系统级图文技术方案/双店进销存系统技术方案.html">双店系统技术方案</a> · <a href="样稿/系统级图文技术方案/模板.md">总纲模板</a> · <a href="样稿/系统级图文技术方案/模块模板.md">模块模板</a> · <a href="样稿/系统级图文技术方案/决策模板.md">决策模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-system-design.zip"><code>proj-doc-system-design</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">要复现并检查结果</td>
-<td data-label="用途"><strong>测试方案</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/测试方案/示例.html">会议室冲突</a> · <a href="样稿/测试方案/模板.md">模板</a></td>
+<td data-label="你今天要交什么材料">开发前或提测前要写可执行测试清单</td>
+<td data-label="对应技能"><strong>测试方案</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/测试方案/示例.html">会议室冲突测试方案</a> · <a href="样稿/测试方案/模板.md">模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-test-plan.zip"><code>proj-doc-test-plan</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">要判断延期和影响</td>
-<td data-label="用途"><strong>项目管理</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/项目管理/示例.html">三店周报</a> · <a href="样稿/项目管理/模板.md">模板</a></td>
+<td data-label="你今天要交什么材料">要跟老板同步排期、延期风险和待拍板事项</td>
+<td data-label="对应技能"><strong>项目管理</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/项目管理/示例.html">三店周报样稿</a> · <a href="样稿/项目管理/模板.md">模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-management.zip"><code>proj-doc-management</code></a></td>
 </tr>
 <tr>
-<td data-label="当前需要">要核对能否接收</td>
-<td data-label="用途"><strong>交付与移交</strong></td>
-<td data-label="阅读稿与正文模板"><a href="样稿/交付与移交/示例.html">夜间支持</a> · <a href="样稿/交付与移交/模板.md">模板</a></td>
+<td data-label="你今天要交什么材料">上线或结项前要核对材料齐不齐、谁来接手</td>
+<td data-label="对应技能"><strong>交付与移交</strong></td>
+<td data-label="成品样稿与模板（点开直接看）"><a href="样稿/交付与移交/示例.html">夜间支持移交样稿</a> · <a href="样稿/交付与移交/模板.md">模板</a></td>
 <td data-label="独立安装包"><a href="独立包/proj-doc-handover.zip"><code>proj-doc-handover</code></a></td>
 </tr>
 </tbody>
 </table>
 <section id="scope" class="level3 quick" data-nav="两种 PRD">
-<h3 class="quick" data-nav="两种 PRD">怎么选择 PRD 的范围</h3>
-<p><strong>看需要定义的产品范围。</strong> 「给系统登录写完整 PRD」只写登录。即使退款涉及三个部门，也仍然可以只写退款。只有要求梳理整个产品或维护系统总纲与分册时，才展开系统级内容。</p>
+<h3 class="quick" data-nav="两种 PRD">新手常问 1：「功能级 PRD」和「系统级 PRD」到底怎么选？</h3>
+<p><strong>只看一件事：你这次要定义的是一块功能，还是整套产品。</strong></p>
 <ul>
-<li><a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">一份完整系统稿</a>展示 5 个模块如何交接。打开<a href="样稿/系统级图文%20PRD/双店进销存系统PRD.assets/demo.html">调拨原型</a>，依次切换两店店员与主管，观察少收一件后的数量与权限。</li>
-<li><a href="样稿/系统级图文%20PRD/社区工具借还分册/总纲.html">总纲与两份分册</a>展示居民交回工具后，为什么下一位居民还不能借。点击验收表中的功能编号即可查看分册，再从需求返回验收。</li>
+<li>哪怕“退款”牵扯三个部门，或者你要写“完整的登录功能 PRD”，它依然只是整套产品里的一块，选<strong>功能级 PRD（<code>proj-doc-feature-prd</code>）</strong>就够了。</li>
+<li>要定义整套产品的业务范围、角色和模块之间的关系，选<strong>系统级 PRD（<code>proj-doc-system-prd</code>）</strong>。新系统和已有系统都适用。内容多了，可以拆成“系统总纲 + 各模块分册”。</li>
+</ul>
+<p>点开这两份成品一眼就能看出区别：</p>
+<ul>
+<li><a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">双店进销存系统 PRD</a> 展示了 5 个模块怎么互相关联；还能点开配套的 <a href="样稿/系统级图文%20PRD/双店进销存系统PRD.assets/demo.html">调拨互动原型</a>，切换两家店店员和主管看少收 1 件后库存怎么变。</li>
+<li><a href="样稿/系统级图文%20PRD/社区工具借还分册/总纲.html">社区工具借还（总纲 + 两份分册）</a> 示范了大项目怎么把系统拆成总纲和分册互相跳转，解释“居民把工具还回来后，为什么下一位居民还不能马上借走”。</li>
 </ul>
 </section>
 <section id="architecture" class="level3 quick" data-nav="两种技术方案">
-<h3 class="quick" data-nav="两种技术方案">怎么选择技术方案的范围</h3>
-<p><strong>先看这次要设计的对象。</strong> “完整的登录接入方案”用专项设计即可，哪怕涉及三个服务。设计整套系统、评审全平台架构或持续维护技术总纲与分册时，选系统级设计。系统简单时一篇就够。</p>
-<p>同一笔调拨，在<a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">系统需求</a>里看店员收 4 只后能卖几只。在<a href="样稿/系统级图文技术方案/双店进销存系统技术方案.html#runtime">系统技术方案</a>里看断网重试为什么不会重复入库。</p>
+<h3 class="quick" data-nav="两种技术方案">新手常问 2：「专项技术方案」和「系统级技术方案」怎么选？</h3>
+<p><strong>判断标准完全一样：只改一个专项或接入一项能力，选专项方案；设计整套系统全局架构，选系统级方案。</strong> 哪怕“接入公司统一登录”要改三个后端服务，依然是专项方案；系统很小的时候，一篇说清楚就行，不必硬拆成总纲和分册。</p>
+<p>想看“同一笔调拨业务，产品文档和技术文档各写什么深度”？对照看这两份样稿：</p>
 <ul>
-<li><a href="样稿/系统级图文技术方案/双店进销存系统技术方案.assets/lab.html">动手推演收货</a>，切换提交失败、应答丢失和两人争先处理。用<a href="样稿/系统级图文技术方案/模块与接口.html#accept">接口分册</a>和<a href="样稿/系统级图文技术方案/数据与恢复.html#entries">数据分册</a>复核每个结果。</li>
-<li><a href="样稿/系统级图文技术方案/ADR-001.html">架构决策记录</a>解释为什么五个模块先放在一个应用里，以及什么证据会改变这个选择。</li>
+<li>在 <a href="样稿/系统级图文%20PRD/双店进销存系统PRD.html">系统级 PRD</a> 里，重点写清<strong>业务规则</strong>：西店拆箱只收 4 件后能卖几件、谁有权核损；</li>
+<li>在 <a href="样稿/系统级图文技术方案/双店进销存系统技术方案.html#runtime">系统级技术方案</a> 里，重点写清<strong>程序机制</strong>：断网重试时怎么保证绝不重复入库。还可以点开 <a href="样稿/系统级图文技术方案/双店进销存系统技术方案.assets/lab.html">收货故障推演页</a> 亲手模拟断网、提交失败和两人抢单，对照 <a href="样稿/系统级图文技术方案/模块与接口.html#accept">接口分册</a>、<a href="样稿/系统级图文技术方案/数据与恢复.html#entries">数据分册</a> 和解释为什么先做单体架构的 <a href="样稿/系统级图文技术方案/ADR-001.html">架构决策记录</a>。</li>
 </ul>
-<p>另外两份短稿可对照阅读。看<a href="样稿/图文%20PRD%20协作/门店到货提醒PRD.html">门店到货提醒</a>如何处理一句话里尚未确定的例外，或在<a href="样稿/图文技术方案/会议室候补.html">会议室候补</a>里比较相差一秒的两次确认。</p>
+<p>另附两篇轻快短稿供随手参考：<a href="样稿/图文%20PRD%20协作/门店到货提醒PRD.html">门店到货提醒 PRD</a>（看怎么处理一句话需求里没说清的例外）与 <a href="样稿/图文技术方案/会议室候补.html">会议室候补技术方案</a>（看同一人赶在截止前 1 秒确认和刚好到点确认，结果有什么区别）。</p>
 </section>
 </section>
-<section id="example" class="level2 quick" data-nav="虚构场景示范">
-<h2 class="quick" data-nav="虚构场景示范"><span class="num">02</span>如何把一条需求写到合适的深度</h2>
-<p><strong>「能不能别让我一直等月报下载？」</strong> 这是一个虚构的需求。先看任务怎样完成，再决定要讨论用户体验、工作机制，还是验证方法。</p>
+<section id="example" class="level2 quick" data-nav="一例看懂分工">
+<h2 class="quick" data-nav="一例看懂分工"><span class="num">02</span>用一句业务需求，看清 7 种文档各自回答什么问题</h2>
+<p>假设业务方发来一句抱怨：<strong>“能不能别让我一直干等月报下载？”</strong> 先看下面这张流程图，搞懂“用户提交后可以先离开页面，后台生成好再回来下载”是怎么运转的：</p>
 <figure>
-<a href="样稿/图文技术方案/后台导出.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 720px)" srcset="%E6%A0%B7%E7%A8%BF/%E5%9B%BE%E6%96%87%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88/%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BA.assets/flow-small.svg"><img src="样稿/图文技术方案/后台导出.assets/flow.svg" alt="图 1　虚构月报案例。提交后可以离开，生成后再领取。">
-</picture></a><figcaption aria-hidden="true">图 1　虚构月报案例。提交后可以离开，生成后再领取。</figcaption>
+<a href="样稿/图文技术方案/后台导出.assets/flow.svg" target="_blank" rel="noopener" title="查看原图"><picture><source media="screen and (max-width: 785px)" srcset="%E6%A0%B7%E7%A8%BF/%E5%9B%BE%E6%96%87%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88/%E5%90%8E%E5%8F%B0%E5%AF%BC%E5%87%BA.assets/flow-small.svg"><img src="样稿/图文技术方案/后台导出.assets/flow.svg" alt="图 1　月报后台导出案例。提交后用户可以离开页面，后台生成完成后再回来领取。">
+</picture></a><figcaption aria-hidden="true">图 1　月报后台导出案例。提交后用户可以离开页面，后台生成完成后再回来领取。</figcaption>
 </figure>
+<p>同一句话需求，放到不同阶段的文档里，关注点完全不同：</p>
 <section id="cases" class="level3 cases quick" data-nav="场景对照">
-<h3 class="cases quick" data-nav="场景对照">换个问题看内容</h3>
+<h3 class="cases quick" data-nav="场景对照">换个关注点，看该交哪份文档</h3>
 <table class="cols3" data-cases="true">
 <thead>
 <tr>
-<th>关注点</th>
-<th>关键问题</th>
-<th>可以交付什么</th>
+<th>你当下关心什么</th>
+<th>必须先答上的核心问题</th>
+<th>对应能交出什么文档</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="关注点">原话</td>
-<td data-label="关键问题">用户说等待时间长，还是担心关页会丢文件？</td>
-<td data-label="可以交付什么">引用表达与出处，未确认的原因留作问题</td>
+<td data-label="你当下关心什么"><strong>还原原话</strong></td>
+<td data-label="必须先答上的核心问题">用户到底是嫌生成太慢，还是怕中途关掉页面文件丢了？</td>
+<td data-label="对应能交出什么文档">《原始需求台账》：留出处和原话，没问清的原因标待核</td>
 </tr>
 <tr>
-<td data-label="关注点">取舍</td>
-<td data-label="关键问题">提高生成速度和允许先离开，哪个更符合实际需要？</td>
-<td data-label="可以交付什么">比较两种做法，用一次可观察的操作验证判断</td>
+<td data-label="你当下关心什么"><strong>方案取舍</strong></td>
+<td data-label="必须先答上的核心问题">把查询优化变快，还是改成后台异步导出，哪个更划算？</td>
+<td data-label="对应能交出什么文档">《需求分析》：对比多种做法，给出最低成本验证方式</td>
 </tr>
 <tr>
-<td data-label="关注点">体验</td>
-<td data-label="关键问题">看到什么信号就可以放心关页？</td>
-<td data-label="可以交付什么"><a href="样稿/图文%20PRD%20协作/月报后台导出PRD.html">图文需求</a>展示任务编号、列表与异常状态</td>
+<td data-label="你当下关心什么"><strong>交互体验</strong></td>
+<td data-label="必须先答上的核心问题">页面上弹出什么提示，用户才敢放心关掉标签页去干别的？</td>
+<td data-label="对应能交出什么文档"><a href="样稿/图文%20PRD%20协作/月报后台导出PRD.html">月报后台导出 PRD</a>：写清任务号、下载列表和失败提示</td>
 </tr>
 <tr>
-<td data-label="关注点">实现</td>
-<td data-label="关键问题">如何防止重复点击产生多个任务？</td>
-<td data-label="可以交付什么"><a href="样稿/图文技术方案/后台导出.html">技术示例</a>说明登记、重试及恢复机制</td>
+<td data-label="你当下关心什么"><strong>技术实现</strong></td>
+<td data-label="必须先答上的核心问题">用户急着连点 5 下导出按钮，怎么防后台同时跑 5 个大查询拖垮库？</td>
+<td data-label="对应能交出什么文档"><a href="样稿/图文技术方案/后台导出.html">后台导出技术方案</a>：讲清去重登记、排队重试和失败恢复</td>
 </tr>
 <tr>
-<td data-label="关注点">测试</td>
-<td data-label="关键问题">任务提交后立即关页会发生什么？</td>
-<td data-label="可以交付什么">独立准备测试数据，检查再次打开时的记录、文件及异常分支</td>
+<td data-label="你当下关心什么"><strong>测试验证</strong></td>
+<td data-label="必须先答上的核心问题">点完提交 1 秒钟立刻关浏览器，重新打开后列表里看得到吗？</td>
+<td data-label="对应能交出什么文档">《测试方案》：备好独立数据，列出正常、中断和失败分支用例</td>
 </tr>
 <tr>
-<td data-label="关注点">进度</td>
-<td data-label="关键问题">哪些节点会影响试用？</td>
-<td data-label="可以交付什么">列出已完成的工作、尚缺的条件和下一次判断时点</td>
+<td data-label="你当下关心什么"><strong>项目进度</strong></td>
+<td data-label="必须先答上的核心问题">哪几个卡点会拖慢下周试用？谁需要现在拍板？</td>
+<td data-label="对应能交出什么文档">《项目管理周报》：列出已完成、最新预测和延期影响</td>
 </tr>
 <tr>
-<td data-label="关注点">接收</td>
-<td data-label="关键问题">如何知道接收者能独立处理导出失败？</td>
-<td data-label="可以交付什么">核对适用版本的说明与实际演练记录</td>
+<td data-label="你当下关心什么"><strong>移交接手</strong></td>
+<td data-label="必须先答上的核心问题">开发撤走后，值班客服遇到导出失败能自己排查吗？</td>
+<td data-label="对应能交出什么文档">《交付与移交清单》：核对操作手册、版本范围和演练记录</td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
 <section id="prompts" class="level2 quick" data-nav="常用说法">
-<h2 class="quick" data-nav="常用说法"><span class="num">03</span>可以直接复制的请求</h2>
+<h2 class="quick" data-nav="常用说法"><span class="num">03</span>9 项文档技能直接复制的请求模板</h2>
+<p>把右栏的句子复制给 AI，再附上材料或文件路径。示例按 Codex 写法给出。用 Claude Code 时，把开头的“请用 $技能名”换成 <code>/技能名</code>，后面接同一段任务。</p>
 <table class="cols2">
 <thead>
 <tr>
-<th>任务</th>
-<th>直接这样说</th>
+<th>对应阶段</th>
+<th>直接这样跟 AI 说</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="任务">收集</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-intake</code> 整理附件和聊天。保留出处，转发只算一次。把用户提议、已经确认的要求和未答复的问题分开。</td>
+<td data-label="对应阶段">整理原话</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-intake</code> 整理这些附件和聊天记录。保留出处，多人转发同一句话只算一次，把用户提议、已经确认的要求和还没答复的问题分开列。</td>
 </tr>
 <tr>
-<td data-label="任务">分析</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-analysis</code> 对比几种可选做法，也考虑维持现状。给出推荐、反例、边界和最小验证办法。</td>
+<td data-label="对应阶段">需求分析</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-analysis</code> 对比几种可选方案（也把“先维持现状不改系统”算进去），给出推荐理由、反例、范围边界和最小成本验证办法。</td>
 </tr>
 <tr>
-<td data-label="任务">功能</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-feature-prd</code> 直接把这份客户文档整理成精简图文 PRD。已有决定沿用，未知项标明。只在需要时加验收与交接建议。</td>
+<td data-label="对应阶段">功能 PRD</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-feature-prd</code> 把这份业务材料整理成精简图文 PRD。已经拍板的决定直接沿用，还没敲定的标待确认，按需附上验收清单。</td>
 </tr>
 <tr>
-<td data-label="任务">系统</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-system-prd</code> 根据这些材料编写整套产品的图文 PRD，给出模块全景、角色交接、共享规则和跨模块验收。</td>
+<td data-label="对应阶段">系统 PRD</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-system-prd</code> 根据这些材料写整套产品的图文 PRD，给出模块全景、角色分工、共享规则和跨模块验收标准。</td>
 </tr>
 <tr>
-<td data-label="任务">专项</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-tech-design</code> 对照当前代码写图文改造方案。重点展开组件分工、接口、数据变化、失败恢复、验证与回退。</td>
+<td data-label="对应阶段">专项技术方案</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-tech-design</code> 对照现有代码写图文改造方案，重点讲清模块分工、接口、数据变动、失败怎么恢复、怎么测试以及改坏了怎么回退。</td>
 </tr>
 <tr>
-<td data-label="任务">整体架构</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-system-design</code> 根据这些材料设计整套系统。用图讲清外部边界、模块分工、数据、部署和故障恢复，用一笔业务贯穿，标明哪些可以开工。</td>
+<td data-label="对应阶段">系统技术架构</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-system-design</code> 设计整套系统的图文技术方案。用图画清外部依赖、模块边界、数据流向、部署和故障恢复，用一笔核心业务串通全程，标出哪些条件具备后就能开工。</td>
 </tr>
 <tr>
-<td data-label="任务">验证</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-test-plan</code> 根据这些变化列出测试方案，区分模拟与真实联调，写清前置、操作、预期和取证方式。</td>
+<td data-label="对应阶段">测试方案</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-test-plan</code> 围绕这次改动写测试方案，把本地模拟和真实联调拆开，每条写清前提、操作、预期结果和证据存哪。</td>
 </tr>
 <tr>
-<td data-label="任务">跟进</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-management</code> 根据本周会议更新计划。保留正式基准，分开标出已完成、最新预测与未批的变更。</td>
+<td data-label="对应阶段">项目管理</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-management</code> 根据本周会议记录更新项目计划。保留原始排期基准，把已完成、最新预测和还没批的变更提议分开写。</td>
 </tr>
 <tr>
-<td data-label="任务">接收</td>
-<td data-label="直接这样说">请用 <code>$proj-doc-handover</code> 清点这个版本的交付物。注明每项证据、缺失材料、接收状态和原团队退出条件。</td>
+<td data-label="对应阶段">交付移交</td>
+<td data-label="直接这样跟 AI 说">请用 <code>$proj-doc-handover</code> 清点这批版本的交付物，标清每项证明材料、缺失件、业务和运维各自的接收状态，以及原团队退出支持的条件。</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="sources" class="level2" data-group="参考与维护" data-nav="公开方法">
-<h2 data-group="参考与维护" data-nav="公开方法"><span class="num">04</span>取舍依据</h2>
+<section id="sources" class="level2" data-group="参考与安装" data-nav="公开方法">
+<h2 data-group="参考与安装" data-nav="公开方法"><span class="num">04</span>这些文档方法从哪来？（公开参考）</h2>
 <table class="cols2">
 <thead>
 <tr>
-<th>实际问题</th>
-<th>选用的方法</th>
+<th>文档里最容易踩的坑</th>
+<th>我们借鉴并落地的行业公开做法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="实际问题">转述会不会被当成事实</td>
-<td data-label="选用的方法"><a href="https://www.gov.uk/service-manual/user-research/analyse-a-research-session">GOV.UK 的观察记录</a>将事实与归纳分开。<a href="https://github.com/anthropics/knowledge-work-plugins/blob/main/product-management/skills/synthesize-research/SKILL.md">Anthropic 的调研整理</a>提醒保留矛盾证据。这里让每项说法能回到来源</td>
+<td data-label="文档里最容易踩的坑">把转述和猜测当成客户原话</td>
+<td data-label="我们借鉴并落地的行业公开做法">参考 <a href="https://www.gov.uk/service-manual/user-research/analyse-a-research-session">GOV.UK 调研分析指南</a> 与 <a href="https://github.com/anthropics/knowledge-work-plugins/blob/main/product-management/skills/synthesize-research/SKILL.md">Anthropic 调研整理方法</a>，坚持事实与归纳分离、保留矛盾说法并能追回出处</td>
 </tr>
 <tr>
-<td data-label="实际问题">已经有人提方案，要不要直接做</td>
-<td data-label="选用的方法"><a href="https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works">GOV.UK 的探索阶段</a>允许按证据调整方向或停止投入。保留最小验证和会推翻建议的结果</td>
+<td data-label="文档里最容易踩的坑">拿到一个方案，还没弄清它能解决谁的问题</td>
+<td data-label="我们借鉴并落地的行业公开做法">参考 <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works">GOV.UK 探索阶段方法</a>，先拿最小验证看值不值得做，允许按证据调整或叫停</td>
 </tr>
 <tr>
-<td data-label="实际问题">产品文档怎样少写又清楚</td>
-<td data-label="选用的方法">借鉴 <a href="https://academy.claude.com/zh-CN/use-cases/prd-from-a-one-pager">Claude 的访谈方法</a>和 <a href="https://academy.openai.com/public/clubs/champions-ecqup/resources/ai-workflow-prd-and-test-case-generator-2026-07-07">OpenAI 的工作流验收</a>。优先说清场景、范围和不允许发生的结果，七章可以合并</td>
+<td data-label="文档里最容易踩的坑">PRD 写了很多页，仍然不知道怎么验收</td>
+<td data-label="我们借鉴并落地的行业公开做法">借鉴 <a href="https://academy.claude.com/zh-CN/use-cases/prd-from-a-one-pager">Claude PRD 访谈法</a> 与 <a href="https://academy.openai.com/public/clubs/champions-ecqup/resources/ai-workflow-prd-and-test-case-generator-2026-07-07">OpenAI 工作流验收实践</a>，优先写清业务场景、范围边界和绝对不能发生的结果</td>
 </tr>
 <tr>
-<td data-label="实际问题">研发为什么选这个机制</td>
-<td data-label="选用的方法"><a href="https://docs.arc42.org/section-6/">arc42 的运行场景</a>和 <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html">AWS 的架构决策记录</a>分别帮助解释运行路径和选择理由。小改动用一段话即可</td>
+<td data-label="文档里最容易踩的坑">技术方案只贴代码、不讲为什么这么选</td>
+<td data-label="我们借鉴并落地的行业公开做法">参考 <a href="https://docs.arc42.org/section-6/">arc42 运行场景描述</a> 与 <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html">AWS 架构决策记录（ADR）</a>，用业务流讲机制，用取舍理由讲决策</td>
 </tr>
 <tr>
-<td data-label="实际问题">测过什么、还有什么没测</td>
-<td data-label="选用的方法"><a href="https://learn.microsoft.com/en-us/azure/devops/test/create-test-cases?view=azure-devops">Azure Test Plans</a>强调动作与可观察结果，<a href="https://github.com/petrkindlmann/qa-skills/blob/main/skills/test-planning/SKILL.md">开源测试规划示例</a>关注覆盖与风险。只把有证据的结果列入实测</td>
+<td data-label="文档里最容易踩的坑">测试报告光写“已测”却拿不出证据</td>
+<td data-label="我们借鉴并落地的行业公开做法">参考 <a href="https://learn.microsoft.com/en-us/azure/devops/test/create-test-cases?view=azure-devops">Azure Test Plans 编写规范</a> 与 <a href="https://github.com/petrkindlmann/qa-skills/blob/main/skills/test-planning/SKILL.md">开源测试规划实践</a>，强调具体动作、可观察结果和只把留证的项计作实测</td>
 </tr>
 <tr>
-<td data-label="实际问题">周会里大家提过就算改期吗</td>
-<td data-label="选用的方法">参考 <a href="https://linear.app/docs/initiative-and-project-updates">Linear 的更新方式</a>与 <a href="https://github.com/anthropics/knowledge-work-plugins/blob/main/product-management/skills/stakeholder-update/SKILL.md">Anthropic 的进度沟通</a>，区分进度、风险、变更提议和需拍板的事项</td>
+<td data-label="文档里最容易踩的坑">周会随便聊了两句就被当成正式改期</td>
+<td data-label="我们借鉴并落地的行业公开做法">参考 <a href="https://linear.app/docs/initiative-and-project-updates">Linear 项目进度更新</a> 与 <a href="https://github.com/anthropics/knowledge-work-plugins/blob/main/product-management/skills/stakeholder-update/SKILL.md">Anthropic 干系人同步方法</a>，严格区分进度、风险、提议和已拍板决定</td>
 </tr>
 <tr>
-<td data-label="实际问题">发了材料能否算完成</td>
-<td data-label="选用的方法"><a href="https://www.gov.uk/government/publications/gate-review-4-readiness-for-service/gate-4-review-readiness-for-service">GOV.UK 的接管准备检查</a>和 <a href="https://sre.google/sre-book/launch-checklist/">Google SRE 的上线核查</a>分别提供交接与运行准备视角。保留与本批次相符的凭据和未决项</td>
+<td data-label="文档里最容易踩的坑">群里发了文档就以为交接完了</td>
+<td data-label="我们借鉴并落地的行业公开做法">参考 <a href="https://www.gov.uk/government/publications/gate-review-4-readiness-for-service/gate-4-review-readiness-for-service">GOV.UK 上线交接评审</a> 与 <a href="https://sre.google/sre-book/launch-checklist/">Google SRE 上线核查清单</a>，分别核实送达、认可和可独立接手</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="maintain" class="level2" data-nav="安装与维护">
-<h2 data-nav="安装与维护"><span class="num">05</span>下载安装与使用</h2>
-<p><strong>按需安装。</strong> 从上面的表格下载单个包，或下载<a href="九个独立技能.zip">全部九项</a>。解压后把需要的文件夹放到所用客户端支持的技能目录。每个文件夹的第一层都能看到 <code>SKILL.md</code>。同一目录保留一份当前版本即可。</p>
-<p><strong>阅读与生成。</strong> 已生成的 HTML 可在浏览器离线打开，需保留相邻的图片目录。使用 Python 3 与 Pandoc 3 可从 Markdown 正文重新生成阅读稿。每个包的说明列出了相应命令。</p>
-<p><strong>使用自己的材料。</strong> 将实际材料放在经过授权的工作目录中。公开示例使用虚构数据。对外提供成果前，另行核对内容、图示、附件、链接与分享范围。</p>
+<section id="maintain" class="level2" data-nav="安装与使用">
+<h2 data-nav="安装与使用"><span class="num">05</span>下载、离线排版与使用提醒</h2>
+<ul>
+<li><strong>按需安装</strong>：在上方表格下载单个独立包，或一次下载 <a href="九个独立技能.zip">全部 9 项文档技能</a>。解压后把选中的 <code>proj-doc-...</code> 文件夹（确保第一层里有 <code>SKILL.md</code>）放进客户端技能目录即可。</li>
+<li><strong>离线阅读与重新生成</strong>：保留样稿的目录结构和配图，直接用浏览器打开 <code>.html</code>。修改 Markdown 后想重建阅读稿，建议准备 Python 3.10+ 和 Pandoc 3，按对应技能包里的说明运行渲染命令。</li>
+<li><strong>用在真实项目时</strong>：请把真实文档放在你自己受控的工作目录里，对外分享成品前别忘了脱敏并核查正文、图注和附件里的敏感信息。</li>
+</ul>
+<p><a href="../项目技能总览.html">返回 39 项技能总览</a></p>
 <section id="attribution" class="level3">
 <h3>署名与许可</h3>
 <p>© 2026 soniclr · <a href="https://github.com/soniclr/prd-to-prod-skills">PRD to PROD Skills</a></p>
@@ -466,7 +479,6 @@ main .level2:first-of-type{padding-top:26px}
 </section>
 </section>
 
-    <footer><a href="%E5%9B%BE%E6%96%87%E6%8A%80%E8%83%BD%E9%80%89%E7%94%A8%E6%8C%87%E5%8D%97.md">Markdown 源文</a><a href="#top">回到顶部 ↑</a></footer>
   </main>
 </div>
 <script>
@@ -581,4 +593,4 @@ main .level2:first-of-type{padding-top:26px}
 </script>
 </body>
 </html>
-<!-- document-guide 7c0d1c6cc5bd2a82b8731c7718fd6678bc37962b0430c679b955d8f068c3809e -->
+<!-- document-guide 3239242712ee135a60cb1989de83d5cf16f8d683a2e01c3188bf781a507f1b61 -->

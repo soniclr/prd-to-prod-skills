@@ -23,8 +23,15 @@ th{background:#e9f4f2;color:#114f46}
 td:first-child{width:22%;font-weight:600}
 td,th{overflow-wrap:anywhere}
 $if(home)$
-table:first-of-type td:last-child{width:24%}
-table:nth-of-type(2) td:nth-child(2){width:10%}
+table:first-of-type td:last-child{width:46%}
+table:nth-of-type(2) td:last-child{width:24%}
+table:nth-of-type(3) td:nth-child(2){width:10%}
+@media(max-width:680px){
+table:first-of-type td:nth-child(2)::before{content:"$if(english)$Pitfall$else$容易踩的坑$endif$";color:#8f4816;font-weight:600;margin-right:.6em}
+table:first-of-type td:last-child::before{content:"$if(english)$Check$else$重点看$endif$";color:#006856;font-weight:600;margin-right:.6em}
+table:nth-of-type(2) thead{display:none}table:nth-of-type(2) tr{display:block;margin:.9em 0;background:#f1f7f6;padding:10px 12px}
+table:nth-of-type(2) td{display:block;border:none;padding:4px 0;width:100%!important}
+}
 $endif$
 code{background:#edf3f6;padding:.15em .3em;border-radius:4px;font-size:.93em;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}

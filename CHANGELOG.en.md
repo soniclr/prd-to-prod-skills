@@ -4,6 +4,8 @@
 
 ## v0.1.0 · 2026-12-29
 
+**Documentation update.** We repackaged v0.1.0 with a new quick start and clearer distinctions between offline exercises, simulated data, and live operations. All 39 skills and the installation script are unchanged. Existing users can keep their installation. Use the updated checksums below for the new archives.
+
 The first public release includes **39 independent skills** and **two hands-on Chinese handbooks**. Choose one skill for a task, or follow a single case from the initial request to the first post-launch review.
 
 ### Download and install
@@ -26,7 +28,7 @@ The [installer](INSTALL.en.md) uses the Python 3.10+ standard library. Install o
 ### What you can do
 
 - **Follow a project through production.** Choose from documentation (9), development (6), testing (7), spec-driven development or SDD (5), AI evaluation (4), release (3), and operations (5).
-- **Compare two workflows.** Switch between everyday development, SDD, and a side-by-side view across 15 stages in each handbook. Each stage includes inputs, a prompt, sample output, and handoff criteria. Both ZIPs include Markdown, HTML, case materials, offline exercises, and a CSV handoff sheet.
+- **Compare two workflows.** Switch between everyday development, SDD, and a combined view across 15 stages in each handbook. Each stage includes inputs, a prompt, sample output, and handoff criteria. Both ZIPs include Markdown, HTML, case materials, offline exercises, and a CSV handoff sheet.
 - **Software.** One store ships five items and another receives four. Decide what can enter inventory, trace the missing item, and check that retries cannot double-count stock.
 - **AI.** A customer asks about rescheduling. Decide when the assistant may submit a request, then handle a lost receipt without submitting twice. Check the policy, customer consent, and request status.
 

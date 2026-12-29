@@ -2,46 +2,50 @@
 
 [简体中文](INSTALL.md) · **English** · [Back to the project](README.en.md)
 
-Send this prompt to Claude Code or Codex in a session that can work with local files. By default, skills are available to your user account across projects in the client you ask.
+**New here? Start with sections 1 and 2.** If you prefer a ZIP or don’t have Python installed, skip to section 3.
+
+## 1. Send one prompt to your AI client
+
+The installer requires Python 3.10 or later. Send this prompt to Claude Code or Codex with access to the repository and local files. By default, skills are available across projects for your account in that client.
 
 ```text
 Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.
 ```
 
-If you have the repository or the full installer from [GitHub Releases](https://github.com/soniclr/prd-to-prod-skills/releases), open the extracted folder containing `skills/` and `scripts/` and use the local copy.
+Already have a local clone or the full installer from [GitHub Releases](https://github.com/soniclr/prd-to-prod-skills/releases)? Open the extracted folder containing `skills/` and `scripts/` and use the following prompt.
 
 ```text
 Install all skills from the current repository and verify the installation using INSTALL.en.md.
 ```
 
-To try a smaller set, replace “all skills” with “the testing skills” or a name such as `proj-doc-system-prd`. To install for both clients, add “for both Claude Code and Codex” to the prompt.
+- **Install only a subset**: replace “all skills” with “the testing skills” or a specific name such as `proj-doc-system-prd`.
+- **Share across both clients**: add “for both Claude Code and Codex” to the prompt.
 
-## Steps for the installing agent
+## 2. Verify the installation
 
-1. **Check the source.** Use the open local repository when available. If given a trusted Git URL, clone it into a separate temporary directory and honor any requested branch or version. Check that `skills/`, `scripts/install.py` and this guide come from the same revision. Do not change the user’s project or its remotes or push any changes.
-2. **Select the target and scope.** Use the requesting client by default. Select `both` only when requested. Install all skills unless the user names specific skills or groups. If you cannot determine the source or client, explain what is missing before proceeding.
-3. **Preview, install and verify.** Review the installer and run it from the repository root with Python 3.10 or later. Keep the same target and scope throughout. Run with `--dry-run` first. If the preview succeeds, run without that flag, then run with `--check`. Stop on errors. The installer works offline and never runs scripts bundled with individual skills.
-4. **Report the outcome.** Give the destination paths, the number of skills selected, what was added or already present, any conflicts and what remains unverified. A full installation for both clients typically has 78 directory entries for 39 distinct skills. After checking files, confirm that the client lists the selected names if possible. If you cannot write files or list skills, report how far you got.
+1. **Check the summary.** Confirm the target directory and counts for selected, added, and reused skills. A successful `--check` verifies the files for all selected skills.
+2. **Try a skill in a fresh session.** Type `/proj-doc-intake` in Claude Code or `$proj-doc-intake` in Codex. If you installed a subset, use a name you selected. Seeing it in the menu confirms that the client recognizes that skill.
+3. **Not showing up?** Check that the installer and your client ran on the same computer, user account, or container, then restart the client if needed.
 
-**Upgrading an older copy.** If the only difference is missing license or attribution files, the installer adds just those files. `--dry-run` previews the additions. `--check` returns a nonzero exit code until the missing files are in place. Neither mode writes files.
+## 3. Manual installation from a ZIP (including Antigravity)
 
-**Conflict handling.** The installer reuses identical copies. Any other content differences (including edits to existing license files), broken links, links into the source repository or a separate same-name entry in the legacy Codex directory block the entire batch before any writes. Do not delete or overwrite existing files or switch destinations automatically. After a disk or permissions error during installation, preserve the files and use `--check` to inspect the partial result.
+Download the full installer from [GitHub Releases](https://github.com/soniclr/prd-to-prod-skills/releases), or use the [Chinese skill catalog](docs/项目技能总览.md) for individual ZIPs (section 3) and category ZIPs (section 6).
 
-## Choose a client
+Extract the archive. In the full installer, open `skills/` first. Look for a `proj-…` folder with `SKILL.md` directly inside it. Copy the entire folder, including references and licenses, to the appropriate directory below. Compare any existing copy before replacing it.
 
-| Client | Target | Default user directory |
+For **[Antigravity](https://antigravity.google/docs/skills/)**, import the complete folder using your version’s supported method. The script only supports the targets listed here.
+
+| Client | CLI target | Default personal skills directory |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `--target codex` | `~/.agents/skills/`. Other tools that read this shared directory may also discover the skills. |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `--target claude` | `~/.claude/skills/`. If you set `CLAUDE_CONFIG_DIR`, use an absolute path. The installer uses its `skills/` subdirectory. |
-| Both clients | `--target both` | On a fresh install, Claude Code links to the shared copy. If directory links are unavailable, the installer creates a separate copy. |
+| [Codex](https://developers.openai.com/codex/skills/) | `--target codex` | `~/.agents/skills/` (other tools reading this shared path may also discover them) |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `--target claude` | `~/.claude/skills/` (or `$CLAUDE_CONFIG_DIR/skills/` when set to an absolute path) |
+| Both clients | `--target both` | Keeps one shared copy on fresh installs and links Claude Code to it (falls back to a copy if symlinks are unavailable) |
 
-The installer copies files from `skills/proj-*/` only. It never links to the temporary checkout, copies the project handbooks or changes other client settings. For Codex it also checks for matching names under `~/.codex/skills/` or, if `CODEX_HOME` is set to an absolute path, its `skills/` subdirectory.
+## 4. Advanced: run the installer script yourself
 
-**[Antigravity](https://antigravity.google/docs/skills/)** For manual installation, import the complete directory for each selected skill using the method supported by your version. The installer has no Antigravity target.
+The script uses only the Python 3.10+ standard library and works offline. Start in the repository root or the extracted folder containing `scripts/`. Run each step separately and proceed only if it succeeds.
 
-## Choose which skills to install
-
-Omit scope flags to install everything. Use `--group` to select a category or `--skill` for an exact name. Repeat either flag to select multiple items. The two flags are mutually exclusive. See the [skill catalog in Chinese](docs/项目技能总览.md) for exact names.
+Always specify `--target`. Omit scope flags for all 39 skills or repeat either `--group` or `--skill` to select a subset. The two filters cannot be combined. See section 3 of the [Chinese skill catalog](docs/项目技能总览.md) or use the directory names in `skills/` offline.
 
 | Category | Flag | Skills |
 | --- | --- | ---: |
@@ -77,14 +81,20 @@ python3 scripts/install.py --target both --group dev --group test
 python3 scripts/install.py --target both --group dev --group test --check
 ```
 
-## Verify the installation
+**Exit codes**: the script prints status messages in Chinese. Exit code `0` means the preview, install, or check passed (preview writes nothing). A nonzero exit code means you should inspect the reported conflict or error before continuing.
 
-**Check the files.** The installer prints messages in Chinese. Exit code 0 means the requested step succeeded. A preview writes nothing. Verification compares each selected skill’s entry file, references, templates, scripts, and license files. A nonzero exit code means you should review the output for errors or missing files.
+## 5. Instructions for the installing AI agent (human readers may skip)
 
-**Check the client.** Open a new session and look for a skill you installed. If you installed the intake skill, type `/proj-doc-intake` in Claude Code or `$proj-doc-intake` in Codex and check whether it appears in the selector. If it is missing, check that the installer and client used the same computer, account and container. Restart the client if needed.
+When a user asks Claude Code or Codex to install skills using this guide, follow these four steps:
 
-**Installing from a ZIP file.** The full installer on GitHub Releases includes the script. Run the commands above offline from the extracted folder. For individual or category ZIPs, extract the archive and copy each selected `proj-…` directory to the appropriate location above. Keep all supporting files together.
+1. **Verify the source**: use the open local repository when available. If given a trusted Git URL, clone into a separate temporary directory (honoring any specified branch or tag) and confirm `skills/`, `scripts/install.py`, and this file come from the same revision. Never modify the user's project, remotes, or push changes.
+2. **Select target and scope**: default to the requesting client for the current user; use `--target both` only when explicitly requested. Install all skills unless specific skills or groups are named. Stop and ask if the source or target is unclear.
+3. **Preview, install, and verify separately**: inspect the script, then run it from the repository root with Python 3.10+ using identical flags across three separate calls: `--dry-run`, install, and `--check`. Stop on any error. The script copies only `skills/proj-*/`, works offline, never runs bundled skill scripts, never copies handbooks, and never alters other client settings. For Codex, it also checks `~/.codex/skills/` (or `$CODEX_HOME/skills/` when set to an absolute path) for conflicts.
+4. **Report the outcome**: state destination paths, selected count, added vs. reused items, any conflicts, and unverified steps (a full dual-client install typically creates 78 directory entries for 39 skills). Where possible, confirm the client lists the installed skill names.
 
-**Bundled licenses.** Every skill directory includes the MIT `LICENSE`. Skills containing CC BY 4.0 teaching materials also include `LICENSE-CC-BY-4.0.txt` and `ATTRIBUTION.md`. Keep these files with the skill when installing or redistributing it. See [license scope and attribution](ATTRIBUTION.md).
+**Upgrades, conflict safety, and bundled licenses**:
+- **License backfill upgrades**: if an installed skill differs only by missing bundled license/attribution files, reinstalling adds just those missing files (`--dry-run` previews without writing; `--check` exits nonzero until backfilled).
+- **Conflict safety**: identical copies are reused; any content edits (including modified license files), broken symlinks, symlinks pointing into the source repo, or separate same-name entries in the legacy Codex directory block the entire batch before any write. Never delete, force-overwrite, or switch destinations automatically; on disk/permission errors mid-write, keep the partial state and inspect with `--check`.
+- **Bundled licenses**: every skill includes MIT `LICENSE`, and skills with CC BY 4.0 teaching materials also include `LICENSE-CC-BY-4.0.txt` and `ATTRIBUTION.md`. Keep these files with the skill when installing or redistributing (see [license scope and attribution](ATTRIBUTION.md)).
 
 [Back to the project](README.en.md) · [Skill catalog in Chinese](docs/项目技能总览.md) · [Offline catalog in Chinese](docs/项目技能总览.html)
