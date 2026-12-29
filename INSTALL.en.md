@@ -4,11 +4,13 @@
 
 **New here? Start with sections 1 and 2.** If you prefer a ZIP or don’t have Python installed, skip to section 3.
 
-**Upgrading from v0.1.0?** All 39 skills have changed. The installer stops before writing if it finds a different copy under the same name.
+**Upgrading from v0.1.0?** All 39 skills have changed. If a skill with the same name has different contents, the installer stops before writing any files.
 
 1. Extract the [v0.1.1 installer](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip). Run the preview in section 4 for the same client and set of skills you use today.
-2. Compare the reported conflicts and save your edits. Once you have chosen which skills to replace, move just those old folders to a backup outside the skills directories. For a shared installation, record where each link points and back up the shared files as well as the links. Keep unrelated skills in place.
+2. Compare the reported conflicts and save your edits. Once you have chosen which skills to replace, move just those old folders to a backup outside the skills directories. Keep unrelated skills in place.
 3. Repeat the preview. Once it passes, install and run `--check` with the same options. Open a fresh session and check that your skills appear. Keep the backup until you have reviewed your local edits.
+
+**Using both clients? Check the paths in the preview first.** By default, a shared installation stores the files under `~/.agents/skills/` and creates directory links under `~/.claude/skills/`. If you set `CLAUDE_CONFIG_DIR`, Claude Code uses the `skills/` folder there. Record each link target before moving both the links and their original folders to the backup. If each client has its own copy, back up both copies.
 
 ## 1. Send one prompt to your AI client
 

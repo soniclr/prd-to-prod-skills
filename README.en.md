@@ -14,7 +14,7 @@ The overview, installation guide, and release notes are bilingual. The skill ins
 
 [![MIT](assets/license-mit.svg)](LICENSE) Skills and code · [![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) Handbooks and illustrations · [License scope](ATTRIBUTION.md)
 
-**[What changed in v0.1.1](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)** Who follows up if tonight’s totals don’t match? The [handover example in Chinese](docs/公开发布/样稿/交付与移交/示例.md) now answers that in its first sentence. All 39 skills have updated guidance on explaining results, decisions, and gaps in the evidence.
+**[What changed in v0.1.1](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)** All 39 skills now emphasize clear outcomes. When a decision is needed, the guidance calls for options and a recommendation with reasons. Development and test reports explain what users can do, what was verified, and what evidence is missing. See the updated [handover example in Chinese](docs/公开发布/样稿/交付与移交/示例.md).
 
 ## Which skill fits your task?
 
@@ -88,7 +88,7 @@ Pick the outcome you need today. Each link opens its `SKILL.md` (for plain-langu
 | Release | 3 | [Readiness](skills/proj-release-readiness/SKILL.md) · [Rollout](skills/proj-release-rollout/SKILL.md) · [Rollback](skills/proj-release-rollback/SKILL.md) |
 | Operations | 5 | [Monitoring](skills/proj-ops-monitor/SKILL.md) · [Incident response](skills/proj-ops-incident/SKILL.md) · [Recovery drills](skills/proj-ops-recovery/SKILL.md) · [Postmortems](skills/proj-ops-postmortem/SKILL.md) · [Service reviews](skills/proj-ops-review/SKILL.md) |
 
-**Optional guides** · [Document sample gallery](docs/公开发布/图文技能选用指南.md) · [Development, testing, and SDD guide](docs/开发技能公开版/开发技能选用指南.md) · [Evaluation, release, and operations exercises](docs/评测发布与运营指南.md)
+**Optional guides (in Chinese)** · [Document sample gallery](docs/公开发布/图文技能选用指南.md) · [Development, testing, and SDD guide](docs/开发技能公开版/开发技能选用指南.md) · [Evaluation, release, and operations exercises](docs/评测发布与运营指南.md)
 
 ## Licensing and attribution
 

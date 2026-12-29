@@ -81,7 +81,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p>你让 Claude Code 或 Codex “帮我写个 PRD”，最怕它把客户随口一提的想法写成定论。让它“看看能不能上线”，又怕它只测了最顺的那条路，漏掉失败时怎么回退。</p>
 <p>这套技能把每一步该问的问题、该做的检查和该交给下一位同事的材料写清楚了。传统软件和 AI 应用都能用。<strong>不用一次学完 39 项，今天卡在哪一步，就挑哪一项。</strong></p>
 <p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> 技能与代码　<a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> 手册与插图　<a href="ATTRIBUTION.html">授权范围</a></p>
-<p><strong><a href="https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1">v0.1.1 更新了什么？</a></strong>　今晚日结金额对不上，该找谁？新版<a href="docs/公开发布/样稿/交付与移交/示例.html">交接样稿</a>第一句就给出答案。39 项技能都调整了交付写法，先讲清结果、待决定的事和还缺的证据。</p>
+<p><strong><a href="https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1">v0.1.1 更新了什么？</a></strong>　39 项技能的输出更注重结论先行与可读性：遇到方案取舍会列出选项、影响和推荐理由，研发与测试报告先交代用户能做什么、实际验了什么、还缺哪些证据（可参考新版<a href="docs/公开发布/样稿/交付与移交/示例.html">交接样稿</a>）。</p>
 <h2 id="第一次来先看这四个场景">第一次来？先看这四个场景</h2>
 <table>
 <thead>
@@ -123,7 +123,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li>同时用两个客户端？在末尾加上“同时安装到 Claude Code 和 Codex”。脚本会先查同名项，遇到内容冲突就停下来，保留你的本地修改。</li>
 </ul>
 <p><a href="INSTALL.html">查看新手安装指南</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">下载 v0.1.1 完整安装包</a> · <a href="docs/开发技能公开版/完整项目39项.zip">手动 ZIP 包</a> · <a href="https://antigravity.google/docs/skills/">Antigravity 手动导入说明</a></p>
-<p><strong>已安装 v0.1.0？</strong> 本次技能内容有变化，安装脚本遇到同名冲突会停下。请按<a href="INSTALL.html">安装指南</a>里的升级步骤保留本地修改。</p>
+<p><strong>已安装 v0.1.0？</strong> 本次技能内容有更新。遇到同名冲突时，安装脚本会在写入任何文件前停止。请按<a href="INSTALL.html">安装指南</a>里的升级步骤备份旧目录并保留本地修改。</p>
 <h2 id="第二步-拿一张调拨单试试">第二步　拿一张调拨单试试</h2>
 <p>装完后新开一个对话，试试这个门店常见的问题。<strong>东店发了 5 件货，西店拆箱只收到 4 件，今天能不能先把收到的 4 件卖出去？</strong></p>
 <p>在 Claude Code 里输入 <code>/proj-doc-intake</code>，或在 Codex 里输入 <code>$proj-doc-intake</code>，选中<a href="skills/proj-doc-intake/SKILL.md">原始需求整理</a>，再发下面这段话。</p>

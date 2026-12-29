@@ -4,19 +4,21 @@
 
 ## v0.1.1 · 2026-12-29
 
-**Who takes the call if tonight’s totals don’t match?** The handover example now starts with the answer. The current on-call team still owns the issue until the incoming team can rerun the report and both teams agree on the handover.
+This release focuses on **clearer, more human-readable outputs across all 39 skills**—so generated PRDs, code reviews, evaluation reports, and handovers lead with the takeaway instead of reading like dry audit logs. The opening sentence of the revised handover example answers the first question for the team on duty. Who handles it if the store’s closing totals don’t match tonight?
+
+> **Revised v0.1.1 documentation.** This repack updates the English and Chinese READMEs, installation guides, and release notes. The 39 skills, installation script, and both handbooks are identical to the first v0.1.1 release. If you already installed v0.1.1, there is no need to reinstall. Use the new checksum file for the repackaged installer.
 
 ### What changed
 
-- **All 39 skills** now give more specific guidance on how to report results. Decision documents explain the options and the reason for a recommendation. Development and test reports describe what users can do, what was verified, and what still needs work.
-- **Nine documentation skills** include 12 updated templates and 17 revised examples. Headings on GitHub keep their anchors without showing formatting instructions. Offline comparison tables show every row on first load. Select one scenario to focus on it, or switch back to the full table.
-- **Checks and packaging** now keep public examples in sync with the copies installed with each skill. Existing Markdown files with Pandoc heading attributes still render.
+- **All 39 skills** now give clearer guidance on reporting results. Decision documents explain viable options, trade-offs, and the reason for a recommendation. Development, test, and evaluation reports lead with what users can do, what was actually verified, and what evidence is still missing.
+- **Nine documentation skills** include 12 updated templates and 17 revised examples. Headings on GitHub keep clickable anchors without exposing raw `{#...}` attributes. Offline comparison tables now expand all rows by default, with one-click filtering for any single scenario.
+- **Checks and packaging** now keep public examples in sync with the copies bundled in the same release. Existing Markdown files with legacy Pandoc heading attributes still render.
 
-Skill names, trigger descriptions, default prompts, and the installer are unchanged. A recommendation alone grants no permission to act. An average score cannot offset a critical error.
+Skill names, trigger descriptions, example prompts, and the installer are unchanged. A recommendation alone grants no permission to act, and an average score never offsets a critical error.
 
 ### Installing or upgrading
 
-**Already installed v0.1.0?** The installer stops when it finds a different copy with the same name. Compare and back up the affected folders before replacing them. Follow the [upgrade steps](INSTALL.en.md) to keep your local edits.
+**Already installed v0.1.0?** All 39 skills have changed since v0.1.0. If a skill with the same name has different contents, the installer stops before writing any files. Compare and back up the affected folders first, then follow the [upgrade steps](INSTALL.en.md) to keep your local edits.
 
 For a fresh install, send this to Claude Code or Codex.
 

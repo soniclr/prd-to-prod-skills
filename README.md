@@ -12,7 +12,7 @@
 
 [![MIT](assets/license-mit.svg)](LICENSE) 技能与代码　[![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) 手册与插图　[授权范围](ATTRIBUTION.md)
 
-**[v0.1.1 更新了什么？](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)**　今晚日结金额对不上，该找谁？新版[交接样稿](docs/公开发布/样稿/交付与移交/示例.md)第一句就给出答案。39 项技能都调整了交付写法，先讲清结果、待决定的事和还缺的证据。
+**[v0.1.1 更新了什么？](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)**　39 项技能的输出更注重结论先行与可读性：遇到方案取舍会列出选项、影响和推荐理由，研发与测试报告先交代用户能做什么、实际验了什么、还缺哪些证据（可参考新版[交接样稿](docs/公开发布/样稿/交付与移交/示例.md)）。
 
 ## 第一次来？先看这四个场景
 
@@ -37,7 +37,7 @@
 
 [查看新手安装指南](INSTALL.md) · [下载 v0.1.1 完整安装包](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) · [手动 ZIP 包](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Antigravity 手动导入说明](https://antigravity.google/docs/skills/)
 
-**已安装 v0.1.0？** 本次技能内容有变化，安装脚本遇到同名冲突会停下。请按[安装指南](INSTALL.md)里的升级步骤保留本地修改。
+**已安装 v0.1.0？** 本次技能内容有更新。遇到同名冲突时，安装脚本会在写入任何文件前停止。请按[安装指南](INSTALL.md)里的升级步骤备份旧目录并保留本地修改。
 
 ## 第二步　拿一张调拨单试试
 

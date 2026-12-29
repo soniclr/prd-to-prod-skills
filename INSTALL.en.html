@@ -51,12 +51,13 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <h1 id="install-prd-to-prod-skills">Install PRD to PROD Skills</h1>
 <p><a href="INSTALL.html">简体中文</a> · <strong>English</strong> · <a href="README.en.html">Back to the project</a></p>
 <p><strong>New here? Start with sections 1 and 2.</strong> If you prefer a ZIP or don’t have Python installed, skip to section 3.</p>
-<p><strong>Upgrading from v0.1.0?</strong> All 39 skills have changed. The installer stops before writing if it finds a different copy under the same name.</p>
+<p><strong>Upgrading from v0.1.0?</strong> All 39 skills have changed. If a skill with the same name has different contents, the installer stops before writing any files.</p>
 <ol type="1">
 <li>Extract the <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">v0.1.1 installer</a>. Run the preview in section 4 for the same client and set of skills you use today.</li>
-<li>Compare the reported conflicts and save your edits. Once you have chosen which skills to replace, move just those old folders to a backup outside the skills directories. For a shared installation, record where each link points and back up the shared files as well as the links. Keep unrelated skills in place.</li>
+<li>Compare the reported conflicts and save your edits. Once you have chosen which skills to replace, move just those old folders to a backup outside the skills directories. Keep unrelated skills in place.</li>
 <li>Repeat the preview. Once it passes, install and run <code>--check</code> with the same options. Open a fresh session and check that your skills appear. Keep the backup until you have reviewed your local edits.</li>
 </ol>
+<p><strong>Using both clients? Check the paths in the preview first.</strong> By default, a shared installation stores the files under <code>~/.agents/skills/</code> and creates directory links under <code>~/.claude/skills/</code>. If you set <code>CLAUDE_CONFIG_DIR</code>, Claude Code uses the <code>skills/</code> folder there. Record each link target before moving both the links and their original folders to the backup. If each client has its own copy, back up both copies.</p>
 <h2 id="1-send-one-prompt-to-your-ai-client">1. Send one prompt to your AI client</h2>
 <p>The installer requires Python 3.10 or later. Send this prompt to Claude Code or Codex with access to the repository and local files. By default, skills are available across projects for your account in that client.</p>
 <pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
