@@ -1,6 +1,6 @@
 # PRD to PROD Skills
 
-**简体中文** · [English](README.en.md) · [安装指南](INSTALL.md) · [技能总览](docs/项目技能总览.md) · [离线工具箱](docs/开发技能公开版/离线使用包.zip?raw=true)
+**简体中文** · [English](README.en.md) · [安装指南](INSTALL.md) · [发布说明](CHANGELOG.md) · [技能总览](docs/项目技能总览.md) · [离线工具箱](docs/开发技能公开版/离线使用包.zip?raw=true)
 
 ![PRD 到 PROD，走完从需求到生产的交付过程](assets/brand.svg)
 
@@ -20,7 +20,7 @@
 
 默认装到当前客户端的个人技能目录。也可以把“全部技能”换成“测试类技能”或 `proj-doc-system-prd`，需要双端共享时加上“同时安装到 Claude Code 和 Codex”。脚本会先检查同名项，保留已有改动。
 
-[按步骤安装](INSTALL.md) · [下载 39 项技能](docs/开发技能公开版/完整项目39项.zip?raw=true) · [在 Antigravity 中手动安装](https://antigravity.google/docs/skills/)
+[按步骤安装](INSTALL.md) · [下载 v0.1.0 完整安装包](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip) · [手动安装包](docs/开发技能公开版/完整项目39项.zip?raw=true) · [在 Antigravity 中手动安装](https://antigravity.google/docs/skills/)
 
 ## 从一句需求开始
 

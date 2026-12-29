@@ -51,7 +51,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p><strong>简体中文</strong> · <a href="INSTALL.en.html">English</a> · <a href="README.html">返回首页</a></p>
 <p>把下面这句话发给能操作本机文件的 Claude Code 或 Codex。默认安装到当前客户端，供你在本机各个项目中使用。</p>
 <pre class="text"><code>请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。</code></pre>
-<p>如果已经在客户端打开本仓库，直接使用本地文件。</p>
+<p>已打开本仓库或解压了 <a href="https://github.com/soniclr/prd-to-prod-skills/releases">GitHub Release</a> 的完整安装包时，请在包含 <code>skills/</code> 和 <code>scripts/</code> 的目录中使用本地文件。</p>
 <pre class="text"><code>请帮我安装当前仓库的全部技能，并按 INSTALL.md 核验。</code></pre>
 <p>只想试用一部分时，把“全部技能”换成“测试类技能”或具体名称，例如 <code>proj-doc-system-prd</code>。需要两个客户端共用时，在请求中注明“同时安装到 Claude Code 和 Codex”。</p>
 <h2 id="给安装助手的步骤">给安装助手的步骤</h2>
@@ -155,7 +155,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <h2 id="如何知道安装成功">如何知道安装成功</h2>
 <p><strong>检查文件</strong>　脚本输出为中文。退出码 0 表示本次预览、安装或核验成功。预览不会写入文件。核验会比对所选目录的入口、参考资料、模板、脚本和授权文件。非零退出时查看提示，不把成功的部分算成全部通过。</p>
 <p><strong>检查客户端</strong>　新开会话，选择一项实际装过的技能。以原始需求整理为例，在 Claude Code 输入 <code>/proj-doc-intake</code>，或在 Codex 输入 <code>$proj-doc-intake</code>，观察名称能否被选中。没有出现时检查客户端与脚本是否在同一台机器、同一账号或容器中，必要时重启客户端。</p>
-<p><strong>使用 ZIP 安装</strong>　完整解压后，按上表将所需的 <code>proj-…</code> 目录连同全部配套文件放入目标位置。自动安装脚本随完整仓库提供。</p>
+<p><strong>使用 ZIP 安装</strong>　GitHub Release 的完整安装包内含安装脚本，可在解压目录中离线执行上面的命令。单项包和分类包可手动安装，解压后按上表将所需的 <code>proj-…</code> 目录连同全部配套文件放入目标位置。</p>
 <p><strong>随包授权</strong>　每个技能目录都有 MIT 许可文件 <code>LICENSE</code>。含 CC BY 4.0 教学材料的目录还附有 <code>LICENSE-CC-BY-4.0.txt</code> 和 <code>ATTRIBUTION.md</code>。安装或转发时请一并保留，详见<a href="ATTRIBUTION.html">授权范围与署名</a>。</p>
 <p><a href="README.html">回到首页</a> · <a href="docs/项目技能总览.html">查看技能总览</a> · <a href="docs/项目技能总览.html">打开离线阅读稿</a></p>
 <footer><a href="#top">回到开头 ↑</a><a href="INSTALL.md">Markdown 源稿</a></footer>

@@ -25,7 +25,7 @@ class Links(HTMLParser):
 
 
 def check_pages():
-    front = [ROOT / f"{name}{lang}.html" for name in ("README", "INSTALL") for lang in ("", ".en")]
+    front = [ROOT / f"{name}{lang}.html" for name in ("README", "INSTALL", "CHANGELOG") for lang in ("", ".en")]
     pages = {f: Links(f) for f in [*front, ROOT / "ATTRIBUTION.html", *DOCS.rglob("*.html")]}
     for page, contents in pages.items():
         for ref in contents.refs:

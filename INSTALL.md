@@ -8,7 +8,7 @@
 请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。
 ```
 
-如果已经在客户端打开本仓库，直接使用本地文件。
+已打开本仓库或解压了 [GitHub Release](https://github.com/soniclr/prd-to-prod-skills/releases) 的完整安装包时，请在包含 `skills/` 和 `scripts/` 的目录中使用本地文件。
 
 ```text
 请帮我安装当前仓库的全部技能，并按 INSTALL.md 核验。
@@ -83,7 +83,7 @@ python3 scripts/install.py --target both --group dev --group test --check
 
 **检查客户端**　新开会话，选择一项实际装过的技能。以原始需求整理为例，在 Claude Code 输入 `/proj-doc-intake`，或在 Codex 输入 `$proj-doc-intake`，观察名称能否被选中。没有出现时检查客户端与脚本是否在同一台机器、同一账号或容器中，必要时重启客户端。
 
-**使用 ZIP 安装**　完整解压后，按上表将所需的 `proj-…` 目录连同全部配套文件放入目标位置。自动安装脚本随完整仓库提供。
+**使用 ZIP 安装**　GitHub Release 的完整安装包内含安装脚本，可在解压目录中离线执行上面的命令。单项包和分类包可手动安装，解压后按上表将所需的 `proj-…` 目录连同全部配套文件放入目标位置。
 
 **随包授权**　每个技能目录都有 MIT 许可文件 `LICENSE`。含 CC BY 4.0 教学材料的目录还附有 `LICENSE-CC-BY-4.0.txt` 和 `ATTRIBUTION.md`。安装或转发时请一并保留，详见[授权范围与署名](ATTRIBUTION.md)。
 

@@ -8,7 +8,7 @@ Send this prompt to Claude Code or Codex in a session that can work with local f
 Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.
 ```
 
-If you already have this repository open in your client, use the local copy.
+If you have the repository or the full installer from [GitHub Releases](https://github.com/soniclr/prd-to-prod-skills/releases), open the extracted folder containing `skills/` and `scripts/` and use the local copy.
 
 ```text
 Install all skills from the current repository and verify the installation using INSTALL.en.md.
@@ -83,7 +83,7 @@ python3 scripts/install.py --target both --group dev --group test --check
 
 **Check the client.** Open a new session and look for a skill you installed. If you installed the intake skill, type `/proj-doc-intake` in Claude Code or `$proj-doc-intake` in Codex and check whether it appears in the selector. If it is missing, check that the installer and client used the same computer, account and container. Restart the client if needed.
 
-**Installing from a ZIP file.** Extract the archive and place each selected `proj-…` directory in the appropriate location above. Keep all supporting files together. The automated installer ships with the full repository.
+**Installing from a ZIP file.** The full installer on GitHub Releases includes the script. Run the commands above offline from the extracted folder. For individual or category ZIPs, extract the archive and copy each selected `proj-…` directory to the appropriate location above. Keep all supporting files together.
 
 **Bundled licenses.** Every skill directory includes the MIT `LICENSE`. Skills containing CC BY 4.0 teaching materials also include `LICENSE-CC-BY-4.0.txt` and `ATTRIBUTION.md`. Keep these files with the skill when installing or redistributing it. See [license scope and attribution](ATTRIBUTION.md).
 

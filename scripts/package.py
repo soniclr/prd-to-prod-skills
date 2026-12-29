@@ -133,6 +133,17 @@ def archives(trees):
     yield offline, prefixed("项目工具箱", {**public, **license_files})
 
 
+def archive_bytes(contents):
+    buffer = BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        for name, data in sorted(contents.items()):
+            info = ZipInfo(name)  # 固定时间、排序与属性，不写入本机元数据。
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data, compress_type=ZIP_DEFLATED)
+    return buffer.getvalue()
+
+
 def package(build=False):
     trees = skill_trees(build)
     packages = set()
@@ -140,14 +151,7 @@ def package(build=False):
         require(path not in packages and expected, path)
         packages.add(path)
         if build:
-            buffer = BytesIO()
-            with ZipFile(buffer, "w") as archive:
-                for name, src in sorted(expected.items()):
-                    info = ZipInfo(name)  # 固定时间、排序与属性，不写入本机元数据。
-                    info.create_system = 3
-                    info.external_attr = 0o100644 << 16
-                    archive.writestr(info, src.read_bytes(), compress_type=ZIP_DEFLATED)
-            write_if_changed(path, buffer.getvalue())
+            write_if_changed(path, archive_bytes({key: src.read_bytes() for key, src in expected.items()}))
         require(path.is_file() and not path.is_symlink(), f"压缩包缺失或为链接　{path}")
         with ZipFile(path) as archive:
             names = archive.namelist()

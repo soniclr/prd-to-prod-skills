@@ -1,6 +1,6 @@
 # PRD to PROD Skills
 
-[简体中文](README.md) · **English** · [Installation guide](INSTALL.en.md) · [Skill catalog](#all-39-skills) · [Offline toolkit](docs/开发技能公开版/离线使用包.zip?raw=true)
+[简体中文](README.md) · **English** · [Installation guide](INSTALL.en.md) · [Release notes](CHANGELOG.en.md) · [Skill catalog](#all-39-skills) · [Offline toolkit](docs/开发技能公开版/离线使用包.zip?raw=true)
 
 ![PRD to PROD, from product requirements to production](assets/brand.svg)
 
@@ -22,7 +22,7 @@ Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and
 
 By default, installation targets the client you ask, across projects for your user account. Replace “all skills” with “the testing skills” or `proj-doc-system-prd` to narrow the scope. To share the skills, ask for both Claude Code and Codex. The installer reuses identical files and stops on conflicts to preserve local changes.
 
-[Installation steps](INSTALL.en.md) · [Download all 39 skills](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Manual setup for Antigravity](https://antigravity.google/docs/skills/)
+[Installation steps](INSTALL.en.md) · [Full installer v0.1.0](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip) · [Manual ZIP](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Manual setup for Antigravity](https://antigravity.google/docs/skills/)
 
 ## Start with one decision
 

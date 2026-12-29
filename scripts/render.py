@@ -1,4 +1,4 @@
-"""用 Pandoc 3 重建中英文首页、安装指南和署名说明。加 --check 可只读核对。"""
+"""用 Pandoc 3 重建中英文首页、安装指南、发布说明和署名说明。加 --check 可只读核对。"""
 import argparse
 from html import escape
 from pathlib import Path
@@ -7,7 +7,7 @@ import subprocess
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("README", "README.en", "INSTALL", "INSTALL.en", "ATTRIBUTION")
+PAGES = ("README", "README.en", "INSTALL", "INSTALL.en", "CHANGELOG", "CHANGELOG.en", "ATTRIBUTION")
 REPO = "https://github.com/soniclr/prd-to-prod-skills"
 
 
@@ -38,7 +38,8 @@ def render(stem):
     title = markdown.splitlines()[0].removeprefix("# ")
     if REPO not in markdown:
         raise ValueError(f"Missing repository address in {source.name}")
-    command = ["pandoc", "-f", "gfm", "--wrap=none", "--toc", "--toc-depth=2",
+    depth = 3 if stem.startswith("CHANGELOG") else 2
+    command = ["pandoc", "-f", "gfm", "--wrap=none", "--toc", f"--toc-depth={depth}",
                "--template=scripts/readme.template", "--metadata", f"pagetitle={title}",
                "-V", f"repo={REPO}", "-V", f"source={source.name}"]
     if stem.endswith(".en"):

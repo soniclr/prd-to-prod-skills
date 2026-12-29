@@ -51,7 +51,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p><a href="INSTALL.html">简体中文</a> · <strong>English</strong> · <a href="README.en.html">Back to the project</a></p>
 <p>Send this prompt to Claude Code or Codex in a session that can work with local files. By default, skills are available to your user account across projects in the client you ask.</p>
 <pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
-<p>If you already have this repository open in your client, use the local copy.</p>
+<p>If you have the repository or the full installer from <a href="https://github.com/soniclr/prd-to-prod-skills/releases">GitHub Releases</a>, open the extracted folder containing <code>skills/</code> and <code>scripts/</code> and use the local copy.</p>
 <pre class="text"><code>Install all skills from the current repository and verify the installation using INSTALL.en.md.</code></pre>
 <p>To try a smaller set, replace “all skills” with “the testing skills” or a name such as <code>proj-doc-system-prd</code>. To install for both clients, add “for both Claude Code and Codex” to the prompt.</p>
 <h2 id="steps-for-the-installing-agent">Steps for the installing agent</h2>
@@ -155,7 +155,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <h2 id="verify-the-installation">Verify the installation</h2>
 <p><strong>Check the files.</strong> The installer prints messages in Chinese. Exit code 0 means the requested step succeeded. A preview writes nothing. Verification compares each selected skill’s entry file, references, templates, scripts, and license files. A nonzero exit code means you should review the output for errors or missing files.</p>
 <p><strong>Check the client.</strong> Open a new session and look for a skill you installed. If you installed the intake skill, type <code>/proj-doc-intake</code> in Claude Code or <code>$proj-doc-intake</code> in Codex and check whether it appears in the selector. If it is missing, check that the installer and client used the same computer, account and container. Restart the client if needed.</p>
-<p><strong>Installing from a ZIP file.</strong> Extract the archive and place each selected <code>proj-…</code> directory in the appropriate location above. Keep all supporting files together. The automated installer ships with the full repository.</p>
+<p><strong>Installing from a ZIP file.</strong> The full installer on GitHub Releases includes the script. Run the commands above offline from the extracted folder. For individual or category ZIPs, extract the archive and copy each selected <code>proj-…</code> directory to the appropriate location above. Keep all supporting files together.</p>
 <p><strong>Bundled licenses.</strong> Every skill directory includes the MIT <code>LICENSE</code>. Skills containing CC BY 4.0 teaching materials also include <code>LICENSE-CC-BY-4.0.txt</code> and <code>ATTRIBUTION.md</code>. Keep these files with the skill when installing or redistributing it. See <a href="ATTRIBUTION.html">license scope and attribution</a>.</p>
 <p><a href="README.en.html">Back to the project</a> · <a href="docs/项目技能总览.html">Skill catalog in Chinese</a> · <a href="docs/项目技能总览.html">Offline catalog in Chinese</a></p>
 <footer><a href="#top">Back to top ↑</a><a href="INSTALL.en.md">Markdown source</a></footer>
