@@ -10,9 +10,11 @@ Ask Claude Code or Codex to write a product requirements document (PRD), and a p
 
 These skills guide the questions, checks, and handoffs at each stage of a software or AI project. **Start with the one that fits today’s task.**
 
-This overview and the installation guide are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.
+The overview, installation guide, and release notes are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.
 
 [![MIT](assets/license-mit.svg)](LICENSE) Skills and code · [![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) Handbooks and illustrations · [License scope](ATTRIBUTION.md)
+
+**[What changed in v0.1.1](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)** Who follows up if tonight’s totals don’t match? The [handover example in Chinese](docs/公开发布/样稿/交付与移交/示例.md) now answers that in its first sentence. All 39 skills have updated guidance on explaining results, decisions, and gaps in the evidence.
 
 ## Which skill fits your task?
 
@@ -33,7 +35,9 @@ Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and
 
 By default, skills install into your personal user directory for the client you ask. Replace “all skills” with “the testing skills” or a single name such as `proj-doc-system-prd` to install a subset, or add “for both Claude Code and Codex” to share across both clients. The installer preserves local changes and stops on conflicts.
 
-[Beginner installation guide](INSTALL.en.md) · [Full installer v0.1.0](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip) · [Manual ZIP](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Manual setup for Antigravity](https://antigravity.google/docs/skills/)
+[Beginner installation guide](INSTALL.en.md) · [Full installer v0.1.1](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) · [Manual ZIP](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Manual setup for Antigravity](https://antigravity.google/docs/skills/)
+
+**Already using v0.1.0?** The installer stops if a skill with the same name has different contents. Follow the [upgrade instructions](INSTALL.en.md) to keep your local changes.
 
 ## Step 2. Try a stock transfer
 
@@ -99,13 +103,14 @@ See the [attribution guide](ATTRIBUTION.md) for the full scope. Here is a sample
 
 ## Local maintenance
 
-[skills/](skills/) contains the standalone skill sources. [docs/](docs/) holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Rebuild both languages of the overview and installation guide with Pandoc 3 after editing them.
+[skills/](skills/) contains the standalone skill sources. [docs/](docs/) holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Use Pandoc 3 to rebuild the overview, installation guide, and release notes in both languages. Edit examples and templates under `skills/`. Packaging refreshes the public copies in `docs/公开发布/样稿/`.
 
 ```sh
 python3 scripts/render.py
 python3 scripts/package.py
 python3 scripts/check.py
 python3 -B tests/test_install.py
+python3 -B tests/test_readers.py
 ```
 
 To prepare a release, run `python3 scripts/release.py`. It builds the full installer, both handbook ZIPs, and SHA-256 checksums locally in `dist/v<version>/`.

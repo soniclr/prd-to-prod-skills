@@ -12,6 +12,8 @@
 
 [![MIT](assets/license-mit.svg)](LICENSE) 技能与代码　[![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) 手册与插图　[授权范围](ATTRIBUTION.md)
 
+**[v0.1.1 更新了什么？](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)**　今晚日结金额对不上，该找谁？新版[交接样稿](docs/公开发布/样稿/交付与移交/示例.md)第一句就给出答案。39 项技能都调整了交付写法，先讲清结果、待决定的事和还缺的证据。
+
 ## 第一次来？先看这四个场景
 
 | 你手头想干的事 | 容易踩的坑 | 用哪项技能，重点看什么 |
@@ -33,7 +35,9 @@
 - 只想先装一小部分？把“全部技能”换成“测试类技能”或具体名称（如 `proj-doc-system-prd`）。
 - 同时用两个客户端？在末尾加上“同时安装到 Claude Code 和 Codex”。脚本会先查同名项，遇到内容冲突就停下来，保留你的本地修改。
 
-[查看新手安装指南](INSTALL.md) · [下载 v0.1.0 完整安装包](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip) · [手动 ZIP 包](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Antigravity 手动导入说明](https://antigravity.google/docs/skills/)
+[查看新手安装指南](INSTALL.md) · [下载 v0.1.1 完整安装包](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) · [手动 ZIP 包](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Antigravity 手动导入说明](https://antigravity.google/docs/skills/)
+
+**已安装 v0.1.0？** 本次技能内容有变化，安装脚本遇到同名冲突会停下。请按[安装指南](INSTALL.md)里的升级步骤保留本地修改。
 
 ## 第二步　拿一张调拨单试试
 
@@ -99,13 +103,14 @@
 
 ## 在本地维护仓库
 
-[skills/](skills/) 保存 39 项独立技能源码，[docs/](docs/) 保存实战手册、样稿、模板与分发包。安装与校验脚本只用 Python 3.10+ 标准库。修改首页或安装说明后，可用 Pandoc 3 重建阅读稿，再打包并运行检查。
+[skills/](skills/) 保存 39 项独立技能源码，[docs/](docs/) 保存实战手册、样稿、模板与分发包。安装与校验脚本只用 Python 3.10+ 标准库。修改首页、安装指南或发布说明后，用 Pandoc 3 重建双语阅读稿。样稿和模板请改 `skills/` 下的原件，打包时会同步到 `docs/公开发布/样稿/`。
 
 ```sh
 python3 scripts/render.py
 python3 scripts/package.py
 python3 scripts/check.py
 python3 -B tests/test_install.py
+python3 -B tests/test_readers.py
 ```
 
 准备发布时，再运行 `python3 scripts/release.py`，在 `dist/v<版本号>/` 中生成完整安装包、两套手册和 SHA-256 校验清单。脚本只在本地打包。

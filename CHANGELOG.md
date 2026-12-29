@@ -2,6 +2,37 @@
 
 **简体中文** · [English](CHANGELOG.en.md) · [返回首页](README.md)
 
+## v0.1.1 · 2026-12-29
+
+**今晚日结金额对不上，该找谁？** 新版交接样稿第一句就说明，仍由原值守组处理。等支持人员能独立补算，双方确认了接管范围和时间，再交给新团队。
+
+### 这次改了什么
+
+- **39 项技能都调整了交付写法。** 需要做决定时，文档给出可行选项和推荐理由。开发和测试报告先说明用户能做什么、实际验证了什么、哪一步还缺证据。
+- **9 项文档技能更新了 12 份模板和 17 份样稿。** 在 GitHub 阅读时，标题保留跳转位置，排版参数不再露出。离线阅读稿默认展示全部场景，可以单独查看一行，再切回全表。
+- **打包时同步公开样稿。** 指南里的模板和样稿与安装到本机的版本保持一致。沿用旧式 Pandoc 标题属性的 Markdown 仍可生成阅读稿。
+
+技能名、触发描述、默认提示词和安装脚本保持不变。待确认的选项不能视为授权，严重错误仍须单列，不能用平均分抵消。
+
+### 安装与升级
+
+**已安装 v0.1.0？** 脚本遇到同名但内容不同的技能会停下。请先对照差异，备份需要替换的旧目录，再按[升级步骤](INSTALL.md)操作，保留自己的修改。
+
+首次安装可以把下面这句话发给 Claude Code 或 Codex。
+
+```text
+请帮我从 https://github.com/soniclr/prd-to-prod-skills 的 v0.1.1 标签安装全部 39 项技能，按该版本的 INSTALL.md 先预览、再安装、最后核验。
+```
+
+安装脚本需要 Python 3.10 或更高版本。两套中文实战手册和练习沿用 v0.1.0 的内容，已经下载的读者可以继续使用。
+
+| [GitHub Release](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1) | 解压后从哪里开始 |
+| --- | --- |
+| [完整安装包](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) | 打开 `INSTALL.html`。包含全部技能、安装脚本和中英文指南。 |
+| [传统软件项目实战手册与练习](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/software-handbook-zh-CN-v0.1.1.zip) | 打开 `传统软件项目实战手册.html`，试着处理一次库存短收。 |
+| [AI 项目实战手册与练习](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/ai-handbook-zh-CN-v0.1.1.zip) | 打开 `AI项目实战手册.html`，检查售后助手能对客户承诺什么。 |
+| [SHA-256 校验清单](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/SHA256SUMS.txt) | 三个 ZIP 与清单放在同一目录后，可运行 `shasum -a 256 -c SHA256SUMS.txt`。 |
+
 ## v0.1.0 · 2026-12-29
 
 **本次重新打包**　首页和安装指南按新手上手顺序重新编排。两套手册补清了离线练习、模拟数据和真实执行的边界。39 项技能与安装脚本未变，已安装的用户无需重装。旧压缩包与本页新版的校验值不同，下载新版请使用本页的校验清单。

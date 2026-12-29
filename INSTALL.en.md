@@ -4,6 +4,12 @@
 
 **New here? Start with sections 1 and 2.** If you prefer a ZIP or don’t have Python installed, skip to section 3.
 
+**Upgrading from v0.1.0?** All 39 skills have changed. The installer stops before writing if it finds a different copy under the same name.
+
+1. Extract the [v0.1.1 installer](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip). Run the preview in section 4 for the same client and set of skills you use today.
+2. Compare the reported conflicts and save your edits. Once you have chosen which skills to replace, move just those old folders to a backup outside the skills directories. For a shared installation, record where each link points and back up the shared files as well as the links. Keep unrelated skills in place.
+3. Repeat the preview. Once it passes, install and run `--check` with the same options. Open a fresh session and check that your skills appear. Keep the backup until you have reviewed your local edits.
+
 ## 1. Send one prompt to your AI client
 
 The installer requires Python 3.10 or later. Send this prompt to Claude Code or Codex with access to the repository and local files. By default, skills are available across projects for your account in that client.

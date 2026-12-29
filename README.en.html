@@ -80,8 +80,9 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p><strong>One letter separates PRD from PROD. These 39 standalone skills cover the work in between.</strong></p>
 <p>Ask Claude Code or Codex to write a product requirements document (PRD), and a passing suggestion can become a firm requirement. Ask whether a build is ready to ship, and it’s easy to overlook how to roll it back.</p>
 <p>These skills guide the questions, checks, and handoffs at each stage of a software or AI project. <strong>Start with the one that fits today’s task.</strong></p>
-<p>This overview and the installation guide are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.</p>
+<p>The overview, installation guide, and release notes are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.</p>
 <p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> Skills and code · <a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> Handbooks and illustrations · <a href="ATTRIBUTION.html">License scope</a></p>
+<p><strong><a href="https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1">What changed in v0.1.1</a></strong> Who follows up if tonight’s totals don’t match? The <a href="docs/公开发布/样稿/交付与移交/示例.html">handover example in Chinese</a> now answers that in its first sentence. All 39 skills have updated guidance on explaining results, decisions, and gaps in the evidence.</p>
 <h2 id="which-skill-fits-your-task">Which skill fits your task?</h2>
 <table>
 <thead>
@@ -118,7 +119,8 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p>Send this prompt to a Claude Code or Codex session that can access the repository and local files. The installer requires Python 3.10 or later.</p>
 <pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
 <p>By default, skills install into your personal user directory for the client you ask. Replace “all skills” with “the testing skills” or a single name such as <code>proj-doc-system-prd</code> to install a subset, or add “for both Claude Code and Codex” to share across both clients. The installer preserves local changes and stops on conflicts.</p>
-<p><a href="INSTALL.en.html">Beginner installation guide</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.0/prd-to-prod-skills-v0.1.0.zip">Full installer v0.1.0</a> · <a href="docs/开发技能公开版/完整项目39项.zip">Manual ZIP</a> · <a href="https://antigravity.google/docs/skills/">Manual setup for Antigravity</a></p>
+<p><a href="INSTALL.en.html">Beginner installation guide</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">Full installer v0.1.1</a> · <a href="docs/开发技能公开版/完整项目39项.zip">Manual ZIP</a> · <a href="https://antigravity.google/docs/skills/">Manual setup for Antigravity</a></p>
+<p><strong>Already using v0.1.0?</strong> The installer stops if a skill with the same name has different contents. Follow the <a href="INSTALL.en.html">upgrade instructions</a> to keep your local changes.</p>
 <h2 id="step-2-try-a-stock-transfer">Step 2. Try a stock transfer</h2>
 <p>Open a fresh session and consider this question. <strong>East Store shipped five items, but West Store received only four. Can West Store sell those four today?</strong></p>
 <p>Type <code>/proj-doc-intake</code> in Claude Code or <code>$proj-doc-intake</code> in Codex (see <a href="skills/proj-doc-intake/SKILL.md">Intake skill</a>), then send the following request.</p>
@@ -221,11 +223,12 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p>Adapted from the inventory handbook (《传统软件项目实战手册》) in <a href="https://github.com/soniclr/prd-to-prod-skills">PRD to PROD Skills</a>, © 2026 soniclr, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This handout excerpts and rearranges the inventory transfer case study.</p>
 </blockquote>
 <h2 id="local-maintenance">Local maintenance</h2>
-<p><a href="skills/">skills/</a> contains the standalone skill sources. <a href="docs/">docs/</a> holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Rebuild both languages of the overview and installation guide with Pandoc 3 after editing them.</p>
+<p><a href="skills/">skills/</a> contains the standalone skill sources. <a href="docs/">docs/</a> holds handbooks, templates, examples, and distribution packages. Installation and checks use the Python 3.10+ standard library. Use Pandoc 3 to rebuild the overview, installation guide, and release notes in both languages. Edit examples and templates under <code>skills/</code>. Packaging refreshes the public copies in <code>docs/公开发布/样稿/</code>.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span></code></pre></div>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_install.py</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/test_readers.py</span></code></pre></div>
 <p>To prepare a release, run <code>python3 scripts/release.py</code>. It builds the full installer, both handbook ZIPs, and SHA-256 checksums locally in <code>dist/v&lt;version&gt;/</code>.</p>
 <p>Use sanitized examples when contributing. To report a problem, include the request, expected behavior, and observed result in an <a href="https://github.com/soniclr/prd-to-prod-skills/issues">issue</a>.</p>
 <footer><a href="#top">Back to top ↑</a><a href="README.en.md">Markdown source</a></footer>

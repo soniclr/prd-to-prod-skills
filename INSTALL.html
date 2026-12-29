@@ -51,6 +51,12 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <h1 id="prd-to-prod-skills-安装指南">PRD to PROD Skills 安装指南</h1>
 <p><strong>简体中文</strong> · <a href="INSTALL.en.html">English</a> · <a href="README.html">返回首页</a></p>
 <p><strong>第一次用？先看前两节就够了。</strong> 让 AI 帮你安装，再去客户端里找一找刚装好的技能。手头只有 ZIP 包或这台机器没装 Python，直接看第三节。</p>
+<p><strong>从 v0.1.0 升级？</strong> 本次 39 项技能的内容都变了。遇到同名但内容不同的技能，脚本会在写入前停止。</p>
+<ol type="1">
+<li>解压 <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">v0.1.1 完整安装包</a>，按第 4 节用当前客户端和准备升级的技能范围运行预览。</li>
+<li>逐项比较冲突，保留自己的修改。确认要替换后，只将选中的旧技能移到技能目录之外备份。双端共享时，先记下链接指向，连同实际文件和链接一起备份。其他技能保持原样。</li>
+<li>用相同参数重新预览，通过后再安装并执行 <code>--check</code>。新开对话确认技能可见，保留备份以便对照自己的修改。</li>
+</ol>
 <h2 id="一复制一句话发给-ai">一、复制一句话发给 AI</h2>
 <p>自动安装需要 Python 3.10 或更高版本。把下面这句话发给能访问代码仓库、操作本机文件的 Claude Code 或 Codex。默认装到当前客户端的个人目录，你可以跨项目使用。</p>
 <pre class="text"><code>请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。</code></pre>
