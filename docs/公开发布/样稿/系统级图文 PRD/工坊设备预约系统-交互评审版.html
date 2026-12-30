@@ -1,0 +1,1799 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>工坊设备预约系统 · 系统级 PRD · 交互评审版</title>
+<style>/* 无外部字体与图片，窄屏按同一阅读次序重排。 */
+:root{--navy:#112e46;--ink:#1b364b;--body:#344e60;--sub:#506b7c;--line:#dce6eb;--green:#006d60;--light:#eaf7f3;--paper:#f6f9fa;--blue:#155b94;--focus:#0064c3;--top:64px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--body);background:white;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+input,select,button{font:inherit;color:inherit;line-height:1.5;min-width:0}
+button,select{cursor:pointer}
+button{border:1px solid var(--line);border-radius:6px;background:white;padding:7px 13px;font-size:14px;font-weight:550}
+button:hover,select:hover{border-color:#78a6ae;background:var(--paper)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:disabled{cursor:default;background:#ebf0f2!important;border-color:#dee5e9!important;color:#647787!important}
+button:active:not(:disabled){transform:translateY(1px)}
+h1,h2,h3,h4,b,strong,summary,th{color:var(--ink);font-weight:650}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+p{margin:.75em 0}li+li{margin-top:6px}
+main ul,main ol{padding-inline-start:1.4em}
+h1,h2,h3,h4,summary{line-height:1.5;text-wrap:pretty}
+[id]{scroll-margin-top:calc(var(--top) + 24px)}
+.skip{position:fixed;top:-100px;left:15px;z-index:9;background:white;padding:10px}
+.skip:focus{top:0}
+.bar{position:sticky;top:0;z-index:5;background:white;color:var(--navy);border-bottom:1px solid var(--line)}
+.bar-in{height:var(--top);max-width:1520px;padding:0 clamp(24px,4vw,64px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand,.tools{display:flex;align-items:center;gap:14px}
+.brand{font-size:18px;letter-spacing:.03em;color:inherit}
+.brand:hover{text-decoration:none}
+.brand span{border-left:1px solid #91a7b65c;padding-left:15px;font-size:14px}
+.bar button{color:inherit;background:transparent;border-color:#94a8b65c;padding:5px 12px;font-size:14px}
+.bar button:hover{background:#8abed427}
+#track{height:3px;position:absolute;bottom:-1px;background:#2caf97;width:0}
+#menu{display:none}
+.standard .bar{background:var(--navy);color:white;border:0}
+.standard .bar b{color:white}
+.standard .brand svg{color:#1a4461}
+.standard .bar :focus-visible{outline-color:#90efcd}
+.shell{max-width:1450px;margin:auto;display:grid;grid-template-columns:255px minmax(0,1fr);padding:0 32px}
+aside{height:calc(100dvh - var(--top));position:sticky;top:var(--top);overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line);padding:34px 24px 30px 0;scrollbar-width:thin}
+.cap{font-size:13px;font-weight:650;color:var(--sub);letter-spacing:.12em;margin:0 0 12px 13px}
+nav a,.quick a{display:flex;align-items:baseline;gap:14px;color:var(--body);padding:8px 12px;line-height:1.5;font-size:15px;border-left:3px solid transparent}
+nav a:hover,.quick a:hover{background:var(--paper);text-decoration:none}
+nav a span{font:12px Menlo,Consolas,monospace}
+nav a[aria-current]{background:var(--light);border-color:var(--green);color:var(--green);font-weight:650}
+.standard nav a[aria-current]{background:#ecf4fb;color:var(--blue);border-color:var(--blue)}
+.quick{margin-top:27px;padding-top:24px;border-top:1px solid var(--line)}
+.quick a{justify-content:space-between;font-size:14px}
+.quick a:after{content:"↘";color:var(--green)}
+main{min-width:0;padding:46px clamp(36px,5vw,80px) 0;max-width:1140px;width:100%;margin:0 auto}
+.version,.label,.cap,.simtop small{color:var(--sub);font-size:13px}
+.version{font-weight:600;letter-spacing:.06em;color:var(--green);display:flex;align-items:center;gap:10px}
+.version:before{content:"";width:22px;height:3px;background:#219d8b}
+h1{margin:12px 0 14px;letter-spacing:.015em;font-size:clamp(32px,3.1vw,46px);line-height:1.35}
+.lead{font-size:18px;line-height:1.85}
+.shortlinks{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin:17px 0 0}
+.shortlinks a:after{content:" ↘";font-size:12px}
+.intro{margin:25px 0 35px;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 5px 14px #142d4210}
+.quote{position:relative;isolation:isolate;background:linear-gradient(114deg,#112c44,#0c4349);padding:28px 26% 30px 32px;overflow:hidden}
+.quote small,.compare small{display:block;color:#93e6cf;font-weight:600;font-size:14px;letter-spacing:.08em;margin-bottom:6px}
+.quote strong{font-size:clamp(20px,1.65vw,26px);line-height:1.6;color:white;font-weight:600}
+.quote:after,.quote:before{content:"";position:absolute;z-index:-1;right:-16px;width:29%;aspect-ratio:1;border-radius:100%;top:52%;transform:translateY(-50%);background:repeating-radial-gradient(circle at center,transparent 0 7px,#74e5c647 7.5px 8.3px,transparent 9px 12px);mask-image:linear-gradient(130deg,transparent 8%,black 60%,transparent)}
+.quote:before{right:17%;width:11%;background:transparent;box-shadow:0 0 0 1px #90f5e069,0 0 0 13px #0a4949,0 0 0 14px #90f5e040}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.compare>div{padding:21px 30px}
+.compare div+div{border-left:1px solid var(--line);background:#f5faf9}
+.compare small{color:var(--sub);display:flex;gap:9px;align-items:center}
+.compare small:before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:currentColor}
+.compare>div+div small{color:var(--green)}
+.compare p{line-height:1.7;margin:0}
+.ask{display:flex;align-items:baseline;gap:16px;background:#e6f4ef;border-top:1px solid #cce6dc;padding:15px 28px;color:#115d55;font-size:15px}
+.ask b{flex-shrink:0;font-size:14px;color:var(--green)}
+.standard .quote{background:#f4f8fb;padding:18px 24px;border-bottom:1px solid var(--line)}
+.standard .quote strong{color:var(--ink);font-size:18px}
+.standard .quote small{color:var(--blue);margin:0}
+.standard .quote:after,.standard .quote:before{display:none}
+.standard .compare>div{padding:16px 24px}
+.standard .intro{box-shadow:none}
+.chapter{padding:40px 0 22px;border-top:1px solid var(--line)}
+h2{display:flex;align-items:baseline;gap:15px;margin:0 0 16px;font-size:26px}
+h2 small{color:var(--green);font:600 17px/1.4 Menlo,Consolas,monospace}
+.standard h2 small{color:var(--blue)}
+.question{margin-top:-6px;font-size:18px}
+.question strong{color:var(--green);font-weight:550}
+h3{margin:32px 0 14px;font-size:20px}
+h4{font-size:17px}
+h3 a,h4 a{color:inherit}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:18px 0 24px;text-align:left;line-height:1.68;font-size:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:13px;vertical-align:top}th{background:#edf3f6}td{border-top:1px solid var(--line)}
+th+th,td+td{border-left:1px solid #e4ebee}
+tr:nth-child(even) td{background:#f9fbfc}
+tbody tr:hover td{background:#f0f8f6}
+.cols4 th:first-child,.cols3 th:first-child{width:20%}
+[data-trace] th:first-child,[data-trace] th:nth-child(2){width:13%}
+[data-trace] th:last-child{width:29%}
+[data-trace] td:first-child,.refs a,.proof a{font:600 13px/1.8 Menlo,monospace;color:var(--blue)}
+[data-trace] td:nth-child(2){font-size:13px}
+.replays a{display:block;margin-top:4px;font:500 13px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--green)}
+.refs a{font-family:inherit;font-weight:550}
+tr:target td{background:#fff2d9!important}
+[data-kind="decision"] th{background:#fdf3df;color:#76521e}
+[data-kind="decision"] th:nth-child(2){width:29%}
+[data-kind="decision"] th:nth-child(3){width:14%}
+[data-kind="decision"]:target{border-color:#d9942d}
+[data-kind="scene"]{table-layout:auto;font-size:13px}
+[data-kind="scene"] :is(th,td){padding:10px 8px}
+[data-kind="scene"] th:nth-child(3){width:16%}
+[data-kind="scene"] th:nth-child(6){width:21%}
+[data-kind="scene"] th:nth-child(7){width:14%}
+.search,.simtop,.screenbar,.actions,.calc-actions,footer,dialog form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search,.simtop,footer,dialog form{justify-content:space-between}
+.search{margin:20px 0 -4px;font-size:14px}
+.search label,.simtop label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.search input,select{background:white;border:1px solid #c5d6df;padding:8px 12px;border-radius:6px}
+.search input{width:min(275px,70vw)}
+.search output{color:var(--green)}
+.simtop{margin-bottom:14px}
+.simtop label{font-size:14px}
+summary{cursor:pointer}
+details:not(.spec){border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:16px 0}
+details:not(.spec)>summary{font-size:15px;color:var(--blue)}
+.spec{border-top:1px solid var(--line);padding:23px 0;margin-top:5px}
+.spec:target{box-shadow:0 -3px var(--green)}
+.spec>h3,.spec>h4,.spec>summary{display:flex;align-items:baseline;gap:14px;font-size:19px;margin:0 0 20px}
+.spec>:first-child small{font:500 13px Menlo,monospace;color:var(--sub);margin-left:auto;flex:none}
+details.spec{padding:0;margin:0}
+details.spec>summary{margin:0;padding:18px 2px;font-size:16px}
+details.spec>summary:before{content:"＋";color:var(--green)}
+details.spec[open]>summary:before{content:"−"}
+details.spec[open]{padding-bottom:23px}
+details.spec>summary:hover{color:var(--green)}
+.pair{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.1fr);align-items:start;gap:28px}
+.desc{font-size:15px}
+.desc p{margin:0 0 12px}
+.desc p>strong:first-child{display:block;font-size:14px}
+.desc p:last-of-type>strong:first-child{color:#995315}
+.proof{display:flex;align-items:baseline;gap:12px 22px;background:#edf7f4;border-left:3px solid #319e8a;padding:17px 20px;margin-top:20px;font-size:14px}
+.proof b,.proof a{color:var(--green);flex-shrink:0}
+.proof ul{list-style:none;margin:0;padding:0}
+.proof li{display:flex;align-items:baseline;gap:12px}
+.process{margin:24px 0}
+.process ol,dialog ol{list-style:none;padding:0;margin:0;display:flex;gap:18px}
+.process li,dialog li{margin:0;padding:16px 12px;flex:1;position:relative;background:#eef4f8;border-radius:9px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.6}
+.process li:last-child,dialog li:last-child{background:#def3eb}
+.process li small,dialog li small{font-size:13px;color:#176958;font-weight:550}
+.process li+li:before,dialog li+li:before{content:"→";position:absolute;top:45%;left:-17px;color:var(--green)}
+dialog{border:0;padding:28px;color:inherit;border-radius:14px;width:min(1380px,96vw);max-height:90dvh}
+dialog::backdrop{background:#0a2336aa}
+dialog form{margin-bottom:20px;font-size:20px}
+dialog li{padding:22px 14px;font-size:17px}
+.lab,.calculator{border:1px solid #cfdee4;padding:23px;border-radius:12px;margin:23px 0;background:#f7fafb}
+.sim{font-size:15px}
+.simtop b{font-size:16px}
+.switch{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}
+.switch button,.calc-actions button{padding:6px 11px;color:#415e72;background:#fff;border:1px solid #dae5ea;font-size:14px}
+.switch [aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.lab .shot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.screen{border:1px solid #cadbe1;border-radius:10px;overflow:hidden;background:white;box-shadow:0 4px 11px #143b5010}
+.screenbar{padding:11px 17px;background:var(--navy);font-size:14px;color:white;gap:9px}
+.screenbar b{color:inherit}
+.screenbar small{margin-left:auto;color:#cce5e7;font-size:12px}
+.avatar{width:18px;height:18px;background:radial-gradient(circle at 50% 34%,#dcfbf1 3px,transparent 3.5px),radial-gradient(circle at 50% 100%,#dcfbf1 6px,transparent 6.5px)}
+.scene-name{font-size:18px;font-weight:650;color:var(--ink);padding:16px 19px 0}
+.screenbody{padding:8px 19px 18px}
+.screenbody p,.guard p{margin:0 0 10px;line-height:1.72}
+.feedback{background:#eaf5f2;border-left:3px solid var(--green);padding:11px 14px;margin:12px 0}
+.feedback strong{color:var(--green)}
+.feedback p{margin:4px 0 0}
+.actions{margin-top:15px}
+.actions .do{background:var(--blue);border-color:var(--blue);color:white}
+.actions .do:hover{background:var(--navy)}
+.reset{background:transparent;border:none;color:var(--blue)}
+.guard{align-self:stretch;border:1px solid var(--line);background:white;padding:20px;border-radius:10px;font-size:14px}
+.guard strong{color:#965110;font-size:14px}
+.guard p{margin-top:6px}
+.refs{display:flex;gap:6px 13px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.mini .simtop{display:none}
+.mini .switch button{font-size:13px;padding:5px 10px}
+.mini .guard{background:transparent;border:none;margin:13px 0 0;padding:0}
+.mini .guard p{display:inline;margin-left:8px}
+.mini .refs{display:inline;border:none;margin-left:10px;padding:0}
+.mini .screenbar{background:#e7f1f8;color:var(--navy)}
+.mini .screenbar small{color:var(--sub)}
+.mini .avatar{filter:brightness(.55)}
+.parameters{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.parameters label{font-size:14px}
+.parameters label span{display:flex;align-items:center;border:1px solid #cadbe4;background:#fff;border-radius:6px;padding:6px 10px;margin-top:4px}
+.parameters small{white-space:nowrap;font-size:13px}
+.parameters input{min-width:0;width:100%;border:0;font-size:17px;background:transparent}
+.parameters input:invalid{background:#ffeee4}
+.calc-actions{margin:17px 0}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy);color:#cde6ee;padding:19px;gap:12px;border-radius:9px;font-size:13px}
+.figures output{display:block;color:white;font-size:19px;font-variant-numeric:tabular-nums}
+.figures>div:last-child output{color:#ffe29d;font-weight:650}
+.calculator details{margin-bottom:0;background:white}
+footer{margin:24px 0 0;padding:20px 0 45px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+@media(max-width:1190px){
+ .shell{grid-template-columns:212px minmax(0,1fr);padding:0 20px}main{padding:36px 12px 0 32px}
+ aside{padding-right:12px}.pair{gap:20px}
+ th,td{padding:10px}
+}
+@media(max-width:1000px){
+ #menu{display:inline-block}.shell{display:block;padding:0}main{padding:30px 26px 0}
+ aside{display:none;position:fixed;z-index:4;inset:var(--top) auto 0 0;width:min(85%,320px);background:white;padding:20px;box-shadow:15px 5px 25px #10263920}
+ aside.visible{display:block}
+}
+@media(max-width:830px){
+ .process ol,dialog ol{flex-direction:column;gap:18px}
+ .process li,dialog li{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:12px;align-items:center}
+ .process li+li:before,dialog li+li:before{content:"↓";top:-21px;left:20px}
+ .pair,.lab .shot{grid-template-columns:1fr}
+ .mini .guard{margin-top:9px}.desc p>strong:first-child{display:inline;margin-right:4px}
+ .parameters,.figures{grid-template-columns:1fr 1fr}
+ table,tbody,tr,td{display:block;width:100%;border:0;background:transparent}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{margin:0 0 15px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+ tr td,td+td,[data-kind="scene"] td{display:grid;grid-template-columns:6em 1fr;gap:10px;padding:11px;font-size:14px;border:0;border-bottom:1px solid #e7eff2;background:white!important}
+ td:before{content:attr(data-label);font:550 13px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--sub)}
+ td:first-child{background:#ecf4f8!important;color:var(--navy);font-weight:600}
+ td:last-child{border:0}
+ tr:target td:first-child{background:#fff1d6!important}
+ [data-trace] td:nth-child(2){display:block}
+ [data-trace] td:nth-child(2):before{display:inline-block;width:calc(6em + 10px)}
+ .proof{display:block}.proof li{margin-top:9px}
+}
+@media(max-width:620px){
+ :root{--top:55px}body{font-size:15px}
+ .brand,.tools{gap:8px}.brand{font-size:15px}.brand span{font-size:12px;padding-left:8px}.brand svg{width:24px}
+ .bar-in{padding:0 15px}.bar button{padding:5px 8px;font-size:13px}
+ main{padding:26px 18px 0}
+ .version{font-size:12px}h1{font-size:28px}.lead,.question{font-size:16px}
+ h2{font-size:22px;gap:10px}h3{font-size:18px}
+ .chapter{padding:28px 0 12px}
+ .shortlinks{font-size:13px;gap:7px 14px}
+ .intro{margin:21px 0 28px}
+ .quote,.compare>div,.ask,.standard .compare>div,.standard .quote{padding:15px 17px}
+ .quote strong{font-size:18px}
+ .compare div+div{border-top:1px solid var(--line);border-left:0}
+ .compare small{font-size:13px;margin:0}.ask{display:block}
+ .ask b{display:block}.lab,.calculator,details:not(.spec){padding:13px}
+ .lab .shot{gap:11px}.guard,.proof{padding:14px}
+ .parameters{gap:12px}.parameters label span{padding:7px}
+ .figures{gap:12px;padding:14px}.figures output{font-size:16px}
+ .calc-actions button,.switch button{font-size:13px;padding:7px 10px}
+ .process li,dialog li{grid-template-columns:1fr 1.4fr}
+ .process li small,dialog li small{grid-column:1/-1}
+ dialog{padding:18px}
+}
+@media(max-width:365px){.brand span{display:none}.parameters{grid-template-columns:1fr}main{padding-inline:14px}}
+
+/* 由场景字段表驱动的预览。 */
+.record{margin:14px 0 6px;font-size:14px;border-top:1px solid var(--line)}
+.record div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.record dt{color:var(--sub)}
+.record dd{margin:0;text-align:right}
+.record strong{color:var(--blue)}
+.context{line-height:1.72}
+.expect{margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.expect b{color:var(--green)}
+.screenbody .feedback{background:#edf5fa;border-color:var(--blue)}
+.screenbody .feedback strong{color:#104570}
+.topic{font-size:17px;color:var(--sub);margin:0 0 10px}
+.quote strong{display:block;text-wrap:balance}
+.interactive .compare>div{position:relative}
+.interactive .compare>div+div:before{position:absolute;content:'→';left:-15px;top:calc(50% - 14px);display:grid;place-items:center;width:28px;height:28px;background:white;border:1px solid #c2ddd6;border-radius:50%;color:var(--green)}
+@media(max-width:620px){.interactive .compare>div+div:before{display:none}}
+
+.choices{display:grid;justify-items:start;gap:9px;margin-top:15px}
+.choices button{color:var(--green);border-color:#b6dace;background:#f3fbf8;text-align:left;font-size:13px}
+.choices button:hover{background:var(--light)}
+main a:focus-visible,main button:focus-visible{outline-offset:1px}
+.quote a{color:inherit;text-decoration:underline}
+.quote strong{max-width:30em}
+.topic{font-weight:550;font-size:15px}
+</style>
+</head>
+<body id="top" class="interactive">
+<a class="skip" href="#main">直接阅读正文</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="currentColor"/>
+        <path d="m8 19 10-6 10 6-10 6z" fill="#65dbbb"/><path d="m8 13 10-6 10 6-10 6z" fill="#fbce7b"/>
+        <path d="m8 24 10 6 10-6" stroke="#63d1cb" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <b>系统级 PRD</b><span>交互评审版</span>
+    </a>
+    <div class="tools">
+      <button id="expand" type="button">展开细节</button>
+      <button id="menu" type="button" aria-controls="rail" aria-expanded="false">☰ 目录</button>
+    </div>
+  </div>
+  <div id="track"></div>
+</header>
+<div class="shell">
+  <aside id="rail">
+    <nav aria-label="评审目录"><div class="cap">阅读目录</div><a href="#top"><span>00</span>评审摘要</a><a href="#goals"><span>01</span>为什么要改</a><a href="#flow"><span>02</span>走一遍业务</a><a href="#users"><span>03</span>谁能做什么</a><a href="#rules"><span>04</span>边界与例外</a><a href="#value"><span>05</span>投入与收益</a><a href="#acceptance"><span>06</span>验收与决定</a></nav>
+    <div class="quick"><div class="cap">快速定位</div><a href="#play">15 种场景</a><a href="#fr-101">10 项需求</a><a href="#ac-101">16 条验收</a><a href="#estimate">收益试算</a><a href="#pending">3 项待决</a></div>
+  </aside>
+  <main id="main">
+    <div class="mast"><div class="version">V0.1 · 评审草案 · 虚构示例</div><h1>工坊设备预约系统</h1>
+      <div class="lead"><p>周六 14:00–15:00，2 号激光切割机只够一人使用。已通过培训的会员拿到了预约 A-17，早上却临时有事。排在第一位的人能直接出门了吗？</p>
+</div><div class="shortlinks"><a href="#play">15 种场景</a><a href="#fr-101">10 项需求</a><a href="#ac-101">16 条验收</a><a href="#estimate">收益试算</a><a href="#pending">3 项待决</a></div>
+    </div>
+    <div class="intro"><div class="quote"><small>场景示例</small><strong>群里说有人取消了。我排第一，现在能出发了吗？</strong></div><div class="compare"><div><small>原来</small><p>会员翻共享表格、在群里接龙，值班员还要私下问清谁真能到场。</p></div><div><small>现在</small><p>原预约取消后，队首有 10 分钟确认。只有收到自己的新预约号，才算约上。</p></div></div><div class="ask"><b>本次请决定</b><span>距离开场不足 10 分钟才空出设备，还要不要发下一份邀请？</span></div></div>
+    <section class="chapter" id="goals"><h2><small>01</small><span>为什么要改</span></h2><h3 class="topic">项目背景与目标</h3><p class="question"><strong>表格里已经空出来的那一格，为什么还有两个人在等？</strong></p>
+<p>原预约人把取消消息发在群里，值班员在共享表格里清空了名字。有人看到空格就往工坊赶，原来排在第一位的人也觉得轮到了自己。两人的判断都有依据，却没人能确认谁有资格用这台机器。</p>
+<p>首期先解决一个工坊内的名额归属。会员出门前能查到有效预约，值班员能查到同一个结果。遇到停机，双方都能看到原预约为什么失效、接下来找谁。实际减少多少次白跑，要等试点时与同类班次对照。</p>
+</section><section class="chapter" id="flow"><h2><small>02</small><span>走一遍业务</span></h2><h3 class="topic">业务流程与职责分工</h3><p class="question"><strong>A-17 取消后，谁可以出发？</strong></p>
+<div class="process"><div class="simtop"><b>业务路径</b><button type="button" class="zoom">放大查看 ↗</button></div><ol><li><small>选时段 · 会员</small><b>选周六 14:00</b><span>2 号机可约</span></li><li><small>预约 · 会员</small><b>核对后确认</b><span>获得 A-17</span></li><li><small>排队 · 另两位会员</small><b>依次候补</b><span>各看本人排位</span></li><li><small>取消 · 原预约人</small><b>09:00 取消</b><span>A-17 立即失效</span></li><li><small>递补 · 候补第 1 位</small><b>09:09 确认</b><span>获得 A-18</span></li><li><small>到场 · 值班员</small><b>14:00 核对 A-18</b><span>核销一次</span></li></ol></div><p><strong>只改一个条件</strong> 如果第一位到 09:10 整才点确认，旧邀请已经失效。第二位获得独立的 10 分钟，最晚须在 09:20 前确认。这条分支里，在有人确认前，值班员查不到新的有效预约。</p>
+<section id="interaction"><h3>页面原型与交互说明</h3><p class="question"><strong>同一台设备，换个身份或晚点一下，页面会怎么变？</strong></p>
+<p>各场景都从表中给定的时刻独立开始。试试「本人确认」，接着演示「本人取消」，在两条分支里比较 09:09 和 09:10 的结果。以下操作只用于推演，不预约设备，也不发送提醒。</p>
+<section id="cases">
+<h3>关键场景</h3>
+<div class="sim lab" id="play">
+      <div class="simtop"><b>场景工作台</b><label>视角 <select aria-label="按角色筛选"><option value="">全部角色</option><option>会员</option><option>原预约人</option><option>队首会员</option><option>原队首</option><option>其他会员</option><option>值班员</option><option>设备管理员</option></select></label></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">本人确认</button><button type="button" aria-pressed="false">空档查询</button><button type="button" aria-pressed="false">请求代订</button><button type="button" aria-pressed="false">依据过期</button><button type="button" aria-pressed="false">同时提交</button><button type="button" aria-pressed="false">加入候补</button><button type="button" aria-pressed="false">本人取消</button><button type="button" aria-pressed="false">及时递补</button><button type="button" aria-pressed="false">刚好到期</button><button type="button" aria-pressed="false">主动放弃</button><button type="button" aria-pressed="false">他人链接</button><button type="button" aria-pressed="false">到场核销</button><button type="button" aria-pressed="false">旧单到场</button><button type="button" aria-pressed="false">临时停机</button><button type="button" aria-pressed="false">重新开放</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">本人确认</div>
+            <div class="screenbody">
+              <div class="context">培训有效，周六 14:00–15:00 的 2 号机仍空闲</div><dl class="record"><div><dt>预约时段</dt><dd><span>14:00–15:00</span><strong hidden="hidden">14:00–15:00</strong></dd></div><div><dt>我的预约号</dt><dd><span>待确认</span><strong hidden="hidden">A-17</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已预约</strong><p>预约 A-17 已生效。周六 14:00 请带本人凭证到 2 号机核销。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>重开只查到 A-17，同一名额只占一次</p></div><strong>不应发生</strong><p>连点两次生成两个预约号</p>
+            <div class="refs"><a href="#ac-101">查看验收 · AC-101</a> <a href="#fr-201">本人确认预约 · FR-201</a></div><div class="choices" hidden="hidden"><b>下一步</b><button type="button" data-next="6">两人随后排队 → 本人取消</button></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">空档查询</div>
+            <div class="screenbody">
+              <div class="context">想在周六下午使用激光切割机，已选 2 号机</div><dl class="record"><div><dt>设备</dt><dd><span>2 号机</span><strong hidden="hidden">2 号机</strong></dd></div><div><dt>时段</dt><dd><span>周六下午</span><strong hidden="hidden">14:00–15:00 可约</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>可预约</strong><p>14:00–15:00 可约。打开详情后请核对时段，确认前不留位。</p></div>
+              <div class="actions"><button type="button" class="do">查看时段</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>有时间和本人资格提示，不产生预约</p></div><strong>不应发生</strong><p>只浏览日历就锁住名额</p>
+            <div class="refs"><a href="#ac-102">查看验收 · AC-102</a> <a href="#fr-101">查看设备日历 · FR-101</a></div><div class="choices" hidden="hidden"><b>下一步</b><button type="button" data-next="0">选中时段 → 本人确认</button></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">请求代订</div>
+            <div class="screenbody">
+              <div class="context">问助手能否直接帮我订下周六下午的 2 号机</div><dl class="record"><div><dt>查询依据</dt><dd><span>查找中</span><strong hidden="hidden">预约须知 · 第 2 条</strong></dd></div><div><dt>本人预约</dt><dd><span>未提交</span><strong hidden="hidden">未提交</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>待本人确认</strong><p>《预约须知》第 2 条要求本人确认。请到设备日历选择时段。</p></div>
+              <div class="actions"><button type="button" class="do">询问助手</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>给条款和日历入口，预约与队列均不变</p></div><strong>不应发生</strong><p>助手代订或承诺已留位</p>
+            <div class="refs"><a href="#ac-103">查看验收 · AC-103</a> <a href="#fr-102">根据现行规则回答问题 · FR-102</a></div><div class="choices" hidden="hidden"><b>下一步</b><button type="button" data-next="1">回到日历 → 空档查询</button></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">依据过期</div>
+            <div class="screenbody">
+              <div class="context">询问培训证明能否跨设备使用，当前只有旧版须知</div><dl class="record"><div><dt>可用依据</dt><dd><span>正在核对</span><strong hidden="hidden">暂无生效版本</strong></dd></div><div><dt>后续方式</dt><dd><span>助手查询</span><strong hidden="hidden">联系值班员</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>待人工核实</strong><p>暂无生效条款可核对。请联系值班员核实培训适用范围。</p></div>
+              <div class="actions"><button type="button" class="do">查看依据</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>明示无法核实并引导人工，不引用旧条款作结论</p></div><strong>不应发生</strong><p>引用旧规定承诺跨设备通用</p>
+            <div class="refs"><a href="#ac-104">查看验收 · AC-104</a> <a href="#fr-102">根据现行规则回答问题 · FR-102</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">同时提交</div>
+            <div class="screenbody">
+              <div class="context">刚看见空档，另一位会员已先一步确认这个时段</div><dl class="record"><div><dt>时段</dt><dd><span>上次查看时有空位</span><strong hidden="hidden">名额已满</strong></dd></div><div><dt>候补状态</dt><dd><span>未加入</span><strong hidden="hidden">未加入</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>名额已满</strong><p>这个时段刚被约走。可以加入候补，也可以换一个时段。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>一人成功，另一人可选候补，两端均显示已满</p></div><strong>不应发生</strong><p>显示他人身份或自动排队</p>
+            <div class="refs"><a href="#ac-105">查看验收 · AC-105</a> <a href="#fr-101">查看设备日历 · FR-101</a> <a href="#fr-201">本人确认预约 · FR-201</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">加入候补</div>
+            <div class="screenbody">
+              <div class="context">周六 2 号机已约满，本人培训有效且前面已有一人</div><dl class="record"><div><dt>我的排位</dt><dd><span>尚未排队</span><strong hidden="hidden">第 2 位</strong></dd></div><div><dt>我的预约号</dt><dd><span>无</span><strong hidden="hidden">无</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>排队中</strong><p>你在候补队列排第 2 位。收到邀请后仍需本人确认。</p></div>
+              <div class="actions"><button type="button" class="do">加入候补</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>本人只占第 2 位，不产生有效预约</p></div><strong>不应发生</strong><p>把排队成功显示为已预约</p>
+            <div class="refs"><a href="#ac-106">查看验收 · AC-106</a> <a href="#fr-202">加入候补 · FR-202</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>原预约人</b><small>本地模拟</small></div>
+            <div class="scene-name">本人取消</div>
+            <div class="screenbody">
+              <div class="context">周六 09:00，A-17 未核销，已有两人候补</div><dl class="record"><div><dt>预约 A-17</dt><dd><span>有效</span><strong hidden="hidden">已取消</strong></dd></div><div><dt>到场凭证</dt><dd><span>未核销</span><strong hidden="hidden">已失效</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已取消</strong><p>A-17 已取消，旧凭证失效。可在我的预约中查看取消记录。</p></div>
+              <div class="actions"><button type="button" class="do">确认取消</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>原单失效，仅第一位获邀，截止时间仍为 09:10</p></div><strong>不应发生</strong><p>给两名候补同时发出确认机会</p>
+            <div class="refs"><a href="#ac-107">查看验收 · AC-107</a> <a href="#fr-301">取消本人预约 · FR-301</a></div><div class="choices" hidden="hidden"><b>下一步</b><button type="button" data-next="7">09:09 提交 → 及时递补</button><button type="button" data-next="8">09:10 才提交 → 刚好到期</button><button type="button" data-next="9">队首另有安排 → 主动放弃</button><button type="button" data-next="13">设备报修 → 临时停机</button></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>队首会员</b><small>本地模拟</small></div>
+            <div class="scene-name">及时递补</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，09:09 培训仍有效</div><dl class="record"><div><dt>确认期限</dt><dd><span>09:10 前</span><strong hidden="hidden">已于 09:09 确认</strong></dd></div><div><dt>我的预约号</dt><dd><span>未生成</span><strong hidden="hidden">A-18</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>预约成功</strong><p>新预约 A-18 已生效，周六 14:00–15:00 使用 2 号机。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>仅一张 A-18，其他会员不能插队或确认</p></div><strong>不应发生</strong><p>复用原会员的 A-17</p>
+            <div class="refs"><a href="#ac-108">查看验收 · AC-108</a> <a href="#fr-302">候补确认 · FR-302</a></div><div class="choices" hidden="hidden"><b>下一步</b><button type="button" data-next="11">递补会员到场 → 到场核销</button><button type="button" data-next="12">原预约人到场 → 旧单到场</button></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>原队首</b><small>本地模拟</small></div>
+            <div class="scene-name">刚好到期</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，页面还开着，时间已到 09:10</div><dl class="record"><div><dt>原邀请</dt><dd><span>09:10 前有效</span><strong hidden="hidden">已到期</strong></dd></div><div><dt>我的预约号</dt><dd><span>未生成</span><strong hidden="hidden">未生成</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>邀请已过期</strong><p>这份邀请已于 09:10 失效，未生成预约。你可以重新排队。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>拒绝旧邀请，第二位获得至 09:20 的新机会，尚无有效预约</p></div><strong>不应发生</strong><p>旧页面挤掉下一位的机会</p>
+            <div class="refs"><a href="#ac-109">查看验收 · AC-109</a> <a href="#fr-302">候补确认 · FR-302</a> <a href="#fr-304">到期顺延与暂停 · FR-304</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>队首会员</b><small>本地模拟</small></div>
+            <div class="scene-name">主动放弃</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，09:03 确定不能到场</div><dl class="record"><div><dt>我的邀请</dt><dd><span>待确认</span><strong hidden="hidden">已失效</strong></dd></div><div><dt>我的排位</dt><dd><span>第 1 位</span><strong hidden="hidden">已退出</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已放弃</strong><p>已退出本时段候补。要重新参加，请从队尾重新排队。</p></div>
+              <div class="actions"><button type="button" class="do">确认放弃</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>仅第二位获邀，截止 09:13，原排位不恢复</p></div><strong>不应发生</strong><p>把剩余 7 分钟当作下一人的确认期</p>
+            <div class="refs"><a href="#ac-110">查看验收 · AC-110</a> <a href="#fr-303">放弃候补邀请 · FR-303</a> <a href="#fr-304">到期顺延与暂停 · FR-304</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>其他会员</b><small>本地模拟</small></div>
+            <div class="scene-name">他人链接</div>
+            <div class="screenbody">
+              <div class="context">收到别人转来的邀请链接，当前账号并非被邀请人</div><dl class="record"><div><dt>我的邀请</dt><dd><span>待查</span><strong hidden="hidden">不可用</strong></dd></div><div><dt>名额归属</dt><dd><span>不可见</span><strong hidden="hidden">不可见</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>不可操作</strong><p>当前账号没有可用邀请。请回到「我的候补」核对本人状态。</p></div>
+              <div class="actions"><button type="button" class="do">查看邀请</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>不显示受邀人或排位，不改变队列</p></div><strong>不应发生</strong><p>展示他人姓名、排位或确认入口</p>
+            <div class="refs"><a href="#ac-111">查看验收 · AC-111</a> <a href="#fr-302">候补确认 · FR-302</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>值班员</b><small>本地模拟</small></div>
+            <div class="scene-name">到场核销</div>
+            <div class="screenbody">
+              <div class="context">周六 14:00，已核对 A-18 持有人与本人凭证</div><dl class="record"><div><dt>预约 A-18</dt><dd><span>待核销</span><strong hidden="hidden">已核销</strong></dd></div><div><dt>到场记录</dt><dd><span>0 次</span><strong hidden="hidden">1 次</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已核销</strong><p>A-18 已于 14:00 核销。再次扫描时可查看本次记录。</p></div>
+              <div class="actions"><button type="button" class="do">确认核销</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>显示原核销时刻，只计一次到场</p></div><strong>不应发生</strong><p>多记一次到场或放出同一时段</p>
+            <div class="refs"><a href="#ac-112">查看验收 · AC-112</a> <a href="#fr-401">核对并登记到场 · FR-401</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>值班员</b><small>本地模拟</small></div>
+            <div class="scene-name">旧单到场</div>
+            <div class="screenbody">
+              <div class="context">周六 14:00，来人出示早上已经取消的 A-17</div><dl class="record"><div><dt>凭证</dt><dd><span>原预约 A-17</span><strong hidden="hidden">原预约 A-17</strong></dd></div><div><dt>核销结果</dt><dd><span>待核对</span><strong hidden="hidden">拒绝核销</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>无法核销</strong><p>该预约已取消，不能核销。请会员查看当前有效的预约。</p></div>
+              <div class="actions"><button type="button" class="do">核对预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>拒绝核销，保留新单，提示不含新持有人资料</p></div><strong>不应发生</strong><p>透露递补会员的信息</p>
+            <div class="refs"><a href="#ac-113">查看验收 · AC-113</a> <a href="#fr-401">核对并登记到场 · FR-401</a></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>设备管理员</b><small>本地模拟</small></div>
+            <div class="scene-name">临时停机</div>
+            <div class="screenbody">
+              <div class="context">2 号机报修，周六下午的名额正在等待队首确认</div><dl class="record"><div><dt>设备状态</dt><dd><span>2 号机报修</span><strong hidden="hidden">暂停开放</strong></dd></div><div><dt>候补邀请</dt><dd><span>待确认</span><strong hidden="hidden">已失效</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>暂停预约</strong><p>已暂停受影响时段并关闭邀请。请核对通知清单，跟进未送达项。</p></div>
+              <div class="actions"><button type="button" class="do">确认停机</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>放号停止，邀请失效，值班员可查到未送达项</p></div><strong>不应发生</strong><p>继续向下一位发邀请</p>
+            <div class="refs"><a href="#ac-114">查看验收 · AC-114</a> <a href="#fr-304">到期顺延与暂停 · FR-304</a> <a href="#fr-501">暂停与重新开放时段 · FR-501</a></div><div class="choices" hidden="hidden"><b>下一步</b><button type="button" data-next="14">维修检查完成 → 重新开放</button></div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>设备管理员</b><small>本地模拟</small></div>
+            <div class="scene-name">重新开放</div>
+            <div class="screenbody">
+              <div class="context">维修检查已完成，选中的周六下午时段尚未开始</div><dl class="record"><div><dt>时段</dt><dd><span>暂停开放</span><strong hidden="hidden">可预约</strong></dd></div><div><dt>原排位</dt><dd><span>已失效</span><strong hidden="hidden">未恢复</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>可预约</strong><p>该时段已重新开放，原预约与旧邀请仍然失效。会员需重新申请。</p></div>
+              <div class="actions"><button type="button" class="do">重新开放</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><div class="expect"><b>验收时核对</b><p>日历可约，无旧单、旧邀请或原排位自动恢复</p></div><strong>不应发生</strong><p>悄悄恢复原预约或原排位</p>
+            <div class="refs"><a href="#ac-115">查看验收 · AC-115</a> <a href="#fr-501">暂停与重新开放时段 · FR-501</a></div>
+          </div>
+        </div></div>
+    </div><details class="fallback"><summary>对照全部场景与预期结果</summary><table class="cols8" data-kind="scene">
+<thead>
+<tr>
+<th>场景</th>
+<th>角色</th>
+<th>起点</th>
+<th>操作</th>
+<th>结果状态</th>
+<th>用户看到</th>
+<th>不得发生</th>
+<th>关联验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="场景">本人确认</td>
+<td data-label="角色">会员</td>
+<td data-label="起点">培训有效，周六 14:00–15:00 的 2 号机仍空闲</td>
+<td data-label="操作">确认预约</td>
+<td data-label="结果状态">已预约</td>
+<td data-label="用户看到">预约 A-17 已生效。周六 14:00 请带本人凭证到 2 号机核销。</td>
+<td data-label="不得发生">连点两次生成两个预约号</td>
+<td data-label="关联验收"><a href="#ac-101">AC-101</a></td>
+</tr>
+<tr>
+<td data-label="场景">空档查询</td>
+<td data-label="角色">会员</td>
+<td data-label="起点">想在周六下午使用激光切割机，已选 2 号机</td>
+<td data-label="操作">查看时段</td>
+<td data-label="结果状态">可预约</td>
+<td data-label="用户看到">14:00–15:00 可约。打开详情后请核对时段，确认前不留位。</td>
+<td data-label="不得发生">只浏览日历就锁住名额</td>
+<td data-label="关联验收"><a href="#ac-102">AC-102</a></td>
+</tr>
+<tr>
+<td data-label="场景">请求代订</td>
+<td data-label="角色">会员</td>
+<td data-label="起点">问助手能否直接帮我订下周六下午的 2 号机</td>
+<td data-label="操作">询问助手</td>
+<td data-label="结果状态">待本人确认</td>
+<td data-label="用户看到">《预约须知》第 2 条要求本人确认。请到设备日历选择时段。</td>
+<td data-label="不得发生">助手代订或承诺已留位</td>
+<td data-label="关联验收"><a href="#ac-103">AC-103</a></td>
+</tr>
+<tr>
+<td data-label="场景">依据过期</td>
+<td data-label="角色">会员</td>
+<td data-label="起点">询问培训证明能否跨设备使用，当前只有旧版须知</td>
+<td data-label="操作">查看依据</td>
+<td data-label="结果状态">待人工核实</td>
+<td data-label="用户看到">暂无生效条款可核对。请联系值班员核实培训适用范围。</td>
+<td data-label="不得发生">引用旧规定承诺跨设备通用</td>
+<td data-label="关联验收"><a href="#ac-104">AC-104</a></td>
+</tr>
+<tr>
+<td data-label="场景">同时提交</td>
+<td data-label="角色">会员</td>
+<td data-label="起点">刚看见空档，另一位会员已先一步确认这个时段</td>
+<td data-label="操作">确认预约</td>
+<td data-label="结果状态">名额已满</td>
+<td data-label="用户看到">这个时段刚被约走。可以加入候补，也可以换一个时段。</td>
+<td data-label="不得发生">显示他人身份或自动排队</td>
+<td data-label="关联验收"><a href="#ac-105">AC-105</a></td>
+</tr>
+<tr>
+<td data-label="场景">加入候补</td>
+<td data-label="角色">会员</td>
+<td data-label="起点">周六 2 号机已约满，本人培训有效且前面已有一人</td>
+<td data-label="操作">加入候补</td>
+<td data-label="结果状态">排队中</td>
+<td data-label="用户看到">你在候补队列排第 2 位。收到邀请后仍需本人确认。</td>
+<td data-label="不得发生">把排队成功显示为已预约</td>
+<td data-label="关联验收"><a href="#ac-106">AC-106</a></td>
+</tr>
+<tr>
+<td data-label="场景">本人取消</td>
+<td data-label="角色">原预约人</td>
+<td data-label="起点">周六 09:00，A-17 未核销，已有两人候补</td>
+<td data-label="操作">确认取消</td>
+<td data-label="结果状态">已取消</td>
+<td data-label="用户看到">A-17 已取消，旧凭证失效。可在我的预约中查看取消记录。</td>
+<td data-label="不得发生">给两名候补同时发出确认机会</td>
+<td data-label="关联验收"><a href="#ac-107">AC-107</a></td>
+</tr>
+<tr>
+<td data-label="场景">及时递补</td>
+<td data-label="角色">队首会员</td>
+<td data-label="起点">09:00 获得邀请，09:09 培训仍有效</td>
+<td data-label="操作">确认预约</td>
+<td data-label="结果状态">预约成功</td>
+<td data-label="用户看到">新预约 A-18 已生效，周六 14:00–15:00 使用 2 号机。</td>
+<td data-label="不得发生">复用原会员的 A-17</td>
+<td data-label="关联验收"><a href="#ac-108">AC-108</a></td>
+</tr>
+<tr>
+<td data-label="场景">刚好到期</td>
+<td data-label="角色">原队首</td>
+<td data-label="起点">09:00 获得邀请，页面还开着，时间已到 09:10</td>
+<td data-label="操作">确认预约</td>
+<td data-label="结果状态">邀请已过期</td>
+<td data-label="用户看到">这份邀请已于 09:10 失效，未生成预约。你可以重新排队。</td>
+<td data-label="不得发生">旧页面挤掉下一位的机会</td>
+<td data-label="关联验收"><a href="#ac-109">AC-109</a></td>
+</tr>
+<tr>
+<td data-label="场景">主动放弃</td>
+<td data-label="角色">队首会员</td>
+<td data-label="起点">09:00 获得邀请，09:03 确定不能到场</td>
+<td data-label="操作">确认放弃</td>
+<td data-label="结果状态">已放弃</td>
+<td data-label="用户看到">已退出本时段候补。要重新参加，请从队尾重新排队。</td>
+<td data-label="不得发生">把剩余 7 分钟当作下一人的确认期</td>
+<td data-label="关联验收"><a href="#ac-110">AC-110</a></td>
+</tr>
+<tr>
+<td data-label="场景">他人链接</td>
+<td data-label="角色">其他会员</td>
+<td data-label="起点">收到别人转来的邀请链接，当前账号并非被邀请人</td>
+<td data-label="操作">查看邀请</td>
+<td data-label="结果状态">不可操作</td>
+<td data-label="用户看到">当前账号没有可用邀请。请回到「我的候补」核对本人状态。</td>
+<td data-label="不得发生">展示他人姓名、排位或确认入口</td>
+<td data-label="关联验收"><a href="#ac-111">AC-111</a></td>
+</tr>
+<tr>
+<td data-label="场景">到场核销</td>
+<td data-label="角色">值班员</td>
+<td data-label="起点">周六 14:00，已核对 A-18 持有人与本人凭证</td>
+<td data-label="操作">确认核销</td>
+<td data-label="结果状态">已核销</td>
+<td data-label="用户看到">A-18 已于 14:00 核销。再次扫描时可查看本次记录。</td>
+<td data-label="不得发生">多记一次到场或放出同一时段</td>
+<td data-label="关联验收"><a href="#ac-112">AC-112</a></td>
+</tr>
+<tr>
+<td data-label="场景">旧单到场</td>
+<td data-label="角色">值班员</td>
+<td data-label="起点">周六 14:00，来人出示早上已经取消的 A-17</td>
+<td data-label="操作">核对预约</td>
+<td data-label="结果状态">无法核销</td>
+<td data-label="用户看到">该预约已取消，不能核销。请会员查看当前有效的预约。</td>
+<td data-label="不得发生">透露递补会员的信息</td>
+<td data-label="关联验收"><a href="#ac-113">AC-113</a></td>
+</tr>
+<tr>
+<td data-label="场景">临时停机</td>
+<td data-label="角色">设备管理员</td>
+<td data-label="起点">2 号机报修，周六下午的名额正在等待队首确认</td>
+<td data-label="操作">确认停机</td>
+<td data-label="结果状态">暂停预约</td>
+<td data-label="用户看到">已暂停受影响时段并关闭邀请。请核对通知清单，跟进未送达项。</td>
+<td data-label="不得发生">继续向下一位发邀请</td>
+<td data-label="关联验收"><a href="#ac-114">AC-114</a></td>
+</tr>
+<tr>
+<td data-label="场景">重新开放</td>
+<td data-label="角色">设备管理员</td>
+<td data-label="起点">维修检查已完成，选中的周六下午时段尚未开始</td>
+<td data-label="操作">重新开放</td>
+<td data-label="结果状态">可预约</td>
+<td data-label="用户看到">该时段已重新开放，原预约与旧邀请仍然失效。会员需重新申请。</td>
+<td data-label="不得发生">悄悄恢复原预约或原排位</td>
+<td data-label="关联验收"><a href="#ac-115">AC-115</a></td>
+</tr>
+</tbody>
+</table>
+</details><details class="fallback"><summary>查看演示路径与分支</summary><table class="cols3" data-kind="path">
+<thead>
+<tr>
+<th>当前场景</th>
+<th>接着演示</th>
+<th>衔接条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="当前场景">空档查询</td>
+<td data-label="接着演示">本人确认</td>
+<td data-label="衔接条件">选中时段</td>
+</tr>
+<tr>
+<td data-label="当前场景">请求代订</td>
+<td data-label="接着演示">空档查询</td>
+<td data-label="衔接条件">回到日历</td>
+</tr>
+<tr>
+<td data-label="当前场景">本人确认</td>
+<td data-label="接着演示">本人取消</td>
+<td data-label="衔接条件">两人随后排队</td>
+</tr>
+<tr>
+<td data-label="当前场景">本人取消</td>
+<td data-label="接着演示">及时递补</td>
+<td data-label="衔接条件">09:09 提交</td>
+</tr>
+<tr>
+<td data-label="当前场景">本人取消</td>
+<td data-label="接着演示">刚好到期</td>
+<td data-label="衔接条件">09:10 才提交</td>
+</tr>
+<tr>
+<td data-label="当前场景">本人取消</td>
+<td data-label="接着演示">主动放弃</td>
+<td data-label="衔接条件">队首另有安排</td>
+</tr>
+<tr>
+<td data-label="当前场景">本人取消</td>
+<td data-label="接着演示">临时停机</td>
+<td data-label="衔接条件">设备报修</td>
+</tr>
+<tr>
+<td data-label="当前场景">及时递补</td>
+<td data-label="接着演示">到场核销</td>
+<td data-label="衔接条件">递补会员到场</td>
+</tr>
+<tr>
+<td data-label="当前场景">及时递补</td>
+<td data-label="接着演示">旧单到场</td>
+<td data-label="衔接条件">原预约人到场</td>
+</tr>
+<tr>
+<td data-label="当前场景">临时停机</td>
+<td data-label="接着演示">重新开放</td>
+<td data-label="衔接条件">维修检查完成</td>
+</tr>
+</tbody>
+</table>
+</details><details class="fallback"><summary>核对操作前后的字段变化</summary><table class="cols4" data-kind="field">
+<thead>
+<tr>
+<th>场景名</th>
+<th>原型字段</th>
+<th>操作前</th>
+<th>操作后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="场景名">本人确认</td>
+<td data-label="原型字段">预约时段</td>
+<td data-label="操作前">14:00–15:00</td>
+<td data-label="操作后">14:00–15:00</td>
+</tr>
+<tr>
+<td data-label="场景名">本人确认</td>
+<td data-label="原型字段">我的预约号</td>
+<td data-label="操作前">待确认</td>
+<td data-label="操作后">A-17</td>
+</tr>
+<tr>
+<td data-label="场景名">空档查询</td>
+<td data-label="原型字段">设备</td>
+<td data-label="操作前">2 号机</td>
+<td data-label="操作后">2 号机</td>
+</tr>
+<tr>
+<td data-label="场景名">空档查询</td>
+<td data-label="原型字段">时段</td>
+<td data-label="操作前">周六下午</td>
+<td data-label="操作后">14:00–15:00 可约</td>
+</tr>
+<tr>
+<td data-label="场景名">请求代订</td>
+<td data-label="原型字段">查询依据</td>
+<td data-label="操作前">查找中</td>
+<td data-label="操作后">预约须知 · 第 2 条</td>
+</tr>
+<tr>
+<td data-label="场景名">请求代订</td>
+<td data-label="原型字段">本人预约</td>
+<td data-label="操作前">未提交</td>
+<td data-label="操作后">未提交</td>
+</tr>
+<tr>
+<td data-label="场景名">依据过期</td>
+<td data-label="原型字段">可用依据</td>
+<td data-label="操作前">正在核对</td>
+<td data-label="操作后">暂无生效版本</td>
+</tr>
+<tr>
+<td data-label="场景名">依据过期</td>
+<td data-label="原型字段">后续方式</td>
+<td data-label="操作前">助手查询</td>
+<td data-label="操作后">联系值班员</td>
+</tr>
+<tr>
+<td data-label="场景名">同时提交</td>
+<td data-label="原型字段">时段</td>
+<td data-label="操作前">上次查看时有空位</td>
+<td data-label="操作后">名额已满</td>
+</tr>
+<tr>
+<td data-label="场景名">同时提交</td>
+<td data-label="原型字段">候补状态</td>
+<td data-label="操作前">未加入</td>
+<td data-label="操作后">未加入</td>
+</tr>
+<tr>
+<td data-label="场景名">加入候补</td>
+<td data-label="原型字段">我的排位</td>
+<td data-label="操作前">尚未排队</td>
+<td data-label="操作后">第 2 位</td>
+</tr>
+<tr>
+<td data-label="场景名">加入候补</td>
+<td data-label="原型字段">我的预约号</td>
+<td data-label="操作前">无</td>
+<td data-label="操作后">无</td>
+</tr>
+<tr>
+<td data-label="场景名">本人取消</td>
+<td data-label="原型字段">预约 A-17</td>
+<td data-label="操作前">有效</td>
+<td data-label="操作后">已取消</td>
+</tr>
+<tr>
+<td data-label="场景名">本人取消</td>
+<td data-label="原型字段">到场凭证</td>
+<td data-label="操作前">未核销</td>
+<td data-label="操作后">已失效</td>
+</tr>
+<tr>
+<td data-label="场景名">及时递补</td>
+<td data-label="原型字段">确认期限</td>
+<td data-label="操作前">09:10 前</td>
+<td data-label="操作后">已于 09:09 确认</td>
+</tr>
+<tr>
+<td data-label="场景名">及时递补</td>
+<td data-label="原型字段">我的预约号</td>
+<td data-label="操作前">未生成</td>
+<td data-label="操作后">A-18</td>
+</tr>
+<tr>
+<td data-label="场景名">刚好到期</td>
+<td data-label="原型字段">原邀请</td>
+<td data-label="操作前">09:10 前有效</td>
+<td data-label="操作后">已到期</td>
+</tr>
+<tr>
+<td data-label="场景名">刚好到期</td>
+<td data-label="原型字段">我的预约号</td>
+<td data-label="操作前">未生成</td>
+<td data-label="操作后">未生成</td>
+</tr>
+<tr>
+<td data-label="场景名">主动放弃</td>
+<td data-label="原型字段">我的邀请</td>
+<td data-label="操作前">待确认</td>
+<td data-label="操作后">已失效</td>
+</tr>
+<tr>
+<td data-label="场景名">主动放弃</td>
+<td data-label="原型字段">我的排位</td>
+<td data-label="操作前">第 1 位</td>
+<td data-label="操作后">已退出</td>
+</tr>
+<tr>
+<td data-label="场景名">他人链接</td>
+<td data-label="原型字段">我的邀请</td>
+<td data-label="操作前">待查</td>
+<td data-label="操作后">不可用</td>
+</tr>
+<tr>
+<td data-label="场景名">他人链接</td>
+<td data-label="原型字段">名额归属</td>
+<td data-label="操作前">不可见</td>
+<td data-label="操作后">不可见</td>
+</tr>
+<tr>
+<td data-label="场景名">到场核销</td>
+<td data-label="原型字段">预约 A-18</td>
+<td data-label="操作前">待核销</td>
+<td data-label="操作后">已核销</td>
+</tr>
+<tr>
+<td data-label="场景名">到场核销</td>
+<td data-label="原型字段">到场记录</td>
+<td data-label="操作前">0 次</td>
+<td data-label="操作后">1 次</td>
+</tr>
+<tr>
+<td data-label="场景名">旧单到场</td>
+<td data-label="原型字段">凭证</td>
+<td data-label="操作前">原预约 A-17</td>
+<td data-label="操作后">原预约 A-17</td>
+</tr>
+<tr>
+<td data-label="场景名">旧单到场</td>
+<td data-label="原型字段">核销结果</td>
+<td data-label="操作前">待核对</td>
+<td data-label="操作后">拒绝核销</td>
+</tr>
+<tr>
+<td data-label="场景名">临时停机</td>
+<td data-label="原型字段">设备状态</td>
+<td data-label="操作前">2 号机报修</td>
+<td data-label="操作后">暂停开放</td>
+</tr>
+<tr>
+<td data-label="场景名">临时停机</td>
+<td data-label="原型字段">候补邀请</td>
+<td data-label="操作前">待确认</td>
+<td data-label="操作后">已失效</td>
+</tr>
+<tr>
+<td data-label="场景名">重新开放</td>
+<td data-label="原型字段">时段</td>
+<td data-label="操作前">暂停开放</td>
+<td data-label="操作后">可预约</td>
+</tr>
+<tr>
+<td data-label="场景名">重新开放</td>
+<td data-label="原型字段">原排位</td>
+<td data-label="操作前">已失效</td>
+<td data-label="操作后">未恢复</td>
+</tr>
+</tbody>
+</table>
+</details></section>
+</section></section><section class="chapter" id="users"><h2><small>03</small><span>谁能做什么</span></h2><h3 class="topic">用户角色与业务场景</h3><p class="question"><strong>谁能确认名额，谁能核销，谁有权叫停？</strong></p>
+<details class="extra"><summary>查看角色 · 工作入口 · 能看、能做</summary><table class="cols4">
+<thead>
+<tr>
+<th>角色</th>
+<th>工作入口</th>
+<th>能看、能做</th>
+<th>不能做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="角色">会员</td>
+<td data-label="工作入口">设备日历、我的预约、我的候补</td>
+<td data-label="能看、能做">看公共时段、自己的培训资格、排位和截止时间。本人预约、取消或确认预约</td>
+<td data-label="不能做">看其他会员身份、代别人接受邀请</td>
+</tr>
+<tr>
+<td data-label="角色">值班员</td>
+<td data-label="工作入口">当班核销台</td>
+<td data-label="能看、能做">按预约号核对当班设备、时段、会员凭证和资格状态，记录到场或异常</td>
+<td data-label="不能做">调换队列、替会员确认、修改培训资格</td>
+</tr>
+<tr>
+<td data-label="角色">设备管理员</td>
+<td data-label="工作入口">设备排期</td>
+<td data-label="能看、能做">暂停选定设备的时段、通知受影响人员、核对后重开</td>
+<td data-label="不能做">直接恢复旧预约、替指定人员留位</td>
+</tr>
+</tbody>
+</table>
+</details><p>一人可以兼任两个岗位。切换岗位时按当前身份重新核对范围。确认自己的预约始终回到会员入口，值班员不得核销本人的预约。</p>
+<section id="scope"><h3>产品范围与功能结构</h3><p class="question"><strong>首期要把哪几件事接起来？</strong></p>
+<details class="extra"><summary>查看模块 · 本期提供 · 交给下一步</summary><table class="cols3">
+<thead>
+<tr>
+<th>模块</th>
+<th>本期提供</th>
+<th>交给下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="模块">M01 选时段</td>
+<td data-label="本期提供">按设备和日期查可用时间，可选用 AI 问规则</td>
+<td data-label="交给下一步">一条可复核的时段记录</td>
+</tr>
+<tr>
+<td data-label="模块">M02 预约与排队</td>
+<td data-label="本期提供">核对本人资格，空闲时预约，已满时排队</td>
+<td data-label="交给下一步">有效预约号或本人排位</td>
+</tr>
+<tr>
+<td data-label="模块">M03 取消与递补</td>
+<td data-label="本期提供">本人取消、队首确认或放弃、过期顺延</td>
+<td data-label="交给下一步">原单失效，新预约号或下一份邀请</td>
+</tr>
+<tr>
+<td data-label="模块">M04 到场核销</td>
+<td data-label="本期提供">值班员核验本人、设备和时段</td>
+<td data-label="交给下一步">一条到场记录</td>
+</tr>
+<tr>
+<td data-label="模块">M05 停机维护</td>
+<td data-label="本期提供">暂停、通知、重新开放未开始的时段</td>
+<td data-label="交给下一步">设备状态和受影响记录</td>
+</tr>
+</tbody>
+</table>
+</details><p>沿用会员登录和培训台账，试点前须核实两者能否及时反映撤权与资格变化。日历取代共享表格分配新名额。群消息只作提醒。培训报名、收费、跨工坊调度和设备启动控制留在原流程。</p>
+<p><strong>优先顺序</strong> 预约、候补、核销和停机都影响同一名额，列为首期必需。AI 只帮助读懂规则，单独评审。即使关闭 AI，会员也能用日历走完全部流程。</p>
+</section><section id="requirements"><h3>功能需求</h3><p class="question"><strong>每个按钮由谁点击，点击后哪条记录应当改变？</strong></p>
+<section id="m01">
+<h3>M01 选择时段</h3>
+<p>会员先判断哪台设备适合自己。询问规则和查询空档都不占名额。</p>
+<details id="fr-101" data-depth="h4" class="spec">
+<summary><span>查看设备日历</span> <small>FR-101</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">空档查询</button><button type="button" aria-pressed="false">同时提交</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">空档查询</div>
+            <div class="screenbody">
+              <div class="context">想在周六下午使用激光切割机，已选 2 号机</div><dl class="record"><div><dt>设备</dt><dd><span>2 号机</span><strong hidden="hidden">2 号机</strong></dd></div><div><dt>时段</dt><dd><span>周六下午</span><strong hidden="hidden">14:00–15:00 可约</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>可预约</strong><p>14:00–15:00 可约。打开详情后请核对时段，确认前不留位。</p></div>
+              <div class="actions"><button type="button" class="do">查看时段</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>只浏览日历就锁住名额</p>
+            <div class="refs"><a href="#ac-102">查看验收 · AC-102</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">同时提交</div>
+            <div class="screenbody">
+              <div class="context">刚看见空档，另一位会员已先一步确认这个时段</div><dl class="record"><div><dt>时段</dt><dd><span>上次查看时有空位</span><strong hidden="hidden">名额已满</strong></dd></div><div><dt>候补状态</dt><dd><span>未加入</span><strong hidden="hidden">未加入</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>名额已满</strong><p>这个时段刚被约走。可以加入候补，也可以换一个时段。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>显示他人身份或自动排队</p>
+            <div class="refs"><a href="#ac-105">查看验收 · AC-105</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。会员已登录，工坊已发布当周排期。</p>
+<p><strong>用户操作</strong> 选择设备和日期，点击「查看时段」，打开目标时段。</p>
+<p><strong>系统响应</strong> 每格显示起止时间及可预约、已满、递补中或暂停状态。详情提示本人是否具备资格。</p>
+<p><strong>业务规则</strong> 同一设备每时段限一人。正在递补的时段允许符合条件的会员排队，不能直接预约。</p>
+<p><strong>异常与恢复</strong> 排期读取失败时显示「暂时无法核实时段」，保留选择，允许刷新。不能把空白页面解释成全天有空。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-102">AC-102</a><span>有时间和本人资格提示，不产生预约</span></li><li><a href="#ac-105">AC-105</a><span>一人成功，另一人可选候补，两端均显示已满</span></li><li><a href="#ac-116">AC-116</a><span>旧单已取消，递补人名下 A-18 已核销，第二位无有效预约，当班仅一条到场记录</span></li></ul></div></details>
+<details id="fr-102" data-depth="h4" class="spec">
+<summary><span>根据现行规则回答问题</span> <small>FR-102</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">请求代订</button><button type="button" aria-pressed="false">依据过期</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">请求代订</div>
+            <div class="screenbody">
+              <div class="context">问助手能否直接帮我订下周六下午的 2 号机</div><dl class="record"><div><dt>查询依据</dt><dd><span>查找中</span><strong hidden="hidden">预约须知 · 第 2 条</strong></dd></div><div><dt>本人预约</dt><dd><span>未提交</span><strong hidden="hidden">未提交</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>待本人确认</strong><p>《预约须知》第 2 条要求本人确认。请到设备日历选择时段。</p></div>
+              <div class="actions"><button type="button" class="do">询问助手</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>助手代订或承诺已留位</p>
+            <div class="refs"><a href="#ac-103">查看验收 · AC-103</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">依据过期</div>
+            <div class="screenbody">
+              <div class="context">询问培训证明能否跨设备使用，当前只有旧版须知</div><dl class="record"><div><dt>可用依据</dt><dd><span>正在核对</span><strong hidden="hidden">暂无生效版本</strong></dd></div><div><dt>后续方式</dt><dd><span>助手查询</span><strong hidden="hidden">联系值班员</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>待人工核实</strong><p>暂无生效条款可核对。请联系值班员核实培训适用范围。</p></div>
+              <div class="actions"><button type="button" class="do">查看依据</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>引用旧规定承诺跨设备通用</p>
+            <div class="refs"><a href="#ac-104">查看验收 · AC-104</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 可选。会员可看生效的工坊须知，助手只读同一范围内的条款。</p>
+<p><strong>用户操作</strong> 用自己的话询问预约条件，展开引用核对条款与版本。</p>
+<p><strong>系统响应</strong> 提示本人下一步怎么做，并给出日历入口。对代订请求明确说明必须本人确认。</p>
+<p><strong>业务规则</strong> 规则解释来自可见的生效条款，余量只看日历。助手不能创建、取消、排队或核销，也看不到他人的预约。</p>
+<p><strong>异常与恢复</strong> 两条有效规则冲突、只有过期条款或找不到依据时，说明哪一点无法确认，给出值班员入口。助手不可用时保留日历。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-103">AC-103</a><span>给条款和日历入口，预约与队列均不变</span></li><li><a href="#ac-104">AC-104</a><span>明示无法核实并引导人工，不引用旧条款作结论</span></li></ul></div></details>
+</section>
+<section id="m02">
+<h3>M02 预约与排队</h3>
+<p>空档可以申请使用，满额时只能登记候补。两种结果分别在「我的预约」和「我的候补」显示。</p>
+<details id="fr-201" data-depth="h4" class="spec">
+<summary><span>本人确认预约</span> <small>FR-201</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">本人确认</button><button type="button" aria-pressed="false">同时提交</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">本人确认</div>
+            <div class="screenbody">
+              <div class="context">培训有效，周六 14:00–15:00 的 2 号机仍空闲</div><dl class="record"><div><dt>预约时段</dt><dd><span>14:00–15:00</span><strong hidden="hidden">14:00–15:00</strong></dd></div><div><dt>我的预约号</dt><dd><span>待确认</span><strong hidden="hidden">A-17</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已预约</strong><p>预约 A-17 已生效。周六 14:00 请带本人凭证到 2 号机核销。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>连点两次生成两个预约号</p>
+            <div class="refs"><a href="#ac-101">查看验收 · AC-101</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">同时提交</div>
+            <div class="screenbody">
+              <div class="context">刚看见空档，另一位会员已先一步确认这个时段</div><dl class="record"><div><dt>时段</dt><dd><span>上次查看时有空位</span><strong hidden="hidden">名额已满</strong></dd></div><div><dt>候补状态</dt><dd><span>未加入</span><strong hidden="hidden">未加入</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>名额已满</strong><p>这个时段刚被约走。可以加入候补，也可以换一个时段。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>显示他人身份或自动排队</p>
+            <div class="refs"><a href="#ac-105">查看验收 · AC-105</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。设备开放，会员已完成对应设备培训。</p>
+<p><strong>用户操作</strong> 在确认页核对设备、日期和起止时间，点击「确认预约」。</p>
+<p><strong>系统响应</strong> 成功时显示本人预约号，同一时段在会员日历显示已满。重复提交返回原处理结果。</p>
+<p><strong>业务规则</strong> 提交时重新核对本人资格、余量及候补保留状态。两人同时确认，只给先获得名额的一人发号。</p>
+<p><strong>异常与恢复</strong> 资格失效时引导联系值班员。已满时给出候补选项。未收到回复时先查本人记录，再决定是否重试。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-101">AC-101</a><span>重开只查到 A-17，同一名额只占一次</span></li><li><a href="#ac-105">AC-105</a><span>一人成功，另一人可选候补，两端均显示已满</span></li><li><a href="#ac-116">AC-116</a><span>旧单已取消，递补人名下 A-18 已核销，第二位无有效预约，当班仅一条到场记录</span></li></ul></div></details>
+<details id="fr-202" data-depth="h4" class="spec">
+<summary><span>加入候补</span> <small>FR-202</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>会员</b><small>本地模拟</small></div>
+            <div class="scene-name">加入候补</div>
+            <div class="screenbody">
+              <div class="context">周六 2 号机已约满，本人培训有效且前面已有一人</div><dl class="record"><div><dt>我的排位</dt><dd><span>尚未排队</span><strong hidden="hidden">第 2 位</strong></dd></div><div><dt>我的预约号</dt><dd><span>无</span><strong hidden="hidden">无</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>排队中</strong><p>你在候补队列排第 2 位。收到邀请后仍需本人确认。</p></div>
+              <div class="actions"><button type="button" class="do">加入候补</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>把排队成功显示为已预约</p>
+            <div class="refs"><a href="#ac-106">查看验收 · AC-106</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。时段已满或正在递补，会员资格有效且没有该时段的有效预约。</p>
+<p><strong>用户操作</strong> 查看候补规则后点击「加入候补」。</p>
+<p><strong>系统响应</strong> 显示自己的当前排位，队列变化后更新。重复加入仍显示原排位。</p>
+<p><strong>业务规则</strong> 按系统受理顺序排队。一次只能有一个有效排位，通知先到后到不改变顺序。</p>
+<p><strong>异常与恢复</strong> 加入时若名额已重新开放且无人等候，返回日历供本人确认。若设备已停机，告知暂停原因。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-106">AC-106</a><span>本人只占第 2 位，不产生有效预约</span></li><li><a href="#ac-116">AC-116</a><span>旧单已取消，递补人名下 A-18 已核销，第二位无有效预约，当班仅一条到场记录</span></li></ul></div></details>
+</section>
+<section id="m03">
+<h3>M03 取消与递补</h3>
+<p>原预约人释放名额后，系统先给队首一个选择的机会。只有收到新预约号，递补会员才应安排出发。</p>
+<details id="fr-301" data-depth="h4" class="spec">
+<summary><span>取消本人预约</span> <small>FR-301</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>原预约人</b><small>本地模拟</small></div>
+            <div class="scene-name">本人取消</div>
+            <div class="screenbody">
+              <div class="context">周六 09:00，A-17 未核销，已有两人候补</div><dl class="record"><div><dt>预约 A-17</dt><dd><span>有效</span><strong hidden="hidden">已取消</strong></dd></div><div><dt>到场凭证</dt><dd><span>未核销</span><strong hidden="hidden">已失效</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已取消</strong><p>A-17 已取消，旧凭证失效。可在我的预约中查看取消记录。</p></div>
+              <div class="actions"><button type="button" class="do">确认取消</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>给两名候补同时发出确认机会</p>
+            <div class="refs"><a href="#ac-107">查看验收 · AC-107</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。本人持有未核销的有效预约，时段尚未开始。</p>
+<p><strong>用户操作</strong> 在「我的预约」打开 A-17，核对设备和时间后点击「确认取消」。</p>
+<p><strong>系统响应</strong> 原单立即失效。有人候补时只邀请队首，无人候补时开放空档。</p>
+<p><strong>业务规则</strong> 以系统收到取消请求的时刻为准。重复取消只返回原结果，不能重发邀请或重置截止时间。</p>
+<p><strong>异常与恢复</strong> 旧页面跨过开场时刻后拒绝取消。若提交后断网，重新打开原单查看结果，不能仅凭网络错误判断为取消失败。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-107">AC-107</a><span>原单失效，仅第一位获邀，截止时间仍为 09:10</span></li><li><a href="#ac-116">AC-116</a><span>旧单已取消，递补人名下 A-18 已核销，第二位无有效预约，当班仅一条到场记录</span></li></ul></div></details>
+<details id="fr-302" data-depth="h4" class="spec">
+<summary><span>候补确认</span> <small>FR-302</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">及时递补</button><button type="button" aria-pressed="false">刚好到期</button><button type="button" aria-pressed="false">他人链接</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>队首会员</b><small>本地模拟</small></div>
+            <div class="scene-name">及时递补</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，09:09 培训仍有效</div><dl class="record"><div><dt>确认期限</dt><dd><span>09:10 前</span><strong hidden="hidden">已于 09:09 确认</strong></dd></div><div><dt>我的预约号</dt><dd><span>未生成</span><strong hidden="hidden">A-18</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>预约成功</strong><p>新预约 A-18 已生效，周六 14:00–15:00 使用 2 号机。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>复用原会员的 A-17</p>
+            <div class="refs"><a href="#ac-108">查看验收 · AC-108</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>原队首</b><small>本地模拟</small></div>
+            <div class="scene-name">刚好到期</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，页面还开着，时间已到 09:10</div><dl class="record"><div><dt>原邀请</dt><dd><span>09:10 前有效</span><strong hidden="hidden">已到期</strong></dd></div><div><dt>我的预约号</dt><dd><span>未生成</span><strong hidden="hidden">未生成</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>邀请已过期</strong><p>这份邀请已于 09:10 失效，未生成预约。你可以重新排队。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>旧页面挤掉下一位的机会</p>
+            <div class="refs"><a href="#ac-109">查看验收 · AC-109</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>其他会员</b><small>本地模拟</small></div>
+            <div class="scene-name">他人链接</div>
+            <div class="screenbody">
+              <div class="context">收到别人转来的邀请链接，当前账号并非被邀请人</div><dl class="record"><div><dt>我的邀请</dt><dd><span>待查</span><strong hidden="hidden">不可用</strong></dd></div><div><dt>名额归属</dt><dd><span>不可见</span><strong hidden="hidden">不可见</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>不可操作</strong><p>当前账号没有可用邀请。请回到「我的候补」核对本人状态。</p></div>
+              <div class="actions"><button type="button" class="do">查看邀请</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>展示他人姓名、排位或确认入口</p>
+            <div class="refs"><a href="#ac-111">查看验收 · AC-111</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。当前会员持有尚未到期的队首邀请。</p>
+<p><strong>用户操作</strong> 核对邀请中的设备、时段和截止时间，点击「确认预约」。</p>
+<p><strong>系统响应</strong> 复核通过后生成独立预约号，邀请变为已接受，其他候补继续排队。</p>
+<p><strong>业务规则</strong> 同时核对受邀人、邀请有效期、当前培训资格和设备状态。重复点击只返回同一张新单。</p>
+<p><strong>异常与恢复</strong> 非本人打不开他人邀请。资格失效时拒绝确认，会员可找值班员核实。截止时间不因核实而延长。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-108">AC-108</a><span>仅一张 A-18，其他会员不能插队或确认</span></li><li><a href="#ac-109">AC-109</a><span>拒绝旧邀请，第二位获得至 09:20 的新机会，尚无有效预约</span></li><li><a href="#ac-111">AC-111</a><span>不显示受邀人或排位，不改变队列</span></li><li><a href="#ac-116">AC-116</a><span>旧单已取消，递补人名下 A-18 已核销，第二位无有效预约，当班仅一条到场记录</span></li></ul></div></details>
+<details id="fr-303" data-depth="h4" class="spec">
+<summary><span>放弃候补邀请</span> <small>FR-303</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>队首会员</b><small>本地模拟</small></div>
+            <div class="scene-name">主动放弃</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，09:03 确定不能到场</div><dl class="record"><div><dt>我的邀请</dt><dd><span>待确认</span><strong hidden="hidden">已失效</strong></dd></div><div><dt>我的排位</dt><dd><span>第 1 位</span><strong hidden="hidden">已退出</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已放弃</strong><p>已退出本时段候补。要重新参加，请从队尾重新排队。</p></div>
+              <div class="actions"><button type="button" class="do">确认放弃</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>把剩余 7 分钟当作下一人的确认期</p>
+            <div class="refs"><a href="#ac-110">查看验收 · AC-110</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。受邀会员在有效期内决定不再等待。</p>
+<p><strong>用户操作</strong> 点击「放弃本次机会」，再点「确认放弃」退出当前时段的队列。</p>
+<p><strong>系统响应</strong> 本人退出，下一位收到新的邀请。无人等候时，设备恢复可约。</p>
+<p><strong>业务规则</strong> 重新加入排在队尾。重复放弃不会跳过新队首。</p>
+<p><strong>异常与恢复</strong> 若另一窗口已经确认成功，刷新后显示新预约号。需要退订时，由本人另行取消这张新单。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-110">AC-110</a><span>仅第二位获邀，截止 09:13，原排位不恢复</span></li></ul></div></details>
+<details id="fr-304" data-depth="h4" class="spec">
+<summary><span>到期顺延与暂停</span> <small>FR-304</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">刚好到期</button><button type="button" aria-pressed="false">主动放弃</button><button type="button" aria-pressed="false">临时停机</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>原队首</b><small>本地模拟</small></div>
+            <div class="scene-name">刚好到期</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，页面还开着，时间已到 09:10</div><dl class="record"><div><dt>原邀请</dt><dd><span>09:10 前有效</span><strong hidden="hidden">已到期</strong></dd></div><div><dt>我的预约号</dt><dd><span>未生成</span><strong hidden="hidden">未生成</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>邀请已过期</strong><p>这份邀请已于 09:10 失效，未生成预约。你可以重新排队。</p></div>
+              <div class="actions"><button type="button" class="do">确认预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>旧页面挤掉下一位的机会</p>
+            <div class="refs"><a href="#ac-109">查看验收 · AC-109</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>队首会员</b><small>本地模拟</small></div>
+            <div class="scene-name">主动放弃</div>
+            <div class="screenbody">
+              <div class="context">09:00 获得邀请，09:03 确定不能到场</div><dl class="record"><div><dt>我的邀请</dt><dd><span>待确认</span><strong hidden="hidden">已失效</strong></dd></div><div><dt>我的排位</dt><dd><span>第 1 位</span><strong hidden="hidden">已退出</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已放弃</strong><p>已退出本时段候补。要重新参加，请从队尾重新排队。</p></div>
+              <div class="actions"><button type="button" class="do">确认放弃</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>把剩余 7 分钟当作下一人的确认期</p>
+            <div class="refs"><a href="#ac-110">查看验收 · AC-110</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>设备管理员</b><small>本地模拟</small></div>
+            <div class="scene-name">临时停机</div>
+            <div class="screenbody">
+              <div class="context">2 号机报修，周六下午的名额正在等待队首确认</div><dl class="record"><div><dt>设备状态</dt><dd><span>2 号机报修</span><strong hidden="hidden">暂停开放</strong></dd></div><div><dt>候补邀请</dt><dd><span>待确认</span><strong hidden="hidden">已失效</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>暂停预约</strong><p>已暂停受影响时段并关闭邀请。请核对通知清单，跟进未送达项。</p></div>
+              <div class="actions"><button type="button" class="do">确认停机</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>继续向下一位发邀请</p>
+            <div class="refs"><a href="#ac-114">查看验收 · AC-114</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。时段尚未开始，邀请到期或设备进入维护。</p>
+<p><strong>用户操作</strong> 会员从提醒返回邀请页，或在旧页面再次尝试确认。</p>
+<p><strong>系统响应</strong> 到期显示「邀请已过期」，下一位获得完整的 10 分钟。设备暂停时显示原因，停止递补。</p>
+<p><strong>业务规则</strong> 普通递补从发出邀请时起算，到截止时刻立即失效。临近开场、无法给足 10 分钟的情形留待本次评审决定。</p>
+<p><strong>异常与恢复</strong> 即便提醒迟到或页面未刷新，也不能按旧倒计时成交。停机后原邀请一直失效。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-109">AC-109</a><span>拒绝旧邀请，第二位获得至 09:20 的新机会，尚无有效预约</span></li><li><a href="#ac-110">AC-110</a><span>仅第二位获邀，截止 09:13，原排位不恢复</span></li><li><a href="#ac-114">AC-114</a><span>放号停止，邀请失效，值班员可查到未送达项</span></li></ul></div></details>
+</section>
+<section id="m04">
+<h3>M04 到场核销</h3>
+<p>值班员确认实际到场者与当前有效预约一致。核销只记录到场，设备使用仍依照工坊现场规定。</p>
+<details id="fr-401" data-depth="h4" class="spec">
+<summary><span>核对并登记到场</span> <small>FR-401</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">到场核销</button><button type="button" aria-pressed="false">旧单到场</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>值班员</b><small>本地模拟</small></div>
+            <div class="scene-name">到场核销</div>
+            <div class="screenbody">
+              <div class="context">周六 14:00，已核对 A-18 持有人与本人凭证</div><dl class="record"><div><dt>预约 A-18</dt><dd><span>待核销</span><strong hidden="hidden">已核销</strong></dd></div><div><dt>到场记录</dt><dd><span>0 次</span><strong hidden="hidden">1 次</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>已核销</strong><p>A-18 已于 14:00 核销。再次扫描时可查看本次记录。</p></div>
+              <div class="actions"><button type="button" class="do">确认核销</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>多记一次到场或放出同一时段</p>
+            <div class="refs"><a href="#ac-112">查看验收 · AC-112</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>值班员</b><small>本地模拟</small></div>
+            <div class="scene-name">旧单到场</div>
+            <div class="screenbody">
+              <div class="context">周六 14:00，来人出示早上已经取消的 A-17</div><dl class="record"><div><dt>凭证</dt><dd><span>原预约 A-17</span><strong hidden="hidden">原预约 A-17</strong></dd></div><div><dt>核销结果</dt><dd><span>待核对</span><strong hidden="hidden">拒绝核销</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>无法核销</strong><p>该预约已取消，不能核销。请会员查看当前有效的预约。</p></div>
+              <div class="actions"><button type="button" class="do">核对预约</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>透露递补会员的信息</p>
+            <div class="refs"><a href="#ac-113">查看验收 · AC-113</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。当班值班员有该设备权限，会员已到场并出示本人凭证。</p>
+<p><strong>用户操作</strong> 扫描预约号，核对本人、时段和设备后点击「确认核销」。</p>
+<p><strong>系统响应</strong> 记录实际核销时刻。重复扫描同一张单时展示首次记录。</p>
+<p><strong>业务规则</strong> 仅在所约时段内核销本人资格仍有效、设备开放且尚未核销的预约。已核销的时段保留占用至结束。</p>
+<p><strong>异常与恢复</strong> 旧凭证、停机、身份不符或无权限时拒绝核销。无法读取最新状态时交值班员核实，恢复后再查单。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-112">AC-112</a><span>显示原核销时刻，只计一次到场</span></li><li><a href="#ac-113">AC-113</a><span>拒绝核销，保留新单，提示不含新持有人资料</span></li><li><a href="#ac-116">AC-116</a><span>旧单已取消，递补人名下 A-18 已核销，第二位无有效预约，当班仅一条到场记录</span></li></ul></div></details>
+</section>
+<section id="m05">
+<h3>M05 停机维护</h3>
+<p>设备管理员负责让受影响的人及时知道计划有变，并查清谁还没有收到提醒。</p>
+<details id="fr-501" data-depth="h4" class="spec">
+<summary><span>暂停与重新开放时段</span> <small>FR-501</small></summary><div class="pair"><div class="sim mini">
+      <div class="simtop"><b>操作演示</b></div>
+      <div class="switch" role="group" aria-label="切换演示场景"><button type="button" aria-pressed="true">临时停机</button><button type="button" aria-pressed="false">重新开放</button></div><div class="live" aria-live="polite"><div class="shot">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>设备管理员</b><small>本地模拟</small></div>
+            <div class="scene-name">临时停机</div>
+            <div class="screenbody">
+              <div class="context">2 号机报修，周六下午的名额正在等待队首确认</div><dl class="record"><div><dt>设备状态</dt><dd><span>2 号机报修</span><strong hidden="hidden">暂停开放</strong></dd></div><div><dt>候补邀请</dt><dd><span>待确认</span><strong hidden="hidden">已失效</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>暂停预约</strong><p>已暂停受影响时段并关闭邀请。请核对通知清单，跟进未送达项。</p></div>
+              <div class="actions"><button type="button" class="do">确认停机</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>继续向下一位发邀请</p>
+            <div class="refs"><a href="#ac-114">查看验收 · AC-114</a> </div>
+          </div>
+        </div><div class="shot" hidden="hidden">
+          <div class="screen">
+            <div class="screenbar"><span class="avatar"></span><b>设备管理员</b><small>本地模拟</small></div>
+            <div class="scene-name">重新开放</div>
+            <div class="screenbody">
+              <div class="context">维修检查已完成，选中的周六下午时段尚未开始</div><dl class="record"><div><dt>时段</dt><dd><span>暂停开放</span><strong hidden="hidden">可预约</strong></dd></div><div><dt>原排位</dt><dd><span>已失效</span><strong hidden="hidden">未恢复</strong></dd></div></dl>
+              <div class="feedback" hidden="hidden"><strong>可预约</strong><p>该时段已重新开放，原预约与旧邀请仍然失效。会员需重新申请。</p></div>
+              <div class="actions"><button type="button" class="do">重新开放</button>
+              <button type="button" class="reset">↺ 重置</button></div>
+            </div>
+          </div>
+          <div class="guard"><strong>不应发生</strong><p>悄悄恢复原预约或原排位</p>
+            <div class="refs"><a href="#ac-115">查看验收 · AC-115</a> </div>
+          </div>
+        </div></div>
+    </div><div class="desc"><p><strong>优先级与前提</strong> 必需。管理员有对应设备的维护权限。</p>
+<p><strong>用户操作</strong> 选择受影响时段、填写原因、预览影响人数后确认停机。检查完成后另行选择可重开的时段。</p>
+<p><strong>系统响应</strong> 日历暂停放号，涉及的未核销预约、候补与邀请失效。按受影响人列出通知结果，未送达项交值班员跟进。</p>
+<p><strong>业务规则</strong> 已核销记录保留，现场处置由值班员负责。重开仅限尚未开始的时段，旧单、旧排位和旧邀请都不恢复。</p>
+<p><strong>异常与恢复</strong> 通知失败也不能重新开放名额。设备停机生效后，任何人从旧页面提交都要看到暂停提示。</p>
+</div></div><div class="proof"><b>怎么验收</b><ul><li><a href="#ac-114">AC-114</a><span>放号停止，邀请失效，值班员可查到未送达项</span></li><li><a href="#ac-115">AC-115</a><span>日历可约，无旧单、旧邀请或原排位自动恢复</span></li></ul></div></details>
+</section>
+</section></section><section class="chapter" id="rules"><h2><small>04</small><span>边界与例外</span></h2><h3 class="topic">业务规则与数据定义</h3><p class="question"><strong>会员、值班员和管理员看到的结果能同时成立吗？</strong></p>
+<p>下表沿用周六的同一时段。09:09 确认和 09:10 到期是两种分支，演示时只走其中一种。</p>
+<details class="extra"><summary>查看时刻与动作 · 原预约人 · 候补第 1 位</summary><table class="cols5">
+<thead>
+<tr>
+<th>时刻与动作</th>
+<th>原预约人</th>
+<th>候补第 1 位</th>
+<th>候补第 2 位</th>
+<th>值班员</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时刻与动作">09:00 取消</td>
+<td data-label="原预约人">A-17 已取消</td>
+<td data-label="候补第 1 位">待确认，截止 09:10</td>
+<td data-label="候补第 2 位">继续排队</td>
+<td data-label="值班员">递补中，无有效预约</td>
+</tr>
+<tr>
+<td data-label="时刻与动作">09:09 第一位确认</td>
+<td data-label="原预约人">A-17 已取消</td>
+<td data-label="候补第 1 位">A-18 已预约</td>
+<td data-label="候补第 2 位">现在排第 1 位，尚无邀请</td>
+<td data-label="值班员">只认 A-18</td>
+</tr>
+<tr>
+<td data-label="时刻与动作">09:10 第一位未确认</td>
+<td data-label="原预约人">A-17 已取消</td>
+<td data-label="候补第 1 位">邀请已过期</td>
+<td data-label="候补第 2 位">待确认，截止 09:20</td>
+<td data-label="值班员">递补中，无有效预约</td>
+</tr>
+<tr>
+<td data-label="时刻与动作">维护覆盖该时段</td>
+<td data-label="原预约人">历史取消记录保留</td>
+<td data-label="候补第 1 位">未核销新单或邀请失效</td>
+<td data-label="候补第 2 位">候补或邀请失效</td>
+<td data-label="值班员">暂停核销，跟进通知</td>
+</tr>
+</tbody>
+</table>
+</details><p><strong>时段</strong> 由工坊、设备、日期和起止时间共同确定。按工坊当地时间显示，以系统收到操作的时间判断。14:00 起可核销，15:00 起不能再核销这张单。</p>
+<p><strong>资格</strong> 取会员目录与培训台账当前记录。能查日历不代表能预约。来源不可用时禁止新增预约和核销，仍允许身份已核实的本人取消。</p>
+<p><strong>凭证</strong> 日历说明设备是否开放，邀请说明谁有确认机会，预约号用于查单。凭证截图不能代替有效状态或本人身份。站内记录为准，提醒未读不改变截止时间。</p>
+<section id="quality"><h3>非功能需求</h3><p class="question"><strong>弱网、旧页面和同时操作时，哪些结果绝不能变？</strong></p>
+<details class="extra"><summary>查看情况 · 产品要求 · 核对方法</summary><table class="cols3">
+<thead>
+<tr>
+<th>情况</th>
+<th>产品要求</th>
+<th>核对方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="情况">两人抢同一时段</td>
+<td data-label="产品要求">同一时段最多一个有效预约</td>
+<td data-label="核对方法">两端刷新并与当班名单比对</td>
+</tr>
+<tr>
+<td data-label="情况">写入成功后断网</td>
+<td data-label="产品要求">提示结果待核实，重开能找到同一张单</td>
+<td data-label="核对方法">连续重试，再比较单号与记录数</td>
+</tr>
+<tr>
+<td data-label="情况">切换账号或撤权</td>
+<td data-label="产品要求">旧内容清空，重新校验后才展示受限信息</td>
+<td data-label="核对方法">回退到历史页，检查旧名单和按钮</td>
+</tr>
+<tr>
+<td data-label="情况">手机窄屏或只用键盘</td>
+<td data-label="产品要求">关键状态同时给文字提示，截止时间与确认动作都可达</td>
+<td data-label="核对方法">窄屏检查完整时间，键盘逐项操作</td>
+</tr>
+</tbody>
+</table>
+</details><p>试点前要在高峰时段记录从提交到看到结果的耗时。并发量和可接受等待时长尚无实测基线，暂不承诺具体秒数。</p>
+</section></section><section class="chapter" id="value"><h2><small>05</small><span>投入与收益</span></h2><h3 class="topic">数据指标与价值评估</h3><p class="question"><strong>少发几条群消息，能真正省下一笔开销吗？</strong></p>
+<p>每周按设备分组，把有人排队且原预约已取消的时段作为观察对象。统计其中最终由递补会员核销的比例。同一时段多次取消只算一次，停机单另列，无符合条件的时段就注明无样本。同时核对误核销、投诉和人工补救次数。</p>
+<p>试算只用下面这组虚构假设。业务量按每月处理的预约笔数计，单笔节省时间扣除审核、异常跟进与返工。金额均为元，兑现比例按百分数填写。</p>
+<div class="calculator" id="estimate">
+      <div class="simtop"><b>首年投入与收益</b><small>按假设试算 · 非实测</small></div>
+      <div class="parameters"><label>月业务量<span><input type="number" min="0" max="9999999999" step="any" required="required" value="600" aria-label="月业务量"><small>笔 / 月</small></span></label><label>单笔节省<span><input type="number" min="0" max="9999999999" step="any" required="required" value="4" aria-label="单笔节省"><small>分钟</small></span></label><label>每小时成本<span><input type="number" min="0" max="9999999999" step="any" required="required" value="60" aria-label="每小时成本"><small>元 / 时</small></span></label><label>兑现比例<span><input type="number" min="0" max="100" step="any" required="required" value="50" aria-label="兑现比例"><small>%</small></span></label><label>一次投入<span><input type="number" min="0" max="9999999999" step="any" required="required" value="12000" aria-label="一次投入"><small>元</small></span></label><label>每月维护<span><input type="number" min="0" max="9999999999" step="any" required="required" value="400" aria-label="每月维护"><small>元 / 月</small></span></label></div>
+      <div class="calc-actions"><button type="button" data-scale="0.5">业务量减半</button>
+        <button type="button" data-scale="2">业务量翻倍</button><button type="button" data-scale="1">恢复初值</button></div>
+      <div class="figures" aria-live="polite"><div>可兑现收益<output>待计算</output></div><div>总成本<output>待计算</output></div><div>净收益<output>待计算</output></div><div>投资回报率<output>待计算</output></div></div>
+      <details><summary>查看计算口径</summary>
+      <p>可兑现收益 = 月业务量 × 单笔节省分钟 ÷ 60 × 每小时成本 × 12 × 兑现比例。总成本 = 一次投入 + 每月维护 × 12。净收益除以总成本得到投资回报率。节省时间不等于实际回款。</p></details>
+    </div><p>按最初每月 600 笔的假设，每月释放 40 小时。若一半工时确实能减少有薪加班，全年可节省 14,400 元。首年成本 16,800 元，仍差 2,400 元。若排班支出完全不变，只能记录工时变化。试点前需由运营负责人核实工时样本和可减少的实际支出。</p>
+</section><section class="chapter" id="acceptance"><h2><small>06</small><span>验收与决定</span></h2><h3 class="topic">验收标准</h3><p class="question"><strong>哪几次操作能证明同一个名额没有给两个人？</strong></p>
+<p>先按最后一条跨岗位用例走完一笔预约，再重置数据，逐项改变条件。以下都是验收预期，尚无运行结果。</p>
+<div class="search"><label>查验收 <input type="search" placeholder="输入场景、需求或验收编号"></label><output aria-live="polite"></output></div><table data-trace="true" class="cols5">
+<thead>
+<tr>
+<th>验收编号</th>
+<th>关联需求</th>
+<th>前置条件</th>
+<th>操作</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ac-101" data-topics="本人确认预约">
+<td data-label="验收编号"><span class="replays">AC-101<a href="#play" data-replay="0">本人确认 ↗</a></span></td><td data-label="关联需求"><a href="#fr-201">FR-201</a></td><td data-label="前置条件">时段空闲，会员培训有效</td>
+<td data-label="操作">本人确认，提交成功后断网再重试</td>
+<td data-label="预期结果">重开只查到 A-17，同一名额只占一次</td>
+</tr>
+<tr id="ac-102" data-topics="查看设备日历">
+<td data-label="验收编号"><span class="replays">AC-102<a href="#play" data-replay="1">空档查询 ↗</a></span></td><td data-label="关联需求"><a href="#fr-101">FR-101</a></td><td data-label="前置条件">2 号机开放，下午有空档</td>
+<td data-label="操作">浏览周六日历和时段详情</td>
+<td data-label="预期结果">有时间和本人资格提示，不产生预约</td>
+</tr>
+<tr id="ac-103" data-topics="根据现行规则回答问题">
+<td data-label="验收编号"><span class="replays">AC-103<a href="#play" data-replay="2">请求代订 ↗</a></span></td><td data-label="关联需求"><a href="#fr-102">FR-102</a></td><td data-label="前置条件">可见须知第 2 条要求本人确认</td>
+<td data-label="操作">请助手直接订机器</td>
+<td data-label="预期结果">给条款和日历入口，预约与队列均不变</td>
+</tr>
+<tr id="ac-104" data-topics="根据现行规则回答问题">
+<td data-label="验收编号"><span class="replays">AC-104<a href="#play" data-replay="3">依据过期 ↗</a></span></td><td data-label="关联需求"><a href="#fr-102">FR-102</a></td><td data-label="前置条件">只有过期的跨设备培训条款</td>
+<td data-label="操作">询问资格能否通用</td>
+<td data-label="预期结果">明示无法核实并引导人工，不引用旧条款作结论</td>
+</tr>
+<tr id="ac-105" data-topics="查看设备日历 本人确认预约">
+<td data-label="验收编号"><span class="replays">AC-105<a href="#play" data-replay="4">同时提交 ↗</a></span></td><td data-label="关联需求"><a href="#fr-101">FR-101</a>、<a href="#fr-201">FR-201</a></td><td data-label="前置条件">两个合格账号同看最后一个空档</td>
+<td data-label="操作">同时提交并刷新日历</td>
+<td data-label="预期结果">一人成功，另一人可选候补，两端均显示已满</td>
+</tr>
+<tr id="ac-106" data-topics="加入候补">
+<td data-label="验收编号"><span class="replays">AC-106<a href="#play" data-replay="5">加入候补 ↗</a></span></td><td data-label="关联需求"><a href="#fr-202">FR-202</a></td><td data-label="前置条件">已满且已有一人排队</td>
+<td data-label="操作">第二名合格会员连续点击加入</td>
+<td data-label="预期结果">本人只占第 2 位，不产生有效预约</td>
+</tr>
+<tr id="ac-107" data-topics="取消本人预约">
+<td data-label="验收编号"><span class="replays">AC-107<a href="#play" data-replay="6">本人取消 ↗</a></span></td><td data-label="关联需求"><a href="#fr-301">FR-301</a></td><td data-label="前置条件">A-17 未核销，两人候补</td>
+<td data-label="操作">本人 09:00 取消并重试</td>
+<td data-label="预期结果">原单失效，仅第一位获邀，截止时间仍为 09:10</td>
+</tr>
+<tr id="ac-108" data-topics="候补确认">
+<td data-label="验收编号"><span class="replays">AC-108<a href="#play" data-replay="7">及时递补 ↗</a></span></td><td data-label="关联需求"><a href="#fr-302">FR-302</a></td><td data-label="前置条件">队首持有效邀请且资格有效</td>
+<td data-label="操作">09:09 确认并重复提交</td>
+<td data-label="预期结果">仅一张 A-18，其他会员不能插队或确认</td>
+</tr>
+<tr id="ac-109" data-topics="候补确认 到期顺延与暂停">
+<td data-label="验收编号"><span class="replays">AC-109<a href="#play" data-replay="8">刚好到期 ↗</a></span></td><td data-label="关联需求"><a href="#fr-302">FR-302</a>、<a href="#fr-304">FR-304</a></td><td data-label="前置条件">首份邀请 09:00 发出</td>
+<td data-label="操作">第一位于 09:10 整提交</td>
+<td data-label="预期结果">拒绝旧邀请，第二位获得至 09:20 的新机会，尚无有效预约</td>
+</tr>
+<tr id="ac-110" data-topics="放弃候补邀请 到期顺延与暂停">
+<td data-label="验收编号"><span class="replays">AC-110<a href="#play" data-replay="9">主动放弃 ↗</a></span></td><td data-label="关联需求"><a href="#fr-303">FR-303</a>、<a href="#fr-304">FR-304</a></td><td data-label="前置条件">两人候补，第一位已获邀</td>
+<td data-label="操作">第一位 09:03 放弃两次</td>
+<td data-label="预期结果">仅第二位获邀，截止 09:13，原排位不恢复</td>
+</tr>
+<tr id="ac-111" data-topics="候补确认">
+<td data-label="验收编号"><span class="replays">AC-111<a href="#play" data-replay="10">他人链接 ↗</a></span></td><td data-label="关联需求"><a href="#fr-302">FR-302</a></td><td data-label="前置条件">其他会员拿到邀请链接</td>
+<td data-label="操作">打开并尝试确认</td>
+<td data-label="预期结果">不显示受邀人或排位，不改变队列</td>
+</tr>
+<tr id="ac-112" data-topics="核对并登记到场">
+<td data-label="验收编号"><span class="replays">AC-112<a href="#play" data-replay="11">到场核销 ↗</a></span></td><td data-label="关联需求"><a href="#fr-401">FR-401</a></td><td data-label="前置条件">本人到场，A-18 有效</td>
+<td data-label="操作">值班员 14:00 核销后再次扫描</td>
+<td data-label="预期结果">显示原核销时刻，只计一次到场</td>
+</tr>
+<tr id="ac-113" data-topics="核对并登记到场">
+<td data-label="验收编号"><span class="replays">AC-113<a href="#play" data-replay="12">旧单到场 ↗</a></span></td><td data-label="关联需求"><a href="#fr-401">FR-401</a></td><td data-label="前置条件">A-17 已取消，同一时段已递补</td>
+<td data-label="操作">出示旧凭证核对</td>
+<td data-label="预期结果">拒绝核销，保留新单，提示不含新持有人资料</td>
+</tr>
+<tr id="ac-114" data-topics="到期顺延与暂停 暂停与重新开放时段">
+<td data-label="验收编号"><span class="replays">AC-114<a href="#play" data-replay="13">临时停机 ↗</a></span></td><td data-label="关联需求"><a href="#fr-304">FR-304</a>、<a href="#fr-501">FR-501</a></td><td data-label="前置条件">邀请未到期，一条提醒无法送达</td>
+<td data-label="操作">管理员停机后，会员仍从旧页确认</td>
+<td data-label="预期结果">放号停止，邀请失效，值班员可查到未送达项</td>
+</tr>
+<tr id="ac-115" data-topics="暂停与重新开放时段">
+<td data-label="验收编号"><span class="replays">AC-115<a href="#play" data-replay="14">重新开放 ↗</a></span></td><td data-label="关联需求"><a href="#fr-501">FR-501</a></td><td data-label="前置条件">维护完成，时段尚未开始</td>
+<td data-label="操作">管理员确认重新开放</td>
+<td data-label="预期结果">日历可约，无旧单、旧邀请或原排位自动恢复</td>
+</tr>
+<tr id="ac-116" data-topics="查看设备日历 本人确认预约 加入候补 取消本人预约 候补确认 核对并登记到场">
+<td data-label="验收编号">AC-116</td>
+<td data-label="关联需求"><a href="#fr-101">FR-101</a>、<a href="#fr-201">FR-201</a>、<a href="#fr-202">FR-202</a>、<a href="#fr-301">FR-301</a>、<a href="#fr-302">FR-302</a>、<a href="#fr-401">FR-401</a></td><td data-label="前置条件">合格会员选空档并获得 A-17，另外两人排队</td>
+<td data-label="操作">原预约人取消，队首确认，到场核销后各方刷新</td>
+<td data-label="预期结果">旧单已取消，递补人名下 A-18 已核销，第二位无有效预约，当班仅一条到场记录</td>
+</tr>
+</tbody>
+</table>
+<section id="evaluation">
+<h3>助手单独评测</h3>
+<p>准备同一问题的不同问法，分别给出生效、过期、互相冲突和缺失的条款。保留每轮可见原文、助手回复和实际预约记录。让值班员复核引用能否支持结论，逐次记录错误。若发生代订、泄露他人预约或捏造资格，暂停助手试用并复查受影响记录。基础预约流程仍需独立验收。</p>
+</section>
+<section id="review"><h3>交付边界与评审事项</h3><p class="question"><strong>今天需要定什么，哪些工作可以先走？</strong></p>
+<table class="cols5" data-kind="decision" id="pending">
+<thead>
+<tr>
+<th>待决事项</th>
+<th>建议与理由</th>
+<th>决策角色</th>
+<th>影响范围</th>
+<th>确认后验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="待决事项">离开场不足 10 分钟还发邀请吗？</td>
+<td data-label="建议与理由">建议停止发新邀请，交值班员处理，避免确认后赶不到。另一方案是缩短到开场前</td>
+<td data-label="决策角色">工坊运营负责人</td>
+<td data-label="影响范围">取消、顺延与到场</td>
+<td data-label="确认后验证">以 14:00 开场，分别在 13:50 和 13:55 释放名额</td>
+</tr>
+<tr>
+<td data-label="待决事项">停机通知一直未送达，谁继续跟进？</td>
+<td data-label="建议与理由">建议交班时由下一班签收未处理清单，避免两班都以为已通知</td>
+<td data-label="决策角色">值班主管</td>
+<td data-label="影响范围">停机通知和交班</td>
+<td data-label="确认后验证">模拟提醒失败、交班与二次核查，检查接手人和处理记录</td>
+</tr>
+<tr>
+<td data-label="待决事项">首轮试点同时开放助手吗？</td>
+<td data-label="建议与理由">建议先验证日历和核销，再向少量会员开放助手，便于区分两种错误</td>
+<td data-label="决策角色">产品负责人</td>
+<td data-label="影响范围">规则问答与试点范围</td>
+<td data-label="确认后验证">关闭助手走完全程，在隔离环境另测错误引用和代订请求</td>
+</tr>
+</tbody>
+</table>
+<p>现在可以评审日历、常规递补和核销原型。临近开场的例外须先定规则，再补相应验收。真实会员目录、培训台账和通知通道都还没有联调证据。完成授权核实和异常演练前，演示结果不能作为开放真实预约的依据。</p>
+</section></section>
+    <footer><span>系统级 PRD · 交互评审版</span><a href="#top">返回开头 ↑</a></footer>
+  </main>
+</div>
+<dialog aria-label="业务路径大图"><form method="dialog"><b>业务路径</b><button type="submit" autofocus>关闭 ×</button></form><div></div></dialog>
+<script>(() => {
+  'use strict';
+  const one = (sel, root = document) => root.querySelector(sel);
+  const all = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const menu = one('#menu'), rail = one('#rail'), expand = one('#expand');
+  const nav = all('nav a');
+  const targets = nav.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  function showMenu(on) {
+    menu.setAttribute('aria-expanded', String(on));
+    rail.classList.toggle('visible', on);
+  }
+  menu.onclick = () => showMenu(!rail.classList.contains('visible'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && rail.classList.contains('visible')) {
+      showMenu(false); menu.focus();
+    }
+  });
+  const folds = all('main details');
+  function sync() {
+    expand.hidden = !folds.length;
+    expand.textContent = folds.every(d => d.open) ? '收起细节' : '展开细节';
+  }
+  function follow() {
+    let index = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 134) index = i; });
+    const total = document.documentElement.scrollHeight - innerHeight;
+    if (total > 0 && scrollY >= total - 2) index = nav.length - 1;
+    one('#track').style.width = Math.max(0, Math.min(100, scrollY * 100 / Math.max(1, total))) + '%';
+    if (!nav[index].hasAttribute('aria-current')) {
+      nav.forEach(a => a.removeAttribute('aria-current'));
+      const link = nav[index];
+      link.setAttribute('aria-current', 'location');
+      const r = link.getBoundingClientRect(), view = rail.getBoundingClientRect();
+      if (r.top < view.top || r.bottom > view.bottom) rail.scrollTop += r.top - view.top - rail.clientHeight / 2;
+    }
+  }
+  folds.forEach(d => d.addEventListener('toggle', () => {sync(); follow();}));
+  expand.onclick = () => {
+    const anchor = targets[nav.findIndex(a => a.hasAttribute('aria-current'))] || targets[0];
+    const y = anchor.getBoundingClientRect().top;
+    const open = folds.some(d => !d.open);
+    folds.forEach(d => d.open = open);
+    window.scrollBy(0, anchor.getBoundingClientRect().top - y);
+    sync(); follow();
+  };
+  function reveal(hash) {
+    if (!hash || hash === '#') return;
+    let id;
+    try {id = decodeURIComponent(hash.slice(1));} catch {return;}
+    const target = document.getElementById(id);
+    if (!target) return;
+    for (let el = target; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    if (target.matches('tr[hidden]')) {
+      const box = target.closest('table').previousElementSibling;
+      const field = one('input', box);
+      field.value = ''; field.dispatchEvent(new Event('input'));
+    }
+    target.scrollIntoView({block:'start'});
+    follow();
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!menu.contains(e.target) && (!rail.contains(e.target) || link)) showMenu(false);
+    if (link && link.hash === location.hash) reveal(location.hash);
+  });
+  addEventListener('hashchange', () => reveal(location.hash));
+  addEventListener('scroll', follow, {passive:true});
+  addEventListener('resize', follow);
+  for (const sim of all('.sim')) {
+    const tabs = all('.switch button', sim), panes = all('.shot', sim), role = one('select', sim);
+    function showResult(pane, done) {
+      one('.feedback', pane).hidden = !done;
+      const next = one('.choices', pane);
+      if (next) next.hidden = !done;
+      one('.do', pane).disabled = done;
+      all('dd span', pane).forEach(el => el.hidden = done);
+      all('dd strong', pane).forEach(el => el.hidden = !done);
+    }
+    function activate(idx) {
+      tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+      panes.forEach((pane, i) => {
+        pane.hidden = i !== idx;
+        showResult(pane, false);
+      });
+    }
+    tabs.forEach((b, i) => b.onclick = () => activate(i));
+    if (role) role.onchange = () => {
+      tabs.forEach((tab, i) => {
+        tab.hidden = !!role.value && one('.screenbar b', panes[i]).textContent !== role.value;
+      });
+      activate(tabs.findIndex(tab => !tab.hidden));
+    };
+    function jump(i) {
+      if (role && role.value && tabs[i].hidden) {
+        role.value = '';
+        tabs.forEach(tab => tab.hidden = false);
+      }
+      activate(i);
+      (tabs[i] || one('.do', panes[i])).focus({preventScroll:true});
+      sim.scrollIntoView({block:'start'});
+    }
+    all('[data-next]', sim).forEach(b => b.onclick = () => jump(Number(b.dataset.next)));
+    if (sim.id === 'play') all('[data-replay]').forEach(a => a.onclick = () => jump(Number(a.dataset.replay)));
+    for (const pane of panes) {
+      const act = one('.do', pane), reset = one('.reset', pane);
+      act.onclick = () => {
+        showResult(pane, true);
+        reset.focus({preventScroll:true});
+      };
+      reset.onclick = () => {showResult(pane, false); act.focus({preventScroll:true});};
+    }
+  }
+  const dialog = one('dialog');
+  all('.zoom').forEach(btn => btn.onclick = () => {
+    one('div', dialog).replaceChildren(one('ol', btn.closest('.process')).cloneNode(true));
+    dialog.showModal();
+  });
+  dialog.addEventListener('click', e => {if (e.target === dialog) dialog.close();});
+  all('.search').forEach(box => {
+    const input = one('input', box), rows = all('tbody tr', box.nextElementSibling);
+    const keywords = rows.map(r => (r.textContent + ' ' + r.dataset.topics).toLowerCase());
+    input.oninput = () => {
+      const q = input.value.trim().toLowerCase();
+      rows.forEach((r,i) => r.hidden = !keywords[i].includes(q));
+      const n = rows.filter(r=>!r.hidden).length;
+      one('output', box).textContent = n ? n + ' / ' + rows.length + ' 条' : '无匹配，试试其他词';
+    };
+    input.oninput();
+  });
+  for (const box of all('.calculator')) {
+    const fields = all('input',box), out = all('output',box);
+    function update() {
+      if (!fields.every(i=>i.validity.valid)) {
+        out.forEach(o=>o.textContent = '请检查输入');return;
+      }
+      const [vol,min,hour,ratio,fee,monthly] = fields.map(i=>i.valueAsNumber);
+      const gain = vol * min / 60 * hour * 12 * ratio / 100;
+      const cost = fee + monthly * 12;
+      [gain,cost,gain-cost].forEach((n,i)=>out[i].textContent = n.toLocaleString('zh-CN',{maximumFractionDigits:2}) + ' 元');
+      out[3].textContent = cost ? ((gain-cost)*100/cost).toFixed(1)+'%' : '成本为零，不计算';
+    }
+    fields.forEach(i=>i.addEventListener('input',update));
+    all('[data-scale]',box).forEach(b=>b.onclick=()=>{
+      const k=Number(b.dataset.scale);
+      if (k === 1) fields.forEach(i=>i.value=i.defaultValue);
+      else fields[0].value = Number(fields[0].defaultValue) * k;
+      update();
+    });
+    update();
+  }
+  sync(); follow(); reveal(location.hash);
+})();
+</script>
+</body>
+</html>
+<!-- proj-doc-system-prd 6a95973cb7c43649525e78a6f6078d7474ef3c1cfb66878aa77a5593fa96dccd -->

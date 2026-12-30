@@ -81,6 +81,8 @@ def check_gallery(trees, build):
     for slug, title in GALLERY.items():
         tree = trees["proj-doc-" + slug]
         templates = {"template.md": "模板.md"}
+        if slug in ("feature-prd", "system-prd"):
+            templates["review.md"] = "评审模板.md"
         if slug == "system-prd":
             templates["module.md"] = "分册模板.md"
         if slug == "system-design":
