@@ -8,13 +8,30 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "skills"
-GROUPS = ("doc", "dev", "test", "sdd", "ai", "release", "ops")
+GROUPS = ("doc", "dev", "test", "sdd", "ai", "release", "ops", "plan")
+TARGETS = ("claude", "codex", "antigravity", "both", "all")
 NOTICES = {Path("LICENSE"), Path("LICENSE-CC-BY-4.0.txt"), Path("ATTRIBUTION.md")}
+
+
+def skill_group(name):
+    # 保留用户已有的月计划调用名，其他技能沿用 proj-分类-名称。
+    if name == "monthly-work-plan":
+        return "plan"
+    match = re.fullmatch(r"proj-([a-z0-9]+)(?:-[a-z0-9]+)+", name)
+    if not match or match[1] not in GROUPS:
+        raise ValueError(f"不支持的技能名称 {name}")
+    return match[1]
+
+
+def skill_dirs():
+    return sorted(d for d in SOURCE.iterdir() if d.is_dir()
+                  and (d.name.startswith("proj-") or d.name == "monthly-work-plan"))
 
 
 def arguments():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--target", choices=("claude", "codex", "both"), required=True)
+    cli.add_argument("--target", choices=TARGETS, required=True,
+                     help="both 安装到 Codex 和 Claude Code，all 另含 Antigravity")
     subset = cli.add_mutually_exclusive_group()
     subset.add_argument("--skill", action="append", help="完整技能名，可重复指定")
     subset.add_argument("--group", action="append", choices=GROUPS, help="分类，可重复指定")
@@ -22,7 +39,7 @@ def arguments():
     mode.add_argument("--dry-run", action="store_true", help="预览，不写入")
     mode.add_argument("--check", action="store_true", help="只核验已安装文件")
     args = cli.parse_args()
-    names = sorted(d.name for d in SOURCE.glob("proj-*") if d.is_dir())
+    names = [d.name for d in skill_dirs()] if SOURCE.is_dir() else []
     if SOURCE.is_symlink() or not names:
         cli.error("请在含有 skills/ 源码的完整仓库中运行")
     if args.skill:
@@ -31,7 +48,7 @@ def arguments():
             cli.error("没有这些技能 " + ", ".join(sorted(unknown)))
         names = sorted(set(args.skill))
     if args.group:
-        names = [n for n in names if n.split("-", 2)[1] in args.group]
+        names = [n for n in names if skill_group(n) in args.group]
         if not names:
             cli.error("所选分类没有技能")
     return args, names
@@ -62,7 +79,8 @@ def snapshot(folder):
 
 def source_files(name):
     folder = SOURCE / name
-    if not re.fullmatch(r"proj-[a-z0-9]+(?:-[a-z0-9]+)+", name) or folder.is_symlink():
+    skill_group(name)
+    if folder.is_symlink():
         raise ValueError(f"不支持的源目录 {folder}")
     files = snapshot(folder)
     header = files.get(Path("SKILL.md"), b"").decode("utf-8-sig").splitlines()
@@ -104,11 +122,19 @@ def missing_notices(dest, files):
 
 def plan(target, names):
     codex = Path.home() / ".agents" / "skills"
-    claude = config_path("CLAUDE_CONFIG_DIR", ".claude") if target != "codex" else None
-    legacy = config_path("CODEX_HOME", ".codex") if target != "claude" else None
-    roots = {"codex": [codex], "claude": [claude], "both": [codex, claude]}[target]
-    if target == "both" and codex.resolve() == claude.resolve():
-        roots = [codex]
+    roots = []
+    legacy = None
+    if target in ("codex", "both", "all"):
+        roots.append(codex)
+        legacy = config_path("CODEX_HOME", ".codex")
+    if target in ("claude", "both", "all"):
+        roots.append(config_path("CLAUDE_CONFIG_DIR", ".claude"))
+    if target in ("antigravity", "all"):
+        roots.append(Path.home() / ".gemini" / "config" / "skills")
+    unique = {}
+    for root in roots:
+        unique.setdefault(root.resolve(), root)
+    roots = list(unique.values())
     for root in roots:
         if root.resolve().is_relative_to(ROOT) or (os.path.lexists(root) and not root.is_dir()):
             raise ValueError(f"技能目录不可用或位于源仓库内 {root}")
@@ -128,13 +154,13 @@ def plan(target, names):
                     state = "冲突（无效或不可读）"
             elif not writable_location(dest, dest.resolve()):
                 state = "冲突（安装目录指向未知位置）"
-            if root == codex and os.path.lexists(legacy / name):
+            if root == codex and legacy and os.path.lexists(legacy / name):
                 try:
                     if not dest.samefile(legacy / name):
                         state = f"冲突（另有同名项 {legacy / name}）"
                 except OSError:
                     state = f"冲突（请检查旧入口 {legacy / name}）"
-            link = codex / name if target == "both" and root != codex else None
+            link = codex / name if target in ("both", "all") and root != codex else None
             jobs.append((dest, state, files, link))
     return jobs
 

@@ -32,3 +32,5 @@ node_modules/
 
 # Only the existing distribution packages are tracked.
 *.zip
+!docs/开发技能公开版/完整项目40项.zip
+!docs/开发技能公开版/独立包/monthly-work-plan.zip

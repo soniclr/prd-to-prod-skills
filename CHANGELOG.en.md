@@ -2,6 +2,10 @@
 
 [简体中文](CHANGELOG.md) · **English** · [Back to the project](README.en.md)
 
+## Unreleased
+
+Added `monthly-work-plan`, bringing the catalog to 40 skills. It can interview you when no roadmap exists, then generate a one-page brief and collapsible checklist. The installer now supports Antigravity and an all-three-client target. The existing `--target both` still selects only Codex and Claude Code.
+
 ## v0.1.1 · 2026-12-29
 
 This release focuses on **clearer, more human-readable outputs across all 39 skills**—so generated PRDs, code reviews, evaluation reports, and handovers lead with the takeaway instead of reading like dry audit logs. The opening sentence of the revised handover example answers the first question for the team on duty. Who handles it if the store’s closing totals don’t match tonight?

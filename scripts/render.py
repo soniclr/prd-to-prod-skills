@@ -6,6 +6,11 @@ import re
 import subprocess
 from urllib.parse import unquote
 
+if __package__:
+    from .install import skill_dirs
+else:
+    from install import skill_dirs
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("README", "README.en", "INSTALL", "INSTALL.en", "CHANGELOG", "CHANGELOG.en", "ATTRIBUTION")
 REPO = "https://github.com/soniclr/prd-to-prod-skills"
@@ -14,8 +19,8 @@ REPO = "https://github.com/soniclr/prd-to-prod-skills"
 def skill_options(markdown):
     """Derive the translated option labels from the catalog in this README."""
     table = "\n".join(row for row in markdown.splitlines() if row.startswith("|"))
-    rows = re.findall(r"\[([^\]]+)\]\(skills/(proj-[a-z0-9-]+)/SKILL\.md\)", table)
-    names = {path.parent.name for path in (ROOT / "skills").glob("proj-*/SKILL.md")}
+    rows = re.findall(r"\[([^\]]+)\]\(skills/([a-z0-9-]+)/SKILL\.md\)", table)
+    names = {path.name for path in skill_dirs()}
     if len(rows) != len(names) or {key for _, key in rows} != names:
         raise ValueError("Each skill must have exactly one link in the README table.")
     return "\n".join(

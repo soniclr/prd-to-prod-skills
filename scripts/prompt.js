@@ -22,7 +22,7 @@
     const key = subset.value;
     const category = subset.selectedOptions[0].textContent;
     const all = key === "all";
-    const single = key.startsWith("proj-");
+    const single = subset.selectedOptions[0].closest("optgroup")?.id === "individual";
     const to = target.value;
     if (en) {
       const scope = all ? "all skills" : single ? "only " + key : "only the " + category + " skills (group " + key + ")";

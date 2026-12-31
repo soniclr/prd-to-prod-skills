@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="monthly-work-plan" content="muguang-library:2027-02">
+<title>沐光书房 2027年2月基础目标与工作计划</title>
+<style>
+:root{--ink:#182633;--muted:#586c7b;--line:#dce4e8;--accent:#cb2929;--ok:#217556;--link:#165b83}
+*{box-sizing:border-box}
+body{margin:0;padding:26px 32px 48px;background:#edf1f4;color:var(--ink);font:14px/1.6 "Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;border:1px solid #cedae2;border-radius:5px;padding:6px 9px;background:#fff;min-width:0}
+button,select,input[type=checkbox],.item label,summary{cursor:pointer}
+button{font-size:12px;color:#254b64;white-space:nowrap}button:hover{background:#edf5fa}
+button:disabled{color:#81909a;background:#f8fafb;cursor:default}
+:focus-visible{outline:2px solid #217ca9;outline-offset:2px}
+[hidden]{display:none!important}
+#report,#todos{max-width:1320px;margin:auto;background:#fff;padding:25px 36px 19px;box-shadow:0 8px 34px #162c3f0e;border-top:5px solid var(--accent)}
+#todos{margin-top:24px;border-color:#263c4e}
+header,footer,.tools,.metrics,.fields,.roles,.folds,.guide nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:15px}
+.eyebrow,small{font-weight:750;font-size:11px;letter-spacing:1.4px}
+.eyebrow strong,.goal h2,.factors b,dialog small{color:var(--accent)}
+.eyebrow strong{border-right:1px solid #b6c3cc;padding-right:12px;margin-right:12px}
+h1{font-size:clamp(23px,2.3vw,31px);letter-spacing:-.4px;line-height:1.3;margin-top:9px}
+.meta{text-align:right;font-size:12px;color:var(--muted)}.meta b{display:block;color:var(--ink);font-size:20px}
+.goal{display:flex;align-items:baseline;gap:20px;padding:20px 0}
+.goal h2,.cadence h2{font-size:12px;letter-spacing:1px;white-space:nowrap}
+.goal p{font-size:clamp(16px,1.5vw,20px);line-height:1.5;font-weight:650}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:12px 13px;border-bottom:1px solid var(--line)}
+th:nth-child(1){width:19%}th:nth-child(2){width:31%}th:nth-child(3){width:32%}th:nth-child(4){width:10%}th:nth-child(5){width:8%}
+thead th{color:white;background:var(--ink);font-size:12px;font-weight:550}
+tbody th{font-size:15px}tbody th a{display:block;color:inherit}tbody th a:hover{color:var(--link)}
+tbody small{display:block;font-size:11px;color:#788b98;margin-bottom:2px}
+tbody tr:first-child{background:#fff6f4;box-shadow:inset 3px 0 var(--accent)}
+tbody td:nth-child(3),tbody td:nth-child(4){font-weight:600}
+.cadence{padding:17px 0}.cadence h2{color:var(--muted);margin-bottom:9px}
+.ticks,.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px 20px;font-size:13px}
+.ticks div{border-left:2px solid var(--line);padding-left:12px}.ticks div:first-child{border-color:var(--accent)}
+.ticks b{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.factors{border-top:1px solid var(--line);padding:13px 0;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));font-size:12px}.factors b{margin-right:10px}
+footer{font-size:12px;color:var(--muted);padding-top:11px;border-top:1px solid var(--line)}
+#todos h2{font-size:24px;margin:5px 0 2px}#todos header p,.tools{color:var(--muted);font-size:12px}
+.metrics{padding:16px 0;font-size:12px;gap:12px 18px}.metrics strong{font-size:14px}
+progress{width:95px;height:6px;accent-color:var(--ok)}
+.tag,.roles span,.complete .count{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;line-height:1.8;padding:1px 6px}
+.roles,.folds{gap:6px}.roles span:first-child,.request{color:#1d5c85;background:#e6f2fa}
+.roles span:nth-child(2){color:#815619;background:#fff3dc}.roles span:last-child,.bug{color:#95332a;background:#fff0eb}
+#save{margin-left:auto;color:var(--muted)}#save.warning{color:#a43122}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.group{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.group,.item{scroll-margin-top:18px}
+.group:target,.item:target{box-shadow:inset 3px 0 #24759a}
+.toggle{border:0;border-radius:0;width:100%;background:#f4f7f9;color:var(--ink);font-size:15px;font-weight:700;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;text-align:left;white-space:normal;padding:12px 14px}
+.toggle:focus-visible{outline-offset:-3px}.number,.count,.hint{font-size:11px;color:var(--muted);white-space:nowrap}
+.count{font-weight:500;font-variant-numeric:tabular-nums}.hint{font-size:12px;color:var(--link);font-weight:500}
+.hint:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(225deg);margin:0 2px 0 7px}
+[aria-expanded=false] .hint:after{transform:translateY(-2px) rotate(45deg)}
+.complete .toggle{background:#eef8f3}.complete .count{background:#d8efe3;color:#13593f}
+.group ul{padding:0;list-style:none}.item{padding:13px 14px;border-top:1px solid #e4eaed}
+.top{display:grid;grid-template-columns:19px minmax(0,1fr) auto 80px;gap:9px;align-items:start;font-size:13px}
+.top label{padding-top:2px}.tag{margin:0 6px 2px 0;vertical-align:1px}.tag:not(.bug,.request){background:#eaf0f4;color:#405b71}
+.top input{margin:3px 0 0;accent-color:#267a5b;width:18px;height:18px}
+.help{background:#f1f8fc;border-color:#bcd5e4;color:#19567a}.help:hover{background:#e5f3fc}
+.top select,.top button{font-size:12px;padding:4px 7px}
+.fields{margin:9px 0 0 28px;color:var(--muted);font-size:11px;gap:7px}
+.fields input{color:var(--ink);font-size:12px;padding:6px}.fields input[type=text]{flex:1 1 145px}
+.item.done{background:#f7faf8}.done .action{text-decoration:line-through;color:#627e73}
+#history{font-size:12px;margin:14px 0;color:var(--muted)}#history p{margin-top:5px;white-space:pre-wrap}
+#todos footer{margin-top:17px}
+dialog{width:min(680px,calc(100% - 28px));max-height:90vh;max-height:90dvh;padding:0;border:0;border-radius:10px;box-shadow:0 18px 70px #112d453a;color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#0b253e70}body:has(dialog[open]){overflow:hidden}
+dialog header{position:sticky;top:0;background:#fff;flex-wrap:nowrap;padding:16px 22px;gap:16px}
+dialog h2{font-size:19px;line-height:1.45;margin-top:4px}
+.guide{padding:16px 22px 19px;font-size:14px}.guide h3{font-size:14px;margin-bottom:5px}
+.guide>p{color:#354f62;margin-bottom:16px}.guide ol{margin:0 0 14px;padding-left:21px}
+.guide li{border-top:1px solid var(--line);padding:7px 2px}.guide li::marker{color:#205b7e;font-weight:650}
+.guide section{background:#eff8f3;border-left:3px solid #2a8562;padding:11px 13px}
+.guide section h3{color:#216a4d}.guide nav:not(:empty){margin-top:14px;font-size:13px}
+.guide footer{margin-top:14px;flex-wrap:nowrap}.write{background:#284b64;color:#fff}.write:hover{background:#183c56}
+@media(min-width:1001px){
+ .groups.pack{grid-auto-flow:row dense;grid-auto-rows:2px;row-gap:0}
+ .pack>.group{grid-row:span var(--height,30);grid-column:1}
+ .pack>.group:nth-child(even){grid-column:2}
+ .groups>.group:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:1000px){
+ .groups{grid-template-columns:1fr}body{padding:12px}#report,#todos{padding:18px 21px}
+ th,td{padding:9px 8px}.ticks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:720px){
+ body{padding:0}#report,#todos{padding:16px}.meta{text-align:left}.meta b{font-size:13px;display:inline;margin-right:10px}
+ .goal{display:block;padding:12px 0}.goal h2{margin-bottom:4px}
+ table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:1fr auto auto;gap:7px 11px;padding:12px;border-block-start:1px solid var(--line)}
+ tbody th,tbody td{display:block;padding:0;border:0;width:auto!important}
+ tbody small{display:inline;margin-right:6px}tbody td:nth-child(2),tbody td:nth-child(3){grid-column:1/-1}
+ tbody td:nth-child(4),tbody td:nth-child(5){grid-row:1;font-size:12px;color:var(--muted)}
+ tbody td:nth-child(4){grid-column:2}tbody td:nth-child(5){grid-column:3}
+ .top{grid-template-columns:19px 1fr 82px}.top label{grid-row:span 2}.top select{grid-column:3}.fields input[type=text]{flex-basis:100%}
+ .toggle{grid-template-columns:auto 1fr auto;padding:10px}.count{grid-column:2;justify-self:start}.hint{grid-column:3;grid-row:1/3}
+ #save{margin-left:0}.roles,.metrics,.tools{flex-wrap:wrap}.tools{gap:7px}
+ .item{padding:12px 10px}.ticks{gap:10px}.guide,dialog header{padding:13px 16px}
+}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{padding:0;background:#fff}#report{max-width:none;box-shadow:none;border-width:3px;padding:5px 12px}
+ #todos,dialog,dialog::backdrop,#report footer{display:none!important}
+ body:has(dialog[open]){overflow:visible}
+ header{padding-bottom:8px}h1{font-size:21px;margin-top:4px}.meta,.eyebrow{font-size:10px}.meta b{font-size:14px}
+ .goal{padding:8px 0}.goal p{font-size:14px}.goal h2,.cadence h2{font-size:10px}
+ table,.ticks,.factors{font-size:10px;line-height:1.4}th,td{padding:6px 8px}thead th,tbody small{font-size:10px}tbody th{font-size:11px}
+ tr{break-inside:avoid}.cadence,.factors{padding:8px 0}.cadence h2{margin-bottom:4px}.ticks b{font-size:10px}
+}
+</style>
+</head>
+<body>
+<main id="report">
+<header><div><div class="eyebrow"><strong>沐光书房</strong>月度工作目标</div><h1>沐光书房 2027年2月基础目标与工作计划</h1></div><div class="meta"><b>2027.02</b>林可 · 示例计划 · V0.1</div></header>
+<section class="goal"><h2>本月重点</h2><p>2 月让读者在两家试点书房自主预约和取消座位，店员能查清预约状态，并用首周记录决定是否扩大开放。</p></section>
+<table aria-label="工作与预期交付"><thead><tr><th>工作板块</th><th>本月做什么</th><th>月底交付结果</th><th>目标时间</th><th>优先级</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#group-booking"><small>01</small>座位预约</a></th><td>确认预约规则，开发预约和取消功能，核对多人同时选座的结果。</td><td>同一时段同一座位只能有一笔有效预约，取消后其他读者可重新预约。</td><td>2 月 12 日</td><td>P0</td></tr>
+<tr><th scope="row"><a href="#group-launch"><small>02</small>门店开放</a></th><td>准备两家门店的座位表和操作指引，分店开放并跟踪首周反馈。</td><td>两家店均能查到当日有效预约，留下首周问题记录和扩店建议。</td><td>2 月 26 日</td><td>P0</td></tr>
+<tr><th scope="row"><a href="#group-review"><small>03</small>运营复盘</a></th><td>核对上月到店记录，确定两家试点门店。</td><td>试点名单和选店依据已归档，门店负责人确认参与。</td><td>已完成</td><td>P1</td></tr>
+<tr><th scope="row"><a href="#group-daily"><small>04</small>日常工作项</a></th><td>复验闭店时段仍可预约的问题，评估增加预约提醒的建议。</td><td>提交复验记录和提醒方案的取舍依据，标明后续负责人。</td><td>2 月底</td><td>P1</td></tr>
+</tbody></table>
+<section class="cadence"><h2>推进节奏</h2><div class="ticks"><div><b>月初</b><span>核对试点座位表和预约规则</span></div><div><b>上旬</b><span>完成预约、取消和冲突验证</span></div><div><b>中旬</b><span>分店开放并记录使用问题</span></div><div><b>月底</b><span>复盘首周反馈，决定扩店范围</span></div></div></section>
+<section class="factors" aria-label="执行重点"><div><b>分工</b><span>林可负责规则与验收，门店核对可用座位和当日名单。</span></div><div><b>风险</b><span>闭店仍能预约时，暂停开放受影响的时段。</span></div></section>
+<footer><span>打印仅包含上方汇报内容</span><a href="#todos">待办跟踪 ↓</a></footer>
+</main>
+<section id="todos" aria-label="个人跟踪">
+<header><div><div class="eyebrow"><strong>沐光书房</strong>个人跟踪</div><h2>月度待办</h2><p>点击板块标题可收起或展开，全部勾选后自动收起。点击任务旁的按钮查看操作和验收标准。</p></div>
+<nav class="tools" aria-label="记录管理"><a href="#report">返回汇报 ↑</a><button id="export">导出记录</button><button id="import">导入记录</button><input id="file" type="file" accept=".json" hidden></nav></header>
+<div class="metrics"><strong id="total" aria-live="polite"></strong><progress aria-label="完成数量" id="progress" value="0" max="10"></progress>
+<div class="roles"><span>我来做 <b>0</b></span><span>我跟进 <b>0</b></span><span>待决策 <b>0</b></span></div>
+<div class="folds"><button id="expand">全部展开</button><button id="collapse">全部收起</button></div><span role="status" id="save">自动保存在当前浏览器</span></div>
+<div class="groups">
+<section class="group" id="group-booking" data-key="booking">
+<h3><button class="toggle" aria-expanded="true" aria-controls="list-booking"><span class="number">01</span>
+<span>座位预约</span><span class="count"></span><span class="hint">收起</span></button></h3>
+<ul id="list-booking"><li class="item" id="task-seat-cases" data-id="seat-cases">
+<div class="top"><input type="checkbox" id="check-seat-cases">
+<label for="check-seat-cases"><span class="tag stage">测试用例</span><span class="action">准备两位读者同时预约同一座位的测试用例</span></label>
+<button class="help" aria-controls="guide-seat-cases" aria-haspopup="dialog">查看说明</button>
+<select aria-label="准备两位读者同时预约同一座位的测试用例的分工"><option selected>我来做</option><option>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="准备两位读者同时预约同一座位的测试用例的备注" placeholder="测试账号、座位、预期结果">
+<label>日期 <input type="date" value="2027-02-03"></label></div></li><li class="item" id="task-cancel-policy" data-id="cancel-policy">
+<div class="top"><input type="checkbox" id="check-cancel-policy">
+<label for="check-cancel-policy"><span class="tag stage">方案确认</span><span class="action">确定开场前允许取消的时间</span></label>
+<button class="help" aria-controls="guide-cancel-policy" aria-haspopup="dialog">查看说明</button>
+<select aria-label="确定开场前允许取消的时间的分工"><option>我来做</option><option>我跟进</option><option selected>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="确定开场前允许取消的时间的备注" placeholder="选择、理由、确认人">
+<label>日期 <input type="date" value=""></label></div></li><li class="item" id="task-seat-flow" data-id="seat-flow">
+<div class="top"><input type="checkbox" id="check-seat-flow">
+<label for="check-seat-flow"><span class="tag stage">功能实现</span><span class="action">跟进预约、取消和余位更新</span></label>
+<button class="help" aria-controls="guide-seat-flow" aria-haspopup="dialog">查看说明</button>
+<select aria-label="跟进预约、取消和余位更新的分工"><option>我来做</option><option selected>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="跟进预约、取消和余位更新的备注" placeholder="验证入口、版本、已知限制">
+<label>日期 <input type="date" value=""></label></div></li><li class="item" id="task-seat-check" data-id="seat-check">
+<div class="top"><input type="checkbox" id="check-seat-check">
+<label for="check-seat-check"><span class="tag stage">功能验收</span><span class="action">用两个账号复测冲突和释放座位</span></label>
+<button class="help" aria-controls="guide-seat-check" aria-haspopup="dialog">查看说明</button>
+<select aria-label="用两个账号复测冲突和释放座位的分工"><option selected>我来做</option><option>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="用两个账号复测冲突和释放座位的备注" placeholder="测试时间、订单号、门店名单截图">
+<label>日期 <input type="date" value=""></label></div></li></ul></section>
+<section class="group" id="group-launch" data-key="launch">
+<h3><button class="toggle" aria-expanded="true" aria-controls="list-launch"><span class="number">02</span>
+<span>门店开放</span><span class="count"></span><span class="hint">收起</span></button></h3>
+<ul id="list-launch"><li class="item" id="task-branch-list" data-id="branch-list">
+<div class="top"><input type="checkbox" id="check-branch-list">
+<label for="check-branch-list"><span class="tag stage">发布准备</span><span class="action">核对两店的座位表、营业时间和使用指引</span></label>
+<button class="help" aria-controls="guide-branch-list" aria-haspopup="dialog">查看说明</button>
+<select aria-label="核对两店的座位表、营业时间和使用指引的分工"><option>我来做</option><option selected>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="核对两店的座位表、营业时间和使用指引的备注" placeholder="门店、核对人、异常座位">
+<label>日期 <input type="date" value=""></label></div></li><li class="item" id="task-pilot-opening" data-id="pilot-opening">
+<div class="top"><input type="checkbox" id="check-pilot-opening">
+<label for="check-pilot-opening"><span class="tag stage">开放试点</span><span class="action">预约验收通过后分店开放</span></label>
+<button class="help" aria-controls="guide-pilot-opening" aria-haspopup="dialog">查看说明</button>
+<select aria-label="预约验收通过后分店开放的分工"><option>我来做</option><option selected>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="预约验收通过后分店开放的备注" placeholder="开放时间、门店和验证记录">
+<label>日期 <input type="date" value=""></label></div></li><li class="item" id="task-pilot-review" data-id="pilot-review">
+<div class="top"><input type="checkbox" id="check-pilot-review">
+<label for="check-pilot-review"><span class="tag stage">上线后</span><span class="action">汇总首周问题并提出扩店建议</span></label>
+<button class="help" aria-controls="guide-pilot-review" aria-haspopup="dialog">查看说明</button>
+<select aria-label="汇总首周问题并提出扩店建议的分工"><option selected>我来做</option><option>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="汇总首周问题并提出扩店建议的备注" placeholder="首周记录、未决事项、复盘结论">
+<label>日期 <input type="date" value=""></label></div></li></ul></section>
+<section class="group" id="group-review" data-key="review">
+<h3><button class="toggle" aria-expanded="true" aria-controls="list-review"><span class="number">03</span>
+<span>运营复盘</span><span class="count"></span><span class="hint">收起</span></button></h3>
+<ul id="list-review"><li class="item" id="task-branches" data-id="branches">
+<div class="top"><input type="checkbox" id="check-branches" checked>
+<label for="check-branches"><span class="tag stage">复盘</span><span class="action">对照上月到店记录确定试点门店</span></label>
+<button class="help" aria-controls="guide-branches" aria-haspopup="dialog">查看说明</button>
+<select aria-label="对照上月到店记录确定试点门店的分工"><option selected>我来做</option><option>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="对照上月到店记录确定试点门店的备注" placeholder="门店负责人、选店依据">
+<label>日期 <input type="date" value=""></label></div></li></ul></section>
+<section class="group" id="group-daily" data-key="daily">
+<h3><button class="toggle" aria-expanded="true" aria-controls="list-daily"><span class="number">04</span>
+<span>日常工作项</span><span class="count"></span><span class="hint">收起</span></button></h3>
+<ul id="list-daily"><li class="item" id="task-closed-hours" data-id="closed-hours">
+<div class="top"><input type="checkbox" id="check-closed-hours">
+<label for="check-closed-hours"><span class="tag bug">Bug</span><span class="tag stage">复测</span><span class="action">验证闭店后仍能提交预约的问题</span></label>
+<button class="help" aria-controls="guide-closed-hours" aria-haspopup="dialog">查看说明</button>
+<select aria-label="验证闭店后仍能提交预约的问题的分工"><option>我来做</option><option selected>我跟进</option><option>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="验证闭店后仍能提交预约的问题的备注" placeholder="门店、版本、修复前后结果">
+<label>日期 <input type="date" value=""></label></div></li><li class="item" id="task-reminder" data-id="reminder">
+<div class="top"><input type="checkbox" id="check-reminder">
+<label for="check-reminder"><span class="tag request">需求</span><span class="tag stage">需求评审</span><span class="action">评估预约开始前提醒读者的需求</span></label>
+<button class="help" aria-controls="guide-reminder" aria-haspopup="dialog">查看说明</button>
+<select aria-label="评估预约开始前提醒读者的需求的分工"><option>我来做</option><option>我跟进</option><option selected>待决策</option></select></div>
+<div class="fields"><input type="text" aria-label="评估预约开始前提醒读者的需求的备注" placeholder="评审结论、待确认项、后续安排">
+<label>日期 <input type="date" value=""></label></div></li></ul></section>
+</div>
+<details hidden id="history"><summary>查看已移出计划的记录（不计入完成数）</summary><div></div></details>
+<footer><span>勾选仅供个人跟踪。更换浏览器或移动文件前，请先导出记录。</span><a href="#report">回到顶部 ↑</a></footer>
+</section>
+<dialog id="guide-seat-cases" aria-labelledby="title-seat-cases">
+<header><div><small>01.01　座位预约 · 测试用例</small><h2 id="title-seat-cases">准备两位读者同时预约同一座位的测试用例</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>两位读者都看到周六上午的 A12 座位空闲。</p><h3>操作步骤</h3><ol><li>用两个测试账号选择同一时段和座位，写明提交顺序和预期提示。</li><li>补充先取消再预约、重复点击提交两个情况。</li></ol>
+<section><h3>何时勾选</h3><p>每个用例都能核对读者页面、门店名单和可用余位。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>测试账号、座位、预期结果</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-cancel-policy" aria-labelledby="title-cancel-policy">
+<header><div><small>01.02　座位预约 · 方案确认</small><h2 id="title-cancel-policy">确定开场前允许取消的时间</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>读者临时改变行程，门店希望及时放出空座。</p><h3>操作步骤</h3><ol><li>比较开场前随时取消和提前半小时截止对门店排班的影响。</li><li>与两家门店确认规则，写入预约页和测试用例。</li></ol>
+<section><h3>何时勾选</h3><p>截止时刻及前后一分钟的处理方式明确，两家门店确认一致。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>选择、理由、确认人</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-seat-flow" aria-labelledby="title-seat-flow">
+<header><div><small>01.03　座位预约 · 功能实现</small><h2 id="title-seat-flow">跟进预约、取消和余位更新</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>一名读者取消预约后，其他人应能预订该座位。</p><h3>操作步骤</h3><ol><li>请开发同事演示预约成功、冲突提示、取消和再次预约。</li><li>核对门店端名单是否同步，记录测试版本。</li></ol>
+<section><h3>何时勾选</h3><p>读者与店员看到的状态相符，测试版本可交接。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>验证入口、版本、已知限制</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-seat-check" aria-labelledby="title-seat-check">
+<header><div><small>01.04　座位预约 · 功能验收</small><h2 id="title-seat-check">用两个账号复测冲突和释放座位</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>预约高峰期间不能把一个座位分给两个人。</p><h3>操作步骤</h3><ol><li>按用例提交两笔预约，核对成功笔数和余位。</li><li>取消成功的一笔，请另一人重新预约。</li></ol>
+<section><h3>何时勾选</h3><p>任一时刻仅有一笔有效预约，取消后能重新预约。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>测试时间、订单号、门店名单截图</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-branch-list" aria-labelledby="title-branch-list">
+<header><div><small>02.01　门店开放 · 发布准备</small><h2 id="title-branch-list">核对两店的座位表、营业时间和使用指引</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>门店临时维修的座位不能开放。</p><h3>操作步骤</h3><ol><li>请两位店长逐项核对座位号、停用状态和开放时段。</li><li>让一位值班店员照指引查找当天的预约。</li></ol>
+<section><h3>何时勾选</h3><p>两店的可用座位数与现场一致，店员可独立查找预约。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>门店、核对人、异常座位</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-pilot-opening" aria-labelledby="title-pilot-opening">
+<header><div><small>02.02　门店开放 · 开放试点</small><h2 id="title-pilot-opening">预约验收通过后分店开放</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>先在一家门店核实预约流程，再扩大到第二家。</p><h3>操作步骤</h3><ol><li>确认预约验收记录和闭店问题的处理结果。</li><li>请店长各完成一次预约及取消，异常时关闭对应时段。</li></ol>
+<section><h3>何时勾选</h3><p>两店均有可追溯的预约记录，未开放时段不能下单。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>开放时间、门店和验证记录</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-pilot-review" aria-labelledby="title-pilot-review">
+<header><div><small>02.03　门店开放 · 上线后</small><h2 id="title-pilot-review">汇总首周问题并提出扩店建议</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>负责人需要根据使用情况决定能否增加门店。</p><h3>操作步骤</h3><ol><li>区分冲突、取消和未到店，按门店列出问题和影响人数。</li><li>给出是否扩店的建议，并说明阻碍扩店的问题。</li></ol>
+<section><h3>何时勾选</h3><p>每个结论都可追溯到原始记录，剩余问题有下一步。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>首周记录、未决事项、复盘结论</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-branches" aria-labelledby="title-branches">
+<header><div><small>03.01　运营复盘 · 复盘</small><h2 id="title-branches">对照上月到店记录确定试点门店</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>需要覆盖预约高峰和日常客流两种情况。</p><h3>操作步骤</h3><ol><li>对比门店客流，选取两家代表性门店并确认参与。</li></ol>
+<section><h3>何时勾选</h3><p>选店依据、试点名单和确认记录齐备。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>门店负责人、选店依据</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-closed-hours" aria-labelledby="title-closed-hours">
+<header><div><small>04.01　日常工作项 · 复测</small><h2 id="title-closed-hours">验证闭店后仍能提交预约的问题</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>门店 20 点关闭，读者仍能选到 20 点以后的座位。</p><h3>操作步骤</h3><ol><li>按原反馈记录门店、日期和营业时间，尝试提交闭店后的预约。</li><li>用修复版本重试，比较最后一个可用时段与闭店时段。</li></ol>
+<section><h3>何时勾选</h3><p>闭店时段不可预约，正常时段仍可用。附原始现象和复测记录。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>门店、版本、修复前后结果</div><button class="write">去写备注</button></footer></div></dialog>
+<dialog id="guide-reminder" aria-labelledby="title-reminder">
+<header><div><small>04.02　日常工作项 · 需求评审</small><h2 id="title-reminder">评估预约开始前提醒读者的需求</h2></div>
+<form method="dialog"><button>关闭</button></form></header>
+<div class="guide"><p>读者希望提前收到提醒，避免错过预约。</p><h3>操作步骤</h3><ol><li>比较站内提醒和短信的覆盖范围、成本及退订方式。</li><li>明确取消预约后如何停止提醒，以及重复通知的处理方式。</li></ol>
+<section><h3>何时勾选</h3><p>记录是否采纳、拟采用的方式和验收用例。实施时间另定。</p></section><nav></nav>
+<footer><div><b>备注建议</b><br>评审结论、待确认项、后续安排</div><button class="write">去写备注</button></footer></div></dialog>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const scope = document.querySelector('meta[name="monthly-work-plan"]').content;
+  const key = 'monthly-work-plan:v1:' + scope;
+  const roles = ['我来做','我跟进','待决策'];
+  const grid = document.querySelector('.groups');
+  const items = [...grid.querySelectorAll('.item')].map(el => ({
+    el, id:el.dataset.id, title:el.querySelector('.action').textContent,
+    help:el.querySelector('.help'), stage:el.querySelector('.stage').textContent,
+    check:el.querySelector('[type=checkbox]'), role:el.querySelector('select'),
+    note:el.querySelector('[type=text]'), due:el.querySelector('[type=date]')
+  }));
+  const groups = [...grid.querySelectorAll('.group')].map(el => ({
+    el,id:el.dataset.key,button:el.querySelector('.toggle'),list:el.querySelector('ul'),
+    items:items.filter(item=>el.contains(item.el))
+  }));
+  const ids = new Set(items.map(i=>i.id));
+  let archive = [], folded = new Set(), canSave = true;
+  function message(text,warning=false) {
+    $('save').textContent = text;
+    $('save').classList.toggle('warning',warning);
+  }
+  function snapshot() {
+    return {version:1,scope, tasks:items.map(i=>({
+      id:i.id, title:i.title, done:i.check.checked, doneAt:i.doneAt||null,
+      role:i.role.value, due:i.due.value, note:i.note.value
+    })), archive};
+  }
+  function persist() {
+    if (!canSave) { message('原记录未能读取，请导出本次记录',true); return; }
+    try {
+      localStorage.setItem(key, JSON.stringify(snapshot()));
+      message('已保存本页记录');
+    } catch { message('无法自动保存，请导出记录',true); }
+  }
+  function parseBackup(raw) {
+    if (!raw || raw.scope!==scope) throw Error('项目或月份不匹配');
+    if (raw.version!==1 || !Array.isArray(raw.tasks) || !raw.tasks.length || !Array.isArray(raw.archive)) throw Error('备份格式不匹配');
+    const saved = new Map(), date = document.createElement('input');
+    date.type='date';
+    for (const t of [...raw.tasks,...raw.archive]) {
+      if (!t || typeof t.id!=='string' || !/^[a-z][a-z0-9_-]{0,79}$/.test(t.id) || saved.has(t.id) ||
+          typeof t.title!=='string' || typeof t.done!=='boolean' || !roles.includes(t.role) ||
+          typeof t.note!=='string' || typeof t.due!=='string' || (t.doneAt!==null && typeof t.doneAt!=='string')) throw Error('任务记录缺失或重复');
+      date.value = t.due;
+      if (date.value!==t.due) throw Error('日期无效');
+      saved.set(t.id,t);
+    }
+    return saved;
+  }
+  function restore(saved) {
+    for (const i of items) {
+      const t = saved.get(i.id);
+      if (!t) continue;
+      i.check.checked=t.done; i.doneAt=t.doneAt; i.role.value=t.role; i.due.value=t.due; i.note.value=t.note;
+    }
+    const old = new Map(archive.map(t=>[t.id,t]));
+    for (const [id,t] of saved) if (!ids.has(id)) old.set(id,t);
+    archive = [...old.values()];
+    const history = $('history');
+    history.hidden = !archive.length;
+    history.querySelector('div').replaceChildren(...archive.map(t=>{
+      const p = document.createElement('p');
+      p.textContent = [t.title,t.done?'已完成':'未完成',t.role,t.due,t.note].filter(Boolean).join(' · ');
+      return p;
+    }));
+  }
+  function saveView() {
+    try { localStorage.setItem(key+':view', JSON.stringify([...folded])); }
+    catch { message('折叠设置仅本次有效',true); }
+  }
+  function toggle(g,open,remember=false) {
+    g.list.hidden=!open;
+    g.button.setAttribute('aria-expanded',String(open));
+    g.button.querySelector('.hint').textContent=open?'收起':'展开';
+    if (remember && !g.complete) {
+      if (open) folded.delete(g.id); else folded.add(g.id);
+    }
+  }
+  function controls() {
+    $('expand').disabled=groups.every(g=>!g.list.hidden);
+    $('collapse').disabled=groups.every(g=>g.list.hidden);
+  }
+  function update(reset=false) {
+    let total=0;
+    const counts=roles.map(()=>0);
+    items.forEach(i=>{
+      i.el.classList.toggle('done',i.check.checked);
+      const roleIndex=roles.indexOf(i.role.value);
+      counts[roleIndex]++;
+      i.help.textContent=roleIndex===0 && /验收|验证|复测|回归/.test(i.stage)
+        ? '怎么验收' : ['怎么做','怎么跟进','怎么决策'][roleIndex];
+      if (i.check.checked) total++;
+    });
+    $('total').textContent='已勾选 '+total+' / '+items.length;
+    $('progress').value=total;
+    document.querySelectorAll('.roles b').forEach((el,i)=>el.textContent=counts[i]);
+    let last;
+    groups.forEach(g=>{
+      const n=g.items.filter(i=>i.check.checked).length;
+      const full=n===g.items.length;
+      const changed=full!==g.complete;
+      g.complete=full;
+      g.el.classList.toggle('complete',full);
+      g.el.querySelector('.count').textContent=(full?'已完成 ':'已勾选 ')+n+' / '+g.items.length;
+      if (reset || changed) {
+        if (full || !reset) folded.delete(g.id);
+        if (!reset && full && g.list.contains(document.activeElement)) last=g;
+        toggle(g,!full&&!folded.has(g.id));
+      }
+    });
+    controls();
+    if (!reset) saveView();
+    if (last) {
+      last.button.focus({preventScroll:true});
+      requestAnimationFrame(()=>last.button.scrollIntoView({block:'nearest'}));
+    }
+  }
+  for (const g of groups) g.button.onclick=()=>{
+    toggle(g,g.list.hidden,true); controls(); saveView();
+  };
+  function showAll(open) {
+    groups.forEach(g=>toggle(g,open,true));
+    controls();saveView();
+  }
+  $('expand').onclick=()=>showAll(true);
+  $('collapse').onclick=()=>showAll(false);
+  for (const i of items) {
+    const dialog=$('guide-'+i.id);
+    i.help.onclick=()=>{dialog.showModal();dialog.scrollTop=0;};
+    dialog.querySelector('.write').onclick=()=>{dialog.close();i.note.focus();};
+    dialog.onclick=e=>{
+      const b=dialog.getBoundingClientRect();
+      if (e.target===dialog && (e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)) dialog.close();
+    };
+    i.check.onchange=()=>{i.doneAt=i.check.checked?new Date().toISOString():null;update();persist();};
+    i.role.onchange=()=>{update();persist();};
+    i.note.oninput=persist;
+    i.due.onchange=persist;
+  }
+  $('export').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));
+    a.download=scope.replace(':','-')+'-待办记录.json';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
+  $('import').onclick=()=>$('file').click();
+  $('file').onchange=async e=>{
+    const file=e.target.files[0];
+    if (!file) return;
+    e.target.value='';
+    try {
+      const saved=parseBackup(JSON.parse(await file.text()));
+      const matches=items.filter(i=>saved.has(i.id)).length;
+      if (!matches) throw Error('没有对应的任务');
+      if (!window.confirm('将用备份更新 '+matches+' 项同编号任务，其他任务保留。确定导入吗？')) return;
+      restore(saved);canSave=true;update(true);persist();
+    } catch (err) { message('未导入。'+(err instanceof SyntaxError?'请使用本页面导出的 JSON 文件':err.message),true); }
+  };
+  try {
+    const view=JSON.parse(localStorage.getItem(key+':view')||'[]');
+    if (Array.isArray(view)) folded=new Set(view.filter(id=>groups.some(g=>g.id===id)));
+  } catch {}
+  try {
+    const raw=localStorage.getItem(key);
+    if (raw!==null) restore(parseBackup(JSON.parse(raw)));
+  } catch { canSave=false;message('无法读取本地记录，修改后请导出备份',true); }
+  update(true);
+  if ('ResizeObserver' in window) {
+    const fit=el=>el.style.setProperty('--height',Math.ceil((el.getBoundingClientRect().height+18)/2));
+    const observer=new ResizeObserver(entries=>entries.forEach(e=>fit(e.target)));
+    groups.forEach(g=>{fit(g.el);observer.observe(g.el);});
+    grid.classList.add('pack');
+  }
+  function reveal(hash) {
+    const target=$(hash.slice(1));
+    const group=groups.find(g=>g.el.contains(target));
+    if (!group) return;
+    toggle(group,true); controls();
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  document.querySelectorAll('#report a[href^="#group-"]').forEach(a=>a.onclick=()=>reveal(a.hash));
+  window.addEventListener('hashchange',()=>reveal(location.hash));
+  window.addEventListener('load',()=>{
+    if (performance.getEntriesByType('navigation')[0]?.type!=='reload') reveal(location.hash);
+  });
+})();
+</script>
+</body>
+</html>

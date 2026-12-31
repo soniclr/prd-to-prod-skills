@@ -51,15 +51,16 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <h1 id="install-prd-to-prod-skills">Install PRD to PROD Skills</h1>
 <p><a href="INSTALL.html">简体中文</a> · <strong>English</strong> · <a href="README.en.html">Back to the project</a></p>
 <p><strong>New here? Start with sections 1 and 2.</strong> If you prefer a ZIP or don’t have Python installed, skip to section 3.</p>
-<p><strong>Upgrading from v0.1.0?</strong> All 39 skills have changed. If a skill with the same name has different contents, the installer stops before writing any files.</p>
+<p><strong>Adding the monthly planner?</strong> Use the current checkout with <code>--skill monthly-work-plan</code> or get the standalone ZIP from the <a href="docs/项目技能总览.md#library">skill catalog</a>. The published v0.1.1 installer contains the original 39 skills.</p>
+<p><strong>Upgrading from v0.1.0?</strong> Version 0.1.1 updated all 39 original skills. If a skill with the same name has different contents, the installer stops before writing any files.</p>
 <ol type="1">
 <li>Extract the <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">v0.1.1 installer</a>. Run the preview in section 4 for the same client and set of skills you use today.</li>
 <li>Compare the reported conflicts and save your edits. Once you have chosen which skills to replace, move just those old folders to a backup outside the skills directories. Keep unrelated skills in place.</li>
 <li>Repeat the preview. Once it passes, install and run <code>--check</code> with the same options. Open a fresh session and check that your skills appear. Keep the backup until you have reviewed your local edits.</li>
 </ol>
-<p><strong>Using both clients? Check the paths in the preview first.</strong> By default, a shared installation stores the files under <code>~/.agents/skills/</code> and creates directory links under <code>~/.claude/skills/</code>. If you set <code>CLAUDE_CONFIG_DIR</code>, Claude Code uses the <code>skills/</code> folder there. Record each link target before moving both the links and their original folders to the backup. If each client has its own copy, back up both copies.</p>
+<p><strong>Using multiple clients? Check the paths in the preview first.</strong> By default, a shared installation stores the files under <code>~/.agents/skills/</code> and creates directory links under <code>~/.claude/skills/</code>. If you set <code>CLAUDE_CONFIG_DIR</code>, Claude Code uses the <code>skills/</code> folder there. Record each link target before moving both the links and their original folders to the backup. If each client has its own copy, back up both copies.</p>
 <h2 id="1-send-one-prompt-to-your-ai-client">1. Send one prompt to your AI client</h2>
-<p>The installer requires Python 3.10 or later. Send this prompt to Claude Code or Codex with access to the repository and local files. By default, skills are available across projects for your account in that client.</p>
+<p>The installer requires Python 3.10 or later. Send this prompt to Claude Code, Codex or Antigravity with access to the repository and local files. By default, skills are available across projects for your account in that client.</p>
 <pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
 <p>Already have a local clone or the full installer from <a href="https://github.com/soniclr/prd-to-prod-skills/releases">GitHub Releases</a>? Open the extracted folder containing <code>skills/</code> and <code>scripts/</code> and use the following prompt.</p>
 <pre class="text"><code>Install all skills from the current repository and verify the installation using INSTALL.en.md.</code></pre>
@@ -75,8 +76,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </ol>
 <h2 id="3-manual-installation-from-a-zip-including-antigravity">3. Manual installation from a ZIP (including Antigravity)</h2>
 <p>Download the full installer from <a href="https://github.com/soniclr/prd-to-prod-skills/releases">GitHub Releases</a>, or use the <a href="docs/项目技能总览.html">Chinese skill catalog</a> for individual ZIPs (section 3) and category ZIPs (section 6).</p>
-<p>Extract the archive. In the full installer, open <code>skills/</code> first. Look for a <code>proj-…</code> folder with <code>SKILL.md</code> directly inside it. Copy the entire folder, including references and licenses, to the appropriate directory below. Compare any existing copy before replacing it.</p>
-<p>For <strong><a href="https://antigravity.google/docs/skills/">Antigravity</a></strong>, import the complete folder using your version’s supported method. The script only supports the targets listed here.</p>
+<p>Extract the archive. In the full installer, open <code>skills/</code> first. Look for the skill folder with <code>SKILL.md</code> directly inside it. Copy the entire folder, including references and licenses, to the appropriate directory below. Compare any existing copy before replacing it.</p>
 <table>
 <thead>
 <tr>
@@ -97,15 +97,25 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <td><code>~/.claude/skills/</code> (or <code>$CLAUDE_CONFIG_DIR/skills/</code> when set to an absolute path)</td>
 </tr>
 <tr>
-<td>Both clients</td>
+<td>Codex and Claude Code</td>
 <td><code>--target both</code></td>
 <td>Keeps one shared copy on fresh installs and links Claude Code to it (falls back to a copy if symlinks are unavailable)</td>
+</tr>
+<tr>
+<td><a href="https://antigravity.google/docs/customization-discovery/">Antigravity</a></td>
+<td><code>--target antigravity</code></td>
+<td><code>~/.gemini/config/skills/</code> for the app and CLI</td>
+</tr>
+<tr>
+<td>All three clients</td>
+<td><code>--target all</code></td>
+<td>Codex, Claude Code and Antigravity share one copy when symlinks are available</td>
 </tr>
 </tbody>
 </table>
 <h2 id="4-advanced-run-the-installer-script-yourself">4. Advanced: run the installer script yourself</h2>
 <p>The script uses only the Python 3.10+ standard library and works offline. Start in the repository root or the extracted folder containing <code>scripts/</code>. Run each step separately and proceed only if it succeeds.</p>
-<p>Always specify <code>--target</code>. Omit scope flags for all 39 skills or repeat either <code>--group</code> or <code>--skill</code> to select a subset. The two filters cannot be combined. See section 3 of the <a href="docs/项目技能总览.html">Chinese skill catalog</a> or use the directory names in <code>skills/</code> offline.</p>
+<p>Always specify <code>--target</code>. Omit scope flags for all 40 skills or repeat either <code>--group</code> or <code>--skill</code> to select a subset. The two filters cannot be combined. See section 3 of the <a href="docs/项目技能总览.html">Chinese skill catalog</a> or use the directory names in <code>skills/</code> offline.</p>
 <table>
 <thead>
 <tr>
@@ -150,9 +160,14 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <td><code>--group ops</code></td>
 <td style="text-align: right;">5</td>
 </tr>
+<tr>
+<td>Monthly planning</td>
+<td><code>--group plan</code></td>
+<td style="text-align: right;">1</td>
+</tr>
 </tbody>
 </table>
-<h3 id="install-all-39-skills-for-codex">Install all 39 skills for Codex</h3>
+<h3 id="install-all-40-skills-for-codex">Install all 40 skills for Codex</h3>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex <span class="at">--dry-run</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex <span class="at">--check</span></span></code></pre></div>
@@ -164,14 +179,18 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--dry-run</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--check</span></span></code></pre></div>
+<h3 id="install-the-monthly-planner-for-all-three-clients">Install the monthly planner for all three clients</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> all <span class="at">--skill</span> monthly-work-plan <span class="at">--dry-run</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> all <span class="at">--skill</span> monthly-work-plan</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> all <span class="at">--skill</span> monthly-work-plan <span class="at">--check</span></span></code></pre></div>
 <p><strong>Exit codes</strong>: the script prints status messages in Chinese. Exit code <code>0</code> means the preview, install, or check passed (preview writes nothing). A nonzero exit code means you should inspect the reported conflict or error before continuing.</p>
 <h2 id="5-instructions-for-the-installing-ai-agent-human-readers-may-skip">5. Instructions for the installing AI agent (human readers may skip)</h2>
-<p>When a user asks Claude Code or Codex to install skills using this guide, follow these four steps:</p>
+<p>When a user asks Claude Code, Codex or Antigravity to install skills using this guide, follow these four steps:</p>
 <ol type="1">
 <li><strong>Verify the source</strong>: use the open local repository when available. If given a trusted Git URL, clone into a separate temporary directory (honoring any specified branch or tag) and confirm <code>skills/</code>, <code>scripts/install.py</code>, and this file come from the same revision. Never modify the user's project, remotes, or push changes.</li>
-<li><strong>Select target and scope</strong>: default to the requesting client for the current user; use <code>--target both</code> only when explicitly requested. Install all skills unless specific skills or groups are named. Stop and ask if the source or target is unclear.</li>
-<li><strong>Preview, install, and verify separately</strong>: inspect the script, then run it from the repository root with Python 3.10+ using identical flags across three separate calls: <code>--dry-run</code>, install, and <code>--check</code>. Stop on any error. The script copies only <code>skills/proj-*/</code>, works offline, never runs bundled skill scripts, never copies handbooks, and never alters other client settings. For Codex, it also checks <code>~/.codex/skills/</code> (or <code>$CODEX_HOME/skills/</code> when set to an absolute path) for conflicts.</li>
-<li><strong>Report the outcome</strong>: state destination paths, selected count, added vs. reused items, any conflicts, and unverified steps (a full dual-client install typically creates 78 directory entries for 39 skills). Where possible, confirm the client lists the installed skill names.</li>
+<li><strong>Select target and scope</strong>: default to the requesting client for the current user; use <code>--target both</code> or <code>--target all</code> only when explicitly requested. Install all skills unless specific skills or groups are named. Stop and ask if the source or target is unclear.</li>
+<li><strong>Preview, install, and verify separately</strong>: inspect the script, then run it from the repository root with Python 3.10+ using identical flags across three separate calls: <code>--dry-run</code>, install, and <code>--check</code>. Stop on any error. The script copies only <code>skills/</code>, works offline, never runs bundled skill scripts, never copies handbooks, and never alters other client settings. For Codex, it also checks <code>~/.codex/skills/</code> (or <code>$CODEX_HOME/skills/</code> when set to an absolute path) for conflicts.</li>
+<li><strong>Report the outcome</strong>: state destination paths, selected count, added vs. reused items, any conflicts, and unverified steps (a full dual-client install typically creates 80 directory entries for 40 skills, or 120 entries with all three clients). Where possible, confirm the client lists the installed skill names.</li>
 </ol>
 <p><strong>Upgrades, conflict safety, and bundled licenses</strong>:</p>
 <ul>

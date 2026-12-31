@@ -1,16 +1,18 @@
 # PRD to PROD Skills
 
-**简体中文** · [English](README.en.md) · [安装指南](INSTALL.md) · [发布说明](CHANGELOG.md) · [39 项技能总览](docs/项目技能总览.md) · [离线工具箱](docs/开发技能公开版/离线使用包.zip?raw=true)
+**简体中文** · [English](README.en.md) · [安装指南](INSTALL.md) · [发布说明](CHANGELOG.md) · [40 项技能总览](docs/项目技能总览.md) · [离线工具箱](docs/开发技能公开版/离线使用包.zip?raw=true)
 
 ![PRD 到 PROD，走完从需求到生产的交付过程](assets/brand.svg)
 
-**从 PRD 到 PROD，只差一个 O，中间有 39 个可独立使用的项目 Skills。**
+**从 PRD 到 PROD，只差一个 O，中间有 40 个可独立使用的项目 Skills。**
 
 你让 Claude Code 或 Codex “帮我写个 PRD”，最怕它把客户随口一提的想法写成定论。让它“看看能不能上线”，又怕它只测了最顺的那条路，漏掉失败时怎么回退。
 
-这套技能把每一步该问的问题、该做的检查和该交给下一位同事的材料写清楚了。传统软件和 AI 应用都能用。**不用一次学完 39 项，今天卡在哪一步，就挑哪一项。**
+这套技能把每一步该问的问题、该做的检查和该交给下一位同事的材料写清楚了。传统软件和 AI 应用都能用。**不用一次学完 40 项，今天卡在哪一步，就挑哪一项。**
 
 [![MIT](assets/license-mit.svg)](LICENSE) 技能与代码　[![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) 手册与插图　[授权范围](ATTRIBUTION.md)
+
+**新增月度工作计划**　没有路线图时，`monthly-work-plan` 会先问清月底要交付什么、手头有哪些任务、时间够不够，再整理出一页汇报和可勾选的待办。每项都有操作说明和验收条件。[查看交互示例](skills/monthly-work-plan/assets/example.html) · [下载单项包](docs/开发技能公开版/独立包/monthly-work-plan.zip?raw=true)
 
 **[v0.1.1 更新了什么？](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)**　39 项技能的输出更注重结论先行与可读性：遇到方案取舍会列出选项、影响和推荐理由，研发与测试报告先交代用户能做什么、实际验了什么、还缺哪些证据（可参考新版[交接样稿](docs/公开发布/样稿/交付与移交/示例.md)）。
 
@@ -25,7 +27,7 @@
 
 ## 第一步　用一句话安装
 
-把下面这句话发给能访问代码仓库并操作本机文件的 Claude Code 或 Codex。自动安装需要 Python 3.10 或更高版本。
+把下面这句话发给能访问代码仓库并操作本机文件的 Claude Code、Codex 或 Antigravity。自动安装需要 Python 3.10 或更高版本。
 
 ```text
 请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。
@@ -35,7 +37,7 @@
 - 只想先装一小部分？把“全部技能”换成“测试类技能”或具体名称（如 `proj-doc-system-prd`）。
 - 同时用两个客户端？在末尾加上“同时安装到 Claude Code 和 Codex”。脚本会先查同名项，遇到内容冲突就停下来，保留你的本地修改。
 
-[查看新手安装指南](INSTALL.md) · [下载 v0.1.1 完整安装包](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) · [手动 ZIP 包](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Antigravity 手动导入说明](https://antigravity.google/docs/skills/)
+[查看新手安装指南](INSTALL.md) · [v0.1.1 安装包（原 39 项）](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) · [当前 40 项技能包](docs/开发技能公开版/完整项目40项.zip?raw=true) · [Antigravity 手动导入说明](https://antigravity.google/docs/customization-discovery/)
 
 **已安装 v0.1.0？** 本次技能内容有更新。遇到同名冲突时，安装脚本会在写入任何文件前停止。请按[安装指南](INSTALL.md)里的升级步骤备份旧目录并保留本地修改。
 
@@ -72,11 +74,11 @@
 | **[传统软件项目实战手册](docs/传统软件项目实战手册.md)**（多门店库存调拨） | 在浏览器里切换东店、西店和主管，试试少收、补收与核损。用本机脚本另测并发抢单和老单升级 | [阶段交接表](docs/传统软件项目实战手册.assets/阶段交接表.csv) · [离线练习包](docs/传统软件项目实战手册与练习.zip?raw=true) |
 | **[AI 项目实战手册](docs/AI项目实战手册.md)**（AI 售后助手） | 客户要求改期时，AI 售后助手怎样区分“已提交申请”和“预约已更改”？在本机验证确认卡满 5 分钟后能否新建申请，再给三组模拟回答打分 | [阶段交接表](docs/AI项目实战手册.assets/阶段交接表.csv) · [离线练习包](docs/AI项目实战手册与练习.zip?raw=true) |
 
-**想要更好的交互式离线阅读体验？** 下载并完整解压 [离线工具箱](docs/开发技能公开版/离线使用包.zip?raw=true)，直接用浏览器打开里面的 `项目技能总览.html`，搜索 39 项技能、复制请求。再打开对应的手册，就能切换日常开发、SDD 和对照阅读。
+**想要更好的交互式离线阅读体验？** 下载并完整解压 [离线工具箱](docs/开发技能公开版/离线使用包.zip?raw=true)，直接用浏览器打开里面的 `项目技能总览.html`，搜索 40 项技能、复制请求。再打开对应的手册，就能切换日常开发、SDD 和对照阅读。
 
-## 39 项技能完整目录
+## 40 项技能完整目录
 
-点下方名称可直接查看对应 `SKILL.md`。如果想看大白话说明、直接复制模板和术语速查表，先看 [39 项技能总览](docs/项目技能总览.md)。
+点下方名称可直接查看对应 `SKILL.md`。如果想看大白话说明、直接复制模板和术语速查表，先看 [40 项技能总览](docs/项目技能总览.md)。
 
 | 分类 | 数量 | 技能清单 |
 | --- | --- | --- |
@@ -87,6 +89,7 @@
 | AI 评测 | 4 | [评测集](skills/proj-ai-dataset/SKILL.md) · [回答质量](skills/proj-ai-eval/SKILL.md) · [检索与引用](skills/proj-ai-rag/SKILL.md) · [智能体执行](skills/proj-ai-agent/SKILL.md) |
 | 生产发布 | 3 | [上线准备](skills/proj-release-readiness/SKILL.md) · [分批发布](skills/proj-release-rollout/SKILL.md) · [发布回退](skills/proj-release-rollback/SKILL.md) |
 | 持续运营 | 5 | [监控告警](skills/proj-ops-monitor/SKILL.md) · [事故响应](skills/proj-ops-incident/SKILL.md) · [恢复演练](skills/proj-ops-recovery/SKILL.md) · [事故复盘](skills/proj-ops-postmortem/SKILL.md) · [运营回顾](skills/proj-ops-review/SKILL.md) |
+| 月度规划 | 1 | [月度目标与工作计划](skills/monthly-work-plan/SKILL.md) |
 
 **按需查阅**　[图文文档样稿库](docs/公开发布/图文技能选用指南.md) · [研发、测试与 SDD 深读](docs/开发技能公开版/开发技能选用指南.md) · [评测、发布与运营练习](docs/评测发布与运营指南.md)
 
@@ -103,7 +106,7 @@
 
 ## 在本地维护仓库
 
-[skills/](skills/) 保存 39 项独立技能源码，[docs/](docs/) 保存实战手册、样稿、模板与分发包。安装与校验脚本只用 Python 3.10+ 标准库。修改首页、安装指南或发布说明后，用 Pandoc 3 重建双语阅读稿。样稿和模板请改 `skills/` 下的原件，打包时会同步到 `docs/公开发布/样稿/`。
+[skills/](skills/) 保存 40 项独立技能源码，[docs/](docs/) 保存实战手册、样稿、模板与分发包。安装与校验脚本只用 Python 3.10+ 标准库。修改首页、安装指南或发布说明后，用 Pandoc 3 重建双语阅读稿。样稿和模板请改 `skills/` 下的原件，打包时会同步到 `docs/公开发布/样稿/`。
 
 ```sh
 python3 scripts/render.py

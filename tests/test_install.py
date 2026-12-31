@@ -24,6 +24,7 @@ class InstallTests(unittest.TestCase):
         self.home.mkdir()
         self.codex = self.home / ".agents" / "skills"
         self.claude = self.home / ".claude" / "skills"
+        self.antigravity = self.home / ".gemini" / "config" / "skills"
         self.repo = Path(temp.name) / "技能 仓库"
         for name in ("scripts", "skills"):
             shutil.copytree(ROOT / name, self.repo / name, ignore=shutil.ignore_patterns("__pycache__"))
@@ -49,22 +50,49 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(before, {p: p.lstat().st_mtime_ns for p in self.home.rglob("*")})
 
         # 清除临时仓库，检测指向下载目录的失效链接。
-        skills = {p.name: files(p) for p in (self.repo / "skills").glob("proj-*")}
-        self.assertEqual(len(skills), 39)
+        skills = {p.parent.name: files(p.parent) for p in (self.repo / "skills").glob("*/SKILL.md")}
+        self.assertEqual(len(skills), 40)
+        self.assertFalse(self.antigravity.exists())
         shutil.rmtree(self.repo)
         for folder in (self.codex, self.claude):
-            self.assertEqual({p.name for p in folder.glob("proj-*")}, set(skills))
+            self.assertEqual({p.name for p in folder.iterdir()}, set(skills))
             for name, expected in skills.items():
                 self.assertEqual(files(folder / name), expected, name)
-        for link in self.claude.glob("proj-*"):
+        for link in self.claude.iterdir():
             if link.is_symlink():
                 self.assertEqual(link.resolve(), (self.codex / link.name).resolve())
+
+    def test_monthly_plan(self):
+        name = "monthly-work-plan"
+        self.install("all", "--skill", name, "--dry-run")
+        self.assertFalse(list(self.home.iterdir()))
+        self.install("all", "--group", "plan")
+        self.install("all", "--skill", name, "--check")
+        expected = files(self.repo / "skills" / name)
+        shutil.rmtree(self.repo)
+        for root in (self.codex, self.claude, self.antigravity):
+            self.assertEqual(list(root.iterdir()), [root / name])
+            skill = root / name
+            self.assertEqual(files(skill), expected)
+            if skill.is_symlink():
+                self.assertTrue(skill.samefile(self.codex / name))
+            subprocess.run([sys.executable, "-B", skill / "scripts/render.py",
+                            skill / "assets/example.md", "--check"], check=True, capture_output=True)
+
+    def test_antigravity_conflict_blocks_all(self):
+        self.install("antigravity", "--skill", "monthly-work-plan")
+        self.assertFalse(self.codex.exists())
+        self.assertFalse(self.claude.exists())
+        (self.antigravity / "monthly-work-plan" / "SKILL.md").write_text("个人修改", encoding="utf-8")
+        before = files(self.home)
+        self.install("all", "--skill", "monthly-work-plan", ok=False)
+        self.assertEqual(files(self.home), before)
 
     def test_legacy_upgrade_only_adds_notices(self):
         # 模拟旧版两个客户端共享完整安装，Windows 无链接权限时同样覆盖独立副本。
         self.install("both")
         for root in (self.codex, self.claude):
-            for skill in root.glob("proj-*"):
+            for skill in root.iterdir():
                 if not skill.is_symlink():
                     for name in NOTICES:
                         (skill / name).unlink(missing_ok=True)
@@ -75,7 +103,9 @@ class InstallTests(unittest.TestCase):
         self.install("both")
         self.install("both", "--check")
         for root in (self.codex, self.claude):
-            for source in (self.repo / "skills").glob("proj-*"):
+            for source in (self.repo / "skills").iterdir():
+                if not (source / "SKILL.md").is_file():
+                    continue
                 self.assertTrue((root / source.name / "LICENSE").is_file())
                 self.assertEqual(files(root / source.name), files(source))
         self.assertEqual(before, {p: p.stat().st_mtime_ns for p in before})

@@ -69,18 +69,19 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><a href="#第一步-用一句话安装" id="toc-第一步-用一句话安装">第一步　用一句话安装</a></li>
 <li><a href="#第二步-拿一张调拨单试试" id="toc-第二步-拿一张调拨单试试">第二步　拿一张调拨单试试</a></li>
 <li><a href="#第三步-挑一本实战手册从需求走到上线运营" id="toc-第三步-挑一本实战手册从需求走到上线运营">第三步　挑一本实战手册，从需求走到上线运营</a></li>
-<li><a href="#39-项技能完整目录" id="toc-39-项技能完整目录">39 项技能完整目录</a></li>
+<li><a href="#40-项技能完整目录" id="toc-40-项技能完整目录">40 项技能完整目录</a></li>
 <li><a href="#授权与署名" id="toc-授权与署名">授权与署名</a></li>
 <li><a href="#在本地维护仓库" id="toc-在本地维护仓库">在本地维护仓库</a></li>
 </ul></li>
 </ul></nav></header>
 <h1 id="prd-to-prod-skills">PRD to PROD Skills</h1>
-<p><strong>简体中文</strong> · <a href="README.en.html">English</a> · <a href="INSTALL.html">安装指南</a> · <a href="CHANGELOG.html">发布说明</a> · <a href="docs/项目技能总览.html">39 项技能总览</a> · <a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a></p>
+<p><strong>简体中文</strong> · <a href="README.en.html">English</a> · <a href="INSTALL.html">安装指南</a> · <a href="CHANGELOG.html">发布说明</a> · <a href="docs/项目技能总览.html">40 项技能总览</a> · <a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a></p>
 <p><img src="assets/brand.svg" alt="PRD 到 PROD，走完从需求到生产的交付过程" /></p>
-<p><strong>从 PRD 到 PROD，只差一个 O，中间有 39 个可独立使用的项目 Skills。</strong></p>
+<p><strong>从 PRD 到 PROD，只差一个 O，中间有 40 个可独立使用的项目 Skills。</strong></p>
 <p>你让 Claude Code 或 Codex “帮我写个 PRD”，最怕它把客户随口一提的想法写成定论。让它“看看能不能上线”，又怕它只测了最顺的那条路，漏掉失败时怎么回退。</p>
-<p>这套技能把每一步该问的问题、该做的检查和该交给下一位同事的材料写清楚了。传统软件和 AI 应用都能用。<strong>不用一次学完 39 项，今天卡在哪一步，就挑哪一项。</strong></p>
+<p>这套技能把每一步该问的问题、该做的检查和该交给下一位同事的材料写清楚了。传统软件和 AI 应用都能用。<strong>不用一次学完 40 项，今天卡在哪一步，就挑哪一项。</strong></p>
 <p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> 技能与代码　<a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> 手册与插图　<a href="ATTRIBUTION.html">授权范围</a></p>
+<p><strong>新增月度工作计划</strong>　没有路线图时，<code>monthly-work-plan</code> 会先问清月底要交付什么、手头有哪些任务、时间够不够，再整理出一页汇报和可勾选的待办。每项都有操作说明和验收条件。<a href="skills/monthly-work-plan/assets/example.html">查看交互示例</a> · <a href="docs/开发技能公开版/独立包/monthly-work-plan.zip">下载单项包</a></p>
 <p><strong><a href="https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1">v0.1.1 更新了什么？</a></strong>　39 项技能的输出更注重结论先行与可读性：遇到方案取舍会列出选项、影响和推荐理由，研发与测试报告先交代用户能做什么、实际验了什么、还缺哪些证据（可参考新版<a href="docs/公开发布/样稿/交付与移交/示例.html">交接样稿</a>）。</p>
 <h2 id="第一次来先看这四个场景">第一次来？先看这四个场景</h2>
 <table>
@@ -115,14 +116,14 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tbody>
 </table>
 <h2 id="第一步-用一句话安装">第一步　用一句话安装</h2>
-<p>把下面这句话发给能访问代码仓库并操作本机文件的 Claude Code 或 Codex。自动安装需要 Python 3.10 或更高版本。</p>
+<p>把下面这句话发给能访问代码仓库并操作本机文件的 Claude Code、Codex 或 Antigravity。自动安装需要 Python 3.10 或更高版本。</p>
 <pre class="text"><code>请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。</code></pre>
 <ul>
 <li>默认装到你当前客户端的个人技能目录，供当前用户跨项目使用。</li>
 <li>只想先装一小部分？把“全部技能”换成“测试类技能”或具体名称（如 <code>proj-doc-system-prd</code>）。</li>
 <li>同时用两个客户端？在末尾加上“同时安装到 Claude Code 和 Codex”。脚本会先查同名项，遇到内容冲突就停下来，保留你的本地修改。</li>
 </ul>
-<p><a href="INSTALL.html">查看新手安装指南</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">下载 v0.1.1 完整安装包</a> · <a href="docs/开发技能公开版/完整项目39项.zip">手动 ZIP 包</a> · <a href="https://antigravity.google/docs/skills/">Antigravity 手动导入说明</a></p>
+<p><a href="INSTALL.html">查看新手安装指南</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">v0.1.1 安装包（原 39 项）</a> · <a href="docs/开发技能公开版/完整项目40项.zip">当前 40 项技能包</a> · <a href="https://antigravity.google/docs/customization-discovery/">Antigravity 手动导入说明</a></p>
 <p><strong>已安装 v0.1.0？</strong> 本次技能内容有更新。遇到同名冲突时，安装脚本会在写入任何文件前停止。请按<a href="INSTALL.html">安装指南</a>里的升级步骤备份旧目录并保留本地修改。</p>
 <h2 id="第二步-拿一张调拨单试试">第二步　拿一张调拨单试试</h2>
 <p>装完后新开一个对话，试试这个门店常见的问题。<strong>东店发了 5 件货，西店拆箱只收到 4 件，今天能不能先把收到的 4 件卖出去？</strong></p>
@@ -165,9 +166,9 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tr>
 </tbody>
 </table>
-<p><strong>想要更好的交互式离线阅读体验？</strong> 下载并完整解压 <a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a>，直接用浏览器打开里面的 <code>项目技能总览.html</code>，搜索 39 项技能、复制请求。再打开对应的手册，就能切换日常开发、SDD 和对照阅读。</p>
-<h2 id="39-项技能完整目录">39 项技能完整目录</h2>
-<p>点下方名称可直接查看对应 <code>SKILL.md</code>。如果想看大白话说明、直接复制模板和术语速查表，先看 <a href="docs/项目技能总览.html">39 项技能总览</a>。</p>
+<p><strong>想要更好的交互式离线阅读体验？</strong> 下载并完整解压 <a href="docs/开发技能公开版/离线使用包.zip">离线工具箱</a>，直接用浏览器打开里面的 <code>项目技能总览.html</code>，搜索 40 项技能、复制请求。再打开对应的手册，就能切换日常开发、SDD 和对照阅读。</p>
+<h2 id="40-项技能完整目录">40 项技能完整目录</h2>
+<p>点下方名称可直接查看对应 <code>SKILL.md</code>。如果想看大白话说明、直接复制模板和术语速查表，先看 <a href="docs/项目技能总览.html">40 项技能总览</a>。</p>
 <table>
 <thead>
 <tr>
@@ -212,6 +213,11 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <td>5</td>
 <td><a href="skills/proj-ops-monitor/SKILL.md">监控告警</a> · <a href="skills/proj-ops-incident/SKILL.md">事故响应</a> · <a href="skills/proj-ops-recovery/SKILL.md">恢复演练</a> · <a href="skills/proj-ops-postmortem/SKILL.md">事故复盘</a> · <a href="skills/proj-ops-review/SKILL.md">运营回顾</a></td>
 </tr>
+<tr>
+<td>月度规划</td>
+<td>1</td>
+<td><a href="skills/monthly-work-plan/SKILL.md">月度目标与工作计划</a></td>
+</tr>
 </tbody>
 </table>
 <p><strong>按需查阅</strong>　<a href="docs/公开发布/图文技能选用指南.html">图文文档样稿库</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">研发、测试与 SDD 深读</a> · <a href="docs/评测发布与运营指南.html">评测、发布与运营练习</a></p>
@@ -226,7 +232,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <p>改编自 <a href="https://github.com/soniclr/prd-to-prod-skills">PRD to PROD Skills</a>《传统软件项目实战手册》，© 2026 soniclr，采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本讲义节选并重排了库存调拨案例。</p>
 </blockquote>
 <h2 id="在本地维护仓库">在本地维护仓库</h2>
-<p><a href="skills/">skills/</a> 保存 39 项独立技能源码，<a href="docs/">docs/</a> 保存实战手册、样稿、模板与分发包。安装与校验脚本只用 Python 3.10+ 标准库。修改首页、安装指南或发布说明后，用 Pandoc 3 重建双语阅读稿。样稿和模板请改 <code>skills/</code> 下的原件，打包时会同步到 <code>docs/公开发布/样稿/</code>。</p>
+<p><a href="skills/">skills/</a> 保存 40 项独立技能源码，<a href="docs/">docs/</a> 保存实战手册、样稿、模板与分发包。安装与校验脚本只用 Python 3.10+ 标准库。修改首页、安装指南或发布说明后，用 Pandoc 3 重建双语阅读稿。样稿和模板请改 <code>skills/</code> 下的原件，打包时会同步到 <code>docs/公开发布/样稿/</code>。</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/render.py</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/package.py</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/check.py</span>
@@ -245,11 +251,12 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </select></label>
 <label>安装到<select id="target">
 <option value="">当前客户端</option>
-<option>Claude Code</option><option>Codex</option>
+<option>Claude Code</option><option>Codex</option><option>Antigravity</option>
 <option>Claude Code 和 Codex</option>
+<option>Claude Code、Codex 和 Antigravity</option>
 </select></label>
 <label>安装范围<select id="subset">
-<option value="all">全部 39 项</option>
+<option value="all">全部 40 项</option>
 <optgroup label="按分类">
 <option value="doc">文档</option>
 <option value="dev">开发</option>
@@ -258,8 +265,9 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <option value="ai">AI 评测</option>
 <option value="release">生产发布</option>
 <option value="ops">持续运营</option>
+<option value="plan">月度规划</option>
 </optgroup>
-<optgroup label="单项技能"><option value="proj-doc-intake">原始需求 · proj-doc-intake</option>
+<optgroup id="individual" label="单项技能"><option value="proj-doc-intake">原始需求 · proj-doc-intake</option>
 <option value="proj-doc-analysis">需求分析 · proj-doc-analysis</option>
 <option value="proj-doc-feature-prd">功能 PRD · proj-doc-feature-prd</option>
 <option value="proj-doc-system-prd">系统 PRD · proj-doc-system-prd</option>
@@ -297,7 +305,8 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <option value="proj-ops-incident">事故响应 · proj-ops-incident</option>
 <option value="proj-ops-recovery">恢复演练 · proj-ops-recovery</option>
 <option value="proj-ops-postmortem">事故复盘 · proj-ops-postmortem</option>
-<option value="proj-ops-review">运营回顾 · proj-ops-review</option></optgroup>
+<option value="proj-ops-review">运营回顾 · proj-ops-review</option>
+<option value="monthly-work-plan">月度目标与工作计划 · monthly-work-plan</option></optgroup>
 </select></label>
 <label id="custom-source" hidden>Git 地址（不含凭据）<input id="other-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository"></label>
 </div>

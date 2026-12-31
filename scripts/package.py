@@ -7,11 +7,15 @@ from urllib.parse import quote, unquote
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import re
 
+if __package__:
+    from .install import skill_dirs, skill_group
+else:
+    from install import skill_dirs, skill_group
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 DOCUMENTS = DOCS / "公开发布"
 PACKS = DOCS / "开发技能公开版"
-SKILLS = ROOT / "skills"
 MIT = ("LICENSE",)
 MIXED = MIT + ("LICENSE-CC-BY-4.0.txt", "ATTRIBUTION.md")
 BOOKS = ("AI项目实战手册", "传统软件项目实战手册")
@@ -56,13 +60,15 @@ def write_if_changed(dest, data):
 
 def skill_trees(build):
     trees = {}
-    for skill in sorted(SKILLS.glob("proj-*")):
+    for skill in skill_dirs():
         require(skill.is_dir() and not skill.is_symlink(), skill)
         name = skill.name
+        skill_group(name)
         text = (skill / "SKILL.md").read_text(encoding="utf-8")
         match = re.search(r"^name: +(.+)$", text, flags=re.M)
         require(match and match[1].strip() == name, f"技能名与目录不同　{name}")
-        teaching = (skill / "assets/example").is_dir() or (skill / "references/好PRD怎么写.md").exists()
+        teaching = any((skill / file).exists() for file in
+                       ("assets/example", "assets/example.md", "references/好PRD怎么写.md"))
         for item in MIXED if teaching else MIT:
             dest = skill / item
             data = (ROOT / item).read_bytes()
@@ -116,7 +122,7 @@ def skill_packages(trees):
         yield base / "独立包" / f"{name}.zip", prefixed(name, tree)
 
     def group(*keys):
-        return {name for name in trees if name.split("-")[1] in keys}
+        return {name for name in trees if skill_group(name) in keys}
 
     docs = group("doc")
     # 保留旧版子集的原成员，以当前原件和许可重建。
@@ -126,7 +132,8 @@ def skill_packages(trees):
         DOCUMENTS / "九个独立技能.zip": docs,
         PACKS / "三个开发技能.zip": {"proj-dev-feature", "proj-dev-fix", "proj-test-release"},
         PACKS / "完整项目27项.zip": group("doc", "dev", "test", "sdd"),
-        PACKS / "完整项目39项.zip": set(trees),
+        PACKS / "完整项目39项.zip": group("doc", "dev", "test", "sdd", "ai", "release", "ops"),
+        PACKS / "完整项目40项.zip": set(trees),
         PACKS / "日常研发13项.zip": group("dev", "test"),
         PACKS / "研发技能18项.zip": group("dev", "test", "sdd"),
         PACKS / "规格驱动5项.zip": group("sdd"),
@@ -153,7 +160,7 @@ def archives(trees):
     yield PACKS / "双店调拨练习.zip", prefixed("双店练习", exercise)
 
     omit = {DOCUMENTS / "七个独立技能.zip", DOCUMENTS / "八个独立技能.zip",
-            PACKS / "三个开发技能.zip", PACKS / "完整项目27项.zip"}
+            PACKS / "三个开发技能.zip", PACKS / "完整项目27项.zip", PACKS / "完整项目39项.zip"}
     for name in BOOKS:
         path = DOCS / f"{name}与练习.zip"
         # 总览提供两本手册的单独下载入口，离线工具箱也保留这两个 ZIP。

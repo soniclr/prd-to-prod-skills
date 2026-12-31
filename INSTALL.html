@@ -51,22 +51,23 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <h1 id="prd-to-prod-skills-安装指南">PRD to PROD Skills 安装指南</h1>
 <p><strong>简体中文</strong> · <a href="INSTALL.en.html">English</a> · <a href="README.html">返回首页</a></p>
 <p><strong>第一次用？先看前两节就够了。</strong> 让 AI 帮你安装，再去客户端里找一找刚装好的技能。手头只有 ZIP 包或这台机器没装 Python，直接看第三节。</p>
-<p><strong>从 v0.1.0 升级？</strong> 本次 39 项技能均有更新。遇到同名冲突时，安装脚本会在写入任何文件前停止。</p>
+<p><strong>只想加月度工作计划？</strong> 使用当前源码中的安装脚本和 <code>--skill monthly-work-plan</code>，或从<a href="docs/项目技能总览.md#library">技能总览</a>下载独立包。已发布的 v0.1.1 安装包仍为原来的 39 项。</p>
+<p><strong>从 v0.1.0 升级？</strong> v0.1.1 更新了原有的 39 项技能。遇到同名冲突时，安装脚本会在写入任何文件前停止。</p>
 <ol type="1">
 <li>解压 <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">v0.1.1 完整安装包</a>，按第 4 节用当前客户端和准备升级的技能范围运行预览。</li>
 <li>逐项比较冲突，保留自己的修改。确认要替换后，只将选中的旧技能移到技能目录之外备份。其他技能保持原样。</li>
 <li>用相同参数重新预览，通过后再安装并执行 <code>--check</code>。新开对话确认技能可见，保留备份以便对照自己的修改。</li>
 </ol>
-<p><strong>双端用户请先核对预览中的目标路径。</strong> 默认共享安装把技能文件放在 <code>~/.agents/skills/</code>，在 <code>~/.claude/skills/</code> 建立目录链接。设置了 <code>CLAUDE_CONFIG_DIR</code> 时，Claude Code 使用该目录下的 <code>skills/</code>。备份前记下链接指向，连同原文件夹和链接一起移出。若两端是独立副本，分别备份。</p>
+<p><strong>多端用户请先核对预览中的目标路径。</strong> 默认共享安装把技能文件放在 <code>~/.agents/skills/</code>，在 <code>~/.claude/skills/</code> 建立目录链接。设置了 <code>CLAUDE_CONFIG_DIR</code> 时，Claude Code 使用该目录下的 <code>skills/</code>。备份前记下链接指向，连同原文件夹和链接一起移出。若两端是独立副本，分别备份。</p>
 <h2 id="一复制一句话发给-ai">一、复制一句话发给 AI</h2>
-<p>自动安装需要 Python 3.10 或更高版本。把下面这句话发给能访问代码仓库、操作本机文件的 Claude Code 或 Codex。默认装到当前客户端的个人目录，你可以跨项目使用。</p>
+<p>自动安装需要 Python 3.10 或更高版本。把下面这句话发给能访问代码仓库、操作本机文件的 Claude Code、Codex 或 Antigravity。默认装到当前客户端的个人目录，你可以跨项目使用。</p>
 <pre class="text"><code>请帮我安装 https://github.com/soniclr/prd-to-prod-skills 里的全部技能，并按 INSTALL.md 核验。</code></pre>
 <p>已经下载仓库或解压了 <a href="https://github.com/soniclr/prd-to-prod-skills/releases">GitHub Release</a> 的完整安装包？打开包含 <code>skills/</code> 和 <code>scripts/</code> 的文件夹，改用下面这句话。</p>
 <pre class="text"><code>请帮我安装当前仓库的全部技能，并按 INSTALL.md 核验。</code></pre>
-<p><strong>只装一部分，或装到两个客户端</strong></p>
+<p><strong>只装一部分，或装到多个客户端</strong></p>
 <ul>
 <li><strong>只想先试几项</strong>　把“全部技能”换成“测试类技能”或具体名称，如 <code>proj-doc-system-prd</code>。</li>
-<li><strong>两个客户端都要用</strong>　在末尾补一句“同时安装到 Claude Code 和 Codex”。</li>
+<li><strong>Claude Code 和 Codex 都要用</strong>　在末尾补一句“同时安装到 Claude Code 和 Codex”。</li>
 </ul>
 <h2 id="二怎么确认装好了">二、怎么确认装好了？</h2>
 <ol type="1">
@@ -80,11 +81,10 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><p><strong>没出现怎么办？</strong> 检查运行安装命令和使用客户端的环境是否在同一台电脑、同一容器和同一账号下。必要时重启客户端再试。</p></li>
 </ol>
 <h2 id="三手动用-zip-包安装不靠命令行--适用于-antigravity">三、手动用 ZIP 包安装（不靠命令行 / 适用于 Antigravity）</h2>
-<p>不方便跑脚本，或使用 <strong><a href="https://antigravity.google/docs/skills/">Antigravity</a></strong> 等其他工具时，可以手动安装。</p>
+<p>不方便运行脚本时，可以手动安装。</p>
 <ul>
-<li><strong>先选包</strong>　在 <a href="https://github.com/soniclr/prd-to-prod-skills/releases">GitHub Release</a> 下载完整安装包，或在 <a href="docs/项目技能总览.html">39 项技能总览</a> 第 3 节找单项包、第 6 节找分类包。</li>
-<li><strong>再放进技能目录</strong>　完整安装包解压后先进入 <code>skills/</code>，单项包或分类包可直接找 <code>proj-…</code> 文件夹。确认文件夹里能直接看到 <code>SKILL.md</code>，再把整个文件夹连同参考资料和授权文件一起复制到下表的目标位置。遇到同名项先比较，避免覆盖本地改动。</li>
-<li><strong>使用 Antigravity</strong>　请按你所用版本支持的方式导入完整技能目录。安装脚本仅支持下表中的目标。</li>
+<li><strong>先选包</strong>　在 <a href="https://github.com/soniclr/prd-to-prod-skills/releases">GitHub Release</a> 下载完整安装包，或在 <a href="docs/项目技能总览.html">40 项技能总览</a> 第 3 节找单项包、第 6 节找分类包。</li>
+<li><strong>再放进技能目录</strong>　完整安装包解压后先进入 <code>skills/</code>，单项包或分类包可直接找与技能同名的文件夹。确认文件夹里能直接看到 <code>SKILL.md</code>，再把整个文件夹连同参考资料和授权文件一起复制到下表的目标位置。遇到同名项先比较，避免覆盖本地改动。</li>
 </ul>
 <table>
 <thead>
@@ -106,15 +106,25 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <td><code>~/.claude/skills/</code>（若设置了绝对路径 <code>CLAUDE_CONFIG_DIR</code>，则用其下的 <code>skills/</code>）</td>
 </tr>
 <tr>
-<td>双端共享</td>
+<td>Codex 和 Claude Code</td>
 <td><code>--target both</code></td>
 <td>全新安装时只存一份，Claude Code 通过目录链接引用。系统不支持链接时使用独立副本</td>
+</tr>
+<tr>
+<td><a href="https://antigravity.google/docs/customization-discovery/">Antigravity</a></td>
+<td><code>--target antigravity</code></td>
+<td><code>~/.gemini/config/skills/</code>，桌面端和命令行共用</td>
+</tr>
+<tr>
+<td>三端共享</td>
+<td><code>--target all</code></td>
+<td>Codex、Claude Code 和 Antigravity 共用一份。无法创建目录链接时使用独立副本</td>
 </tr>
 </tbody>
 </table>
 <h2 id="四自己在终端里跑安装脚本">四、自己在终端里跑安装脚本</h2>
 <p>脚本只用 Python 3.10+ 标准库，可离线运行。在仓库根目录或解压后含 <code>scripts/</code> 的目录中，依次执行预览、安装、核验。每一步成功后再执行下一步。</p>
-<p>每次都要指定 <code>--target</code>。不加筛选参数就安装全部 39 项。按分类用 <code>--group</code>，按名称用 <code>--skill</code>，同一参数可重复，二者不能混用。准确名称见 <a href="docs/项目技能总览.html">39 项技能总览</a> 第 3 节，离线时也可以直接看 <code>skills/</code> 下的目录名。</p>
+<p>每次都要指定 <code>--target</code>。不加筛选参数就安装全部 40 项。按分类用 <code>--group</code>，按名称用 <code>--skill</code>，同一参数可重复，二者不能混用。准确名称见 <a href="docs/项目技能总览.html">40 项技能总览</a> 第 3 节，离线时也可以直接看 <code>skills/</code> 下的目录名。</p>
 <table>
 <thead>
 <tr>
@@ -159,9 +169,14 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <td><code>--group ops</code></td>
 <td style="text-align: right;">5</td>
 </tr>
+<tr>
+<td>月度规划</td>
+<td><code>--group plan</code></td>
+<td style="text-align: right;">1</td>
+</tr>
 </tbody>
 </table>
-<h3 id="示例-1给-codex-安装全部-39-项技能">示例 1：给 Codex 安装全部 39 项技能</h3>
+<h3 id="示例-1给-codex-安装全部-40-项技能">示例 1：给 Codex 安装全部 40 项技能</h3>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex <span class="at">--dry-run</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> codex <span class="at">--check</span></span></code></pre></div>
@@ -173,14 +188,18 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--dry-run</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> both <span class="at">--group</span> dev <span class="at">--group</span> test <span class="at">--check</span></span></code></pre></div>
+<h3 id="示例-4-给三个客户端单独安装月度工作计划">示例 4　给三个客户端单独安装月度工作计划</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> all <span class="at">--skill</span> monthly-work-plan <span class="at">--dry-run</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> all <span class="at">--skill</span> monthly-work-plan</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/install.py <span class="at">--target</span> all <span class="at">--skill</span> monthly-work-plan <span class="at">--check</span></span></code></pre></div>
 <p><strong>退出码说明</strong>：脚本全程输出中文。退出码 <code>0</code> 表示预览、安装或核验通过（预览不写入任何文件）；非零退出时请按提示先处理冲突或权限问题，不要把部分成功算作全部通过。</p>
 <h2 id="五给-ai-安装助手的执行规范人类读者可跳过">五、给 AI 安装助手的执行规范（人类读者可跳过）</h2>
-<p>当用户把上面的安装请求发给 Claude Code 或 Codex 时，请严格按以下 4 步执行：</p>
+<p>当用户把上面的安装请求发给 Claude Code、Codex 或 Antigravity 时，请严格按以下 4 步执行：</p>
 <ol type="1">
 <li><strong>确认来源</strong>：已在本地打开本仓库时直接使用本地文件；收到仓库 URL 时，将用户指定的可信仓库克隆到独立临时目录（遵循指定分支或标签），核对 <code>skills/</code>、<code>scripts/install.py</code> 与本文件来自同一版本。严禁修改用户项目代码、远程配置或推送。</li>
-<li><strong>确认目标与范围</strong>：默认只装到发出请求的本机客户端（对当前用户生效），仅在用户明确要求时使用 <code>--target both</code>。未点名技能或分类时全量安装；来源或目标不明确时先向用户说明缺口。</li>
-<li><strong>预览 → 安装 → 核验三步分开跑</strong>：检查脚本后，在仓库根目录用 Python 3.10+ 和同一组目标/范围参数，依次分开执行 <code>--dry-run</code>、正式安装和 <code>--check</code>；前一步报错立即停下排查。脚本只读本库 <code>skills/proj-*/</code> 文件、不联网、不复制手册、不改动其他客户端配置，也不会运行技能内置脚本。选择 Codex 时会同时检查 <code>~/.codex/skills/</code>（或绝对路径 <code>CODEX_HOME/skills/</code>）下的同名冲突。</li>
-<li><strong>完整汇报结果</strong>：汇报目标路径、所选技能数、新增数、已存在数、冲突项和未验证项（双端全量通常对应 78 个目录入口、39 项独立技能）；文件校验通过后，如客户端支持列举技能，再核对名称可见。</li>
+<li><strong>确认目标与范围</strong>：默认只装到发出请求的本机客户端（对当前用户生效），仅在用户明确要求时使用 <code>--target both</code> 或 <code>--target all</code>。未点名技能或分类时全量安装；来源或目标不明确时先向用户说明缺口。</li>
+<li><strong>预览 → 安装 → 核验三步分开跑</strong>：检查脚本后，在仓库根目录用 Python 3.10+ 和同一组目标/范围参数，依次分开执行 <code>--dry-run</code>、正式安装和 <code>--check</code>；前一步报错立即停下排查。脚本只读本库 <code>skills/</code> 文件、不联网、不复制手册、不改动其他客户端配置，也不会运行技能内置脚本。选择 Codex 时会同时检查 <code>~/.codex/skills/</code>（或绝对路径 <code>CODEX_HOME/skills/</code>）下的同名冲突。</li>
+<li><strong>完整汇报结果</strong>：汇报目标路径、所选技能数、新增数、已存在数、冲突项和未验证项（双端全量通常对应 80 个目录入口，三端全量对应 120 个目录入口，均为 40 项独立技能）；文件校验通过后，如客户端支持列举技能，再核对名称可见。</li>
 </ol>
 <p><strong>旧版补齐与冲突保护规则</strong>：</p>
 <ul>
@@ -188,7 +207,7 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><strong>冲突保护</strong>：同名且内容完全一致时直接复用；任何内容修改（含授权文件被改）、失效链接、指向源码仓库的链接或旧 Codex 目录存在独立同名项，都会在写入前阻止整批操作。严禁删除、强制覆盖或擅自换目录；若写入中途发生磁盘或权限错误，保留现场并用 <code>--check</code> 核对。</li>
 <li><strong>随包授权</strong>：每个技能目录均含 MIT 许可 <code>LICENSE</code>，含 CC BY 4.0 教学材料的目录另附 <code>LICENSE-CC-BY-4.0.txt</code> 与 <code>ATTRIBUTION.md</code>，转发或安装时请一并保留（详见 <a href="ATTRIBUTION.html">授权范围与署名</a>）。</li>
 </ul>
-<p><a href="README.html">回到首页</a> · <a href="docs/项目技能总览.html">查看 39 项技能总览</a> · <a href="docs/项目技能总览.html">打开离线阅读稿</a></p>
+<p><a href="README.html">回到首页</a> · <a href="docs/项目技能总览.html">查看 40 项技能总览</a> · <a href="docs/项目技能总览.html">打开离线阅读稿</a></p>
 <footer><a href="#top">回到开头 ↑</a><a href="INSTALL.md">Markdown 源稿</a></footer>
 </main>
 </body>

@@ -1,10 +1,10 @@
 # PRD to PROD Skills
 
-[简体中文](README.md) · **English** · [Installation guide](INSTALL.en.md) · [Release notes](CHANGELOG.en.md) · [Skill catalog](#all-39-skills) · [Offline toolkit](docs/开发技能公开版/离线使用包.zip?raw=true)
+[简体中文](README.md) · **English** · [Installation guide](INSTALL.en.md) · [Release notes](CHANGELOG.en.md) · [Skill catalog](#all-40-skills) · [Offline toolkit](docs/开发技能公开版/离线使用包.zip?raw=true)
 
 ![PRD to PROD, from product requirements to production](assets/brand.svg)
 
-**One letter separates PRD from PROD. These 39 standalone skills cover the work in between.**
+**One letter separates PRD from PROD. These 40 standalone skills cover the work in between.**
 
 Ask Claude Code or Codex to write a product requirements document (PRD), and a passing suggestion can become a firm requirement. Ask whether a build is ready to ship, and it’s easy to overlook how to roll it back.
 
@@ -13,6 +13,8 @@ These skills guide the questions, checks, and handoffs at each stage of a softwa
 The overview, installation guide, and release notes are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.
 
 [![MIT](assets/license-mit.svg)](LICENSE) Skills and code · [![CC BY 4.0](assets/license-cc-by.svg)](LICENSE-CC-BY-4.0.txt) Handbooks and illustrations · [License scope](ATTRIBUTION.md)
+
+**New monthly planner**  If you have no roadmap, `monthly-work-plan` asks about outcomes, open work and available time. It turns your answers into a one-page brief and an interactive checklist with steps and acceptance criteria. [Interactive example](skills/monthly-work-plan/assets/example.html) · [Standalone ZIP](docs/开发技能公开版/独立包/monthly-work-plan.zip?raw=true)
 
 **[What changed in v0.1.1](https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1)** All 39 skills now emphasize clear outcomes. When a decision is needed, the guidance calls for options and a recommendation with reasons. Development and test reports explain what users can do, what was verified, and what evidence is missing. See the updated [handover example in Chinese](docs/公开发布/样稿/交付与移交/示例.md).
 
@@ -27,7 +29,7 @@ The overview, installation guide, and release notes are bilingual. The skill ins
 
 ## Step 1. Install with one prompt
 
-Send this prompt to a Claude Code or Codex session that can access the repository and local files. The installer requires Python 3.10 or later.
+Send this prompt to a Claude Code, Codex or Antigravity session that can access the repository and local files. The installer requires Python 3.10 or later.
 
 ```text
 Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.
@@ -35,7 +37,7 @@ Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and
 
 By default, skills install into your personal user directory for the client you ask. Replace “all skills” with “the testing skills” or a single name such as `proj-doc-system-prd` to install a subset, or add “for both Claude Code and Codex” to share across both clients. The installer preserves local changes and stops on conflicts.
 
-[Beginner installation guide](INSTALL.en.md) · [Full installer v0.1.1](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) · [Manual ZIP](docs/开发技能公开版/完整项目39项.zip?raw=true) · [Manual setup for Antigravity](https://antigravity.google/docs/skills/)
+[Beginner installation guide](INSTALL.en.md) · [v0.1.1 installer (original 39 skills)](https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip) · [Current 40-skill ZIP](docs/开发技能公开版/完整项目40项.zip?raw=true) · [Manual setup for Antigravity](https://antigravity.google/docs/customization-discovery/)
 
 **Already using v0.1.0?** The installer stops if a skill with the same name has different contents. Follow the [upgrade instructions](INSTALL.en.md) to keep your local changes.
 
@@ -72,11 +74,11 @@ First-time readers only need **one** of the two handbooks below. Each covers 15 
 | **[Traditional software handbook](docs/传统软件项目实战手册.md)** (multi-store inventory transfers) | Switch roles in the browser to test partial receipts, follow-up receipts, and write-offs. Use the local scripts to test concurrent requests and legacy data upgrades | [Handoff sheet](docs/传统软件项目实战手册.assets/阶段交接表.csv) · [Lab ZIP](docs/传统软件项目实战手册与练习.zip?raw=true) |
 | **[AI project handbook](docs/AI项目实战手册.md)** (AI support assistant) | Distinguish “request submitted” from “appointment changed.” Test the five-minute cutoff and score three sets of simulated responses offline | [Handoff sheet](docs/AI项目实战手册.assets/阶段交接表.csv) · [Lab ZIP](docs/AI项目实战手册与练习.zip?raw=true) |
 
-**Prefer an interactive offline reader?** Extract the [offline toolkit](docs/开发技能公开版/离线使用包.zip?raw=true) and open `项目技能总览.html` in a browser to search all 39 skills and copy prompts. Open either handbook to switch between everyday development, SDD, and comparison views.
+**Prefer an interactive offline reader?** Extract the [offline toolkit](docs/开发技能公开版/离线使用包.zip?raw=true) and open `项目技能总览.html` in a browser to search all 40 skills and copy prompts. Open either handbook to switch between everyday development, SDD, and comparison views.
 
-## All 39 skills
+## All 40 skills
 
-Pick the outcome you need today. Each link opens its `SKILL.md` (for plain-language guidance and copyable templates in Chinese, see [the 39-skill overview](docs/项目技能总览.md)).
+Pick the outcome you need today. Each link opens its `SKILL.md` (for plain-language guidance and copyable templates in Chinese, see [the 40-skill overview](docs/项目技能总览.md)).
 
 | Category | Count | Skills |
 | --- | --- | --- |
@@ -87,6 +89,7 @@ Pick the outcome you need today. Each link opens its `SKILL.md` (for plain-langu
 | AI evaluation | 4 | [Datasets](skills/proj-ai-dataset/SKILL.md) · [Response quality](skills/proj-ai-eval/SKILL.md) · [Retrieval and citations](skills/proj-ai-rag/SKILL.md) · [Agent actions](skills/proj-ai-agent/SKILL.md) |
 | Release | 3 | [Readiness](skills/proj-release-readiness/SKILL.md) · [Rollout](skills/proj-release-rollout/SKILL.md) · [Rollback](skills/proj-release-rollback/SKILL.md) |
 | Operations | 5 | [Monitoring](skills/proj-ops-monitor/SKILL.md) · [Incident response](skills/proj-ops-incident/SKILL.md) · [Recovery drills](skills/proj-ops-recovery/SKILL.md) · [Postmortems](skills/proj-ops-postmortem/SKILL.md) · [Service reviews](skills/proj-ops-review/SKILL.md) |
+| Monthly planning | 1 | [Monthly goals and work plan](skills/monthly-work-plan/SKILL.md) |
 
 **Optional guides (in Chinese)** · [Document sample gallery](docs/公开发布/图文技能选用指南.md) · [Development, testing, and SDD guide](docs/开发技能公开版/开发技能选用指南.md) · [Evaluation, release, and operations exercises](docs/评测发布与运营指南.md)
 

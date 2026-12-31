@@ -69,19 +69,20 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <li><a href="#step-1-install-with-one-prompt" id="toc-step-1-install-with-one-prompt">Step 1. Install with one prompt</a></li>
 <li><a href="#step-2-try-a-stock-transfer" id="toc-step-2-try-a-stock-transfer">Step 2. Try a stock transfer</a></li>
 <li><a href="#step-3-pick-a-handbook-simplified-chinese" id="toc-step-3-pick-a-handbook-simplified-chinese">Step 3. Pick a handbook (Simplified Chinese)</a></li>
-<li><a href="#all-39-skills" id="toc-all-39-skills">All 39 skills</a></li>
+<li><a href="#all-40-skills" id="toc-all-40-skills">All 40 skills</a></li>
 <li><a href="#licensing-and-attribution" id="toc-licensing-and-attribution">Licensing and attribution</a></li>
 <li><a href="#local-maintenance" id="toc-local-maintenance">Local maintenance</a></li>
 </ul></li>
 </ul></nav></header>
 <h1 id="prd-to-prod-skills">PRD to PROD Skills</h1>
-<p><a href="README.html">简体中文</a> · <strong>English</strong> · <a href="INSTALL.en.html">Installation guide</a> · <a href="CHANGELOG.en.html">Release notes</a> · <a href="#all-39-skills">Skill catalog</a> · <a href="docs/开发技能公开版/离线使用包.zip">Offline toolkit</a></p>
+<p><a href="README.html">简体中文</a> · <strong>English</strong> · <a href="INSTALL.en.html">Installation guide</a> · <a href="CHANGELOG.en.html">Release notes</a> · <a href="#all-40-skills">Skill catalog</a> · <a href="docs/开发技能公开版/离线使用包.zip">Offline toolkit</a></p>
 <p><img src="assets/brand.svg" alt="PRD to PROD, from product requirements to production" /></p>
-<p><strong>One letter separates PRD from PROD. These 39 standalone skills cover the work in between.</strong></p>
+<p><strong>One letter separates PRD from PROD. These 40 standalone skills cover the work in between.</strong></p>
 <p>Ask Claude Code or Codex to write a product requirements document (PRD), and a passing suggestion can become a firm requirement. Ask whether a build is ready to ship, and it’s easy to overlook how to roll it back.</p>
 <p>These skills guide the questions, checks, and handoffs at each stage of a software or AI project. <strong>Start with the one that fits today’s task.</strong></p>
 <p>The overview, installation guide, and release notes are bilingual. The skill instructions, templates, and practice handbooks are in Simplified Chinese.</p>
 <p><a href="LICENSE"><img src="assets/license-mit.svg" alt="MIT" /></a> Skills and code · <a href="LICENSE-CC-BY-4.0.txt"><img src="assets/license-cc-by.svg" alt="CC BY 4.0" /></a> Handbooks and illustrations · <a href="ATTRIBUTION.html">License scope</a></p>
+<p><strong>New monthly planner</strong> If you have no roadmap, <code>monthly-work-plan</code> asks about outcomes, open work and available time. It turns your answers into a one-page brief and an interactive checklist with steps and acceptance criteria. <a href="skills/monthly-work-plan/assets/example.html">Interactive example</a> · <a href="docs/开发技能公开版/独立包/monthly-work-plan.zip">Standalone ZIP</a></p>
 <p><strong><a href="https://github.com/soniclr/prd-to-prod-skills/releases/tag/v0.1.1">What changed in v0.1.1</a></strong> All 39 skills now emphasize clear outcomes. When a decision is needed, the guidance calls for options and a recommendation with reasons. Development and test reports explain what users can do, what was verified, and what evidence is missing. See the updated <a href="docs/公开发布/样稿/交付与移交/示例.html">handover example in Chinese</a>.</p>
 <h2 id="which-skill-fits-your-task">Which skill fits your task?</h2>
 <table>
@@ -116,10 +117,10 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tbody>
 </table>
 <h2 id="step-1-install-with-one-prompt">Step 1. Install with one prompt</h2>
-<p>Send this prompt to a Claude Code or Codex session that can access the repository and local files. The installer requires Python 3.10 or later.</p>
+<p>Send this prompt to a Claude Code, Codex or Antigravity session that can access the repository and local files. The installer requires Python 3.10 or later.</p>
 <pre class="text"><code>Install all skills from https://github.com/soniclr/prd-to-prod-skills for me and verify the installation using INSTALL.en.md.</code></pre>
 <p>By default, skills install into your personal user directory for the client you ask. Replace “all skills” with “the testing skills” or a single name such as <code>proj-doc-system-prd</code> to install a subset, or add “for both Claude Code and Codex” to share across both clients. The installer preserves local changes and stops on conflicts.</p>
-<p><a href="INSTALL.en.html">Beginner installation guide</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">Full installer v0.1.1</a> · <a href="docs/开发技能公开版/完整项目39项.zip">Manual ZIP</a> · <a href="https://antigravity.google/docs/skills/">Manual setup for Antigravity</a></p>
+<p><a href="INSTALL.en.html">Beginner installation guide</a> · <a href="https://github.com/soniclr/prd-to-prod-skills/releases/download/v0.1.1/prd-to-prod-skills-v0.1.1.zip">v0.1.1 installer (original 39 skills)</a> · <a href="docs/开发技能公开版/完整项目40项.zip">Current 40-skill ZIP</a> · <a href="https://antigravity.google/docs/customization-discovery/">Manual setup for Antigravity</a></p>
 <p><strong>Already using v0.1.0?</strong> The installer stops if a skill with the same name has different contents. Follow the <a href="INSTALL.en.html">upgrade instructions</a> to keep your local changes.</p>
 <h2 id="step-2-try-a-stock-transfer">Step 2. Try a stock transfer</h2>
 <p>Open a fresh session and consider this question. <strong>East Store shipped five items, but West Store received only four. Can West Store sell those four today?</strong></p>
@@ -162,9 +163,9 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </tr>
 </tbody>
 </table>
-<p><strong>Prefer an interactive offline reader?</strong> Extract the <a href="docs/开发技能公开版/离线使用包.zip">offline toolkit</a> and open <code>项目技能总览.html</code> in a browser to search all 39 skills and copy prompts. Open either handbook to switch between everyday development, SDD, and comparison views.</p>
-<h2 id="all-39-skills">All 39 skills</h2>
-<p>Pick the outcome you need today. Each link opens its <code>SKILL.md</code> (for plain-language guidance and copyable templates in Chinese, see <a href="docs/项目技能总览.html">the 39-skill overview</a>).</p>
+<p><strong>Prefer an interactive offline reader?</strong> Extract the <a href="docs/开发技能公开版/离线使用包.zip">offline toolkit</a> and open <code>项目技能总览.html</code> in a browser to search all 40 skills and copy prompts. Open either handbook to switch between everyday development, SDD, and comparison views.</p>
+<h2 id="all-40-skills">All 40 skills</h2>
+<p>Pick the outcome you need today. Each link opens its <code>SKILL.md</code> (for plain-language guidance and copyable templates in Chinese, see <a href="docs/项目技能总览.html">the 40-skill overview</a>).</p>
 <table>
 <thead>
 <tr>
@@ -209,6 +210,11 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <td>5</td>
 <td><a href="skills/proj-ops-monitor/SKILL.md">Monitoring</a> · <a href="skills/proj-ops-incident/SKILL.md">Incident response</a> · <a href="skills/proj-ops-recovery/SKILL.md">Recovery drills</a> · <a href="skills/proj-ops-postmortem/SKILL.md">Postmortems</a> · <a href="skills/proj-ops-review/SKILL.md">Service reviews</a></td>
 </tr>
+<tr>
+<td>Monthly planning</td>
+<td>1</td>
+<td><a href="skills/monthly-work-plan/SKILL.md">Monthly goals and work plan</a></td>
+</tr>
 </tbody>
 </table>
 <p><strong>Optional guides (in Chinese)</strong> · <a href="docs/公开发布/图文技能选用指南.html">Document sample gallery</a> · <a href="docs/开发技能公开版/开发技能选用指南.html">Development, testing, and SDD guide</a> · <a href="docs/评测发布与运营指南.html">Evaluation, release, and operations exercises</a></p>
@@ -242,11 +248,12 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 </select></label>
 <label>Install for<select id="target">
 <option value="">Current client</option>
-<option>Claude Code</option><option>Codex</option>
+<option>Claude Code</option><option>Codex</option><option>Antigravity</option>
 <option>Claude Code and Codex</option>
+<option>Claude Code, Codex and Antigravity</option>
 </select></label>
 <label>Skills<select id="subset">
-<option value="all">All 39 skills</option>
+<option value="all">All 40 skills</option>
 <optgroup label="By category">
 <option value="doc">Project docs</option>
 <option value="dev">Development</option>
@@ -255,8 +262,9 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <option value="ai">AI evaluation</option>
 <option value="release">Release</option>
 <option value="ops">Operations</option>
+<option value="plan">Monthly planning</option>
 </optgroup>
-<optgroup label="Individual skills"><option value="proj-doc-intake">Intake · proj-doc-intake</option>
+<optgroup id="individual" label="Individual skills"><option value="proj-doc-intake">Intake · proj-doc-intake</option>
 <option value="proj-doc-analysis">Analysis · proj-doc-analysis</option>
 <option value="proj-doc-feature-prd">Feature PRD · proj-doc-feature-prd</option>
 <option value="proj-doc-system-prd">System PRD · proj-doc-system-prd</option>
@@ -294,7 +302,8 @@ td,th{padding:8px 6px}td:first-child{width:28%}main h1{letter-spacing:-.5px}}
 <option value="proj-ops-incident">Incident response · proj-ops-incident</option>
 <option value="proj-ops-recovery">Recovery drills · proj-ops-recovery</option>
 <option value="proj-ops-postmortem">Postmortems · proj-ops-postmortem</option>
-<option value="proj-ops-review">Service reviews · proj-ops-review</option></optgroup>
+<option value="proj-ops-review">Service reviews · proj-ops-review</option>
+<option value="monthly-work-plan">Monthly goals and work plan · monthly-work-plan</option></optgroup>
 </select></label>
 <label id="custom-source" hidden>Git URL without credentials<input id="other-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository"></label>
 </div>

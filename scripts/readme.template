@@ -80,11 +80,12 @@ $if(home)$
 </select></label>
 <label>$if(english)$Install for$else$安装到$endif$<select id="target">
 <option value="">$if(english)$Current client$else$当前客户端$endif$</option>
-<option>Claude Code</option><option>Codex</option>
+<option>Claude Code</option><option>Codex</option><option>Antigravity</option>
 <option>$if(english)$Claude Code and Codex$else$Claude Code 和 Codex$endif$</option>
+<option>$if(english)$Claude Code, Codex and Antigravity$else$Claude Code、Codex 和 Antigravity$endif$</option>
 </select></label>
 <label>$if(english)$Skills$else$安装范围$endif$<select id="subset">
-<option value="all">$if(english)$All 39 skills$else$全部 39 项$endif$</option>
+<option value="all">$if(english)$All 40 skills$else$全部 40 项$endif$</option>
 <optgroup label="$if(english)$By category$else$按分类$endif$">
 <option value="doc">$if(english)$Project docs$else$文档$endif$</option>
 <option value="dev">$if(english)$Development$else$开发$endif$</option>
@@ -93,8 +94,9 @@ $if(home)$
 <option value="ai">$if(english)$AI evaluation$else$AI 评测$endif$</option>
 <option value="release">$if(english)$Release$else$生产发布$endif$</option>
 <option value="ops">$if(english)$Operations$else$持续运营$endif$</option>
+<option value="plan">$if(english)$Monthly planning$else$月度规划$endif$</option>
 </optgroup>
-<optgroup label="$if(english)$Individual skills$else$单项技能$endif$">$options$</optgroup>
+<optgroup id="individual" label="$if(english)$Individual skills$else$单项技能$endif$">$options$</optgroup>
 </select></label>
 <label id="custom-source" hidden>$if(english)$Git URL without credentials$else$Git 地址（不含凭据）$endif$<input id="other-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository"></label>
 </div>
